@@ -136,6 +136,7 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
       </div>
       </div>))}
 
+      <AdaptiveScenarios />
       <EngineComparison />
 
       <Panel title="Cum colaborează" sub="propunere → verificare → decizie">
@@ -244,4 +245,29 @@ function EngineComparison() {
           <span><b>{ENGINE_LABEL[c.engine] ?? c.engine}</b> · <span className="font-mono">{c.case}</span>: agentul {c.claim_examples[0]}.</span></div>))}</div>}
     </Panel>
   )
+}
+
+
+function AdaptiveScenarios() {
+  const [report, setReport] = useState<any>(null)
+  useEffect(() => { j('/api/agents/scenarios').then(setReport).catch(() => {}) }, [])
+  if (!report) return null
+  return <Panel title="Adaptive case scenarios" sub={`Recorded engine: ${report.engine}${report.model ? ` · ${report.model}` : ''}. Synthetic documents; registry calls are offline.`}>
+    <p className="mb-4 text-xs text-slate-500">Review counts indicate required handoffs, not measured human actions. Savings compare against an eager set of applicable tools, not manual work.</p>
+    <div className="grid gap-4 lg:grid-cols-3">{report.scenarios.map((row: any) => <div key={row.scenario} className="rounded-xl border border-slate-200 p-4">
+      <h3 className="font-semibold">{({complete: 'Complete case', income_conflict: 'Conflicting income', missing_document: 'Missing document'} as Record<string, string>)[row.scenario]}</h3>
+      <p className="mt-2 text-xs text-slate-500">Execution: {row.before.execution_engine || report.engine}{row.before.agent?.fallback && ` · ${row.before.agent.fallback}`}</p>
+      <p className="mt-2 text-xs">Routing: <b>{row.before.final?.routing}</b>{row.after && <> → <b>{row.after.final?.routing}</b> after document delivery</>}</p>
+      <p className="mt-2 text-xs text-slate-600">{row.measurement.actual_calls} tool calls · {row.measurement.avoided_calls} baseline calls avoided · {row.measurement.human_reviews_required} human reviews required · {row.measurement.customer_requests} client requests</p>
+      {row.measurement.avoided_tools.length > 0 && <p className="mt-1 text-xs">Avoided: {row.measurement.avoided_tools.join(', ')}</p>}
+      <details className="mt-3 text-xs"><summary className="cursor-pointer font-medium">Observations, choices and reasons</summary>
+        {[['Initial analysis', row.before], ...(row.after ? [['After document delivery', row.after]] : [])].map(([label, run]: any) => <div key={label}>
+          <h4 className="mt-3 font-semibold">{label}</h4>
+          <ol className="list-decimal space-y-3 pl-4">{run.steps.map((step: any) => <li key={step.n} className="mt-2 break-words">
+            <b>{step.tool}</b>{step.audit?.map((flag: string) => <div key={flag} className="mt-1 font-medium text-amber-700">Evidence audit: {flag}</div>)}<div className="mt-1">Reason: {step.reason}</div><div className="mt-1 text-slate-500">Observed: {step.observation}</div>
+          </li>)}</ol>
+        </div>)}
+      </details>
+    </div>)}</div>
+  </Panel>
 }

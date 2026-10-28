@@ -67,6 +67,7 @@ class State:
     ai_instructions: list = field(default_factory=list)
     anaf: dict | None = None
     sanctions: dict | None = None
+    income_investigation: dict | None = None
     affordability: dict | None = None
     checklist: dict | None = None             # documents required by product, stage and participant
     loans: list | None = None                 # existing loans to refinance
@@ -203,6 +204,29 @@ def _cross_check(s: State) -> str:
     if open_:
         obs += " Deschise: " + "; ".join(f"{f.rule_id} {f.summary.rstrip('.')}" for f in open_[:3]) + "."
     return obs
+
+
+INCOME_RULES = {"R05", "R06", "R07"}
+
+
+def _income_conflicts(s: State) -> list:
+    return [f for f in s.open_findings() if f.rule_id in INCOME_RULES and f.rule_result.outcome == "fail"]
+
+
+def _investigate_income(s: State) -> str:
+    """Expose the existing B3 investigation and its cited sources as a dedicated agent tool.
+
+    This does not invent another verdict or overwrite findings: the evidence verifier's result wins.
+    """
+    conflicts = _income_conflicts(s)
+    claims = [{"document": e.document.filename, "key": c.key, "value": c.value,
+               "sources": [x.model_dump(mode="json") for x in c.sources]}
+              for e in s.extractions for c in e.claims
+              if c.key in {"net", "gross", "declared_income", "salary", "declared_salary", "salary_net"}]
+    s.income_investigation = {"rules": [f.rule_id for f in conflicts], "sources": claims,
+        "findings": [f.model_dump(mode="json") for f in conflicts],
+        "requires_human_review": any(f.status.value == "contradicted" for f in conflicts)}
+    return json.dumps(s.income_investigation, ensure_ascii=False)
 
 
 def _employer(s: State) -> str:
@@ -350,6 +374,9 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
          _authenticity, lambda s: bool(s.extractions)),
     Tool("cross_check", "Verificări încrucișate", "Rulează cele 15 verificări între documente, testează explicațiile și ascultă criticul.",
          _cross_check, lambda s: bool(s.extractions) and (s.result is None or s.stale), repeat=2),
+    Tool("investigate_income", "Investigate income discrepancies",
+         "Compare conflicting income sources, citations and tested explanations; preserve unresolved findings for human review.",
+         _investigate_income, lambda s: bool(_income_conflicts(s)) and not s.stale),
     Tool("check_employer", "Angajator la ANAF", "Caută angajatorul după CUI în registrul public ANAF (activ, radiat, vechime).",
          _employer, lambda s: s.result is not None and bool(s.claim("employer_cui"))),
     Tool("screen_sanctions", "Sancțiuni UE", "Caută solicitantul și angajatorul în lista consolidată de sancțiuni a UE.",
@@ -372,7 +399,7 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
 ]}
 
 
-MUST_BEFORE_FINISH = ("check_authenticity", "cross_check", "check_requirements", "request_documents")
+MUST_BEFORE_FINISH = ("check_authenticity", "cross_check", "check_requirements", "request_documents", "investigate_income")
 
 
 def missing_before_finish(s: State) -> list[str]:
@@ -442,6 +469,7 @@ def rules_policy(s: State) -> tuple[str, str]:
                                           "le trimit la agentul AI, care trebuie să citeze rândul fiecărei valori."),
         lambda: pick("cross_check", "Am valori noi de la agentul AI; refac verificările încrucișate." if s.result is not None
                      else "Compar documentele între ele: identitate, angajator, salariu declarat, încasat și calculat."),
+        lambda: pick("investigate_income", "Income checks disagree; inspect the cited sources and tested explanations before continuing."),
         lambda: pick("check_requirements", "Stabilesc ce documente cere produsul pentru fiecare participant și verific ce lipsește."),
         lambda: pick("check_loans", "Dosarul are documente de credit: le grupez pe credite și verific soldul și contul de rambursare."),
         lambda: pick("check_property", "Dosarul are documentele unui imobil: le compar între ele înainte de evaluarea juridică."),
@@ -609,6 +637,11 @@ def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None 
            "checklist": {k: (s.checklist or {}).get(k) for k in ("complete", "open_required", "counts")} if s.checklist else None,
            "loans": s.loans, "property": s.property,
            "duration_ms": round((time.perf_counter() - t_run) * 1000, 1),
+           "income_investigation": s.income_investigation,
+           "metrics": {"tool_calls": len(steps),
+                       "human_review_required": bool(s.final and s.final["routing"] == "human_review"),
+                       "customer_requests": len(s.requests),
+                       "measurement": "Review requirements and requests, not observed human actions."},
            "requests": s.requests, "anaf": s.anaf, "sanctions": s.sanctions, "affordability": s.affordability,
            "ai_instructions": s.ai_instructions, "unreadable": s.unreadable, "ai_fields": s.ai_read_fields}
     if agent:

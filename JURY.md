@@ -169,3 +169,33 @@ Din profilul dosarului: produs (nevoi personale, ipotecar, refinanțare), etapă
 | `data/external/kleister/` (5,9 GB) | set public, are depozitul lui | `make kleister`; PDF-urile se descarcă la nevoie, verificate prin SHA-256 |
 | înregistrări AI viitoare din `replay/` | pot proveni din documente reale încărcate | toate cele 494 existente sunt în pachet (date publice Kleister și Bankstatemently, plus dosare sintetice), fiecare cu sursa în `replay/PUBLIC.json`; folderul rămâne ignorat pentru înregistrările noi |
 | `data/real/`, `.env`, `*.db` | date personale și chei | nu se distribuie |
+
+## Adaptive workflow evidence
+
+Open **AI agents → Adaptive case scenarios**. Expand each case to inspect every
+observation, selected tool and reason. The panel identifies the recorded engine
+and any fallback; a rules trace is not evidence of model reasoning.
+
+Reproduce offline with synthetic files in a temporary directory:
+
+```sh
+PYTHONPATH=src CASEGRAPH_LEARNING=0 .venv/bin/python scripts/eval_adaptive_scenarios.py
+```
+
+Exercise the same native tool-use loop with the existing local Ollama model:
+
+```sh
+PYTHONPATH=src CASEGRAPH_LEARNING=0 .venv/bin/python scripts/eval_adaptive_scenarios.py --mode local --model qwen2.5:7b
+```
+
+The three workflows are a complete file, an independently detected unresolved
+income conflict, and a missing payslip followed by document delivery. Resumption
+currently performs a full new analysis, including mandatory checks. Source files
+and active case records are not changed. The income tool exposes B3's existing
+verified investigation and citations; it does not manufacture a second verdict.
+
+Avoided calls compare with an explicitly listed eager core-tool baseline, not
+with measured manual work or a proven LLM speedup. Review requirements and client
+requests are counted; actual human interventions are not observed. Registry calls
+are unavailable in this isolated evaluation. Re-run after changing the coordinator;
+old model replay recordings are keyed by the full prompt and tool definitions.

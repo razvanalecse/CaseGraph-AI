@@ -372,6 +372,14 @@ def model_card_view():
     return model_card.build()
 
 
+@router.get("/api/agents/scenarios")
+def adaptive_scenarios():
+    report = _report("adaptive_scenarios.json")
+    if not report:
+        raise HTTPException(404, "Run scripts/eval_adaptive_scenarios.py first")
+    return report
+
+
 @router.get("/api/agents/eval")
 def agents_eval():
     """The coordinator's engines compared on the same cases (scripts/eval_agents.py): rules and each local model."""

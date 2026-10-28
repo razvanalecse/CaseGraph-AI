@@ -1,0 +1,96 @@
+"""Reproduce three adaptive workflows offline, without changing active cases.
+
+Default is the deterministic coordinator. --mode local exercises native model tool use
+through Ollama. Results label the engine explicitly; deterministic traces are not LLM evidence.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import tempfile
+from datetime import date
+from pathlib import Path
+
+from casegraph import store
+from casegraph.config import ROOT
+from casegraph.coordinator import coordinate
+from casegraph.llm import LLMClient
+
+
+def evaluate(mode="rules", model="qwen2.5:7b"):
+    rows = []
+    with tempfile.TemporaryDirectory(prefix="casegraph-adaptive-") as temp:
+        base = Path(temp)
+        original_db = store.DB_PATH
+        store.DB_PATH = base / "isolated.db"
+        try:
+            clean = ROOT / "data/synthetic/dev/s01-00-m"
+            # Select a real fixture by its extracted findings, not by a fabricated trace.
+            candidates = sorted((ROOT / "data/synthetic/dev").glob("*/case.json"))
+            scenarios = [("complete", clean), ("missing_document", clean)]
+            from casegraph.extract.pdf_parser import extract_document
+            from casegraph.pipeline import Options, run_case
+            for meta_path in candidates:
+                meta = json.loads(meta_path.read_text())
+                result = run_case(meta_path.parent.name, meta_path.parent / "docs", date.fromisoformat(meta["case_date"]), Options(system="B3"))
+                if any(f.rule_id in {"R05", "R06", "R07"} and f.rule_result.outcome == "fail"
+                       and f.status.value == "contradicted" for f in result.findings):
+                    scenarios.insert(1, ("income_conflict", meta_path.parent))
+                    break
+            if len(scenarios) != 3:
+                raise RuntimeError("No independently detected unresolved income fixture available")
+            for name, fixture in scenarios:
+                folder = base / name
+                shutil.copytree(fixture / "docs", folder)
+                day = date.fromisoformat(json.loads((fixture / "case.json").read_text())["case_date"])
+                removed = None
+                if name == "missing_document":
+                    removed = next(p for p in folder.glob("*.pdf") if extract_document(name, p).document.doc_type == "payslip")
+                    payload = removed.read_bytes()
+                    removed.unlink()
+                def run():
+                    client = LLMClient(mode=mode, model=model, replay_dir=ROOT / "replay/adaptive") if mode != "rules" else None
+                    out = coordinate(name, folder, day, case={"source": "synthetic", "docs_dir": str(folder)},
+                                     policy="rules" if mode == "rules" else "llm", client=client, ai_reader=False,
+                                     anaf_check=lambda *a, **k: {"status": "ANAF indisponibil", "error": "offline scenario"})
+                    out.pop("_result", None)
+                    out["model_calls"] = client.usage.calls if client else 0
+                    out["execution_engine"] = "rules_fallback" if out.get("agent", {}).get("fallback") else ("rules" if mode == "rules" else "native_tool_use")
+                    return out
+                before = run()
+                row = {"scenario": name, "fixture": fixture.name, "before": before}
+                if removed:
+                    removed.write_bytes(payload)
+                    row["after"] = run()
+                    row["resumption"] = "New analysis after receiving the missing payslip; all mandatory checks run again."
+                # Baseline counts only document-applicable tools, never irrelevant mortgage/refinancing checks.
+                applicable = {"read_documents", "check_authenticity", "cross_check", "check_requirements",
+                              "check_employer", "screen_sanctions", "assess_affordability", "finish"}
+                if name != "complete":
+                    applicable.add("request_documents" if removed else "investigate_income")
+                ran = {s["tool"] for s in before["steps"]}
+                row["measurement"] = {"baseline": "Eager applicable core tools; not a measured manual workflow.",
+                    "baseline_tools": sorted(applicable), "avoided_tools": sorted(applicable - ran),
+                    "avoided_calls": len(applicable - ran), "actual_calls": len(before["steps"]),
+                    "human_reviews_required": int(before["metrics"]["human_review_required"]),
+                    "customer_requests": len(before["requests"])}
+                rows.append(row)
+        finally:
+            store.DB_PATH = original_db
+    return {"engine": mode, "model": model if mode != "rules" else None,
+            "scope": "Synthetic scenarios; review requirements are not measured human interventions. External registries are offline.",
+            "scenarios": rows}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=["rules", "local", "replay"], default="rules")
+    parser.add_argument("--model", default="qwen2.5:7b")
+    args = parser.parse_args()
+    report = evaluate(args.mode, args.model)
+    path = ROOT / "reports/adaptive_scenarios.json"
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    print(path)
+    for r in report["scenarios"]:
+        print(r["scenario"], r["before"]["final"]["routing"], r["measurement"])

@@ -1,0 +1,1052 @@
+{
+  "engine": "local",
+  "model": "qwen2.5:7b",
+  "scope": "Synthetic scenarios; review requirements are not measured human interventions. External registries are offline.",
+  "scenarios": [
+    {
+      "scenario": "complete",
+      "fixture": "s01-00-m",
+      "before": {
+        "case_id": "complete",
+        "policy": "llm",
+        "steps": [
+          {
+            "n": 1,
+            "tool": "read_documents",
+            "label": "Citește documentele",
+            "reason": "Deoarece nu există documente citite până acum, acest lucru ne permite să clasificăm și să extragem informații din documentele necesare, precum id_record, employment_contract, salary_certificate, payslip și bank_statement.",
+            "observation": "5 documente citite (fișa de identificare, contractul de muncă, adeverința de venit, fluturașul de salariu, extrasul de cont); 36 valori, 15 tranzacții. 3 documente au valori necitite de parser.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 30.8
+          },
+          {
+            "n": 2,
+            "tool": "check_authenticity",
+            "label": "Verifică autenticitatea",
+            "reason": "Deoarece documentele citite conțin câmpuri necitite de parser, este necesar să verificăm autenticitatea acestora pentru a ne asigura că nu sunt editate sau falsificate.",
+            "observation": "Niciun semn de editare.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 342.7
+          },
+          {
+            "n": 3,
+            "tool": "cross_check",
+            "label": "Verificări încrucișate",
+            "reason": "Deoarece documentele citite sunt autentic, acum este necesar să rulez verificările încrucișate pentru a identifica eventualele inconcordanțe sau erori între ele.",
+            "observation": "15 verificări: 15 în regulă, 0 explicate, 0 contrazise, 0 fără dovezi suficiente.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 25.7
+          },
+          {
+            "n": 4,
+            "tool": "check_employer",
+            "label": "Angajator la ANAF",
+            "reason": "Deoarece angajatorul este prezent în documente și autenticitatea a fost confirmată, este necesar să verificăm statusul său în ANAF pentru a ne asigura că nu este într-un stat de radiere sau are o vechime îndoielnică.",
+            "observation": "ANAF nu răspunde (offline scenario); verificarea rămâne de reluat, dosarul merge mai departe.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 2.2
+          },
+          {
+            "n": 5,
+            "tool": "screen_sanctions",
+            "label": "Sancțiuni UE",
+            "reason": "Deoarece angajatorul nu poate fi verificat în ANAF, este necesar să verificăm dacă solicitantul și angajatorul sunt în lista consolidată de sancțiuni a UE pentru a ne asigura că nu au un antecedent negativ.",
+            "observation": "4 nume verificate în lista UE: nicio potrivire.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 2626.4
+          },
+          {
+            "n": 6,
+            "tool": "assess_affordability",
+            "label": "Grad de îndatorare",
+            "reason": "Deoarece documentele sunt autenticate, verificările încrucișate nu au descoperit inconcordanțe și angajatorul și solicitantul nu au sancțiuni UE, este necesar să evaluăm gradul de îndatorare pentru a determina dacă venitul este suficient pentru a răspunde la cerințele de îndatorare.",
+            "observation": "Venit eligibil 8792.00 lei (minimul dintre netul de pe fluturaș și media încasată); rate existente 858.35 lei; rată nouă maximă 2658.45 lei la limita BNR de 40%.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 1.2
+          },
+          {
+            "n": 7,
+            "tool": "check_requirements",
+            "label": "Documente necesare",
+            "reason": "Deoarece evaluarea gradului de îndatorare a fost finalizată și documentele citite sunt autenticate, este necesar să verificăm dacă toate documentele necesare sunt prezentate pentru a continua procesul de evaluare a cererii de credit.",
+            "observation": "Credit de nevoi personale, preaprobare; titular Stoica Ana. Documentele obligatorii sunt complete.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 12.4
+          },
+          {
+            "n": 8,
+            "tool": "finish",
+            "label": "Încheie",
+            "reason": "Deoarece toate documentele obligatorii sunt prezentate, autenticitatea a fost confirmată, verificările încrucișate nu au descoperit inconcordanțe, angajatorul și solicitantul nu au sancțiuni UE și evaluarea gradului de îndatorare a fost finalizată, procesul poate fi încheiat și traseul pentru analist poate fi propus.",
+            "observation": "Propunere pentru analist: fără probleme deschise.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.0
+          }
+        ],
+        "skipped": [
+          {
+            "tool": "read_with_ai",
+            "label": "Citire cu AI",
+            "why": "citirea cu AI e oprită pentru această rulare"
+          },
+          {
+            "tool": "investigate_income",
+            "label": "Investigate income discrepancies",
+            "why": "nu a fost nevoie"
+          },
+          {
+            "tool": "check_loans",
+            "label": "Credite de refinanțat",
+            "why": "dosarul nu are contracte de credit sau adrese de refinanțare"
+          },
+          {
+            "tool": "check_property",
+            "label": "Documentele imobilului",
+            "why": "dosarul nu are documente de imobil"
+          },
+          {
+            "tool": "request_documents",
+            "label": "Cere documente",
+            "why": "nu lipsește nimic de cerut"
+          }
+        ],
+        "final": {
+          "routing": "clear",
+          "routing_ro": "fără probleme deschise",
+          "reasons": []
+        },
+        "checklist": {
+          "complete": true,
+          "open_required": 0,
+          "counts": {
+            "indeplinita": 4,
+            "lipsa": 0,
+            "incompleta": 0,
+            "necesita_confirmare": 2,
+            "neaplicabila": 10
+          }
+        },
+        "loans": null,
+        "property": null,
+        "duration_ms": 3050.6,
+        "income_investigation": null,
+        "metrics": {
+          "tool_calls": 8,
+          "human_review_required": false,
+          "customer_requests": 0,
+          "measurement": "Review requirements and requests, not observed human actions."
+        },
+        "requests": [],
+        "anaf": {
+          "status": "ANAF indisponibil",
+          "error": "offline scenario"
+        },
+        "sanctions": {
+          "screened": [
+            "Ana Stoica",
+            "NOVA AGRO SERV SRL",
+            "STOICA ANA",
+            "Stoica Ana"
+          ],
+          "list_entries": 30823,
+          "hits": [],
+          "source": "Lista consolidată UE a sancțiunilor financiare (FSF)"
+        },
+        "affordability": {
+          "cashflow": {
+            "salary_months": [
+              {
+                "month": "2026-08",
+                "amount": "8792.00"
+              },
+              {
+                "month": "2026-09",
+                "amount": "8792.00"
+              }
+            ],
+            "avg_salary_received": "8792.00",
+            "salary_stability": 1.0,
+            "obligations": [
+              {
+                "creditor": "LEASING TEST IFN",
+                "payments": 1,
+                "monthly": "858.35",
+                "recurring": true
+              }
+            ],
+            "monthly_obligations": "858.35",
+            "rent": null,
+            "risk_flags": {},
+            "cash_withdrawn": "485.95",
+            "total_in": "17584.00",
+            "total_out": "5792.77",
+            "transactions": 15,
+            "payment_proofs": []
+          },
+          "eligibility": {
+            "income_payslip": "8792.00",
+            "income_received": "8792.00",
+            "eligible_income": "8792.00",
+            "basis": "minimul dintre netul de pe fluturaș și media încasată",
+            "dsti_limit": 0.4,
+            "existing_instalments": "858.35",
+            "max_new_instalment": "2658.45",
+            "max_principal": "126582",
+            "params": {
+              "months": 60,
+              "rate": 9.5,
+              "currency": "RON",
+              "first_home": false
+            }
+          }
+        },
+        "ai_instructions": [],
+        "unreadable": [],
+        "ai_fields": 0,
+        "agent": {
+          "turns": 8,
+          "messages": 16,
+          "fallback": null,
+          "model": "qwen2.5:7b",
+          "rejected_calls": 0,
+          "unsupported_claims": 0
+        },
+        "model_calls": 0,
+        "execution_engine": "native_tool_use"
+      },
+      "measurement": {
+        "baseline": "Eager applicable core tools; not a measured manual workflow.",
+        "baseline_tools": [
+          "assess_affordability",
+          "check_authenticity",
+          "check_employer",
+          "check_requirements",
+          "cross_check",
+          "finish",
+          "read_documents",
+          "screen_sanctions"
+        ],
+        "avoided_tools": [],
+        "avoided_calls": 0,
+        "actual_calls": 8,
+        "human_reviews_required": 0,
+        "customer_requests": 0
+      }
+    },
+    {
+      "scenario": "income_conflict",
+      "fixture": "s02-00-m",
+      "before": {
+        "case_id": "income_conflict",
+        "policy": "llm",
+        "steps": [
+          {
+            "n": 1,
+            "tool": "read_documents",
+            "label": "Citește documentele",
+            "reason": "Trebuie să citim documentele pentru a putea verifica datele și identifica eventualele conflicte sau erori.",
+            "observation": "5 documente citite (fișa de identificare, contractul de muncă, adeverința de venit, fluturașul de salariu, extrasul de cont); 36 valori, 12 tranzacții. 3 documente au valori necitite de parser.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 33.0
+          },
+          {
+            "n": 2,
+            "tool": "check_authenticity",
+            "label": "Verifică autenticitatea",
+            "reason": "Avem documente citite, dar trebuie să verificăm autenticitatea lor pentru a elimina posibilele editări sau falsificări.",
+            "observation": "Niciun semn de editare.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 201.6
+          },
+          {
+            "n": 3,
+            "tool": "cross_check",
+            "label": "Verificări încrucișate",
+            "reason": "Avem documente citite și autenticități verificate, deci este momentul de a verifica coerența între ele pentru a identifica eventualele conflicte sau erori.",
+            "observation": "15 verificări: 14 în regulă, 0 explicate, 1 contrazise, 0 fără dovezi suficiente. Deschise: R05 Salariul declarat diferă de net de pe fluturaș cu 3216.00.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 28.6
+          },
+          {
+            "n": 4,
+            "tool": "investigate_income",
+            "label": "Investigate income discrepancies",
+            "reason": "Există o contrazicere între salariul declarat și salariul net din fluturaș, necesitând investigație pentru a determina venitul efectiv al cliențului.",
+            "observation": "{\"rules\": [\"R05\"], \"sources\": [{\"document\": \"03_salary_certificate.pdf\", \"key\": \"declared_income\", \"value\": \"11950.00\", \"sources\": [{\"doc_id\": \"03_salary_certificate\", \"page\": 1, \"bbox\": [50.0, 138.4, 363.2, 148.1], \"text\": \"În luna august 2026 a realizat un venit net de 11950.00 RON.\"}]}, {\"document\": \"04_payslip.pdf\", \"key\": \"gross\", \"value\": \"14930.00\", \"sources\": [{\"doc_id\": \"04_payslip\", \"page\": 1, \"bbox\": [50.0, 161.4, 193.9, 171.1], \"text\": \"Brut realizat: 14930.00 RON\"}]}, {\"document\": \"04_payslip.pdf\", \"key\": \"net\", \"value\": \"8734.00\", \"sources\": [{\"doc_id\": \"04_payslip\", \"page\": 1, \"bbox\": [50.0, 221.4, 187.2, 231.1], \"text\": \"Net de plată: 8734.00 RON\"}]}], \"findings\": [{\"finding_id\": \"income_conflict:R05\", \"rule_id\": \"R05\", \"status\": \"contradicted\", \"summary\": \"Salariul declarat diferă de net de pe fluturaș cu 3216.00.\", \"rule_result\": {\"rule_id\": \"R05\", \"outcome\": \"fail\", \"claim_ids\": [\"03_salary_certificate:declared_income\", \"04_payslip:net\"], \"tx_ids\": [], \"detail\": {\"declared\": \"11950.00\", \"compared_with\": \"net\", \"payslip\": \"8734.00\", \"difference\": \"3216.00\", \"declared_basis\": \"net\"}, \"message\": \"Salariul declarat diferă de net de pe fluturaș cu 3216.00.\"}, \"hypotheses\": [{\"hyp_id\": \"R05:gross_net\", \"rule_id\": \"R05\", \"kind\": \"gross_net\", \"statement\": \"Adeverința indică salariul brut, nu netul.\", \"supporting\": [], \"contradicting\": [\"03_salary_certificate:declared_income\"], \"untested_assumptions\": [], \"status\": \"refuted\", \"proposed_by\": \"catalogue\"}, {\"hyp_id\": \"R05:salary_change_documented\", \"rule_id\": \"R05\", \"kind\": \"salary_change_documented\", \"statement\": \"O modificare de salariu documentată explică diferența.\", \"supporting\": [], \"contradicting\": [], \"untested_assumptions\": [], \"status\": \"refuted\", \"proposed_by\": \"catalogue\"}], \"objections\": [], \"actions\": [{\"action_id\": \"act:escalate:R05\", \"rule_id\": \"R05\", \"kind\": \"operator_check\", \"question_ro\": \"Neconcordanță neexplicată: verificați sursa și escaladați către analist.\", \"question_en\": \"Unexplained discrepancy: check the source and escalate to an analyst.\", \"effort_min\": 3.0, \"customer_contact\": false, \"expected_entropy_reduction\": null, \"utility\": 0.0}], \"evidence\": [\"salary_certificate.declared_income\", \"payslip.net\"]}], \"requires_human_review\": true}",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.1
+          },
+          {
+            "n": 5,
+            "tool": "check_employer",
+            "label": "Angajator la ANAF",
+            "reason": "Avem documente care pot oferi informații despre angajatorul cliențului, deci este important să verificăm acesta în ANAF pentru a verifica dacă este activ și dacă nu are sancțiuni.",
+            "observation": "ANAF nu răspunde (offline scenario); verificarea rămâne de reluat, dosarul merge mai departe.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.0
+          },
+          {
+            "n": 6,
+            "tool": "screen_sanctions",
+            "label": "Sancțiuni UE",
+            "reason": "Avem informații despre angajator, deci este important să verificăm dacă cliențul și angajatorul sunt în lista consolidată de sancțiuni a UE pentru a elimina orice risc.",
+            "observation": "4 nume verificate în lista UE: nicio potrivire.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 1757.2
+          },
+          {
+            "n": 7,
+            "tool": "assess_affordability",
+            "label": "Grad de îndatorare",
+            "reason": "Avem informații despre venitul și salariul net, deci este important să evaluăm dacă venitul este suficient pentru a răspunde la obligațiile financiare.",
+            "observation": "Venit eligibil 8734.00 lei (minimul dintre netul de pe fluturaș și media încasată); rate existente 599.57 lei; rată nouă maximă 2894.03 lei la limita BNR de 40%.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.3
+          },
+          {
+            "n": 8,
+            "tool": "check_requirements",
+            "label": "Documente necesare",
+            "reason": "Avem informații despre venitul și ratele existente, deci este important să verificăm dacă toate documentele necesare sunt prezentă și dacă lipsesc documente.",
+            "observation": "Credit de nevoi personale, preaprobare; titular Constantinescu Florin. Documentele obligatorii sunt complete.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.8
+          },
+          {
+            "n": 9,
+            "tool": "finish",
+            "label": "Încheie",
+            "reason": "Toate verificările obligatorii au fost efectuate și documentele necesare sunt complete. Este momentul de a încheia analiza și a propune traseul pentru analist.",
+            "observation": "Propunere pentru analist: revizuire umană (R05: Salariul declarat diferă de net de pe fluturaș cu 3216.00).",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.0
+          }
+        ],
+        "skipped": [
+          {
+            "tool": "read_with_ai",
+            "label": "Citire cu AI",
+            "why": "citirea cu AI e oprită pentru această rulare"
+          },
+          {
+            "tool": "check_loans",
+            "label": "Credite de refinanțat",
+            "why": "dosarul nu are contracte de credit sau adrese de refinanțare"
+          },
+          {
+            "tool": "check_property",
+            "label": "Documentele imobilului",
+            "why": "dosarul nu are documente de imobil"
+          },
+          {
+            "tool": "request_documents",
+            "label": "Cere documente",
+            "why": "nu lipsește nimic de cerut"
+          }
+        ],
+        "final": {
+          "routing": "human_review",
+          "routing_ro": "revizuire umană",
+          "reasons": [
+            "R05: Salariul declarat diferă de net de pe fluturaș cu 3216.00"
+          ]
+        },
+        "checklist": {
+          "complete": true,
+          "open_required": 0,
+          "counts": {
+            "indeplinita": 4,
+            "lipsa": 0,
+            "incompleta": 0,
+            "necesita_confirmare": 2,
+            "neaplicabila": 10
+          }
+        },
+        "loans": null,
+        "property": null,
+        "duration_ms": 2030.9,
+        "income_investigation": {
+          "rules": [
+            "R05"
+          ],
+          "sources": [
+            {
+              "document": "03_salary_certificate.pdf",
+              "key": "declared_income",
+              "value": "11950.00",
+              "sources": [
+                {
+                  "doc_id": "03_salary_certificate",
+                  "page": 1,
+                  "bbox": [
+                    50.0,
+                    138.4,
+                    363.2,
+                    148.1
+                  ],
+                  "text": "În luna august 2026 a realizat un venit net de 11950.00 RON."
+                }
+              ]
+            },
+            {
+              "document": "04_payslip.pdf",
+              "key": "gross",
+              "value": "14930.00",
+              "sources": [
+                {
+                  "doc_id": "04_payslip",
+                  "page": 1,
+                  "bbox": [
+                    50.0,
+                    161.4,
+                    193.9,
+                    171.1
+                  ],
+                  "text": "Brut realizat: 14930.00 RON"
+                }
+              ]
+            },
+            {
+              "document": "04_payslip.pdf",
+              "key": "net",
+              "value": "8734.00",
+              "sources": [
+                {
+                  "doc_id": "04_payslip",
+                  "page": 1,
+                  "bbox": [
+                    50.0,
+                    221.4,
+                    187.2,
+                    231.1
+                  ],
+                  "text": "Net de plată: 8734.00 RON"
+                }
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "finding_id": "income_conflict:R05",
+              "rule_id": "R05",
+              "status": "contradicted",
+              "summary": "Salariul declarat diferă de net de pe fluturaș cu 3216.00.",
+              "rule_result": {
+                "rule_id": "R05",
+                "outcome": "fail",
+                "claim_ids": [
+                  "03_salary_certificate:declared_income",
+                  "04_payslip:net"
+                ],
+                "tx_ids": [],
+                "detail": {
+                  "declared": "11950.00",
+                  "compared_with": "net",
+                  "payslip": "8734.00",
+                  "difference": "3216.00",
+                  "declared_basis": "net"
+                },
+                "message": "Salariul declarat diferă de net de pe fluturaș cu 3216.00."
+              },
+              "hypotheses": [
+                {
+                  "hyp_id": "R05:gross_net",
+                  "rule_id": "R05",
+                  "kind": "gross_net",
+                  "statement": "Adeverința indică salariul brut, nu netul.",
+                  "supporting": [],
+                  "contradicting": [
+                    "03_salary_certificate:declared_income"
+                  ],
+                  "untested_assumptions": [],
+                  "status": "refuted",
+                  "proposed_by": "catalogue"
+                },
+                {
+                  "hyp_id": "R05:salary_change_documented",
+                  "rule_id": "R05",
+                  "kind": "salary_change_documented",
+                  "statement": "O modificare de salariu documentată explică diferența.",
+                  "supporting": [],
+                  "contradicting": [],
+                  "untested_assumptions": [],
+                  "status": "refuted",
+                  "proposed_by": "catalogue"
+                }
+              ],
+              "objections": [],
+              "actions": [
+                {
+                  "action_id": "act:escalate:R05",
+                  "rule_id": "R05",
+                  "kind": "operator_check",
+                  "question_ro": "Neconcordanță neexplicată: verificați sursa și escaladați către analist.",
+                  "question_en": "Unexplained discrepancy: check the source and escalate to an analyst.",
+                  "effort_min": 3.0,
+                  "customer_contact": false,
+                  "expected_entropy_reduction": null,
+                  "utility": 0.0
+                }
+              ],
+              "evidence": [
+                "salary_certificate.declared_income",
+                "payslip.net"
+              ]
+            }
+          ],
+          "requires_human_review": true
+        },
+        "metrics": {
+          "tool_calls": 9,
+          "human_review_required": true,
+          "customer_requests": 0,
+          "measurement": "Review requirements and requests, not observed human actions."
+        },
+        "requests": [],
+        "anaf": {
+          "status": "ANAF indisponibil",
+          "error": "offline scenario"
+        },
+        "sanctions": {
+          "screened": [
+            "CONSTANTINESCU FLORIN",
+            "Constantinescu Florin",
+            "Florin Constantinescu",
+            "SIRIUS TRANS SRL"
+          ],
+          "list_entries": 30823,
+          "hits": [],
+          "source": "Lista consolidată UE a sancțiunilor financiare (FSF)"
+        },
+        "affordability": {
+          "cashflow": {
+            "salary_months": [
+              {
+                "month": "2026-08",
+                "amount": "8734.00"
+              },
+              {
+                "month": "2026-09",
+                "amount": "8734.00"
+              }
+            ],
+            "avg_salary_received": "8734.00",
+            "salary_stability": 1.0,
+            "obligations": [
+              {
+                "creditor": "LEASING TEST IFN",
+                "payments": 2,
+                "monthly": "599.57",
+                "recurring": true
+              }
+            ],
+            "monthly_obligations": "599.57",
+            "rent": null,
+            "risk_flags": {},
+            "cash_withdrawn": "86.79",
+            "total_in": "17468.00",
+            "total_out": "4073.81",
+            "transactions": 12,
+            "payment_proofs": []
+          },
+          "eligibility": {
+            "income_payslip": "8734.00",
+            "income_received": "8734.00",
+            "eligible_income": "8734.00",
+            "basis": "minimul dintre netul de pe fluturaș și media încasată",
+            "dsti_limit": 0.4,
+            "existing_instalments": "599.57",
+            "max_new_instalment": "2894.03",
+            "max_principal": "137799",
+            "params": {
+              "months": 60,
+              "rate": 9.5,
+              "currency": "RON",
+              "first_home": false
+            }
+          }
+        },
+        "ai_instructions": [],
+        "unreadable": [],
+        "ai_fields": 0,
+        "agent": {
+          "turns": 9,
+          "messages": 18,
+          "fallback": null,
+          "model": "qwen2.5:7b",
+          "rejected_calls": 0,
+          "unsupported_claims": 0
+        },
+        "model_calls": 0,
+        "execution_engine": "native_tool_use"
+      },
+      "measurement": {
+        "baseline": "Eager applicable core tools; not a measured manual workflow.",
+        "baseline_tools": [
+          "assess_affordability",
+          "check_authenticity",
+          "check_employer",
+          "check_requirements",
+          "cross_check",
+          "finish",
+          "investigate_income",
+          "read_documents",
+          "screen_sanctions"
+        ],
+        "avoided_tools": [],
+        "avoided_calls": 0,
+        "actual_calls": 9,
+        "human_reviews_required": 1,
+        "customer_requests": 0
+      }
+    },
+    {
+      "scenario": "missing_document",
+      "fixture": "s01-00-m",
+      "before": {
+        "case_id": "missing_document",
+        "policy": "llm",
+        "steps": [
+          {
+            "n": 1,
+            "tool": "read_documents",
+            "label": "Citește documentele",
+            "reason": "Trebuie să verificăm dacă există documente lipsite sau documente nepăstrate care ar putea fi relevante pentru procesul de evaluare a îndatorării și a documentelor necesare.",
+            "observation": "4 documente citite (fișa de identificare, contractul de muncă, adeverința de venit, extrasul de cont); 26 valori, 15 tranzacții. 2 documente au valori necitite de parser. Lipsesc: fluturașul de salariu.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 20.7
+          },
+          {
+            "n": 2,
+            "tool": "check_authenticity",
+            "label": "Verifică autenticitatea",
+            "reason": "Avem documente nepăstrate care ar putea fi relevante pentru procesul de evaluare a îndatorării și a documentelor necesare, dar trebuie să verificăm autenticitatea acestora pentru a ne asigura că sunt legale și nerezolvate.",
+            "observation": "Niciun semn de editare.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 6.7
+          },
+          {
+            "n": 3,
+            "tool": "cross_check",
+            "label": "Verificări încrucișate",
+            "reason": "Avem documente citite care trebuie verificate între ele pentru a ne asigura că datele sunt corespunzătoare și nerezolvate.",
+            "observation": "15 verificări: 10 în regulă, 0 explicate, 0 contrazise, 5 fără dovezi suficiente. Deschise: R05 Lipsește salariul declarat sau cel de pe fluturaș; R06 Lipsește brutul sau netul de pe fluturaș; R07 Lipsește fluturașul sau extrasul.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 17.8
+          },
+          {
+            "n": 4,
+            "tool": "check_employer",
+            "label": "Angajator la ANAF",
+            "reason": "Avem deja verificat autenticitatea și trebuie să verificăm dacă angajatorul este înregistrat corect în ANAF pentru a ne asigura că nu există probleme legale sau de vechime.",
+            "observation": "ANAF nu răspunde (offline scenario); verificarea rămâne de reluat, dosarul merge mai departe.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.0,
+            "audit": [
+              "spune că nu sunt probleme, dar dosarul are 5 semnale deschise (editare, constatări sau documente lipsă)"
+            ]
+          },
+          {
+            "n": 5,
+            "tool": "screen_sanctions",
+            "label": "Sancțiuni UE",
+            "reason": "Avem documente autenticate și trebuie să verificăm dacă clientul sau angajatorul au fost implicat în sancțiuni UE pentru a ne asigura că nu există contraindicații legale.",
+            "observation": "3 nume verificate în lista UE: nicio potrivire.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 1401.1
+          },
+          {
+            "n": 6,
+            "tool": "check_requirements",
+            "label": "Documente necesare",
+            "reason": "Avem documente autenticate și verificate că nu există sancțiuni UE, dar trebuie să verificăm dacă documentele necesare pentru procesul de îndatorare sunt completate.",
+            "observation": "Credit de nevoi personale, preaprobare; titular Stoica Ana. Documentele obligatorii sunt complete.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.7
+          },
+          {
+            "n": 7,
+            "tool": "request_documents",
+            "label": "Cere documente",
+            "reason": "Avem documente autenticate, verificate că nu există sancțiuni UE și documentele necesare sunt complete, dar lipsesc documentele lipsite, adică fluturașul de salariu.",
+            "observation": "2 cereri către client pregătite (simulare): Titular Stoica Ana; Fluturaș de salariu pentru luna din adeverință; Extras de cont care acoperă luna de plată a salariului (documentul trimis nu este complet); Vă rugăm să transmiteți documentele care lipsesc din dosar: fluturașul de salariu..",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.0
+          },
+          {
+            "n": 8,
+            "tool": "finish",
+            "label": "Încheie",
+            "reason": "Toate verificările obligatorii au fost efectuate: autenticitatea documentelor, verificările încrucișate, documentele necesare și cererile către client. Este timpul să încheiem analiza.",
+            "observation": "Propunere pentru analist: cere documente (R05: Lipsește salariul declarat sau cel de pe fluturaș; R06: Lipsește brutul sau netul de pe fluturaș).",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.0
+          }
+        ],
+        "skipped": [
+          {
+            "tool": "read_with_ai",
+            "label": "Citire cu AI",
+            "why": "citirea cu AI e oprită pentru această rulare"
+          },
+          {
+            "tool": "investigate_income",
+            "label": "Investigate income discrepancies",
+            "why": "nu a fost nevoie"
+          },
+          {
+            "tool": "assess_affordability",
+            "label": "Grad de îndatorare",
+            "why": "lipsește fluturașul sau extrasul"
+          },
+          {
+            "tool": "check_loans",
+            "label": "Credite de refinanțat",
+            "why": "dosarul nu are contracte de credit sau adrese de refinanțare"
+          },
+          {
+            "tool": "check_property",
+            "label": "Documentele imobilului",
+            "why": "dosarul nu are documente de imobil"
+          }
+        ],
+        "final": {
+          "routing": "request_evidence",
+          "routing_ro": "cere documente",
+          "reasons": [
+            "R05: Lipsește salariul declarat sau cel de pe fluturaș",
+            "R06: Lipsește brutul sau netul de pe fluturaș",
+            "R07: Lipsește fluturașul sau extrasul",
+            "R11: Lipsește luna de plată sau perioada extrasului"
+          ]
+        },
+        "checklist": {
+          "complete": true,
+          "open_required": 0,
+          "counts": {
+            "indeplinita": 2,
+            "lipsa": 1,
+            "incompleta": 1,
+            "necesita_confirmare": 2,
+            "neaplicabila": 10
+          }
+        },
+        "loans": null,
+        "property": null,
+        "duration_ms": 1451.3,
+        "income_investigation": null,
+        "metrics": {
+          "tool_calls": 8,
+          "human_review_required": false,
+          "customer_requests": 2,
+          "measurement": "Review requirements and requests, not observed human actions."
+        },
+        "requests": [
+          {
+            "kind": "checklist",
+            "message": "Pentru completarea dosarului vă rugăm să ne trimiteți (dacă nu le-ați trimis deja):\nTitular Stoica Ana:\n  • Fluturaș de salariu pentru luna din adeverință\n  • Extras de cont care acoperă luna de plată a salariului (documentul trimis nu este complet)",
+            "rules": []
+          },
+          {
+            "kind": "request_missing_documents",
+            "message": "Vă rugăm să transmiteți documentele care lipsesc din dosar: fluturașul de salariu.",
+            "rules": [
+              "R05,R06,R07,R11,R13"
+            ]
+          }
+        ],
+        "anaf": {
+          "status": "ANAF indisponibil",
+          "error": "offline scenario"
+        },
+        "sanctions": {
+          "screened": [
+            "Ana Stoica",
+            "NOVA AGRO SERV SRL",
+            "STOICA ANA"
+          ],
+          "list_entries": 30823,
+          "hits": [],
+          "source": "Lista consolidată UE a sancțiunilor financiare (FSF)"
+        },
+        "affordability": null,
+        "ai_instructions": [],
+        "unreadable": [],
+        "ai_fields": 0,
+        "agent": {
+          "turns": 8,
+          "messages": 16,
+          "fallback": null,
+          "model": "qwen2.5:7b",
+          "rejected_calls": 0,
+          "unsupported_claims": 1
+        },
+        "model_calls": 0,
+        "execution_engine": "native_tool_use"
+      },
+      "after": {
+        "case_id": "missing_document",
+        "policy": "llm",
+        "steps": [
+          {
+            "n": 1,
+            "tool": "read_documents",
+            "label": "Citește documentele",
+            "reason": "Trebuie să verificăm dacă există documente lipsite sau documente nepăstrate care ar putea fi relevante pentru procesul de evaluare a îndatorării și a documentelor necesare.",
+            "observation": "5 documente citite (fișa de identificare, contractul de muncă, adeverința de venit, fluturașul de salariu, extrasul de cont); 36 valori, 15 tranzacții. 3 documente au valori necitite de parser.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 22.3
+          },
+          {
+            "n": 2,
+            "tool": "check_authenticity",
+            "label": "Verifică autenticitatea",
+            "reason": "Avem documente nepăstrate care ar putea conține semne de editare sau alte probleme de autenticitate, așa că este important să le verificăm.",
+            "observation": "Niciun semn de editare.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 7.5
+          },
+          {
+            "n": 3,
+            "tool": "cross_check",
+            "label": "Verificări încrucișate",
+            "reason": "Avem documente citite care ar putea fi verificate între ele pentru a identifica eventualele inconcordanțe sau erori.",
+            "observation": "15 verificări: 15 în regulă, 0 explicate, 0 contrazise, 0 fără dovezi suficiente.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 19.9
+          },
+          {
+            "n": 4,
+            "tool": "check_employer",
+            "label": "Angajator la ANAF",
+            "reason": "Avem deja verificat că CUI-ul angajatorului este prezent, dar trebuie să verificăm dacă acesta este activ în registru ANAF.",
+            "observation": "ANAF nu răspunde (offline scenario); verificarea rămâne de reluat, dosarul merge mai departe.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.0
+          },
+          {
+            "n": 5,
+            "tool": "screen_sanctions",
+            "label": "Sancțiuni UE",
+            "reason": "Avem documente care ar putea conține informații despre solicitant sau angajator care ar putea fi relevante pentru decizia noastră, așa că este important să le verificăm în lista de sancțiuni UE.",
+            "observation": "4 nume verificate în lista UE: nicio potrivire.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 1782.8
+          },
+          {
+            "n": 6,
+            "tool": "assess_affordability",
+            "label": "Grad de îndatorare",
+            "reason": "Avem documente care ar putea fi relevante pentru a evalua venitul eligibil și rată maximă, așa că este important să le verificăm pentru a determina dacă solicitantul are capacitatea de îndatorare.",
+            "observation": "Venit eligibil 8792.00 lei (minimul dintre netul de pe fluturaș și media încasată); rate existente 858.35 lei; rată nouă maximă 2658.45 lei la limita BNR de 40%.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.3
+          },
+          {
+            "n": 7,
+            "tool": "check_requirements",
+            "label": "Documente necesare",
+            "reason": "Avem documente care ar putea fi relevante pentru a determina dacă solicitantul are toate documentele necesare pentru a fi în stare de a primi un credit.",
+            "observation": "Credit de nevoi personale, preaprobare; titular Stoica Ana. Documentele obligatorii sunt complete.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.9
+          },
+          {
+            "n": 8,
+            "tool": "finish",
+            "label": "Încheie",
+            "reason": "Toate verificările obligatorii au fost efectuate și nu există documente lipsite sau alte probleme care să necesite mai multe acțiuni. Propunem traseul pentru analist.",
+            "observation": "Propunere pentru analist: fără probleme deschise.",
+            "status": "ok",
+            "decided_by": "llm",
+            "ms": 0.0
+          }
+        ],
+        "skipped": [
+          {
+            "tool": "read_with_ai",
+            "label": "Citire cu AI",
+            "why": "citirea cu AI e oprită pentru această rulare"
+          },
+          {
+            "tool": "investigate_income",
+            "label": "Investigate income discrepancies",
+            "why": "nu a fost nevoie"
+          },
+          {
+            "tool": "check_loans",
+            "label": "Credite de refinanțat",
+            "why": "dosarul nu are contracte de credit sau adrese de refinanțare"
+          },
+          {
+            "tool": "check_property",
+            "label": "Documentele imobilului",
+            "why": "dosarul nu are documente de imobil"
+          },
+          {
+            "tool": "request_documents",
+            "label": "Cere documente",
+            "why": "nu lipsește nimic de cerut"
+          }
+        ],
+        "final": {
+          "routing": "clear",
+          "routing_ro": "fără probleme deschise",
+          "reasons": []
+        },
+        "checklist": {
+          "complete": true,
+          "open_required": 0,
+          "counts": {
+            "indeplinita": 4,
+            "lipsa": 0,
+            "incompleta": 0,
+            "necesita_confirmare": 2,
+            "neaplicabila": 10
+          }
+        },
+        "loans": null,
+        "property": null,
+        "duration_ms": 1838.2,
+        "income_investigation": null,
+        "metrics": {
+          "tool_calls": 8,
+          "human_review_required": false,
+          "customer_requests": 0,
+          "measurement": "Review requirements and requests, not observed human actions."
+        },
+        "requests": [],
+        "anaf": {
+          "status": "ANAF indisponibil",
+          "error": "offline scenario"
+        },
+        "sanctions": {
+          "screened": [
+            "Ana Stoica",
+            "NOVA AGRO SERV SRL",
+            "STOICA ANA",
+            "Stoica Ana"
+          ],
+          "list_entries": 30823,
+          "hits": [],
+          "source": "Lista consolidată UE a sancțiunilor financiare (FSF)"
+        },
+        "affordability": {
+          "cashflow": {
+            "salary_months": [
+              {
+                "month": "2026-08",
+                "amount": "8792.00"
+              },
+              {
+                "month": "2026-09",
+                "amount": "8792.00"
+              }
+            ],
+            "avg_salary_received": "8792.00",
+            "salary_stability": 1.0,
+            "obligations": [
+              {
+                "creditor": "LEASING TEST IFN",
+                "payments": 1,
+                "monthly": "858.35",
+                "recurring": true
+              }
+            ],
+            "monthly_obligations": "858.35",
+            "rent": null,
+            "risk_flags": {},
+            "cash_withdrawn": "485.95",
+            "total_in": "17584.00",
+            "total_out": "5792.77",
+            "transactions": 15,
+            "payment_proofs": []
+          },
+          "eligibility": {
+            "income_payslip": "8792.00",
+            "income_received": "8792.00",
+            "eligible_income": "8792.00",
+            "basis": "minimul dintre netul de pe fluturaș și media încasată",
+            "dsti_limit": 0.4,
+            "existing_instalments": "858.35",
+            "max_new_instalment": "2658.45",
+            "max_principal": "126582",
+            "params": {
+              "months": 60,
+              "rate": 9.5,
+              "currency": "RON",
+              "first_home": false
+            }
+          }
+        },
+        "ai_instructions": [],
+        "unreadable": [],
+        "ai_fields": 0,
+        "agent": {
+          "turns": 8,
+          "messages": 16,
+          "fallback": null,
+          "model": "qwen2.5:7b",
+          "rejected_calls": 0,
+          "unsupported_claims": 0
+        },
+        "model_calls": 0,
+        "execution_engine": "native_tool_use"
+      },
+      "resumption": "New analysis after receiving the missing payslip; all mandatory checks run again.",
+      "measurement": {
+        "baseline": "Eager applicable core tools; not a measured manual workflow.",
+        "baseline_tools": [
+          "assess_affordability",
+          "check_authenticity",
+          "check_employer",
+          "check_requirements",
+          "cross_check",
+          "finish",
+          "read_documents",
+          "request_documents",
+          "screen_sanctions"
+        ],
+        "avoided_tools": [
+          "assess_affordability"
+        ],
+        "avoided_calls": 1,
+        "actual_calls": 8,
+        "human_reviews_required": 0,
+        "customer_requests": 2
+      }
+    }
+  ]
+}
