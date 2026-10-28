@@ -39,6 +39,8 @@ Fiecare cerință primește, pentru fiecare persoană, una dintre stările *înd
 - lipsa soldului, a IBAN-ului sau a numărului de contract;
 - un credit pe numele cuiva care nu e participant în dosar.
 
+**Alte machete și scanări.** Același credit și același imobil, dați într-o altă machetă (tabel cu două coloane, alte titluri și etichete: „Nr. contract”, „Rest de plată”, „Nr. CF”, „Încheiat la”), se citesc identic. Pe documente scanate, citite prin OCR, o valoare care nu a putut fi citită nu e tratată drept „concordă”, iar sumele, IBAN-urile și numerele cadastrale citite prin OCR sunt marcate „de confirmat pe original”: o cifră citită greșit (8.730,10 citit 8.730,00) nu trece neobservată. Statusul cerinței devine „necesită confirmare” și nu se cere nimic clientului (`tests/test_document_variants.py`; `python -m casegen.refinancing --template B --scanned`).
+
 Dosarul demo `r01-00-m` (generat cu `python -m casegen.refinancing`) are trei credite: unul complet, unul cu soldul vechi de 59 de zile și unul la care contractul și adresa dau IBAN-uri diferite. Cererea către client le numește pe fiecare: „Banca Beta Test S.A., contract CC-778201: o adresă de refinanțare nouă, cu soldul la zi…”.
 
 **Imobilul (credit ipotecar).** Antecontractul, extrasul de carte funciară, documentația cadastrală și certificatul energetic sunt recunoscute și citite automat: adresă, număr cadastral, număr de carte funciară, suprafață, proprietar, vânzător, cumpărător, preț, sarcini, clasa energetică și date. O fișă comună „Imobil” arată fiecare câmp cu documentul și pagina de unde vine; când documentele nu se potrivesc, apare fiecare valoare cu documentele care o dau. Semnalează:

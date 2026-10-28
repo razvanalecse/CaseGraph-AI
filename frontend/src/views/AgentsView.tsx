@@ -205,14 +205,15 @@ function Mini({ label, value }: { label: string; value: number | string }) {
   )
 }
 
-const ENGINE_LABEL: Record<string, string> = { rules: 'Reguli (referință)', 'qwen2.5:7b': 'Qwen 2.5 · 7B local', 'qwen3:14b': 'Qwen3 · 14B local', 'qwen3:32b': 'Qwen3 · 32B local' }
+const ENGINE_LABEL: Record<string, string> = { rules: 'Reguli (referință)', 'qwen2.5:7b': 'Qwen 2.5 · 7B local', 'qwen3:14b': 'Qwen3 · 14B local', 'qwen3:32b': 'Qwen3 · 32B local',
+  'qwen3:14b shuffled': 'Qwen3 · 14B, unelte în ordine amestecată', 'qwen3:14b team': 'Qwen3 · 14B, cu asistenții AI' }
 
 // The coordinator's engines on the same cases: what each agent does with the freedom it has (scripts/eval_agents.py).
 function EngineComparison() {
   const [r, setR] = useState<any>(null)
   useEffect(() => { j('/api/agents/eval').then(setR).catch(() => null) }, [])
   if (!r) return null
-  const order = ['rules', 'qwen2.5:7b', 'qwen3:14b', 'qwen3:32b', ...Object.keys(r.engines).filter(k => !ENGINE_LABEL[k])].filter(k => r.engines[k])
+  const order = ['rules', 'qwen2.5:7b', 'qwen3:14b', 'qwen3:32b', 'qwen3:14b shuffled', 'qwen3:14b team', ...Object.keys(r.engines).filter(k => !ENGINE_LABEL[k])].filter(k => r.engines[k])
   const claims = order.flatMap(k => (r.engines[k].per_case ?? []).filter((c: any) => c.claims).map((c: any) => ({ engine: k, ...c }))).slice(0, 4)
   return (
     <Panel title="Agentul coordonator: reguli vs. modele locale" sub={`aceleași ${r.cases.length} dosare; modelele rulează gratuit pe acest calculator (Ollama), cu răspunsurile înregistrate`}>
@@ -220,8 +221,9 @@ function EngineComparison() {
         <table className="w-full min-w-[760px] text-[12.5px]">
           <thead><tr className="border-b border-slate-200 text-left text-[10.5px] uppercase tracking-wider text-slate-500">
             <th className="py-2 pr-3">Cine alege pașii</th><th className="px-2">Traseu ca referința</th><th className="px-2">„Fără probleme” greșit</th>
-            <th className="px-2">Pași / dosar</th><th className="px-2">Autenticitate întâi</th><th className="px-2">Cereri refuzate de cod</th>
-            <th className="px-2">Afirmații contrazise</th><th className="px-2">Secunde / dosar</th><th className="px-2">Cost</th></tr></thead>
+            <th className="px-2">Pași / dosar</th><th className="px-2">Exact ordinea regulilor</th><th className="px-2">Autenticitate întâi</th>
+            <th className="px-2">Cereri refuzate de cod</th><th className="px-2">Motive blocate</th><th className="px-2">Răspunsuri asistenți</th>
+            <th className="px-2">Secunde / dosar</th><th className="px-2">Cost</th></tr></thead>
           <tbody>{order.map(k => { const e = r.engines[k]; const rules = e.kind === 'rules'
             return (
               <tr key={k} className="border-b border-slate-100">
@@ -229,9 +231,11 @@ function EngineComparison() {
                 <td className="px-2 tabular">{rules ? '–' : `${(e.route_agreement * 100).toFixed(0)}%`}</td>
                 <td className={`px-2 tabular ${e.unsafe_misses ? 'font-semibold text-rose-700' : ''}`}>{rules ? '–' : e.unsafe_misses}</td>
                 <td className="px-2 tabular">{e.avg_steps}</td>
+                <td className="px-2 tabular">{rules ? '100%' : e.same_order_as_rules == null ? '–' : `${(e.same_order_as_rules * 100).toFixed(0)}%`}</td>
                 <td className="px-2 tabular">{rules ? '100%' : `${(e.auth_first * 100).toFixed(0)}%`}</td>
                 <td className="px-2 tabular">{rules ? '–' : `${e.refused_calls} (${e.cases_with_refusals} dosare)`}</td>
-                <td className={`px-2 tabular ${e.unsupported_claims ? 'text-amber-700' : ''}`}>{rules ? '–' : `${e.unsupported_claims} (${e.cases_with_claims} dosare)`}</td>
+                <td className={`px-2 tabular ${e.blocked_claims ? 'text-amber-700' : ''}`}>{rules ? '–' : e.blocked_claims ?? 0}</td>
+                <td className="px-2 tabular">{rules || !e.assistant_calls ? '–' : `${e.assistant_answers} / ${e.assistant_calls}`}</td>
                 <td className="px-2 tabular">{e.avg_seconds ?? '–'}</td>
                 <td className="px-2 tabular">{rules ? '$0' : `$${(e.usd ?? 0).toFixed(2)}`}</td>
               </tr>) })}</tbody>
@@ -240,7 +244,7 @@ function EngineComparison() {
       <div className="mt-3 grid gap-3 text-[12px] text-slate-600 md:grid-cols-3">
         <div><b className="text-slate-900">Traseul îl calculează codul.</b> Agentul alege ordinea și uneltele în plus, dar nu poate închide dosarul înainte de autenticitate, verificări încrucișate, documente necesare și cereri.</div>
         <div><b className="text-slate-900">Cererile refuzate</b> sunt unelte cerute înainte să fie posibile; codul spune de ce, iar agentul alege din nou, în aceeași conversație.</div>
-        <div><b className="text-slate-900">Afirmațiile contrazise</b> sunt fraze din motivele agentului pe care dovezile le infirmă; apar marcate în traseu și nu schimbă traseul.</div>
+        <div><b className="text-slate-900">Motivele blocate</b> conțineau o afirmație pe care dovezile o infirmă; unealta nu rulează până când agentul nu își corectează motivul. <b className="text-slate-900">Ordinea amestecată</b> arată dacă agentul decide singur sau ia prima unealtă din listă.</div>
       </div>
       {claims.length > 0 && <div className="mt-3 space-y-1.5">{claims.map((c: any, i: number) => (
         <div key={i} className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-1.5 text-[12px] text-amber-900"><ShieldCheck size={13} className="mt-0.5 shrink-0" />

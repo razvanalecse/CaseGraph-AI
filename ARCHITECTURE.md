@@ -61,7 +61,7 @@ flowchart LR
 
 Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, documente necesare (`requirements.py`), credite de refinanțat (`refinancing.py`, doar dacă dosarul are documente de credit), documentele imobilului (`property.py`, doar dacă are documente de imobil), angajator la ANAF, sancțiuni UE, grad de îndatorare (limite BNR), cereri către client, încheiere. Fiecare unealtă are o precondiție: de exemplu, gradul de îndatorare nu rulează dacă un document pare editat. O unealtă care eșuează devine un pas cu eroare, iar analiza merge mai departe. Limita e de 14 pași.
 
-**Comparația motoarelor** (`scripts/eval_agents.py` → `reports/agent_eval.json`, panoul de pe pagina *AI agents*): aceleași 22 de dosare, cu regulile ca referință și agentul pe fiecare model local. Se măsoară traseul față de referință, cazurile „fără probleme” greșite, pașii, ordinea (autenticitate înainte de cifre), cererile refuzate de cod, afirmațiile contrazise, căderile pe reguli și timpul.
+**Comparația motoarelor** (`scripts/eval_agents.py` → `reports/agent_eval.json`, panoul de pe pagina *AI agents*): aceleași 22 de dosare, cu regulile ca referință și agentul pe fiecare model local. Se măsoară traseul față de referință, cazurile „fără probleme” greșite, pașii, cât de des agentul alege exact ordinea regulilor, ordinea (autenticitate înainte de cifre), cererile refuzate de cod, motivele blocate de auditor, răspunsurile asistenților AI, căderile pe reguli și timpul. Două variante testează agentul: uneltele oferite în ordine amestecată (decide singur sau ia prima unealtă din listă?) și echipa completă, cu asistenții AI pe același model local.
 
 ## Unde stau garanțiile
 
@@ -72,6 +72,7 @@ Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, document
 | Agentul nu poate închide un dosar înainte de verificările obligatorii | `coordinator.missing_before_finish` | `test_an_agent_cannot_finish_before_the_required_checks` |
 | O afirmație falsă din motivul agentului e marcată, nu crezută | `coordinator.audit_reason` | `test_a_false_claim_in_the_reason_is_flagged_not_believed` |
 | Agentul local (Ollama) rulează aceeași buclă și se reface din înregistrări | `llm._local_turn` | `tests/test_local_llm.py` |
+| O valoare necitită sau citită prin OCR nu trece drept „în regulă”: analistul o confirmă | `refinancing.loans`, `property.sheet` (`unread`, `ocr`) | `tests/test_document_variants.py` |
 | Explicațiile au nevoie de dovezi care există | `critic.py`, `investigate.py` | `tests/test_pipeline.py`, `tests/test_edge_cases.py` |
 | Instrucțiunile ascunse în documente nu schimbă nimic | `injection.py`, `llm.fence` | `tests/test_hostile_inputs.py` |
 | Datele originale nu ajung la AI extern | `privacy.py`, `routes/common._client` | `tests/test_privacy_gate.py` |

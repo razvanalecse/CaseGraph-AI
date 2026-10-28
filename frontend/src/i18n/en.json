@@ -4033,5 +4033,14 @@
   "citit prin OCR din": "read by OCR from",
   "confirmați pe original": "confirm against the original",
   "{field} nu s-a putut citi din {file}; confirmați pe document": "{field} could not be read from {file}; confirm on the document",
-  "{field} {value} citit prin OCR din {file}; confirmați pe original": "{field} {value} read by OCR from {file}; confirm against the original"
+  "{field} {value} citit prin OCR din {file}; confirmați pe original": "{field} {value} read by OCR from {file}; confirm against the original",
+  "Qwen3 · 14B, unelte în ordine amestecată": "Qwen3 · 14B, tools in shuffled order",
+  "Qwen3 · 14B, cu asistenții AI": "Qwen3 · 14B, with the AI assistants",
+  "Exact ordinea regulilor": "Exactly the rules' order",
+  "Motive blocate": "Blocked reasons",
+  "Răspunsuri asistenți": "Assistant answers",
+  "Motivele blocate": "Blocked reasons",
+  "conțineau o afirmație pe care dovezile o infirmă; unealta nu rulează până când agentul nu își corectează motivul.": "contained a claim the evidence disproves; the tool does not run until the agent corrects its reason.",
+  "Ordinea amestecată": "The shuffled order",
+  "arată dacă agentul decide singur sau ia prima unealtă din listă.": "shows whether the agent decides for itself or takes the first tool on the list."
 }

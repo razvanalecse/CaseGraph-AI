@@ -324,6 +324,7 @@ PYTHONPATH=src .venv/bin/python scripts/eval_agents.py           # rules vs. eac
 .venv/bin/python -m casegen.network --out data         # cross-case network scenario
 .venv/bin/python -m casegen.refinancing --out data     # r01-00-m, three loans to refinance
 .venv/bin/python -m casegen.property_case --out data   # p01-00-m, mortgage with property documents
+# both take --template B (other layout and labels) and --scanned (image-only scans, read by OCR)
 .venv/bin/python -m casegen.coborrower_case --out data # c01-00-m, holder and co-borrower
 .venv/bin/python -m casegen.tamper --out data/forensics  # forged copies of the held-out documents
 .venv/bin/python scripts/refresh_demo_db.py            # align the app database with regenerated documents
