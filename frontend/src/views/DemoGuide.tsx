@@ -5,22 +5,22 @@ import { post } from '../http'
 
 // A five-minute guided scenario: the same story every time, one screen per step.
 const STEPS: { title: string; hash: string; say: string; do: string }[] = [
-  { title: 'Ziua începe', hash: '#/', say: 'Dimineața, analistul vede ce e urgent: dosare peste termen, ce așteaptă clientul, munca deja preluată de agenți.',
-    do: 'Arată bannerul de sus și indicatorii; apoi apasă „Teanc de documente”.' },
-  { title: 'Un teanc amestecat devine dosare', hash: '#/pile', say: '30 de PDF-uri de la 6 clienți, în orice ordine. Agenții le recunosc, le grupează după CNP și creează dosarele gata analizate.',
-    do: 'Apasă „Sortează teancul demo”, apoi „Creează și analizează cele 6 dosare”.' },
-  { title: 'Agenții lucrează pe dosar', hash: '#/case/s03-01-t/investigation', say: 'Fiecare valoare are pagina și poziția din document; diferențele legitime sunt explicate, nu raportate ca alarme.',
-    do: 'Arată „Dosarul pe scurt”, apoi butonul „Fișă de credit”: 26 de câmpuri completate, cu sursa fiecăruia.' },
-  { title: 'Documentul editat după emitere', hash: '#/case/f01-00-m/forensics', say: 'O casetă albă peste salariu și o altă sumă scrisă deasupra: textul ascuns e recuperat, iar dosarul nu poate rămâne „fără probleme”.',
-    do: 'Arată textul recuperat și zona marcată pe pagină.' },
-  { title: 'Manual vs. agenți', hash: '#/race', say: 'Un scenariu manual editabil de 13 minute, alături de timpul măsurat al motorului. Estimarea umană este o ipoteză, nu un benchmark.',
-    do: 'Ajustează timpii după echipa ta și apasă „Pornește comparația” și lasă finalul pe ecran.' },
-  { title: 'Întrebări despre tot portofoliul', hash: '#/ask?q=c%C3%A2te%20dosare%20cer%20documente%20%C8%99i%20au%20extrasul%20incomplet%3F', say: 'Șeful întreabă în română, aplicația răspunde din datele tuturor dosarelor și arată cum a înțeles întrebarea.',
-    do: 'Apasă pe un exemplu, apoi „top angajatori la dosarele la analist”.' },
-  { title: 'Agentul învață din corecturi', hash: '#/cases', say: 'Un angajator are un șablon nou de adeverință. Analistul corectează o dată venitul, iar toate adeverințele de acest fel se citesc apoi singure.',
-    do: 'Deschide dosarul „Șablon nou de adeverință: Ionescu Maria” → Documente → „Adaugă un câmp”: Venit declarat 7.430 lei. Apoi deschide dosarul lui Popa Dan.' },
-  { title: 'Cât economisim și cât de sigur e', hash: '#/efficiency', say: 'Orele de muncă preluate, costul AI pe dosar și, în Fișa modelului, acuratețea măsurată pe documente reale.',
-    do: 'Ajustează volumul lunar, apoi apasă „Raport pentru conducere (PDF)”.' },
+  { title: 'Ziua începe', hash: '#/', say: 'Fiecare dosar intră cu o propunere de traseu și cu motivul ei. Decizia rămâne la analist.',
+    do: 'Arată dosarele peste termen și coada de lucru.' },
+  { title: 'Agentul coordonator', hash: '#/case/f01-00-m/coordinator', say: 'Agentul vede adeverința editată la pasul 2, sare peste gradul de îndatorare și spune de ce, apoi trimite la revizuire umană.',
+    do: 'Apasă „Rulează coordonatorul”; arată „De ce” la un pas și lista uneltelor sărite.' },
+  { title: 'Fiecare cifră are dovada', hash: '#/case/f01-00-m/forensics', say: 'Sub casetă era 9.126, deasupra scrie 11.407. În dosarul cu dovezi, orice cifră duce la decupajul din documentul original.',
+    do: 'Arată textul recuperat, apoi butonul „Dosar cu dovezi” și un link E1.' },
+  { title: 'Refinanțare: trei credite', hash: '#/case/r01-00-m/coordinator', say: 'Alt dosar, alt traseu: verifică creditele și sare peste imobil. Un sold are 59 de zile, un credit are două IBAN-uri diferite.',
+    do: 'Apasă „Rulează coordonatorul”, apoi tabul „Documente necesare” și tabelul „Credite de refinanțat”.' },
+  { title: 'Credit ipotecar: imobilul', hash: '#/case/p01-00-m/checklist', say: 'Numărul cadastral diferă între antecontract și cartea funciară, certificatul energetic e pe altă adresă, imobilul are o ipotecă. Interpretarea juridică rămâne la notar.',
+    do: 'Coboară la secțiunea „Imobilul” și la cererea consolidată.' },
+  { title: 'Titular și codebitor', hash: '#/case/c01-00-m/checklist', say: 'Documentele fiecărei persoane sunt atribuite după CNP și nu se amestecă. Clientul primește o singură cerere, fără coduri interne.',
+    do: 'Arată „Al cui e fiecare document”, apoi „Trimite în portalul clientului”.' },
+  { title: 'Clientul în portal', hash: '#/live/s03-01-t', say: 'Cererea ajunge la client, documentul vine înapoi, reanaliza rulează: întrebările deschise scad de la 2 la 0.',
+    do: 'Apasă „Pornește demo-ul ghidat” și lasă finalul pe ecran.' },
+  { title: 'Și dacă se strică ceva?', hash: '#/resilience', say: 'Fișier stricat, ANAF căzut, AI căzut, text cu instrucțiuni ascunse: sistemul merge mai departe. Orice cifră de azi se reface cu make verify.',
+    do: 'Apasă „Rulează toate” și arată „6 din 6 trec”.' },
 ]
 
 export default function DemoGuide({ go, canReset }: { go: (hash: string) => void; canReset: boolean }) {
@@ -37,7 +37,7 @@ export default function DemoGuide({ go, canReset }: { go: (hash: string) => void
   const step = STEPS[i]
   const to = (n: number) => { setI(n); go(STEPS[n].hash); setMsg(null) }
   const reset = async () => {
-    if (!window.confirm('Readuci datele demo la starea de început? Termenele, repartizările și dosarul clientului demo se resetează; analizele rămân.')) return
+    if (!window.confirm('Readuci datele demo la starea de început? Termenele, repartizările și dosarul clientului demo se resetează, iar dosarele din scenariu se analizează din nou.')) return
     setBusy(true)
     try { const r = await post('/api/demo/reset'); setMsg(`Gata: ${r.cases} dosare cu termene noi, ${r.assigned} repartizate.`); toast('Demo-ul a fost resetat'); to(0) }
     catch (e: any) { setMsg(e.message) } finally { setBusy(false) }

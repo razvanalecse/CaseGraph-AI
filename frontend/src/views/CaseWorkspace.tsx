@@ -31,6 +31,10 @@ export default function CaseWorkspace({ id, onBack, initialTab, role }: { id: st
   const [d, setD] = useState<CaseDetail | null>(null)
   const [tab, setTabState] = useState<Tab>((TABS.find(t => t[0] === initialTab?.split('?')[0])?.[0] ?? 'investigation') as Tab)
   const setTab = (t: Tab) => { window.history.replaceState(null, '', `#/case/${id}/${t}`); setTabState(t) }
+  useEffect(() => {                                // a new address on the same case (demo guide, back button) changes the tab
+    const t = TABS.find(x => x[0] === initialTab?.split('?')[0])?.[0]
+    if (t) setTabState(t as Tab)
+  }, [initialTab])
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [copilot, setCopilot] = useState(false)

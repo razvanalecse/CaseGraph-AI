@@ -12,6 +12,7 @@ from datetime import datetime, timedelta
 from casegraph import security, store, workflow
 
 CLIENT_CASE = "s03-01-t"                      # the case linked to the demo client account
+SCENARIO = ["f01-00-m", "s08-00-m", "r01-00-m", "p01-00-m", "c01-00-m"]   # the cases of the 5-minute jury scenario (JURY.md)
 TEAM = ["operator", "andrei", "ioana"]
 
 
@@ -32,6 +33,32 @@ def _drop_pile_cases(con) -> int:
         con.execute("DELETE FROM cases WHERE case_id=?", (cid,))
         shutil.rmtree(store.UPLOADS / cid, ignore_errors=True)
     return len(ids)
+
+
+def _prepare_scenario() -> list[str]:
+    """The scenario cases get a fresh analysis, and their checklist profiles and confirmations are cleared,
+    so the checklist tab is there and starts from what the documents show."""
+    import time
+    from datetime import date
+    from pathlib import Path
+    from casegraph import forensics, requirements
+    from casegraph.pipeline import Options, run_case
+    requirements.init()
+    done = []
+    for cid in SCENARIO:
+        try:
+            c = store.get_case(cid)
+        except KeyError:
+            continue                                   # dataset not generated on this machine
+        with store.connect() as con:
+            con.execute("DELETE FROM case_profile WHERE case_id=?", (cid,))
+            con.execute("DELETE FROM requirement_confirmations WHERE case_id=?", (cid,))
+        t0 = time.perf_counter()
+        res = run_case(cid, Path(c["docs_dir"]), date.fromisoformat(c["case_date"]), Options(system="B3"))
+        forensics.apply_to_result(res, Path(c["docs_dir"]))
+        store.save_result(cid, "B3", res.model_dump_json(), res.routing, (time.perf_counter() - t0) * 1000)
+        done.append(cid)
+    return done
 
 
 def reset() -> dict:
@@ -59,6 +86,9 @@ def reset() -> dict:
     workflow.reset(CLIENT_CASE)
     if not workflow.client_of(CLIENT_CASE):
         workflow.link_client(CLIENT_CASE, "client", "system")
-    security.audit("system", "demo_reset", None, {"cases": len(rows), "overdue": overdue, "assigned": assigned, "pile_removed": pile})
-    return {"cases": len(rows), "overdue": overdue, "assigned": assigned, "client_case": CLIENT_CASE, "pile_removed": pile}
+    prepared = _prepare_scenario()
+    security.audit("system", "demo_reset", None, {"cases": len(rows), "overdue": overdue, "assigned": assigned, "pile_removed": pile,
+                                                  "scenario": prepared})
+    return {"cases": len(rows), "overdue": overdue, "assigned": assigned, "client_case": CLIENT_CASE, "pile_removed": pile,
+            "scenario": prepared}
 

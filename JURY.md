@@ -39,18 +39,20 @@ Scenariul de mai jos a fost repetat cap-coadă cu autentificarea pornită, ca `o
 
 ## Scenariul de 5 minute
 
+**Înainte de prezentare:** login cu `admin` → **Ghid demo** (sus) → *Resetează demo-ul*. Termenele și dosarul clientului demo revin la început, iar cele cinci dosare din scenariu sunt analizate din nou, cu profilurile și confirmările șterse. Apoi login cu `operator`. Același scenariu e și în aplicație, pas cu pas, în **Ghid demo**.
+
 | Min. | Unde | Ce arăți | Ce spui |
 |---|---|---|---|
-| 0:00 | Login cu `operator` → **Dashboard** | coada de lucru, traseele, harta verificărilor | „Fiecare dosar intră aici cu o propunere de traseu și cu motivul ei.” |
-| 0:45 | **Dosare** → `f01-00-m` → tab **Agent coordonator** → *Rulează coordonatorul* | cronologia: 7 pași, fiecare cu *De ce* și *Ce a aflat* | „Agentul vede adeverința editată la pasul 2, **sare** peste calculul gradului de îndatorare și spune de ce, apoi trimite la revizuire umană.” |
-| 1:45 | Același dosar → tab **Criminalistică**, apoi butonul **Dosar cu dovezi** | caseta albă peste sumă; în PDF, fiecare cifră are un link (E1, E2… F1) spre decupajul din documentul original | „Sub casetă era 9.126, deasupra scrie 11.407. Și orice cifră din raport se poate urmări, cu un click, până la locul de unde a fost citită.” |
-| 2:30 | `s08-00-m` → **Agent coordonator** | 9 pași; apare singur pasul *Cere documente* | „Pe alt dosar, alt traseu: lipsesc tranzacții, deci pregătește cererea pentru extrasul complet.” |
-| 3:15 | **Live Room** `#/live/s03-01-t` → demonstrația ghidată | analistul și clientul alături; cererea ajunge în portal, documentul vine înapoi, reanaliza rulează | „Întrebările deschise scad de la 2 la 0, iar diferența numește documentul care a lămurit fiecare verificare.” |
-| 4:15 | `reports/verify/VERIFY.md` | tabelul cu dovezi | „Orice cifră din prezentare are aici sursa și se poate reface pe loc.” |
+| 0:00 | **Dashboard** | coada de lucru, dosarele peste termen | „Fiecare dosar intră aici cu o propunere de traseu și cu motivul ei. Decizia rămâne la analist.” |
+| 0:20 | `f01-00-m` → tab **Agent coordonator** → *Rulează coordonatorul* | 7 pași, fiecare cu *De ce* și *Ce a aflat*; uneltele sărite, cu motivul | „Agentul vede adeverința editată la pasul 2, **sare** peste gradul de îndatorare și spune de ce, apoi trimite la revizuire umană.” |
+| 1:00 | Același dosar → tab **Criminalistică** → butonul **Dosar cu dovezi** | caseta albă peste salariu; în PDF, linkurile E1, E2… F1 spre decupajele din original | „Sub casetă era 9.126, deasupra scrie 11.407. Orice cifră din raport se urmărește cu un click până la locul de unde a fost citită.” |
+| 1:45 | `r01-00-m` → **Agent coordonator** → *Rulează*, apoi tab **Documente necesare** | 10 pași: verifică creditele, **sare** peste imobil; tabelul „Credite de refinanțat” cu sursa fiecărui câmp; cererea consolidată | „Alt dosar, alt traseu. Trei credite de refinanțat: la unul soldul are 59 de zile, la altul contractul și adresa dau IBAN-uri diferite. Clientul primește o singură cerere, credit cu credit.” |
+| 2:45 | `p01-00-m` → tab **Documente necesare**, secțiunea **Imobilul** | numărul cadastral diferit între antecontract și cartea funciară, certificatul energetic pe nr. 16 în loc de 14, ipoteca înscrisă | „Pe un credit ipotecar compară documentele imobilului și trimite la specialist. Sistemul pregătește verificarea; interpretarea juridică rămâne la notar.” |
+| 3:25 | `c01-00-m` → tab **Documente necesare** | titular și codebitor detectați după CNP; lista pe fiecare persoană; cererea doar pentru codebitor → *Trimite în portalul clientului* | „Documentele codebitorului nu se amestecă cu ale titularului. Lista vine din produs, etapă și tipul venitului, cu sursa fiecărei cerințe.” |
+| 4:00 | **Live Room** `#/live/s03-01-t` → demonstrația ghidată | analistul și clientul alături; cererea ajunge în portal, documentul vine înapoi, reanaliza rulează | „Întrebările deschise scad de la 2 la 0, iar diferența numește documentul care a lămurit fiecare verificare.” |
+| 4:40 | **Situații neprevăzute** → *Rulează toate* și `reports/verify/VERIFY.md` | 6 din 6 trec; tabelul cu dovezi | „Fișier stricat, ANAF căzut, AI căzut, text cu instrucțiuni ascunse: sistemul merge mai departe. Și orice cifră de azi se reface cu `make verify`.” |
 
-Dacă juriul întreabă „și dacă se strică ceva?”: **Inteligență → Situații neprevăzute** → *Rulează toate*. Pagina rulează live cele șase situații (fișier stricat, ANAF căzut, AI indisponibil, text cu instrucțiuni ascunse, document editat, date neanonimizate), fiecare cu verificările ei, în ~15 s.
-
-Dacă rămâne timp: **Dosar nou** (încărcare cu anonimizare), **Conformitate** (AI Act articol cu articol), **Jurnal de audit** (lanțul SHA-256 verificat din nou).
+Dacă rămâne timp: **Teanc de documente** (un teanc amestecat devine dosare), **Adoptare în bancă** (cost măsurat, securitate, pilot), **Conformitate** (AI Act articol cu articol), **Jurnal de audit** (lanțul SHA-256 verificat din nou), **Întreabă portofoliul**.
 
 ---
 
