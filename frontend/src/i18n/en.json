@@ -4027,5 +4027,11 @@
   "Asistentul de {role} {status} · {model} · {n} apeluri": "The {role} assistant {status} · {model} · {n} calls",
   "a răspuns": "answered",
   "nu a primit răspuns de la model": "got no answer from the model",
-  "fără model": "no model"
+  "fără model": "no model",
+  "nu s-a putut citi din": "could not be read from",
+  "confirmați pe document": "confirm on the document",
+  "citit prin OCR din": "read by OCR from",
+  "confirmați pe original": "confirm against the original",
+  "{field} nu s-a putut citi din {file}; confirmați pe document": "{field} could not be read from {file}; confirm on the document",
+  "{field} {value} citit prin OCR din {file}; confirmați pe original": "{field} {value} read by OCR from {file}; confirm against the original"
 }

@@ -52,7 +52,62 @@ def _page(path: Path, title: str, lines: list[tuple[str, str]], note: str) -> No
     c.save()
 
 
-def build(out: Path) -> Path:
+# Template B: the same facts as a two-column table, with the labels other lenders and notaries use.
+LABELS_B = {"Împrumutat": "Debitor", "Creditor": "Bancă", "Contract nr": "Nr. contract", "Data acordării": "Data contractului",
+            "Suma creditului": "Valoare credit", "Destinație": "Scop", "Cont de rambursare": "IBAN rambursare",
+            "Data soldului": "Situația la data", "Sold total de plată": "Rest de plată", "Data emiterii": "Emis la",
+            "Promitent vânzător": "Vânzător", "Promitent cumpărător": "Cumpărător", "Adresa imobilului": "Adresă",
+            "Număr cadastral": "Nr. cadastral", "Carte funciară nr": "Nr. CF", "Suprafață utilă": "Suprafață",
+            "Preț": "Preț total", "Data semnării": "Încheiat la", "Valabil până la": "Valabilitate până la",
+            "Clasa energetică": "Clasa"}
+TITLES_B = {"Contract de credit": "CONTRACT DE ÎMPRUMUT", "Adresă de refinanțare": "ADEVERINȚĂ PRIVIND SOLDUL",
+            "Antecontract de vânzare-cumpărare": "PROMISIUNE BILATERALĂ DE VÂNZARE",
+            "Extras de carte funciară pentru informare": "EXTRAS CF PENTRU INFORMARE",
+            "Documentație cadastrală - plan de amplasament": "PLAN DE AMPLASAMENT ȘI DELIMITARE",
+            "Certificat de performanță energetică": "CERTIFICAT ENERGETIC"}
+
+
+def _page_b(path: Path, title: str, lines: list[tuple[str, str]], note: str) -> None:
+    font = _font("B")
+    c = canvas.Canvas(str(path), pagesize=A4)
+    w, h = A4
+    c.setFillColorRGB(0.92, 0.94, 0.97)
+    c.rect(40, h - 112, w - 80, 52, fill=1, stroke=0)
+    c.setFillColorRGB(0, 0, 0)
+    c.setFont(font + "-Bold", 14)
+    c.drawString(52, h - 92, TITLES_B.get(title, title.upper()))
+    c.setFont(font, 10.5)
+    y = h - 150
+    for label, value in lines:
+        c.drawString(52, y, LABELS_B.get(label, label))
+        c.drawString(250, y, value)
+        c.setLineWidth(0.3)
+        c.line(46, y - 7, w - 46, y - 7)
+        y -= 25
+    c.setFont(font, 9.5)
+    c.drawString(52, y - 16, note)
+    c.setFont(font, 7)
+    c.drawString(52, 30, FOOTER)
+    c.save()
+
+
+def page(template: str):
+    return _page_b if template == "B" else _page
+
+
+def scan_new(docs: Path, names: list[str], seed: int = 11) -> None:
+    """Replace the given documents with image-only, scanned-looking copies (no text layer: read by OCR)."""
+    from casegen.scan import scan_pdf
+    rng = random.Random(seed)
+    for n in names:
+        tmp = docs / f"_{n}"
+        scan_pdf(docs / n, tmp, rng, "light")
+        tmp.replace(docs / n)
+
+
+def build(out: Path, template: str = "A", scanned: bool = False) -> Path:
+    """template B: other layout and labels; scanned: the loan documents as image-only scans."""
+    _page = page(template)
     src = out / "synthetic" / "dev" / BASE
     meta = json.loads((src / "case.json").read_text())
     dst = out / "synthetic" / "checklist" / CASE_ID
@@ -77,8 +132,11 @@ def build(out: Path) -> Path:
                         ("Cont de rambursare", ro.format_iban(letter_iban)), ("Data emiterii", ro.fmt_date(ln["letter"], "dot"))],
               "Prezenta adresă se eliberează pentru refinanțarea creditului.")
         files += [f"{5 + 2 * i:02d}_contract_credit_{i}.pdf", f"{6 + 2 * i:02d}_adresa_refinantare_{i}.pdf"]
+    if scanned:
+        scan_new(dst / "docs", files)
     (dst / "case.json").write_text(json.dumps({
-        "case_id": CASE_ID, "split": "demo", "family": "r01", "twin": False, "template": "A", "case_date": meta["case_date"],
+        "case_id": CASE_ID, "split": "demo", "family": "r01", "twin": False, "template": template, "scanned": scanned,
+        "case_date": meta["case_date"],
         "description": "Refinanțare a trei credite: unul complet, unul cu sold vechi de peste 30 de zile, unul cu IBAN diferit între contract și adresă.",
         "documents": sorted(p.name for p in (dst / "docs").glob("*.pdf"))}, ensure_ascii=False, indent=1))
     return dst
@@ -87,4 +145,7 @@ def build(out: Path) -> Path:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path("data"))
-    print(build(ap.parse_args().out))
+    ap.add_argument("--template", default="A", choices=["A", "B"])
+    ap.add_argument("--scanned", action="store_true")
+    a = ap.parse_args()
+    print(build(a.out, a.template, a.scanned))

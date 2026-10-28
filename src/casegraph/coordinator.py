@@ -493,7 +493,11 @@ def _finish(s: State) -> str:
     if prop_conflict:
         route = "human_review"; reasons.append("datele imobilului diferă între documente: " + prop_conflict[0]["what"])
     other = [p for p in (s.property or {}).get("problems", []) if p["area"] != "consistency"]
-    other += [p for x in s.loans or [] for p in x["problems"]]
+    loan_problems = [p for x in s.loans or [] for p in x["problems"]]
+    confirm = [p for p in loan_problems if p.get("kind") in ("unread", "ocr")]
+    if confirm and route == "clear":                       # a value nobody could read reliably: the analyst confirms it
+        route = "human_review"; reasons.append(confirm[0]["what"])
+    other += [p for p in loan_problems if p not in confirm]
     if other and route == "clear":
         route = "request_evidence"; reasons.append(other[0]["what"])
     if s.open_required() and route == "clear":

@@ -14,14 +14,16 @@ import shutil
 from datetime import date, timedelta
 from pathlib import Path
 
-from casegen.refinancing import _page
+from casegen.refinancing import page, scan_new
 
 BASE = "s01-00-m"
 CASE_ID = "p01-00-m"
 ADDRESS = "Str. Fagului nr. 14, ap. 7, Cluj-Napoca, jud. Cluj"
 
 
-def build(out: Path) -> Path:
+def build(out: Path, template: str = "A", scanned: bool = False) -> Path:
+    """template B: other layout and labels; scanned: the property documents as image-only scans."""
+    _page = page(template)
     src = out / "synthetic" / "dev" / BASE
     meta = json.loads((src / "case.json").read_text())
     dst = out / "synthetic" / "checklist" / CASE_ID
@@ -47,8 +49,11 @@ def build(out: Path) -> Path:
         ("Adresa imobilului", "Str. Fagului nr. 16, ap. 7, Cluj-Napoca, jud. Cluj"), ("Număr cadastral", "312904-C1-U7"),
         ("Clasa energetică", "B"), ("Data emiterii", "10.05.2024"), ("Valabil până la", "10.05.2034")],
         "Certificat emis de auditor energetic atestat.")
+    if scanned:
+        scan_new(docs, ["07_antecontract.pdf", "08_extras_carte_funciara.pdf", "09_documentatie_cadastrala.pdf", "10_certificat_energetic.pdf"])
     (dst / "case.json").write_text(json.dumps({
-        "case_id": CASE_ID, "split": "demo", "family": "p01", "twin": False, "template": "A", "case_date": meta["case_date"],
+        "case_id": CASE_ID, "split": "demo", "family": "p01", "twin": False, "template": template, "scanned": scanned,
+        "case_date": meta["case_date"],
         "description": "Credit ipotecar pentru achiziție: antecontractul are alt număr cadastral decât cartea funciară, "
                        "certificatul energetic altă adresă, iar imobilul are o ipotecă înscrisă.",
         "documents": sorted(p.name for p in docs.glob("*.pdf"))}, ensure_ascii=False, indent=1))
@@ -58,4 +63,7 @@ def build(out: Path) -> Path:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path("data"))
-    print(build(ap.parse_args().out))
+    ap.add_argument("--template", default="A", choices=["A", "B"])
+    ap.add_argument("--scanned", action="store_true")
+    a = ap.parse_args()
+    print(build(a.out, a.template, a.scanned))

@@ -54,6 +54,13 @@ def _names(a: str) -> frozenset:
     return frozenset(w for w in fold(a).replace("-", " ").split() if len(w) > 1)
 
 
+EXPECTED = {"purchase_precontract": ("cadastral_number", "property_address", "price"),
+            "land_register_extract": ("cadastral_number", "property_address", "owner_name"),
+            "cadastral_plan": ("cadastral_number",),
+            "energy_certificate": ("cadastral_number", "property_address", "energy_class")}
+OCR_CONFIRM = ("cadastral_number", "land_book_number", "price", "surface")   # one misread digit is another property
+
+
 def sheet(result: dict, case_date: date, participants: list[dict] | None = None) -> dict | None:
     docs = {d["doc_id"]: d for d in result["documents"] if d["doc_type"] in PROPERTY_DOCS}
     if not docs:
@@ -71,7 +78,7 @@ def sheet(result: dict, case_date: date, participants: list[dict] | None = None)
         if seen:
             fields[k] = seen[0] | {"all": seen}
     problems = []
-    add = lambda area, what, ask=None: problems.append({"area": area, "what": what, "ask": ask})
+    add = lambda area, what, ask=None, kind=None: problems.append({"area": area, "what": what, "ask": ask, **({"kind": kind} if kind else {})})
     conflicts = []
     for k in COMPARE:
         seen = fields.get(k, {}).get("all", [])
@@ -90,6 +97,15 @@ def sheet(result: dict, case_date: date, participants: list[dict] | None = None)
     buyer = fields.get("buyer_name")
     if buyer and participants and not any(_names(buyer["value"]) == _names(p.get("name", "")) for p in participants):
         add("consistency", f"cumpărătorul din antecontract ({buyer['value']}) nu e participant în dosar")
+    for i, d in docs.items():                 # a field that should be there but was not read: the comparison is incomplete
+        got = per_doc.get(i, {})
+        for k in EXPECTED.get(d["doc_type"], ()):
+            if k not in got:
+                add("consistency", f"{FIELD_RO[k].lower()} nu s-a putut citi din {d['filename']}; confirmați pe document", kind="unread")
+        if d.get("ocr"):
+            for k in OCR_CONFIRM:
+                if k in got:
+                    add("consistency", f"{FIELD_RO[k].lower()} {got[k]['value']} citit prin OCR din {d['filename']}; confirmați pe original", kind="ocr")
     types = {d["doc_type"] for d in docs.values()}
     if "land_register_extract" not in types:
         add("land_register", "lipsește extrasul de carte funciară", "un extras de carte funciară emis în ultimele 30 de zile")

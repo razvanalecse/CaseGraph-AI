@@ -267,6 +267,9 @@ def evaluate(case_id: str, result: dict, case_date: date) -> dict:
             "loans": loans_, "loan_totals": refinancing.totals(loans_), "property": sheet_}
 
 
+CONFIRM_KINDS = ("unread", "ocr")       # the analyst confirms on the document; nothing to ask the client
+
+
 def _property_check(kind: str, sheet_: dict | None) -> tuple[tuple[str, str, list], list[str]]:
     """One verdict per area of the property sheet; the client lines are what to send."""
     if not sheet_:
@@ -278,7 +281,8 @@ def _property_check(kind: str, sheet_: dict | None) -> tuple[tuple[str, str, lis
                                 "energy": "certificat valabil, pentru adresa imobilului",
                                 "consistency": "număr cadastral, carte funciară, adresă, suprafață și proprietar concordă"}[area],
                 sheet_["documents"]), []
-    status = "lipsa" if all(p["what"].startswith("lipsește") for p in bad) else "incompleta"
+    status = ("lipsa" if all(p["what"].startswith("lipsește") for p in bad)
+              else "necesita_confirmare" if all(p.get("kind") in CONFIRM_KINDS for p in bad) else "incompleta")
     return (status, "; ".join(p["what"] for p in bad), sheet_["documents"]), [p["ask"] for p in bad if p["ask"]]
 
 
@@ -295,7 +299,8 @@ def _loan_check(kind: str, loans_: list[dict]) -> tuple[tuple[str, str, list], l
                                                                         else "sold la zi de cel mult 30 de zile"), docs), []
     reason = "; ".join(f"creditul {x['n']} ({x['title']}): " + ", ".join(p["what"] for p in ps) for x, ps in bad)
     lines = [f"{x['title']}: {p['ask']}" for x, ps in bad for p in ps if p["ask"]]
-    return ("incompleta", reason, docs), lines
+    only_confirm = all(p.get("kind") in CONFIRM_KINDS for _, ps in bad for p in ps)
+    return ("necesita_confirmare" if only_confirm else "incompleta", reason, docs), lines
 
 
 def consolidated_request(ev: dict) -> str | None:

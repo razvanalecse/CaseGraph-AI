@@ -7,6 +7,9 @@ flags what the bank needs before it can repay the old lender:
     conflict      two documents of the same loan disagree (contract number, IBAN, lender, holder, principal)
     stale         the balance proof is older than 30 days at the case date
     missing       no balance proof, no repayment IBAN, no contract number
+    unread        a document of the loan should carry a field that could not be read from it, so the comparison is
+                  incomplete: the analyst confirms on the document (never "no conflict" by default)
+    ocr           an amount or IBAN read by OCR from a scan: the analyst confirms it against the page
     other person  the loan is in the name of someone who is not a participant of the case
 """
 from __future__ import annotations
@@ -24,6 +27,9 @@ FIELD_RO = {"lender": "Creditor", "contract_number": "Număr contract", "contrac
             "balance": "Sold la zi", "balance_date": "Data soldului", "issue_date": "Data emiterii"}
 MUST_AGREE = ["contract_number", "lender", "cnp", "holder_name", "principal", "repayment_iban", "contract_date"]
 LOAN_DOCS = ("loan_contract", "refinancing_letter")
+EXPECTED = {"loan_contract": ("contract_number", "principal", "repayment_iban"),
+            "refinancing_letter": ("contract_number", "balance", "repayment_iban")}
+OCR_CONFIRM = ("principal", "balance", "repayment_iban")      # a misread digit here changes the money paid out
 
 
 def _norm(key: str, value: str) -> str:
@@ -82,6 +88,18 @@ def loans(result: dict, case_date: date, participants: list[dict] | None = None)
             problems.append({"kind": "conflict", "area": "documents", "what": f"{c['label'].lower()} diferă între documente: "
                              + " vs ".join(f"{v['value']} ({v['doc']})" for v in c["values"]),
                              "ask": f"confirmarea creditorului pentru {c['label'].lower()}"})
+        for i, f in zip(ids, per_doc):
+            for k in EXPECTED[docs[i]["doc_type"]]:
+                if k not in f:
+                    problems.append({"kind": "unread", "area": "documents", "field": k,
+                                     "what": f"{FIELD_RO[k].lower()} nu s-a putut citi din {docs[i]['filename']}; confirmați pe document",
+                                     "ask": None})
+            if docs[i].get("ocr"):
+                for k in OCR_CONFIRM:
+                    if k in f:
+                        problems.append({"kind": "ocr", "area": "documents", "field": k,
+                                         "what": f"{FIELD_RO[k].lower()} {f[k]['value']} citit prin OCR din {docs[i]['filename']}; confirmați pe original",
+                                         "ask": None})
         cnp = (summary.get("cnp") or {}).get("value")
         if people and cnp and cnp not in people:
             problems.append({"kind": "other_person", "area": "documents", "what": f"creditul e pe numele altei persoane (CNP {cnp})", "ask": None})
