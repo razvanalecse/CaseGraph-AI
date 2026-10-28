@@ -103,3 +103,14 @@ def test_client_isolation_and_integrity(api):
     target.write_bytes(target.read_bytes() + b"\n% modified")
     assert api.get(f"/api/cases/{CASE}/documents/04_payslip/page/1.png", headers=op).status_code == 409
     assert api.get(f"/api/cases/{CASE}/documents/04_payslip/integrity", headers=op).json()["status"] == "modified"
+
+
+def test_client_timeline_reads_like_a_story():
+    """The client sees the case opened first and repeated automatic checks as one line."""
+    from casegraph.workflow import client_timeline
+    hist = [{"created_at": f"2026-10-28T1{i}:00:00"} for i in range(4)]
+    reqs = [{"created_at": "2026-10-28T13:30:00", "doc_name": "extrasul de cont", "fulfilled_at": "2026-10-28T13:45:00"}]
+    tl = client_timeline("2026-10-28T12:30:00", hist, reqs)              # the case row was re-registered after a check
+    assert [t["text"] for t in tl] == ["Dosarul a fost deschis", "Documentele au fost verificate automat (de 4 ori)",
+                                       "Ți-am cerut extrasul de cont", "Ai trimis extrasul de cont"]
+    assert tl[0]["at"] == "2026-10-28T10:00:00" and tl[1]["at"] == "2026-10-28T13:00:00"

@@ -1,7 +1,7 @@
 import { englishText } from './i18n/translate'
 import { PageSkeleton } from './ui'
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { LayoutDashboard, FolderKanban, ChevronRight, FileArchive, Timer, MessageSquareText, Bot, PlayCircle, FileBadge, BarChart3, ShieldCheck, Database, Presentation, Search, ListChecks, ScrollText, Settings, LogOut, Network, Zap, Scale, FilePlus2, Plug, Activity, Gauge, Workflow, FlaskConical, Building2 } from 'lucide-react'
+import { LayoutDashboard, FolderKanban, ChevronRight, FileArchive, Timer, MessageSquareText, Bot, PlayCircle, FileBadge, BarChart3, ShieldCheck, Database, Presentation, Search, ListChecks, ScrollText, Settings, LogOut, Network, Zap, Scale, FilePlus2, Plug, Activity, Gauge, Workflow, FlaskConical, Building2, Menu, X } from 'lucide-react'
 import { api } from './api'
 const Dashboard = lazy(() => import('./views/Dashboard'))
 const CommandCenter = lazy(() => import('./views/CommandCenter'))
@@ -126,7 +126,12 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
   }, [view])
   const goHash = (h: string) => { window.history.pushState(null, '', h); setViewState(fromHash()) }
 
-  const [slim, setSlim] = useState(() => loadPrefs().sidebar === 'icons')
+  const [slimPref, setSlim] = useState(() => loadPrefs().sidebar === 'icons')
+  const [navOpen, setNavOpen] = useState(false)                       // the menu as a drawer on phones
+  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 767px)').matches)
+  useEffect(() => { const m = window.matchMedia('(max-width: 767px)'); const f = () => setPhone(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, [])
+  useEffect(() => setNavOpen(false), [view])
+  const slim = slimPref && !phone                                    // the drawer always shows the labels
   useEffect(() => {
     const on = (e: any) => setSlim(e.detail.sidebar === 'icons')
     window.addEventListener('cg-prefs', on)
@@ -157,7 +162,9 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
 
   return (
     <div className="flex h-full bg-[#f6f7f9]">
-      <aside className={`flex h-full print:hidden shrink-0 flex-col border-r border-slate-200 bg-white px-3 pb-3 pt-4 transition-[width] duration-200 ${slim ? 'w-[68px]' : 'w-60'}`}>
+      {navOpen && <div className="fixed inset-0 z-40 bg-slate-900/40 md:hidden" onClick={() => setNavOpen(false)} />}
+      <aside className={`print:hidden flex h-full shrink-0 flex-col border-r border-slate-200 bg-white px-3 pb-3 pt-4 transition-[width,transform] duration-200 max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:w-72 max-md:shadow-2xl ${navOpen ? 'max-md:translate-x-0' : 'max-md:-translate-x-full'} ${slim ? 'md:w-[68px]' : 'md:w-60'}`}>
+        <button onClick={() => setNavOpen(false)} aria-label="Închide meniul" className="absolute right-3 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 md:hidden"><X size={18} /></button>
         <button onClick={() => setView({ name: 'dash' })} className="mb-2 flex shrink-0 items-center gap-2.5 px-2 text-left">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-brand-800 shadow-sm ring-1 ring-brand-900/10">
             <ShieldCheck size={17} className="text-white" />
@@ -206,10 +213,11 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="relative z-30 flex h-14 shrink-0 items-center gap-4 border-b border-slate-200/80 bg-white/90 px-6 backdrop-blur-md print:hidden">
-          <nav className="flex min-w-0 shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px]">
-            {crumb[0] && <span className="text-slate-400">{crumb[0]}</span>}
-            {crumb[1] && <><ChevronRight size={14} className="text-slate-300" /><span className={crumb[2] ? 'text-slate-500' : 'font-medium text-slate-900'}>{crumb[1]}</span></>}
+        <header className="relative z-30 flex h-14 shrink-0 items-center gap-2 border-b border-slate-200/80 bg-white/90 px-3 backdrop-blur-md print:hidden md:gap-4 md:px-6">
+          <button onClick={() => setNavOpen(true)} aria-label="Meniu" className="-ml-1 rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"><Menu size={20} /></button>
+          <nav className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap text-[13px] md:shrink-0">
+            {crumb[0] && <span className="hidden text-slate-400 md:inline">{crumb[0]}</span>}
+            {crumb[1] && <><ChevronRight size={14} className="hidden text-slate-300 md:inline" /><span className={crumb[2] ? 'text-slate-500' : 'font-medium text-slate-900'}>{crumb[1]}</span></>}
             {crumb[2] && <><ChevronRight size={14} className="text-slate-300" /><span className="font-mono font-medium text-slate-900">{crumb[2]}</span></>}
           </nav>
           <button onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}

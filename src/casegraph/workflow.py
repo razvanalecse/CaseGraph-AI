@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS notes (note_id TEXT PRIMARY KEY, case_id TEXT, run_id
   flag TEXT, text TEXT, created_at TEXT);
 """
 OPEN = ("insufficient_evidence", "contradicted")
+CLIENT_DOC = {"id_record": "Actul de identitate"}          # what the client calls it (the bank says "fișa de identificare")
 DOC_RO = {"id_record": "Fișa de identificare", "employment_contract": "Contractul de muncă", "addendum": "Actul adițional",
           "salary_certificate": "Adeverința de venit", "payment_confirmation": "Dovada de plată (confirmare transfer sau plată cu cardul)", "payslip": "Fluturașul de salariu", "bank_statement": "Extrasul de cont",
           "unknown": "Document"}
@@ -330,6 +331,28 @@ def client_message(after: dict, d: dict) -> str:
     return "Am verificat documentul trimis. Analistul te contactează dacă mai e nevoie de ceva."
 
 
+def client_timeline(created_at: str | None, hist: list[dict], reqs: list[dict]) -> list[dict]:
+    """The case's story for the client: opened, checked, asked, sent. The case is "opened" at its first known
+    moment, and repeated automatic checks in a row are one line ("de 4 ori"), not four."""
+    opened = min([created_at, *(h["created_at"] for h in hist)], key=lambda x: x or "9")
+    timeline = [{"at": opened, "text": "Dosarul a fost deschis"}]
+    for h in hist:
+        timeline.append({"at": h["created_at"], "text": "Documentele au fost verificate automat", "auto": True})
+    for r in reqs:
+        timeline.append({"at": r["created_at"], "text": f"Ți-am cerut {r.get('doc_name', 'un document')}"})
+        if r.get("fulfilled_at"):
+            timeline.append({"at": r["fulfilled_at"], "text": f"Ai trimis {r.get('doc_name', 'documentul')}"})
+    timeline.sort(key=lambda x: x["at"] or "")
+    grouped = []
+    for t in timeline:
+        if t.get("auto") and grouped and grouped[-1].get("auto"):
+            grouped[-1] = t | {"count": grouped[-1].get("count", 1) + 1}
+        else:
+            grouped.append(t)
+    return [{"at": t["at"], "text": t["text"] if t.get("count", 1) == 1 else f"{t['text']} (de {t['count']} ori)"}
+            for t in grouped][-8:]
+
+
 def client_view(case_id: str) -> dict:
     """What the client is allowed to see: progress, open requests, document list, notifications.
     No rule results, no routing labels, no internal reasoning."""
@@ -343,7 +366,7 @@ def client_view(case_id: str) -> dict:
     if rr:
         seen: dict[str, int] = {}
         for d in rr[1]["documents"]:
-            name = DOC_RO.get(d["doc_type"], d["filename"])
+            name = CLIENT_DOC.get(d["doc_type"]) or DOC_RO.get(d["doc_type"], d["filename"])
             seen[name] = seen.get(name, 0) + 1
             docs.append({"name": name if seen[name] == 1 else f"{name} (trimis ulterior)", "filename": d["filename"]})
     else:
@@ -379,20 +402,13 @@ def client_view(case_id: str) -> dict:
             r["doc_name"] = ca.GUIDE[doc]["name"]
             r["how"] = ca.GUIDE[doc]["how"]
             r["tip"] = ca.GUIDE[doc]["tip"]
-    timeline = [{"at": c["created_at"], "text": "Dosarul a fost deschis"}]
-    for h in hist:
-        timeline.append({"at": h["created_at"], "text": "Documentele au fost verificate automat"})
-    for r in reqs:
-        timeline.append({"at": r["created_at"], "text": f"Ți-am cerut {r.get('doc_name', 'un document')}"})
-        if r.get("fulfilled_at"):
-            timeline.append({"at": r["fulfilled_at"], "text": f"Ai trimis {r.get('doc_name', 'documentul')}"})
-    timeline.sort(key=lambda x: x["at"] or "")
+    timeline = client_timeline(c["created_at"], hist, reqs)
     pct = {1: 25, 2: 50, 3: 60, 4: 90}[stage] if not (stage == 4 and routing == "clear") else 100
     if running:
         pct = 70
     return {"case_id": case_id, "description": "Verificare documente venit salarial", "stage": stage, "headline": headline,
             "text": text, "running": running, "requests": reqs, "documents": docs, "progress": progress,
-            "updated_at": hist[-1]["created_at"] if hist else None, "analyst": analyst, "timeline": timeline[-8:],
+            "updated_at": hist[-1]["created_at"] if hist else None, "analyst": analyst, "timeline": timeline,
             "progress_pct": pct, "done": stage == 4 and routing == "clear" and not open_reqs}
 
 

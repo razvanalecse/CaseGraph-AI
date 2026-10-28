@@ -51,7 +51,7 @@ export default function Login({ onLogin }: { onLogin: (u: any) => void }) {
           <div className="access-mobile-brand"><ShieldCheck size={22} /> CaseGraph AI</div>
           <div className="access-welcome">{greeting()}.</div>
           <h2>Bine ai revenit.</h2>
-          <p className="access-intro">Conectează-te pentru a continua analiza dosarelor.</p>
+          <p className="access-intro">Conectează-te la spațiul de lucru al băncii sau la portalul tău de client.</p>
           <form onSubmit={submit} className="access-form" aria-busy={busy}>
             <label htmlFor="login-username">Utilizator</label>
             <div className="access-input"><User size={17} /><input id="login-username" value={username} onChange={e => { setU(e.target.value); setNeed2fa(false); setCode(''); setErr(null) }} autoComplete="username" required disabled={busy} placeholder="Numele tău de utilizator" /></div>

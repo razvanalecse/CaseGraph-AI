@@ -277,6 +277,8 @@ def daily_report(day: date | None = None, by: str = "system", send: bool = False
             sups = [r["username"] for r in con.execute("SELECT username FROM users WHERE role IN ('supervisor','admin') AND active=1")]
         for u in sups:
             workflow.notify(u, None, "daily_report", f"Raportul zilei {d0}: {summary}")
+    if not send:                       # a preview on screen or as a PDF is a read: no run in the log, no audit entry
+        return report | {"summary": summary}
     return _log("daily_report", by, send, summary, report)
 
 

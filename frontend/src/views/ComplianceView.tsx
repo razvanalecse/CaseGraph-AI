@@ -17,7 +17,7 @@ export default function ComplianceView() {
   const pct = Math.round(100 * (s.done + 0.5 * s.partial) / s.total)
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-8 print:p-0">
-      <div className="flex items-start gap-6">
+      <div className="flex flex-wrap items-start gap-6">
         <div>
           <h1 className="text-[24px] font-semibold tracking-tight text-slate-900">Pachet de pregătire pentru conformitate</h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-500">Generat acum din sistemul care rulează: jurnalul de audit, rolurile, setările și rapoartele de evaluare. Fiecare dovadă e o valoare reală, nu un text de marketing.</p>

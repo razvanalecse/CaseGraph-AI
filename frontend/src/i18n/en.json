@@ -4064,5 +4064,8 @@
   "afirmă că {fact}, dar asta nu a fost încă verificat": "states that {fact}, but this has not been checked yet",
   "afirmă că {fact}, dar dovezile arată contrariul": "states that {fact}, but the evidence shows otherwise",
   "pasul nu se sprijină pe niciun fapt stabilit; alege din faptele stabilite": "the step rests on no established fact; choose from the established facts",
-  "Claude a lucrat dosarul într-o singură conversație, cu tool use nativ: a chemat câte o unealtă, a citit rezultatul și a ales pasul următor, cu motivul lui și cu faptele pe care se sprijină, verificate de cod înainte de fiecare pas. Traseul final l-a calculat codul": "Claude worked the case in a single conversation with native tool use: it called one tool at a time, read the result and chose the next step, with its reason and the facts it rests on, checked by code before every step. The final route was computed by code"
+  "Claude a lucrat dosarul într-o singură conversație, cu tool use nativ: a chemat câte o unealtă, a citit rezultatul și a ales pasul următor, cu motivul lui și cu faptele pe care se sprijină, verificate de cod înainte de fiecare pas. Traseul final l-a calculat codul": "Claude worked the case in a single conversation with native tool use: it called one tool at a time, read the result and chose the next step, with its reason and the facts it rests on, checked by code before every step. The final route was computed by code",
+  "Conectează-te la spațiul de lucru al băncii sau la portalul tău de client.": "Sign in to the bank's workspace or to your client portal.",
+  "Actul de identitate": "Identity document",
+  "Documentele au fost verificate automat (de {n} ori)": "Your documents were checked automatically ({n} times)"
 }

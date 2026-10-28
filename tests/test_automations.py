@@ -49,3 +49,13 @@ def test_daily_report(db):
     rep = automations.daily_report()
     assert rep["headline"]["analyses"] >= 2 and "queue" in rep
     assert automations.report_pdf(rep).startswith(b"%PDF")
+
+
+def test_a_report_preview_is_not_logged_as_a_run(db):
+    """Opening the page that shows today's report must not fill the run history and the audit trail."""
+    before = len(automations.runs(100))
+    automations.daily_report(send=False)
+    automations.daily_report(send=False)
+    assert len(automations.runs(100)) == before
+    automations.daily_report(send=True)
+    assert len(automations.runs(100)) == before + 1

@@ -57,10 +57,10 @@ export default function ClientChat({ caseId, onUploaded, initialTab = 'bot', aut
   }
 
   if (!open) return (
-    <button onClick={() => setOpen(true)} className="fixed bottom-6 right-6 z-30 flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white shadow-xl">
-      <MessageCircle size={18} /> Asistentul tău</button>)
+    <button onClick={() => setOpen(true)} aria-label="Asistentul tău" className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-violet-500 p-4 text-sm font-semibold text-white shadow-xl sm:bottom-6 sm:right-6 sm:px-5 sm:py-3">
+      <MessageCircle size={20} /> <span className="hidden sm:inline">Asistentul tău</span></button>)
   return (
-    <div className="fixed bottom-6 right-6 z-30 flex h-[600px] w-[400px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+    <div className="fixed bottom-4 right-4 z-30 flex h-[600px] max-h-[calc(100dvh-2rem)] w-[400px] max-w-[calc(100vw-2rem)] flex-col sm:bottom-6 sm:right-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
       <div className="flex items-center gap-3 bg-gradient-to-r from-brand-500 to-violet-500 px-4 py-3 text-white">
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20"><Bot size={18} /></div>
         <div className="flex-1"><div className="text-sm font-semibold">Asistentul tău</div><div className="text-[11px] text-white/80">te ghidează pas cu pas · răspunde din dosarul tău</div></div>
