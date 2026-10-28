@@ -61,6 +61,8 @@ flowchart LR
 
 Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, documente necesare (`requirements.py`), credite de refinanțat (`refinancing.py`, doar dacă dosarul are documente de credit), documentele imobilului (`property.py`, doar dacă are documente de imobil), angajator la ANAF, sancțiuni UE, grad de îndatorare (limite BNR), cereri către client, încheiere. Fiecare unealtă are o precondiție: de exemplu, gradul de îndatorare nu rulează dacă un document pare editat. O unealtă care eșuează devine un pas cu eroare, iar analiza merge mai departe. Limita e de 14 pași.
 
+**Rularea cu Claude** (`scripts/record_coordinator_ai.py`, `reports/coordinator_ai.json`): cinci dosare demo, 46 din 46 de pași aleși de Claude, 77 de fapte verificate și niciunul fals, același traseu ca regulile, $0,53; se reia exact din `replay/`, fără cost.
+
 **Comparația motoarelor** (`scripts/eval_agents.py` → `reports/agent_eval.json`, panoul de pe pagina *AI agents*): aceleași 22 de dosare, cu regulile ca referință și agentul pe fiecare model local. Se măsoară traseul față de referință, cazurile „fără probleme” greșite, pașii, cât de des agentul alege exact ordinea regulilor, ordinea (autenticitate înainte de cifre), cererile refuzate de cod, motivele blocate de auditor, răspunsurile asistenților AI, căderile pe reguli și timpul. Două variante testează agentul: uneltele oferite în ordine amestecată (decide singur sau ia prima unealtă din listă?) și echipa completă, cu asistenții AI pe același model local.
 
 ## Unde stau garanțiile

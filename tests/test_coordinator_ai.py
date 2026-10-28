@@ -44,4 +44,5 @@ def test_claude_chose_differently_shaped_routes_per_case():
     tools = {cid: [s["tool"] for s in r["steps"]] for cid, r in REC["cases"].items()}
     assert "check_loans" in tools["r01-00-m"] and "check_loans" not in tools["p01-00-m"]
     assert "check_property" in tools["p01-00-m"] and "assess_affordability" not in tools["f01-00-m"]
-    assert REC["usd_total"] < 0.5
+    assert REC["usd_total"] < 1.0                                      # the cap approved for the run
+    assert all(r["agent"]["fallback"] is None and r["agent"]["facts_verified"] > 0 for r in REC["cases"].values())

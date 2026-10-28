@@ -46,7 +46,9 @@ def main() -> None:
         out = coordinate(cid, d / "docs", day, case=case, policy="llm", client=client, ai_reader=False)
         rules = coordinate(cid, d / "docs", day, case=case)
         row = {"routing": out["final"]["routing"], "rules_routing": rules["final"]["routing"],
-               "steps": [{k: s.get(k) for k in ("n", "tool", "decided_by", "reason", "note")} for s in out["steps"]],
+               "steps": [{k: s.get(k) for k in ("n", "tool", "decided_by", "reason", "note", "facts", "rejected") if s.get(k) is not None}
+                         for s in out["steps"]],
+               "agent": {k: out["agent"].get(k) for k in ("turns", "facts_verified", "facts_refused", "rejected_calls", "fallback")},
                "rules_steps": [s["tool"] for s in rules["steps"]],
                "decided_by_claude": sum(s["decided_by"] == "llm" for s in out["steps"]), "calls": client.usage.calls,
                "replayed": client.usage.replayed}

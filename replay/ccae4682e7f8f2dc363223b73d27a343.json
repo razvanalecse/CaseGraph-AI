@@ -1,8 +1,0 @@
-{
- "model": "claude-opus-5-5",
- "request_id": "req_011CgUsgGv4q1JT5LzfC3idP",
- "output": {
-  "tool": "cross_check",
-  "reason": "Citirea cu AI este oprită pentru această rulare, deci cele 6 documente cu câmpuri necitite nu pot fi completate acum. Autenticitatea este curată, iar verificarea încrucișată nu a fost rulată încă, așa că următorul pas util este rularea celor 15 verificări între documente (identitate, contract, adeverință, fluturaș, extras, contractele de credit și scrisorile de refinanțare)."
- }
-}

@@ -1,8 +1,0 @@
-{
- "model": "claude-opus-5-5",
- "request_id": "req_011CgUspYwwf8typLLhmwv6T",
- "output": {
-  "tool": "cross_check",
-  "reason": "Cititorul AI este oprit pentru această rulare, așa că cele 3 documente cu câmpuri necitite nu pot fi completate acum. Autenticitatea este curată, deci rulez verificarea încrucișată între documentele citite (buletin, contract, adeverință, fluturaș, extras). Câmpurile lipsă vor rămâne marcate pentru analist."
- }
-}

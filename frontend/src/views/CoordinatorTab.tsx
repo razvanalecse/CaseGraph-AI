@@ -8,7 +8,7 @@ type Step = { n: number; tool: string; label: string; reason: string; observatio
 type Run = { steps: Step[]; skipped: { tool: string; label: string; why: string }[]; final: { routing: any; routing_ro: string; reasons: string[] } | null;
   duration_ms: number; policy: string; engine?: string | null; requests: { message: string }[] }
 type Recorded = { routing: any; rules_routing: any; model: string; usd?: number; decided_by_claude: number; recorded_on: string; current?: boolean
-  steps: { n: number; tool: string; label: string; decided_by: string; reason: string; note?: string }[]; rules_steps: string[] }
+  steps: { n: number; tool: string; label: string; decided_by: string; reason: string; note?: string; facts?: { fact: string; text: string }[] }[]; rules_steps: string[] }
 
 export default function CoordinatorTab({ id }: { id: string }) {
   const [run, setRun] = useState<Run | null>(null)
@@ -76,7 +76,7 @@ export default function CoordinatorTab({ id }: { id: string }) {
           <span className="text-[12px] text-slate-500">{rec.decided_by_claude} din {rec.steps.length} pași aleși de Claude · {rec.model} · {rec.recorded_on}{rec.usd != null ? ` · $${rec.usd.toFixed(3)}` : ''}</span>
         </div>
         {!rec.current && <p className="mt-1 rounded-md bg-amber-50 px-2 py-1 text-[12px] text-amber-800">Înregistrată cu versiunea anterioară a agentului, care alegea fiecare pas separat, fără să vadă rezultatele pașilor de dinainte. Agentul de acum lucrează într-o singură conversație, cu tool use nativ.</p>}
-        <p className="mt-1 text-[12.5px] text-slate-600">Claude a primit starea dosarului și lista uneltelor permise la fiecare pas și a ales una, cu motivul ei. Traseul final l-a calculat codul{rec.routing === rec.rules_routing ? ', identic cu cel al politicii deterministe' : ''}. Răspunsurile sunt înregistrate, așa că rularea se arată din nou fără cost; motivele sunt textul original al lui Claude.</p>
+        <p className="mt-1 text-[12.5px] text-slate-600">Claude a lucrat dosarul într-o singură conversație, cu tool use nativ: a chemat câte o unealtă, a citit rezultatul și a ales pasul următor, cu motivul lui și cu faptele pe care se sprijină, verificate de cod înainte de fiecare pas. Traseul final l-a calculat codul{rec.routing === rec.rules_routing ? ', identic cu cel al politicii deterministe' : ''}. Răspunsurile sunt înregistrate, așa că rularea se arată din nou fără cost; motivele sunt textul original al lui Claude.</p>
         <ol className="mt-3 space-y-2">{rec.steps.map(st => (
           <li key={st.n} className="rounded-xl border border-slate-200 bg-white p-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -86,6 +86,7 @@ export default function CoordinatorTab({ id }: { id: string }) {
               <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-slate-500">{st.decided_by === 'llm' ? <><Bot size={12} /> ales de Claude</> : 'regulă (plafonul de cost atins)'}</span>
             </div>
             <div className="mt-1 text-[12.5px] italic text-slate-700" data-original lang="ro">„{st.reason}”</div>
+            {st.facts && st.facts.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">{st.facts.map(f => <span key={f.fact} className="rounded-full bg-emerald-50 px-2 py-0.5 text-emerald-800 ring-1 ring-emerald-200">✓ {f.text}</span>)}</div>}
           </li>))}</ol>
         <p className="mt-2 text-[11.5px] text-slate-400">Fără Claude, politica deterministă alege: {rec.rules_steps.join(' → ')}.</p>
       </div>}

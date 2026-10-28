@@ -1,8 +1,0 @@
-{
- "model": "claude-opus-5-5",
- "request_id": "req_011CgUsmjZaWkeZXvnMgSLBm",
- "output": {
-  "tool": "check_requirements",
-  "reason": "Cerințele de documente nu au fost încă verificate pe produs, etapă, titular și codebitori. Cititorul AI e oprit pentru această rulare, deci cele 3 documente cu câmpuri necitite nu pot fi trimise acum la AI și rămân de semnalat analistului. Autenticitatea e curată, verificarea încrucișată nu are constatări deschise, iar accesibilitatea și proprietatea sunt verificate. ANAF a fost indisponibil, deci CUI-ul angajatorului rămâne neconfirmat."
- }
-}
