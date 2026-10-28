@@ -5,7 +5,7 @@ employment and bank documents). It prepares decisions; it never approves,
 rejects or scores fraud.
 
 See [JURY.md](JURY.md) for the 5-minute demo and likely questions, [ARCHITECTURE.md](ARCHITECTURE.md) for the
-design, and run `make verify` to re-run every reported number (no API key needed).
+design, [DOMAIN.md](DOMAIN.md) for the rules, their legal sources and the recognised exceptions, and run `make verify` to re-run every reported number (no API key needed).
 
 ## Setup
 

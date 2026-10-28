@@ -84,11 +84,11 @@ Fiecare unealtă care eșuează e înregistrată ca pas cu eroare, iar analiza c
 
 **11. Cum recunoaște sistemul o excepție legitimă, ca să nu dea alarme degeaba?**
 Fiecare neconcordanță e testată contra unui catalog de explicații: plată în mai multe tranșe, plată întârziată, plătitor cu nume prescurtat, lună cu bonus, plată stornată și refăcută, cont comun, rotunjire de 1 leu. O explicație e acceptată doar cu dovezi citate, iar un critic caută dovezile pe care explicația le ignoră.
-*Dovadă:* `src/casegraph/investigate.py`, `tests/test_edge_cases.py`, familiile de scenarii din `src/casegen/scenarios.py`.
+*Dovadă:* `DOMAIN.md` (catalogul de excepții, fiecare cu dosarul-exemplu și perechea lui), `tests/test_domain_catalogue.py`, `src/casegraph/investigate.py`.
 
 **12. De unde vin regulile? Sunt corecte pentru România?**
 CNP, CUI și IBAN au validare de cifră de control. Brut → net urmează contribuțiile din Codul fiscal (CAS 25%, CASS 10%, impozit 10%). Gradul de îndatorare folosește limitele BNR (40% RON, 20% valută). Toate valorile sunt în `config/default.yaml`, marcate drept ipoteze de verificat înainte de folosirea reală.
-*Dovadă:* `src/casegraph/romania.py`, `src/casegraph/rules.py`, `config/default.yaml`.
+*Dovadă:* `DOMAIN.md` (fiecare regulă legată de sursa cerinței), `src/casegraph/romania.py`, `src/casegraph/rules.py`, `config/default.yaml`.
 
 **13. Cum e respectat AI Act?**
 Creditarea e „risc ridicat” (Anexa III). Sistemul are supraveghere umană (decizia rămâne la analist, conform GDPR art. 22), jurnal de audit cu lanț SHA-256 care arată rândul modificat, monitorizare cu alerte de drift (art. 72) și o pagină articol cu articol care listează ce rămâne de făcut la bancă (FRIA, DPIA). Nu e o evaluare juridică.
