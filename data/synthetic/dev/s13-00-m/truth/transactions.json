@@ -1,0 +1,146 @@
+[
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-04",
+    "amount": "-278.02",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-12",
+    "amount": "-505.30",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-12",
+    "amount": "10659.00",
+    "currency": "RON",
+    "counterparty": "TEHNOPLUS SISTEME SRL",
+    "description": "SALARIU MAI 2026"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-13",
+    "amount": "-32.46",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-14",
+    "amount": "-529.38",
+    "currency": "RON",
+    "counterparty": "LEASING TEST IFN",
+    "description": "PLATA RATA"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-19",
+    "amount": "-717.59",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-24",
+    "amount": "-144.49",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-25",
+    "amount": "-418.85",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-29",
+    "amount": "-457.67",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-02",
+    "amount": "-165.23",
+    "currency": "RON",
+    "counterparty": "LEASING TEST IFN",
+    "description": "PLATA RATA"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-08",
+    "amount": "-736.74",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-09",
+    "amount": "-300.31",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-09",
+    "amount": "10659.00",
+    "currency": "RON",
+    "counterparty": "T.S. SRL",
+    "description": "PLATA SAL IUN"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-10",
+    "amount": "-553.04",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-13",
+    "amount": "-197.39",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-15",
+    "amount": "-335.43",
+    "currency": "RON",
+    "counterparty": "LEASING TEST IFN",
+    "description": "PLATA RATA"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-21",
+    "amount": "-645.54",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-25",
+    "amount": "-55.66",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "rule_id": "R01",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R02",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R03",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R04",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R05",
+    "status": "explained",
+    "acceptable_hypotheses": [
+      "salary_change_documented"
+    ],
+    "required_evidence": [
+      "salary_certificate.declared_income",
+      "payslip.net",
+      "addendum.new_gross"
+    ],
+    "note": ""
+  },
+  {
+    "rule_id": "R06",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R07",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R08",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R09",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R10",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R11",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R12",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R13",
+    "status": "insufficient_evidence",
+    "acceptable_hypotheses": [
+      "missing_document"
+    ],
+    "required_evidence": [
+      "salary_certificate.reference_month",
+      "payslip.pay_month"
+    ],
+    "note": "Payslip for the certificate month is needed."
+  },
+  {
+    "rule_id": "R14",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R15",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  }
+]

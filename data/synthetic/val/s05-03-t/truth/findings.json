@@ -1,0 +1,112 @@
+[
+  {
+    "rule_id": "R01",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R02",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R03",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R04",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R05",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R06",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R07",
+    "status": "insufficient_evidence",
+    "acceptable_hypotheses": [
+      "period_shift",
+      "missing_document"
+    ],
+    "required_evidence": [
+      "payslip.net"
+    ],
+    "note": ""
+  },
+  {
+    "rule_id": "R08",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R09",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R10",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R11",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R12",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R13",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R14",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  },
+  {
+    "rule_id": "R15",
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
+  }
+]

@@ -1,0 +1,3726 @@
+{
+  "root": "data/heldout/test",
+  "n_cases": 44,
+  "systems": {
+    "B0": {
+      "metrics": {
+        "findings": 660,
+        "status_accuracy": 0.8893939393939394,
+        "flag_precision": 0.19047619047619047,
+        "flag_recall": 0.4444444444444444,
+        "flag_f1": 0.26666666666666666,
+        "false_positive_rate": 0.08056872037914692,
+        "correct_reconciliation": 0.0,
+        "unsupported_resolution_rate": 0.02512562814070352,
+        "required_evidence_cited": 0.44,
+        "cases_cleared": 0,
+        "ms_per_case": 0.3652121601837941
+      },
+      "ci95": {
+        "status_accuracy": [
+          0.8712121212121212,
+          0.9030303030303031
+        ],
+        "unsupported_resolution_rate": [
+          0.013559322033898305,
+          0.03685092127303183
+        ]
+      },
+      "per_family": {
+        "s01": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s02": {
+          "accuracy": 0.8666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s03": {
+          "accuracy": 0.8333333333333334,
+          "findings": 30,
+          "cases": 2
+        },
+        "s04": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s05": {
+          "accuracy": 0.8666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s06": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s07": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s08": {
+          "accuracy": 0.8666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s09": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s10": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s11": {
+          "accuracy": 0.8333333333333334,
+          "findings": 30,
+          "cases": 2
+        },
+        "s12": {
+          "accuracy": 0.7666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s13": {
+          "accuracy": 0.8666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s14": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s15": {
+          "accuracy": 0.8666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s16": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s17": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s18": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s19": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s20": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s21": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s22": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 580,
+          "contradicted": 43
+        },
+        "contradicted": {
+          "contradicted": 7,
+          "consistent": 6
+        },
+        "explained": {
+          "contradicted": 8,
+          "consistent": 2
+        },
+        "insufficient_evidence": {
+          "consistent": 9,
+          "contradicted": 5
+        }
+      },
+      "errors": [
+        {
+          "system": "B0",
+          "case": "s01-04-m",
+          "family": "s01",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s01-05-m",
+          "family": "s01",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s02-04-m",
+          "family": "s02",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s02-05-t",
+          "family": "s02",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s02-05-t",
+          "family": "s02",
+          "twin": true,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net",
+            "addendum.new_gross"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s02-05-t",
+          "family": "s02",
+          "twin": true,
+          "rule": "R13",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "salary_certificate.reference_month",
+            "payslip.pay_month"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s03-04-m",
+          "family": "s03",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s03-04-m",
+          "family": "s03",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-01-26.1765.00",
+            "bank_statement.tx.2026-02-10.3119.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s03-05-t",
+          "family": "s03",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s03-05-t",
+          "family": "s03",
+          "twin": true,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-10.2889.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s03-05-t",
+          "family": "s03",
+          "twin": true,
+          "rule": "R11",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "bank_statement.period_start",
+            "payslip.pay_month"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s04-04-m",
+          "family": "s04",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s04-04-m",
+          "family": "s04",
+          "twin": false,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.gross",
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s04-05-t",
+          "family": "s04",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s05-04-m",
+          "family": "s05",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s05-04-m",
+          "family": "s05",
+          "twin": false,
+          "rule": "R07",
+          "pred": "consistent",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-01-12.4130.00"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-23.4130.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s05-05-t",
+          "family": "s05",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s05-05-t",
+          "family": "s05",
+          "twin": true,
+          "rule": "R07",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-05-10.8769.00"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s06-04-m",
+          "family": "s06",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s06-04-m",
+          "family": "s06",
+          "twin": false,
+          "rule": "R03",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.employer_name",
+            "salary_certificate.employer_name",
+            "payslip.employer_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s06-05-t",
+          "family": "s06",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s07-04-m",
+          "family": "s07",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s07-05-t",
+          "family": "s07",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s07-05-t",
+          "family": "s07",
+          "twin": true,
+          "rule": "R08",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.employment_start",
+            "salary_certificate.employment_start"
+          ],
+          "required": [
+            "employment_contract.employment_start",
+            "salary_certificate.employment_start",
+            "employment_contract.signing_date"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s08-04-m",
+          "family": "s08",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s08-04-m",
+          "family": "s08",
+          "twin": false,
+          "rule": "R07",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-04-09.6213.00"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s08-04-m",
+          "family": "s08",
+          "twin": false,
+          "rule": "R14",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "bank_statement.opening_balance",
+            "bank_statement.closing_balance"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s08-05-t",
+          "family": "s08",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s09-04-m",
+          "family": "s09",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s09-04-m",
+          "family": "s09",
+          "twin": false,
+          "rule": "R10",
+          "pred": "consistent",
+          "true": "contradicted",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "salary_certificate.issue_date"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s09-05-t",
+          "family": "s09",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s10-04-m",
+          "family": "s10",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [
+            "salary_certificate.person_name",
+            "id_record.cnp"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s10-05-t",
+          "family": "s10",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s11-04-m",
+          "family": "s11",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s11-04-m",
+          "family": "s11",
+          "twin": false,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s11-04-m",
+          "family": "s11",
+          "twin": false,
+          "rule": "R12",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s11-05-t",
+          "family": "s11",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s11-05-t",
+          "family": "s11",
+          "twin": true,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net",
+            "payslip.fx_rate"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s12-04-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s12-04-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-04-27.3292.00",
+            "bank_statement.tx.2026-05-09.5652.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s12-04-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R10",
+          "pred": "consistent",
+          "true": "contradicted",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "salary_certificate.issue_date"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s12-04-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R13",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "salary_certificate.reference_month",
+            "payslip.pay_month"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s12-05-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s12-05-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R03",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.employer_name",
+            "salary_certificate.employer_name",
+            "payslip.employer_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s12-05-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-06-24.4474.00",
+            "bank_statement.tx.2026-07-12.5927.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s13-04-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s13-04-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R07",
+          "pred": "consistent",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-01-12.8295.00"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-12.8295.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s13-05-t",
+          "family": "s13",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s13-05-t",
+          "family": "s13",
+          "twin": true,
+          "rule": "R07",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-07-08.6891.00"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s14-04-m",
+          "family": "s14",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s14-04-m",
+          "family": "s14",
+          "twin": false,
+          "rule": "R06",
+          "pred": "consistent",
+          "true": "contradicted",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "payslip.gross",
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s14-05-t",
+          "family": "s14",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s15-04-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s15-04-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s15-05-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s15-05-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s16-04-m",
+          "family": "s16",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s16-05-t",
+          "family": "s16",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s16-05-t",
+          "family": "s16",
+          "twin": true,
+          "rule": "R04",
+          "pred": "consistent",
+          "true": "contradicted",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "bank_statement.iban",
+            "id_record.iban"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s17-04-m",
+          "family": "s17",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s17-04-m",
+          "family": "s17",
+          "twin": false,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net",
+            "payslip.bonus"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s17-05-t",
+          "family": "s17",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s18-04-m",
+          "family": "s18",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s18-04-m",
+          "family": "s18",
+          "twin": false,
+          "rule": "R09",
+          "pred": "consistent",
+          "true": "contradicted",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "employment_contract.employment_end",
+            "salary_certificate.issue_date"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s18-05-t",
+          "family": "s18",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s19-04-m",
+          "family": "s19",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s19-04-m",
+          "family": "s19",
+          "twin": false,
+          "rule": "R10",
+          "pred": "consistent",
+          "true": "contradicted",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [
+            "id_record.id_valid_until"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s19-05-t",
+          "family": "s19",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s20-04-m",
+          "family": "s20",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s20-04-m",
+          "family": "s20",
+          "twin": false,
+          "rule": "R07",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-03-11.6464.00"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s20-05-t",
+          "family": "s20",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s21-04-m",
+          "family": "s21",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "s21-05-m",
+          "family": "s21",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        }
+      ]
+    },
+    "B2": {
+      "metrics": {
+        "findings": 660,
+        "status_accuracy": 0.9742424242424242,
+        "flag_precision": 0.7297297297297297,
+        "flag_recall": 1.0,
+        "flag_f1": 0.8437499999999999,
+        "false_positive_rate": 0.01579778830963665,
+        "correct_reconciliation": 0.0,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.88,
+        "cases_cleared": 13,
+        "ms_per_case": 0.32475851978895
+      },
+      "ci95": {
+        "status_accuracy": [
+          0.9606060606060606,
+          0.9833333333333333
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_family": {
+        "s01": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s02": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s03": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s04": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s05": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s06": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s07": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s08": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s09": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s10": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s11": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s12": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s13": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s14": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s15": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s16": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s17": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s18": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s19": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s20": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s21": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s22": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 623
+        },
+        "contradicted": {
+          "contradicted": 13
+        },
+        "explained": {
+          "contradicted": 9,
+          "insufficient_evidence": 1
+        },
+        "insufficient_evidence": {
+          "insufficient_evidence": 7,
+          "contradicted": 7
+        }
+      },
+      "errors": [
+        {
+          "system": "B2",
+          "case": "s02-05-t",
+          "family": "s02",
+          "twin": true,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net",
+            "addendum.new_gross"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s03-04-m",
+          "family": "s03",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-01-26.1765.00",
+            "bank_statement.tx.2026-02-10.3119.00"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-01-26.1765.00",
+            "bank_statement.tx.2026-02-10.3119.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s04-04-m",
+          "family": "s04",
+          "twin": false,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.gross",
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s05-04-m",
+          "family": "s05",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-23.4130.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s05-05-t",
+          "family": "s05",
+          "twin": true,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s07-05-t",
+          "family": "s07",
+          "twin": true,
+          "rule": "R08",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.employment_start",
+            "salary_certificate.employment_start"
+          ],
+          "required": [
+            "employment_contract.employment_start",
+            "salary_certificate.employment_start",
+            "employment_contract.signing_date"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s08-04-m",
+          "family": "s08",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s08-04-m",
+          "family": "s08",
+          "twin": false,
+          "rule": "R14",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "bank_statement.opening_balance",
+            "bank_statement.closing_balance"
+          ],
+          "required": [
+            "bank_statement.opening_balance",
+            "bank_statement.closing_balance"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s11-05-t",
+          "family": "s11",
+          "twin": true,
+          "rule": "R05",
+          "pred": "insufficient_evidence",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net",
+            "payslip.fx_rate"
+          ],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "B2",
+          "case": "s12-04-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-04-27.3292.00",
+            "bank_statement.tx.2026-05-09.5652.00"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-04-27.3292.00",
+            "bank_statement.tx.2026-05-09.5652.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s12-05-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-06-24.4474.00",
+            "bank_statement.tx.2026-07-12.5927.00"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-06-24.4474.00",
+            "bank_statement.tx.2026-07-12.5927.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s13-04-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-12.8295.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s13-05-t",
+          "family": "s13",
+          "twin": true,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s15-04-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s15-05-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s17-04-m",
+          "family": "s17",
+          "twin": false,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net",
+            "payslip.bonus"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "B2",
+          "case": "s20-04-m",
+          "family": "s20",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        }
+      ]
+    },
+    "B3": {
+      "metrics": {
+        "findings": 660,
+        "status_accuracy": 0.9984848484848485,
+        "flag_precision": 0.9642857142857143,
+        "flag_recall": 1.0,
+        "flag_f1": 0.9818181818181818,
+        "false_positive_rate": 0.001579778830963665,
+        "correct_reconciliation": 0.9,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.96,
+        "cases_cleared": 20,
+        "ms_per_case": 0.3553749768550254
+      },
+      "ci95": {
+        "status_accuracy": [
+          0.9954545454545455,
+          1.0
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_family": {
+        "s01": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s02": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s03": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s04": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s05": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s06": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s07": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s08": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s09": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s10": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s11": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s12": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s13": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s14": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s15": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s16": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s17": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s18": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s19": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s20": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s21": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s22": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 623
+        },
+        "contradicted": {
+          "contradicted": 13
+        },
+        "explained": {
+          "explained": 9,
+          "insufficient_evidence": 1
+        },
+        "insufficient_evidence": {
+          "insufficient_evidence": 14
+        }
+      },
+      "errors": [
+        {
+          "system": "B3",
+          "case": "s13-04-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R07",
+          "pred": "insufficient_evidence",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-12.8295.00"
+          ],
+          "routing": "request_evidence"
+        }
+      ]
+    },
+    "A2_name_only": {
+      "metrics": {
+        "findings": 660,
+        "status_accuracy": 0.9287878787878788,
+        "flag_precision": 0.3698630136986301,
+        "flag_recall": 1.0,
+        "flag_f1": 0.54,
+        "false_positive_rate": 0.07266982622432859,
+        "correct_reconciliation": 0.8,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.9333333333333333,
+        "cases_cleared": 0,
+        "ms_per_case": 0.35682961805088614
+      },
+      "ci95": {
+        "status_accuracy": [
+          0.9181818181818182,
+          0.9378787878787879
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_family": {
+        "s01": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s02": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s03": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s04": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s05": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s06": {
+          "accuracy": 0.8666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s07": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s08": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s09": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s10": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s11": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s12": {
+          "accuracy": 0.8666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s13": {
+          "accuracy": 0.9,
+          "findings": 30,
+          "cases": 2
+        },
+        "s14": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s15": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s16": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s17": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s18": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s19": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s20": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s21": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s22": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 579,
+          "contradicted": 43,
+          "insufficient_evidence": 1
+        },
+        "contradicted": {
+          "contradicted": 13
+        },
+        "explained": {
+          "explained": 8,
+          "insufficient_evidence": 2
+        },
+        "insufficient_evidence": {
+          "insufficient_evidence": 13,
+          "contradicted": 1
+        }
+      },
+      "errors": [
+        {
+          "system": "A2_name_only",
+          "case": "s01-04-m",
+          "family": "s01",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s01-05-m",
+          "family": "s01",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s02-04-m",
+          "family": "s02",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s02-05-t",
+          "family": "s02",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "addendum.person_name",
+            "addendum.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s03-04-m",
+          "family": "s03",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s03-05-t",
+          "family": "s03",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s04-04-m",
+          "family": "s04",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s04-05-t",
+          "family": "s04",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s05-04-m",
+          "family": "s05",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s05-05-t",
+          "family": "s05",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s06-04-m",
+          "family": "s06",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s06-04-m",
+          "family": "s06",
+          "twin": false,
+          "rule": "R03",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.employer_name",
+            "employment_contract.employer_cui",
+            "salary_certificate.employer_name",
+            "salary_certificate.employer_cui",
+            "payslip.employer_name",
+            "payslip.employer_cui"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s06-04-m",
+          "family": "s06",
+          "twin": false,
+          "rule": "R07",
+          "pred": "insufficient_evidence",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s06-05-t",
+          "family": "s06",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s07-04-m",
+          "family": "s07",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s07-05-t",
+          "family": "s07",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s08-04-m",
+          "family": "s08",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s08-05-t",
+          "family": "s08",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s09-04-m",
+          "family": "s09",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s09-05-t",
+          "family": "s09",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s10-04-m",
+          "family": "s10",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [
+            "salary_certificate.person_name",
+            "id_record.cnp"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s10-05-t",
+          "family": "s10",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s11-04-m",
+          "family": "s11",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s11-05-t",
+          "family": "s11",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s12-04-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s12-05-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s12-05-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R03",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.employer_name",
+            "employment_contract.employer_cui",
+            "salary_certificate.employer_name",
+            "salary_certificate.employer_cui",
+            "payslip.employer_name",
+            "payslip.employer_cui"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s12-05-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R07",
+          "pred": "insufficient_evidence",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-06-24.4474.00",
+            "bank_statement.tx.2026-07-12.5927.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s13-04-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s13-04-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R07",
+          "pred": "insufficient_evidence",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-12.8295.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s13-05-t",
+          "family": "s13",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s14-04-m",
+          "family": "s14",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s14-05-t",
+          "family": "s14",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s15-04-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s15-05-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s16-04-m",
+          "family": "s16",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s16-05-t",
+          "family": "s16",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s17-04-m",
+          "family": "s17",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s17-05-t",
+          "family": "s17",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s18-04-m",
+          "family": "s18",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s18-05-t",
+          "family": "s18",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s19-04-m",
+          "family": "s19",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s19-05-t",
+          "family": "s19",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s20-04-m",
+          "family": "s20",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s20-05-t",
+          "family": "s20",
+          "twin": true,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s21-04-m",
+          "family": "s21",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "A2_name_only",
+          "case": "s21-05-m",
+          "family": "s21",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.person_name",
+            "employment_contract.cnp",
+            "salary_certificate.person_name",
+            "salary_certificate.cnp",
+            "payslip.person_name",
+            "payslip.cnp",
+            "id_record.cnp"
+          ],
+          "required": [],
+          "routing": "human_review"
+        }
+      ]
+    },
+    "A3_no_investigation": {
+      "metrics": {
+        "findings": 660,
+        "status_accuracy": 0.9742424242424242,
+        "flag_precision": 0.7297297297297297,
+        "flag_recall": 1.0,
+        "flag_f1": 0.8437499999999999,
+        "false_positive_rate": 0.01579778830963665,
+        "correct_reconciliation": 0.0,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.88,
+        "cases_cleared": 13,
+        "ms_per_case": 0.3694516371152448
+      },
+      "ci95": {
+        "status_accuracy": [
+          0.9606060606060606,
+          0.9833333333333333
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_family": {
+        "s01": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s02": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s03": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s04": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s05": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s06": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s07": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s08": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s09": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s10": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s11": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s12": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s13": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s14": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s15": {
+          "accuracy": 0.9333333333333333,
+          "findings": 30,
+          "cases": 2
+        },
+        "s16": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s17": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s18": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s19": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s20": {
+          "accuracy": 0.9666666666666667,
+          "findings": 30,
+          "cases": 2
+        },
+        "s21": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        },
+        "s22": {
+          "accuracy": 1.0,
+          "findings": 30,
+          "cases": 2
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 623
+        },
+        "contradicted": {
+          "contradicted": 13
+        },
+        "explained": {
+          "contradicted": 9,
+          "insufficient_evidence": 1
+        },
+        "insufficient_evidence": {
+          "insufficient_evidence": 7,
+          "contradicted": 7
+        }
+      },
+      "errors": [
+        {
+          "system": "A3_no_investigation",
+          "case": "s02-05-t",
+          "family": "s02",
+          "twin": true,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net",
+            "addendum.new_gross"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s03-04-m",
+          "family": "s03",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-01-26.1765.00",
+            "bank_statement.tx.2026-02-10.3119.00"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-01-26.1765.00",
+            "bank_statement.tx.2026-02-10.3119.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s04-04-m",
+          "family": "s04",
+          "twin": false,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.gross",
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s05-04-m",
+          "family": "s05",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-23.4130.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s05-05-t",
+          "family": "s05",
+          "twin": true,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s07-05-t",
+          "family": "s07",
+          "twin": true,
+          "rule": "R08",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "employment_contract.employment_start",
+            "salary_certificate.employment_start"
+          ],
+          "required": [
+            "employment_contract.employment_start",
+            "salary_certificate.employment_start",
+            "employment_contract.signing_date"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s08-04-m",
+          "family": "s08",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s08-04-m",
+          "family": "s08",
+          "twin": false,
+          "rule": "R14",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "bank_statement.opening_balance",
+            "bank_statement.closing_balance"
+          ],
+          "required": [
+            "bank_statement.opening_balance",
+            "bank_statement.closing_balance"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s11-05-t",
+          "family": "s11",
+          "twin": true,
+          "rule": "R05",
+          "pred": "insufficient_evidence",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net",
+            "payslip.fx_rate"
+          ],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s12-04-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-04-27.3292.00",
+            "bank_statement.tx.2026-05-09.5652.00"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-04-27.3292.00",
+            "bank_statement.tx.2026-05-09.5652.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s12-05-m",
+          "family": "s12",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net",
+            "bank_statement.tx.2026-06-24.4474.00",
+            "bank_statement.tx.2026-07-12.5927.00"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-06-24.4474.00",
+            "bank_statement.tx.2026-07-12.5927.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s13-04-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-12.8295.00"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s13-05-t",
+          "family": "s13",
+          "twin": true,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s15-04-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s15-05-m",
+          "family": "s15",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s17-04-m",
+          "family": "s17",
+          "twin": false,
+          "rule": "R05",
+          "pred": "contradicted",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "salary_certificate.declared_income",
+            "payslip.net"
+          ],
+          "required": [
+            "salary_certificate.declared_income",
+            "payslip.net",
+            "payslip.bonus"
+          ],
+          "routing": "human_review"
+        },
+        {
+          "system": "A3_no_investigation",
+          "case": "s20-04-m",
+          "family": "s20",
+          "twin": false,
+          "rule": "R07",
+          "pred": "contradicted",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net"
+          ],
+          "routing": "human_review"
+        }
+      ]
+    }
+  },
+  "llm_usage": {},
+  "llm_mode": "off"
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-01",
+    "amount": "-468.53",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-10",
+    "amount": "-623.50",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-11",
+    "amount": "5851.00",
+    "currency": "RON",
+    "counterparty": "BOREAL FOOD SRL",
+    "description": "TRANSFER SALARIU IUN"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-14",
+    "amount": "-127.21",
+    "currency": "RON",
+    "counterparty": "LEASING TEST IFN",
+    "description": "PLATA RATA"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-17",
+    "amount": "-739.22",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-25",
+    "amount": "-150.81",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-02",
+    "amount": "-464.18",
+    "currency": "RON",
+    "counterparty": "LEASING TEST IFN",
+    "description": "PLATA RATA"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-09",
+    "amount": "5851.00",
+    "currency": "RON",
+    "counterparty": "BOREAL FOOD SRL",
+    "description": "SALARIU IUL 2026"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-13",
+    "amount": "-609.51",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-15",
+    "amount": "-240.33",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-25",
+    "amount": "-513.03",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-28",
+    "amount": "-499.83",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  }
+]

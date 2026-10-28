@@ -1,0 +1,17 @@
+{
+  "case_id": "s12-01-m",
+  "seed": 20261025111,
+  "family": "s12",
+  "twin": false,
+  "split": "dev",
+  "template": "A",
+  "case_date": "2026-10-18",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Combinat: s03 + s06"
+}

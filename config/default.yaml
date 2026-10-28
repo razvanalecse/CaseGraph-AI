@@ -1,0 +1,43 @@
+# CaseGraph AI default configuration.
+# Every number here is a design assumption, not a measured value.
+
+payroll:
+  # Romanian employee contributions. Verify against current law before any
+  # real use; the generator and rule R6 both read these values.
+  cas: 0.25
+  cass: 0.10
+  income_tax: 0.10
+  personal_deduction: 0      # generator samples gross salaries where it is zero
+
+tolerances:
+  declared_vs_payslip_ron: 1        # R5
+  gross_to_net_ron: 2               # R6
+  received_rel: 0.01                # R7, relative
+  received_abs_ron: 10              # R7, absolute floor
+  balance_ron: 0.01                 # R14
+  certificate_max_age_days: 30      # R10
+
+pay_window:
+  # Salary for month M is expected between day `start_day` of M and day
+  # `end_day` of M+1.
+  start_day: 15
+  end_day: 15
+  extended_days: 25                 # period-shift hypothesis looks this far past the window
+
+entity_resolution:
+  strong_name_similarity: 0.92
+  weak_name_similarity: 0.75
+
+actions:
+  # Operator minutes per action and the extra cost of contacting the customer.
+  # Assumptions for ranking only; replace with measured times before real use.
+  effort_min:
+    request_full_statement: 5
+    request_fx_proof: 4
+    request_payslip: 4
+    request_employer_letter: 15
+    request_certificate_reissue: 6
+    operator_check: 3
+  customer_contact_penalty_min: 5
+  customer_contact: [request_full_statement, request_fx_proof, request_payslip,
+                     request_employer_letter, request_certificate_reissue]

@@ -1,0 +1,326 @@
+[
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "person_name",
+    "value": "LUNGU MIHAELA",
+    "printed": "LUNGU MIHAELA",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "cnp",
+    "value": "2831003222321",
+    "printed": "2831003222321",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "birth_date",
+    "value": "1983-10-03",
+    "printed": "03.10.1983",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "id_valid_until",
+    "value": "2028-08-03",
+    "printed": "03.08.2028",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "iban",
+    "value": "RO79XTST1998845983390213",
+    "printed": "RO79 XTST 1998 8459 8339 0213",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_name",
+    "value": "ALFA SOFT SA",
+    "printed": "ALFA SOFT SA",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_cui",
+    "value": "144573641",
+    "printed": "144573641",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "person_name",
+    "value": "Mihaela Lungu",
+    "printed": "Mihaela Lungu",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "cnp",
+    "value": "2831003222321",
+    "printed": "2831003222321",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "signing_date",
+    "value": "2018-01-04",
+    "printed": "04.01.2018",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employment_start",
+    "value": "2018-01-13",
+    "printed": "13.01.2018",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "gross_salary",
+    "value": "10980.00",
+    "printed": "10.980,00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_name",
+    "value": "ALFA SOFT SA",
+    "printed": "ALFA SOFT SA",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_cui",
+    "value": "144573641",
+    "printed": "144573641",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "person_name",
+    "value": "Mihaela Lungu",
+    "printed": "Mihaela Lungu",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "cnp",
+    "value": "2831003222321",
+    "printed": "2831003222321",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employment_start",
+    "value": "2018-06-19",
+    "printed": "19.06.2018",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "reference_month",
+    "value": "2026-06",
+    "printed": "iunie 2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "declared_income",
+    "value": "6423.00",
+    "printed": "6.423,00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "issue_date",
+    "value": "2026-07-29",
+    "printed": "29.07.2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_name",
+    "value": "ALFA SOFT SA",
+    "printed": "ALFA SOFT SA",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_cui",
+    "value": "144573641",
+    "printed": "144573641",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "person_name",
+    "value": "Lungu Mihaela",
+    "printed": "Lungu Mihaela",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cnp",
+    "value": "2831003222321",
+    "printed": "2831003222321",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "pay_month",
+    "value": "2026-06",
+    "printed": "iunie 2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "gross",
+    "value": "10980.00",
+    "printed": "10.980,00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cas",
+    "value": "2745.00",
+    "printed": "2.745,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cass",
+    "value": "1098.00",
+    "printed": "1.098,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "tax",
+    "value": "714.00",
+    "printed": "714,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "net",
+    "value": "6423.00",
+    "printed": "6.423,00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "holder_name",
+    "value": "LUNGU MIHAELA",
+    "printed": "LUNGU MIHAELA",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "iban",
+    "value": "RO79XTST1998845983390213",
+    "printed": "RO79 XTST 1998 8459 8339 0213",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_start",
+    "value": "2026-06-01",
+    "printed": "01.06.2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_end",
+    "value": "2026-07-31",
+    "printed": "31.07.2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "opening_balance",
+    "value": "7596.91",
+    "printed": "7.596,91",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "closing_balance",
+    "value": "12968.08",
+    "printed": "12.968,08",
+    "currency": "RON",
+    "basis": null
+  }
+]

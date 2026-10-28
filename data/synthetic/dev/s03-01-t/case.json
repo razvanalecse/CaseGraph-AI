@@ -1,0 +1,17 @@
+{
+  "case_id": "s03-01-t",
+  "seed": 20261025021,
+  "family": "s03",
+  "twin": true,
+  "split": "dev",
+  "template": "A",
+  "case_date": "2026-07-18",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Salariu în două tranșe; avansul cade înaintea perioadei extrasului."
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-04-08",
+    "amount": "-211.94",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-04-09",
+    "amount": "-851.97",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-04-12",
+    "amount": "-499.45",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-04-12",
+    "amount": "4750.00",
+    "currency": "RON",
+    "counterparty": "PRISMA DISTRIBUȚIE SA",
+    "description": "PLATA DREPTURI SALARIALE MAR"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-04-15",
+    "amount": "-310.25",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-04-18",
+    "amount": "-862.42",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-04-27",
+    "amount": "-358.84",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-05-01",
+    "amount": "-817.57",
+    "currency": "RON",
+    "counterparty": "LEASING TEST IFN",
+    "description": "PLATA RATA"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-05-06",
+    "amount": "-555.58",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-05-09",
+    "amount": "-568.17",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-05-11",
+    "amount": "4750.00",
+    "currency": "RON",
+    "counterparty": "PRISMA DISTRIBUȚIE SA",
+    "description": "PLATA DREPTURI SALARIALE APR"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-05-14",
+    "amount": "-646.29",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-05-18",
+    "amount": "-215.97",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-05-20",
+    "amount": "-807.43",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  }
+]

@@ -1,0 +1,326 @@
+[
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "person_name",
+    "value": "MUREȘAN GHEORGHE",
+    "printed": "MUREȘAN GHEORGHE",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "cnp",
+    "value": "1720427331031",
+    "printed": "1720427331031",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "birth_date",
+    "value": "1972-04-27",
+    "printed": "27/04/1972",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "id_valid_until",
+    "value": "2027-06-04",
+    "printed": "04/06/2027",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "iban",
+    "value": "RO64XTST2398629935257582",
+    "printed": "RO64 XTST 2398 6299 3525 7582",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_name",
+    "value": "LUMEN CONSULT SRL",
+    "printed": "LUMEN CONSULT SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_cui",
+    "value": "475678970",
+    "printed": "475678970",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "person_name",
+    "value": "Gheorghe Mureșan",
+    "printed": "Gheorghe Mureșan",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "cnp",
+    "value": "1720427331031",
+    "printed": "1720427331031",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "signing_date",
+    "value": "2019-03-26",
+    "printed": "26/03/2019",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employment_start",
+    "value": "2019-04-04",
+    "printed": "04/04/2019",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "gross_salary",
+    "value": "21890.00",
+    "printed": "21 890,00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_name",
+    "value": "LUMEN CONSULT SRL",
+    "printed": "LUMEN CONSULT SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_cui",
+    "value": "475678970",
+    "printed": "475678970",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "person_name",
+    "value": "Gheorghe Mureșan",
+    "printed": "Gheorghe Mureșan",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "cnp",
+    "value": "1720427331031",
+    "printed": "1720427331031",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employment_start",
+    "value": "2019-04-04",
+    "printed": "04/04/2019",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "reference_month",
+    "value": "2026-08",
+    "printed": "08/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "declared_income",
+    "value": "12805.00",
+    "printed": "12 805,00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "issue_date",
+    "value": "2026-09-25",
+    "printed": "25/09/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_name",
+    "value": "LUMEN CONSULT SRL",
+    "printed": "LUMEN CONSULT SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_cui",
+    "value": "475678970",
+    "printed": "475678970",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "person_name",
+    "value": "Mureșan Gheorghe",
+    "printed": "Mureșan Gheorghe",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cnp",
+    "value": "1720427331031",
+    "printed": "1720427331031",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "pay_month",
+    "value": "2026-08",
+    "printed": "08/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "gross",
+    "value": "21890.00",
+    "printed": "21 890,00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cas",
+    "value": "5473.00",
+    "printed": "5 473,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cass",
+    "value": "2189.00",
+    "printed": "2 189,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "tax",
+    "value": "1423.00",
+    "printed": "1 423,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "net",
+    "value": "12805.00",
+    "printed": "12 805,00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "holder_name",
+    "value": "MUREȘAN GHEORGHE",
+    "printed": "MUREȘAN GHEORGHE",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "iban",
+    "value": "RO64XTST2398629935257582",
+    "printed": "RO64 XTST 2398 6299 3525 7582",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_start",
+    "value": "2026-08-01",
+    "printed": "01/08/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_end",
+    "value": "2026-09-30",
+    "printed": "30/09/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "opening_balance",
+    "value": "358.62",
+    "printed": "358,62",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "closing_balance",
+    "value": "24846.42",
+    "printed": "24 846,42",
+    "currency": "RON",
+    "basis": null
+  }
+]

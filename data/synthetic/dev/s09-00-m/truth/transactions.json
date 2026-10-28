@@ -1,0 +1,98 @@
+[
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-06",
+    "amount": "-516.12",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-09",
+    "amount": "12045.00",
+    "currency": "RON",
+    "counterparty": "SIRIUS TRANS SRL",
+    "description": "PLATA DREPTURI SALARIALE MAI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-13",
+    "amount": "-811.78",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-13",
+    "amount": "-634.66",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-17",
+    "amount": "-367.77",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-18",
+    "amount": "-457.46",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-06-27",
+    "amount": "-334.41",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-02",
+    "amount": "-48.17",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-03",
+    "amount": "-470.85",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-10",
+    "amount": "12045.00",
+    "currency": "RON",
+    "counterparty": "SIRIUS TRANS SRL",
+    "description": "TRANSFER SALARIU IUN"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-22",
+    "amount": "-810.17",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-07-31",
+    "amount": "-447.94",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  }
+]

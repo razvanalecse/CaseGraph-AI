@@ -1,0 +1,114 @@
+[
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-06",
+    "amount": "-429.62",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-11",
+    "amount": "5288.00",
+    "currency": "RON",
+    "counterparty": "TEHNOPLUS SISTEME SA",
+    "description": "TRANSFER SALARIU IAN"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-16",
+    "amount": "-90.80",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-25",
+    "amount": "-295.82",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-03",
+    "amount": "-99.74",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-05",
+    "amount": "-798.49",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-08",
+    "amount": "5288.00",
+    "currency": "RON",
+    "counterparty": "TEHNOPLUS SISTEME SA",
+    "description": "PLATA DREPTURI SALARIALE FEB"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-14",
+    "amount": "-227.02",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-19",
+    "amount": "-169.64",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-23",
+    "amount": "-284.10",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-27",
+    "amount": "-44.60",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-28",
+    "amount": "-168.49",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-29",
+    "amount": "-821.00",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-03-31",
+    "amount": "-720.26",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  }
+]

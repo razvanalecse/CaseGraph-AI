@@ -1,0 +1,326 @@
+[
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "person_name",
+    "value": "ȚĂRANU RADU",
+    "printed": "ȚĂRANU RADU",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "cnp",
+    "value": "1870826339391",
+    "printed": "1870826339391",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "birth_date",
+    "value": "1987-08-26",
+    "printed": "26 august 1987",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "id_valid_until",
+    "value": "2030-06-16",
+    "printed": "16 iunie 2030",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "iban",
+    "value": "RO78XTST7986097356119127",
+    "printed": "RO78 XTST 7986 0973 5611 9127",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_name",
+    "value": "SIRIUS TRANS SRL",
+    "printed": "SIRIUS TRANS SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_cui",
+    "value": "306080943",
+    "printed": "306080943",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "person_name",
+    "value": "Radu Țăranu",
+    "printed": "Radu Țăranu",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "cnp",
+    "value": "1870826339391",
+    "printed": "1870826339391",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "signing_date",
+    "value": "2024-11-01",
+    "printed": "1 noiembrie 2024",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employment_start",
+    "value": "2024-11-17",
+    "printed": "17 noiembrie 2024",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "gross_salary",
+    "value": "21130.00",
+    "printed": "21130.00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_name",
+    "value": "SIRIUS TRANS SRL",
+    "printed": "SIRIUS TRANS SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_cui",
+    "value": "306080943",
+    "printed": "306080943",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "person_name",
+    "value": "Radu Țăranu",
+    "printed": "Radu Țăranu",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "cnp",
+    "value": "1870826339391",
+    "printed": "1870826339391",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employment_start",
+    "value": "2024-11-17",
+    "printed": "17 noiembrie 2024",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "reference_month",
+    "value": "2026-06",
+    "printed": "iunie 2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "declared_income",
+    "value": "12361.00",
+    "printed": "12361.00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "issue_date",
+    "value": "2026-08-02",
+    "printed": "2 august 2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_name",
+    "value": "SIRIUS TRANS SRL",
+    "printed": "SIRIUS TRANS SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_cui",
+    "value": "306080943",
+    "printed": "306080943",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "person_name",
+    "value": "Țăranu Radu",
+    "printed": "Țăranu Radu",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cnp",
+    "value": "1870826339391",
+    "printed": "1870826339391",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "pay_month",
+    "value": "2026-06",
+    "printed": "iunie 2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "gross",
+    "value": "21130.00",
+    "printed": "21130.00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cas",
+    "value": "5283.00",
+    "printed": "5283.00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cass",
+    "value": "2113.00",
+    "printed": "2113.00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "tax",
+    "value": "1373.00",
+    "printed": "1373.00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "net",
+    "value": "12361.00",
+    "printed": "12361.00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "holder_name",
+    "value": "ȚĂRANU RADU",
+    "printed": "ȚĂRANU RADU",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "iban",
+    "value": "RO78XTST7986097356119127",
+    "printed": "RO78 XTST 7986 0973 5611 9127",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_start",
+    "value": "2026-06-01",
+    "printed": "1 iunie 2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_end",
+    "value": "2026-07-31",
+    "printed": "31 iulie 2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "opening_balance",
+    "value": "9437.10",
+    "printed": "9437.10",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "closing_balance",
+    "value": "26029.40",
+    "printed": "26029.40",
+    "currency": "RON",
+    "basis": null
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "case_id": "s05-00-m",
+  "seed": 20261025040,
+  "family": "s05",
+  "twin": false,
+  "split": "dev",
+  "template": "B",
+  "case_date": "2026-04-06",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Salariul lunii a fost plătit cu întârziere, după fereastra obișnuită."
+}

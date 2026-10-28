@@ -1,0 +1,162 @@
+[
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-03",
+    "amount": "-464.50",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-03",
+    "amount": "-174.95",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-05",
+    "amount": "-165.08",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-07",
+    "amount": "-242.37",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-08",
+    "amount": "4720.00",
+    "currency": "RON",
+    "counterparty": "ARCADIA MED SA",
+    "description": "TRANSFER SALARIU DEC"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-10",
+    "amount": "-800.19",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-11",
+    "amount": "-153.19",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-12",
+    "amount": "-413.12",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-17",
+    "amount": "-90.86",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-21",
+    "amount": "-565.76",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-30",
+    "amount": "-865.57",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-01-31",
+    "amount": "-558.80",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-08",
+    "amount": "-763.80",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-09",
+    "amount": "-720.03",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-11",
+    "amount": "-815.84",
+    "currency": "RON",
+    "counterparty": "LEASING TEST IFN",
+    "description": "PLATA RATA"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-12",
+    "amount": "-880.33",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-12",
+    "amount": "4720.00",
+    "currency": "RON",
+    "counterparty": "ARCADIA MED SA",
+    "description": "SALARIU IAN 2026"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-15",
+    "amount": "-575.05",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-23",
+    "amount": "-166.92",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-02-27",
+    "amount": "-143.63",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  }
+]

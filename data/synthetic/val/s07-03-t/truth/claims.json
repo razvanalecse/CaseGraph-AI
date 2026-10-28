@@ -1,0 +1,326 @@
+[
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "person_name",
+    "value": "MUNTEANU IOANA",
+    "printed": "MUNTEANU IOANA",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "cnp",
+    "value": "2950326113972",
+    "printed": "2950326113972",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "birth_date",
+    "value": "1995-03-26",
+    "printed": "26/03/1995",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "id_valid_until",
+    "value": "2029-02-25",
+    "printed": "25/02/2029",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "iban",
+    "value": "RO27XTST5533351315476502",
+    "printed": "RO27 XTST 5533 3513 1547 6502",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_name",
+    "value": "PRISMA DISTRIBUȚIE SRL",
+    "printed": "PRISMA DISTRIBUȚIE SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_cui",
+    "value": "264484730",
+    "printed": "264484730",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "person_name",
+    "value": "Ioana Munteanu",
+    "printed": "Ioana Munteanu",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "cnp",
+    "value": "2950326113972",
+    "printed": "2950326113972",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "signing_date",
+    "value": "2019-04-08",
+    "printed": "08/04/2019",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employment_start",
+    "value": "2019-04-17",
+    "printed": "17/04/2019",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "gross_salary",
+    "value": "16310.00",
+    "printed": "16 310,00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_name",
+    "value": "PRISMA DISTRIBUȚIE SRL",
+    "printed": "PRISMA DISTRIBUȚIE SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_cui",
+    "value": "264484730",
+    "printed": "264484730",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "person_name",
+    "value": "Ioana Munteanu",
+    "printed": "Ioana Munteanu",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "cnp",
+    "value": "2950326113972",
+    "printed": "2950326113972",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employment_start",
+    "value": "2019-04-08",
+    "printed": "08/04/2019",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "reference_month",
+    "value": "2026-08",
+    "printed": "08/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "declared_income",
+    "value": "9541.00",
+    "printed": "9 541,00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "issue_date",
+    "value": "2026-09-30",
+    "printed": "30/09/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_name",
+    "value": "PRISMA DISTRIBUȚIE SRL",
+    "printed": "PRISMA DISTRIBUȚIE SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_cui",
+    "value": "264484730",
+    "printed": "264484730",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "person_name",
+    "value": "Munteanu Ioana",
+    "printed": "Munteanu Ioana",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cnp",
+    "value": "2950326113972",
+    "printed": "2950326113972",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "pay_month",
+    "value": "2026-08",
+    "printed": "08/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "gross",
+    "value": "16310.00",
+    "printed": "16 310,00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cas",
+    "value": "4078.00",
+    "printed": "4 078,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cass",
+    "value": "1631.00",
+    "printed": "1 631,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "tax",
+    "value": "1060.00",
+    "printed": "1 060,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "net",
+    "value": "9541.00",
+    "printed": "9 541,00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "holder_name",
+    "value": "MUNTEANU IOANA",
+    "printed": "MUNTEANU IOANA",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "iban",
+    "value": "RO27XTST5533351315476502",
+    "printed": "RO27 XTST 5533 3513 1547 6502",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_start",
+    "value": "2026-08-01",
+    "printed": "01/08/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_end",
+    "value": "2026-09-30",
+    "printed": "30/09/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "opening_balance",
+    "value": "6103.07",
+    "printed": "6 103,07",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "closing_balance",
+    "value": "18397.29",
+    "printed": "18 397,29",
+    "currency": "RON",
+    "basis": null
+  }
+]

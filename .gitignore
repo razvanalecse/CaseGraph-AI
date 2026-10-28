@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.egg-info/
+.env
+data/heldout/
+*.db
+data/real/
+data/uploads/
+replay/
+frontend/node_modules/
+data/.ocr_cache/
+data/external/kleister/pdf/
+data/external/kleister/text_cache/
+demo/
+data/external/charity_register/
+data/forensics/
+data/external/sanctions/
+# separate git checkouts of public datasets
+data/external/kleister/
+data/external/bankstatemently/
+# regenerable: python -m casegen.scan
+data/scanned/
+frontend/dist/
+.DS_Store
+.pytest_cache/

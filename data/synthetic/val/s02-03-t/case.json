@@ -1,0 +1,18 @@
+{
+  "case_id": "s02-03-t",
+  "seed": 20261025013,
+  "family": "s02",
+  "twin": true,
+  "split": "val",
+  "template": "A",
+  "case_date": "2026-05-15",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf",
+    "06_addendum.pdf"
+  ],
+  "description": "Mărire documentată prin act adițional; adeverința raportează luna nouă, fluturașul luna veche."
+}

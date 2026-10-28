@@ -1,0 +1,326 @@
+[
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "person_name",
+    "value": "MARINESCU RALUCA",
+    "printed": "MARINESCU RALUCA",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "cnp",
+    "value": "2830910195664",
+    "printed": "2830910195664",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "birth_date",
+    "value": "1983-09-10",
+    "printed": "10/09/1983",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "id_valid_until",
+    "value": "2029-05-29",
+    "printed": "29/05/2029",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "01_id_record.pdf",
+    "doc_type": "id_record",
+    "key": "iban",
+    "value": "RO63XTST6605812797349916",
+    "printed": "RO63 XTST 6605 8127 9734 9916",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_name",
+    "value": "ORIZONT MEDIA SRL",
+    "printed": "ORIZONT MEDIA SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employer_cui",
+    "value": "354863740",
+    "printed": "354863740",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "person_name",
+    "value": "Raluca Marinescu",
+    "printed": "Raluca Marinescu",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "cnp",
+    "value": "2830910195664",
+    "printed": "2830910195664",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "signing_date",
+    "value": "2023-09-03",
+    "printed": "03/09/2023",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "employment_start",
+    "value": "2023-09-21",
+    "printed": "21/09/2023",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "02_employment_contract.pdf",
+    "doc_type": "employment_contract",
+    "key": "gross_salary",
+    "value": "13370.00",
+    "printed": "13 370,00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_name",
+    "value": "ORIZONT MEDIA SRL",
+    "printed": "ORIZONT MEDIA SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employer_cui",
+    "value": "354863740",
+    "printed": "354863740",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "person_name",
+    "value": "Raluca Marinescu",
+    "printed": "Raluca Marinescu",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "cnp",
+    "value": "2830910195664",
+    "printed": "2830910195664",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "employment_start",
+    "value": "2023-09-21",
+    "printed": "21/09/2023",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "reference_month",
+    "value": "2026-04",
+    "printed": "04/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "declared_income",
+    "value": "7821.00",
+    "printed": "7 821,00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "03_salary_certificate.pdf",
+    "doc_type": "salary_certificate",
+    "key": "issue_date",
+    "value": "2026-06-02",
+    "printed": "02/06/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_name",
+    "value": "ORIZONT MEDIA SRL",
+    "printed": "ORIZONT MEDIA SRL",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "employer_cui",
+    "value": "354863740",
+    "printed": "354863740",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "person_name",
+    "value": "Marinescu Raluca",
+    "printed": "Marinescu Raluca",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cnp",
+    "value": "2830910195664",
+    "printed": "2830910195664",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "pay_month",
+    "value": "2026-04",
+    "printed": "04/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "gross",
+    "value": "13370.00",
+    "printed": "13 370,00",
+    "currency": "RON",
+    "basis": "gross"
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cas",
+    "value": "3343.00",
+    "printed": "3 343,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "cass",
+    "value": "1337.00",
+    "printed": "1 337,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "tax",
+    "value": "869.00",
+    "printed": "869,00",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "04_payslip.pdf",
+    "doc_type": "payslip",
+    "key": "net",
+    "value": "7821.00",
+    "printed": "7 821,00",
+    "currency": "RON",
+    "basis": "net"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "holder_name",
+    "value": "MARINESCU RALUCA",
+    "printed": "MARINESCU RALUCA",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "iban",
+    "value": "RO63XTST6605812797349916",
+    "printed": "RO63 XTST 6605 8127 9734 9916",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_start",
+    "value": "2026-04-01",
+    "printed": "01/04/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "period_end",
+    "value": "2026-05-31",
+    "printed": "31/05/2026",
+    "currency": null,
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "opening_balance",
+    "value": "6654.45",
+    "printed": "6 654,45",
+    "currency": "RON",
+    "basis": null
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "doc_type": "bank_statement",
+    "key": "closing_balance",
+    "value": "20604.07",
+    "printed": "20 604,07",
+    "currency": "RON",
+    "basis": null
+  }
+]

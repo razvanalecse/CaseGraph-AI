@@ -1,0 +1,17 @@
+{
+  "case_id": "s06-02-m",
+  "seed": 20261025052,
+  "family": "s06",
+  "twin": false,
+  "split": "dev",
+  "template": "C",
+  "case_date": "2026-06-12",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Numele angajatorului scris în patru feluri; același CUI peste tot."
+}

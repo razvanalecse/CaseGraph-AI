@@ -1,0 +1,150 @@
+{
+ "summary": {
+  "cases_with_open_findings": 11,
+  "unaddressed_by_any_ranked_action": [],
+  "mean_requests_voi": 1.09,
+  "mean_requests_fixed_order": 1,
+  "mean_requests_random": 1.04,
+  "voi_better": 0,
+  "voi_worse": 1,
+  "ties": 10
+ },
+ "cases": [
+  {
+   "case": "s02-05-t",
+   "open_findings": [
+    "R13"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_payslip"
+   ]
+  },
+  {
+   "case": "s03-05-t",
+   "open_findings": [
+    "R07",
+    "R11"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s05-05-t",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s08-04-m",
+   "open_findings": [
+    "R07",
+    "R14"
+   ],
+   "voi": 2,
+   "fixed": 1,
+   "random_mean": 1.47,
+   "ranked": [
+    "operator_check",
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s10-04-m",
+   "open_findings": [
+    "R02"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_certificate_reissue"
+   ]
+  },
+  {
+   "case": "s11-04-m",
+   "open_findings": [
+    "R05",
+    "R12"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_fx_proof"
+   ]
+  },
+  {
+   "case": "s12-04-m",
+   "open_findings": [
+    "R13"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_payslip"
+   ]
+  },
+  {
+   "case": "s13-05-t",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s15-04-m",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s15-05-m",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s20-04-m",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  }
+ ]
+}

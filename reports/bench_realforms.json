@@ -1,0 +1,205 @@
+{
+  "root": "data/realforms",
+  "n_cases": 4,
+  "systems": {
+    "B0": {
+      "metrics": {
+        "findings": 60,
+        "status_accuracy": 0.9333333333333333,
+        "flag_precision": 0.5,
+        "flag_recall": 1.0,
+        "flag_f1": 0.6666666666666666,
+        "false_positive_rate": 0.07142857142857142,
+        "correct_reconciliation": NaN,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 1.0,
+        "cases_cleared": 0,
+        "ms_per_case": 0.5508439935510978
+      },
+      "ci95": {
+        "status_accuracy": [
+          0.9333333333333333,
+          0.9333333333333333
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_family": {
+        "real_form": {
+          "accuracy": 0.9333333333333333,
+          "findings": 60,
+          "cases": 4
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 52,
+          "contradicted": 4
+        },
+        "insufficient_evidence": {
+          "insufficient_evidence": 4
+        }
+      },
+      "errors": [
+        {
+          "system": "B0",
+          "case": "pf-00",
+          "family": "real_form",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "pf-01",
+          "family": "real_form",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "pf-02",
+          "family": "real_form",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        },
+        {
+          "system": "B0",
+          "case": "pf-03",
+          "family": "real_form",
+          "twin": false,
+          "rule": "R02",
+          "pred": "contradicted",
+          "true": "consistent",
+          "hyp_ok": false,
+          "cited": [
+            "id_record.person_name",
+            "employment_contract.person_name",
+            "salary_certificate.person_name",
+            "payslip.person_name"
+          ],
+          "required": [],
+          "routing": "human_review"
+        }
+      ]
+    },
+    "B2": {
+      "metrics": {
+        "findings": 60,
+        "status_accuracy": 1.0,
+        "flag_precision": 1.0,
+        "flag_recall": 1.0,
+        "flag_f1": 1.0,
+        "false_positive_rate": 0.0,
+        "correct_reconciliation": NaN,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 1.0,
+        "cases_cleared": 0,
+        "ms_per_case": 1.729176743538119
+      },
+      "ci95": {
+        "status_accuracy": [
+          1.0,
+          1.0
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_family": {
+        "real_form": {
+          "accuracy": 1.0,
+          "findings": 60,
+          "cases": 4
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 56
+        },
+        "insufficient_evidence": {
+          "insufficient_evidence": 4
+        }
+      },
+      "errors": []
+    },
+    "B3": {
+      "metrics": {
+        "findings": 60,
+        "status_accuracy": 1.0,
+        "flag_precision": 1.0,
+        "flag_recall": 1.0,
+        "flag_f1": 1.0,
+        "false_positive_rate": 0.0,
+        "correct_reconciliation": NaN,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 1.0,
+        "cases_cleared": 0,
+        "ms_per_case": 0.4181872500339523
+      },
+      "ci95": {
+        "status_accuracy": [
+          1.0,
+          1.0
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_family": {
+        "real_form": {
+          "accuracy": 1.0,
+          "findings": 60,
+          "cases": 4
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 56
+        },
+        "insufficient_evidence": {
+          "insufficient_evidence": 4
+        }
+      },
+      "errors": []
+    }
+  },
+  "llm_usage": {},
+  "llm_mode": "off"
+}

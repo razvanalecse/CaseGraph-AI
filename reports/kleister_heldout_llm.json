@@ -1,0 +1,611 @@
+{
+ "range": [
+  60,
+  90
+ ],
+ "llm": "live",
+ "fields": {
+  "charity_number": {
+   "correct": 28,
+   "wrong": 1,
+   "missing": 1,
+   "total": 30
+  },
+  "report_date": {
+   "correct": 27,
+   "wrong": 2,
+   "missing": 1,
+   "total": 30
+  },
+  "income_annually_in_british_pounds": {
+   "correct": 15,
+   "wrong": 4,
+   "missing": 10,
+   "total": 29
+  },
+  "spending_annually_in_british_pounds": {
+   "correct": 16,
+   "wrong": 3,
+   "missing": 10,
+   "total": 29
+  },
+  "charity_name": {
+   "correct": 21,
+   "wrong": 4,
+   "missing": 5,
+   "total": 30
+  }
+ },
+ "total": {
+  "correct": 107,
+  "wrong": 14,
+  "missing": 27,
+  "total": 148
+ },
+ "rows": [
+  {
+   "doc": "48f9c8af49949c27723b98808ccffbdf.pdf",
+   "truth": {
+    "address__post_town": "SCARBOROUGH",
+    "address__postcode": "YO12 6PT",
+    "address__street_line": "43 NEWLANDS PARK GROVE",
+    "charity_name": "Scarborough Trinity House Seafarers' Trust",
+    "charity_number": "226134",
+    "income_annually_in_british_pounds": "74549.00",
+    "report_date": "2015-12-31",
+    "spending_annually_in_british_pounds": "68315.00"
+   },
+   "pred": {
+    "charity_number": "226134",
+    "report_date": "2015-12-31",
+    "charity_name": "Scarborough Trinity House Seafarers' Trust",
+    "income_annually_in_british_pounds": "74549.00"
+   }
+  },
+  {
+   "doc": "625bdcae5be79a2141d4972140139503.pdf",
+   "truth": {
+    "address__post_town": "LONDON",
+    "address__postcode": "N3 2RA",
+    "address__street_line": "190 LONG LANE",
+    "charity_name": "St.Marys Playgroup",
+    "charity_number": "1036527",
+    "income_annually_in_british_pounds": "48709.27",
+    "report_date": "2016-03-31",
+    "spending_annually_in_british_pounds": "59533.00"
+   },
+   "pred": {
+    "report_date": "2016-03-31",
+    "charity_name": "St. Marys Playgroup"
+   }
+  },
+  {
+   "doc": "08a4eb34643b2c3516dda2f65cb5e067.pdf",
+   "truth": {
+    "address__post_town": "LEIGHTON BUZZARD",
+    "address__postcode": "LU7 0DN",
+    "address__street_line": "GROVE FARM",
+    "charity_name": "Action This Day Kenya",
+    "charity_number": "1155815",
+    "income_annually_in_british_pounds": "45370.00",
+    "report_date": "2015-01-31",
+    "spending_annually_in_british_pounds": "40085.00"
+   },
+   "pred": {
+    "charity_number": "1155815",
+    "report_date": "2014-02-01",
+    "income_annually_in_british_pounds": "645370.00",
+    "charity_name": "Action This Day Kenya"
+   }
+  },
+  {
+   "doc": "6d237b6010395e9f225b146708352a69.pdf",
+   "truth": {
+    "address__post_town": "LONDON",
+    "address__postcode": "SW18 3RR",
+    "address__street_line": "20 HENDERSON ROAD",
+    "charity_name": "The Britland Charitable Trust",
+    "charity_number": "1014956",
+    "income_annually_in_british_pounds": "37519.00",
+    "report_date": "2013-12-31",
+    "spending_annually_in_british_pounds": "26250.00"
+   },
+   "pred": {
+    "report_date": "2013-01-01",
+    "charity_name": "THE BRITLAND CHARITABLE TRUST",
+    "charity_number": "1014956",
+    "income_annually_in_british_pounds": "37519.00",
+    "spending_annually_in_british_pounds": "26250.00"
+   }
+  },
+  {
+   "doc": "5c2511090aabaddddccd96a01bec499d.pdf",
+   "truth": {
+    "address__post_town": "MANCHESTER",
+    "address__postcode": "M40 8WN",
+    "address__street_line": "MONSALL ROAD",
+    "charity_name": "Mad Theatre Company",
+    "charity_number": "1143209",
+    "income_annually_in_british_pounds": "71328.00",
+    "report_date": "2017-09-30",
+    "spending_annually_in_british_pounds": "94578.00"
+   },
+   "pred": {
+    "charity_number": "1143209",
+    "report_date": "2017-09-30",
+    "charity_name": "Mad Theatre Company",
+    "income_annually_in_british_pounds": "71328.00",
+    "spending_annually_in_british_pounds": "94578.00"
+   }
+  },
+  {
+   "doc": "a3dc7181ca924d3d46c634fc1a86ecfd.pdf",
+   "truth": {
+    "address__post_town": "SLOUGH",
+    "address__postcode": "SL2 1PZ",
+    "address__street_line": "70 LONG READINGS LANE",
+    "charity_name": "Jesus Christ The Ministry",
+    "charity_number": "1159592",
+    "income_annually_in_british_pounds": "6379.00",
+    "report_date": "2017-09-30",
+    "spending_annually_in_british_pounds": "7066.00"
+   },
+   "pred": {
+    "charity_number": "1159592",
+    "report_date": "2017-09-30",
+    "charity_name": "Jesus Christ the Ministry",
+    "income_annually_in_british_pounds": "6379.00",
+    "spending_annually_in_british_pounds": "7066.00"
+   }
+  },
+  {
+   "doc": "ca83f1a48f9817a6be6fe7fd7eeb8e3a.pdf",
+   "truth": {
+    "address__post_town": "HARROGATE",
+    "address__postcode": "HG2 0PN",
+    "address__street_line": "2 HARLOW TERRACE",
+    "charity_name": "Kairos Network Church",
+    "charity_number": "1146138",
+    "income_annually_in_british_pounds": "104113.00",
+    "report_date": "2015-12-31",
+    "spending_annually_in_british_pounds": "116840.00"
+   },
+   "pred": {
+    "charity_number": "1146138",
+    "report_date": "2015-12-31",
+    "income_annually_in_british_pounds": "104113.00",
+    "spending_annually_in_british_pounds": "116840.00",
+    "charity_name": "KAIROS NETWORK CHURCH"
+   }
+  },
+  {
+   "doc": "99b5a4d5749d6b8910599d5a29ea611b.pdf",
+   "truth": {
+    "address__post_town": "READING",
+    "address__postcode": "RG2 7ED",
+    "address__street_line": "SHINFIELD ROAD",
+    "charity_name": "Leighton Park Trust",
+    "charity_number": "309144",
+    "income_annually_in_british_pounds": "10672685.00",
+    "report_date": "2016-08-31",
+    "spending_annually_in_british_pounds": "10539933.00"
+   },
+   "pred": {
+    "charity_number": "309144",
+    "report_date": "2016-08-31",
+    "charity_name": "Leighton Park Trust"
+   }
+  },
+  {
+   "doc": "0b23543e6d16b0696d837fca7cc7f47f.pdf",
+   "truth": {
+    "address__post_town": "COLCHESTER",
+    "address__postcode": "CO2 7UT",
+    "address__street_line": "CIRCULAR ROAD SOUTH",
+    "charity_name": "The Parachute Regimental Association",
+    "charity_number": "214015",
+    "income_annually_in_british_pounds": "119092.00",
+    "report_date": "2017-12-31",
+    "spending_annually_in_british_pounds": "144760.00"
+   },
+   "pred": {
+    "report_date": "2017-12-31",
+    "charity_number": "214015",
+    "income_annually_in_british_pounds": "119092.00",
+    "spending_annually_in_british_pounds": "144760.00",
+    "charity_name": "PARACHUTE REGIMENTAL ASSOCIATION"
+   }
+  },
+  {
+   "doc": "b089d06abdd26c9c8b9332248724e854.pdf",
+   "truth": {
+    "address__post_town": "LIVERPOOL",
+    "address__postcode": "L21 9HD",
+    "address__street_line": "41 SEFTON ROAD",
+    "charity_name": "Litherland Youth and Community Centre",
+    "charity_number": "1144756",
+    "income_annually_in_british_pounds": "473226.00",
+    "report_date": "2015-03-31",
+    "spending_annually_in_british_pounds": "450044.00"
+   },
+   "pred": {
+    "charity_number": "1144756",
+    "report_date": "2015-03-31",
+    "charity_name": "Litherland Youth & Community Centre"
+   }
+  },
+  {
+   "doc": "91f812cade41f0e0d9012403cd615449.pdf",
+   "truth": {
+    "address__post_town": "CARNFORTH",
+    "address__postcode": "LA5 0DF",
+    "address__street_line": "CHURCH HILL",
+    "charity_name": "Arnside Educational Institute",
+    "charity_number": "526894",
+    "income_annually_in_british_pounds": "33592.00",
+    "report_date": "2017-12-31",
+    "spending_annually_in_british_pounds": "48493.00"
+   },
+   "pred": {
+    "charity_number": "526894",
+    "report_date": "2017-12-31",
+    "income_annually_in_british_pounds": "56403.00",
+    "spending_annually_in_british_pounds": "50516.00",
+    "charity_name": "Arnside Educational Institute"
+   }
+  },
+  {
+   "doc": "ecf7fc9e7e1c2939b3b2fc3cd2a93c0f.pdf",
+   "truth": {
+    "address__post_town": "SHEFFIELD",
+    "address__postcode": "S7 1FE",
+    "address__street_line": "133 ABBEYDALE ROAD",
+    "charity_name": "Families Relief",
+    "charity_number": "1168193",
+    "report_date": "2017-12-31"
+   },
+   "pred": {
+    "charity_number": "1168193",
+    "report_date": "2017-12-31",
+    "charity_name": "Families Relief"
+   }
+  },
+  {
+   "doc": "3aa64bf1596fc57b3f2acc3203db5cbc.pdf",
+   "truth": {
+    "address__post_town": "MITCHAM",
+    "address__postcode": "CR4 1XF",
+    "address__street_line": "36 CHESHIRE CLOSE",
+    "charity_name": "Brixton Full Gospel Church Trust",
+    "charity_number": "1085892",
+    "income_annually_in_british_pounds": "40139.00",
+    "report_date": "2017-01-01",
+    "spending_annually_in_british_pounds": "33494.00"
+   },
+   "pred": {
+    "charity_number": "1085892",
+    "report_date": "2017-01-01",
+    "charity_name": "BRIXTON FULL GOSPEL CHURCH TRUST",
+    "income_annually_in_british_pounds": "40139.00",
+    "spending_annually_in_british_pounds": "33494.00"
+   }
+  },
+  {
+   "doc": "7075fd1ebdd63e93b606677ee04b6ce4.pdf",
+   "truth": {
+    "address__post_town": "BIRMINGHAM",
+    "address__postcode": "B12 0NS",
+    "address__street_line": "123-131 BRADFORD STREET",
+    "charity_name": "Ihelp Global",
+    "charity_number": "1152490",
+    "income_annually_in_british_pounds": "95252.00",
+    "report_date": "2018-03-31",
+    "spending_annually_in_british_pounds": "94077.00"
+   },
+   "pred": {
+    "charity_number": "1152490",
+    "report_date": "2018-03-31",
+    "income_annually_in_british_pounds": "95252.00",
+    "spending_annually_in_british_pounds": "94077.00",
+    "charity_name": "IHELP GLOBAL"
+   }
+  },
+  {
+   "doc": "8de1f1d7aa1cb2e202278eea3e2c28cc.pdf",
+   "truth": {
+    "address__post_town": "EVESHAM",
+    "address__postcode": "WR11 4EU",
+    "address__street_line": "80B HIGH STREET",
+    "charity_name": "Action On Pre-Eclampsia",
+    "charity_number": "1013557",
+    "income_annually_in_british_pounds": "143415.00",
+    "report_date": "2015-12-31",
+    "spending_annually_in_british_pounds": "140616.00"
+   },
+   "pred": {
+    "charity_number": "1013557",
+    "report_date": "2015-12-31",
+    "income_annually_in_british_pounds": "143415.00",
+    "spending_annually_in_british_pounds": "140616.00",
+    "charity_name": "Action on Pre-Eclampsia"
+   }
+  },
+  {
+   "doc": "b5f1549ccfce8e56b22c7ab222951472.pdf",
+   "truth": {
+    "address__post_town": "BOREHAMWOOD",
+    "address__postcode": "WD6 1QQ",
+    "address__street_line": "MANOR WAY",
+    "charity_name": "The Ehlers-Danlos Support Uk",
+    "charity_number": "1157027",
+    "income_annually_in_british_pounds": "329538.00",
+    "report_date": "2016-03-31",
+    "spending_annually_in_british_pounds": "334655.00"
+   },
+   "pred": {
+    "report_date": "2016-03-31",
+    "charity_number": "1157027",
+    "charity_name": "THE EHLERS-DANLOS SUPPORT UK",
+    "income_annually_in_british_pounds": "256747.00"
+   }
+  },
+  {
+   "doc": "6a6d84e818d4cb5f9de864d6c029307a.pdf",
+   "truth": {
+    "address__post_town": "CRANLEIGH",
+    "address__postcode": "GU6 8QQ",
+    "address__street_line": "HORSESHOE LANE",
+    "charity_name": "Cranleigh School",
+    "charity_number": "1070856",
+    "income_annually_in_british_pounds": "27630000.00",
+    "report_date": "2018-07-31",
+    "spending_annually_in_british_pounds": "26124000.00"
+   },
+   "pred": {
+    "charity_number": "1070856",
+    "report_date": "2018-07-31",
+    "charity_name": "Cranleigh School",
+    "income_annually_in_british_pounds": "34470000.00",
+    "spending_annually_in_british_pounds": "26118000.00"
+   }
+  },
+  {
+   "doc": "70c0d9530a2d7e7d23ed47182c5890a8.pdf",
+   "truth": {
+    "address__post_town": "FLEET",
+    "address__postcode": "GU51 4BP",
+    "address__street_line": "HARLINGTON WAY",
+    "charity_name": "Fleet Phoenix",
+    "charity_number": "1144057",
+    "income_annually_in_british_pounds": "114179.00",
+    "report_date": "2017-03-31",
+    "spending_annually_in_british_pounds": "135335.00"
+   },
+   "pred": {
+    "charity_number": "1144057",
+    "report_date": "2017-03-31",
+    "charity_name": "Fleet Phoenix"
+   }
+  },
+  {
+   "doc": "cbfbae581afa97d80ebe2965996dc7b4.pdf",
+   "truth": {
+    "address__post_town": "MALVERN",
+    "address__postcode": "WR14 4ER",
+    "address__street_line": "10 GORDON TERRACE",
+    "charity_name": "Heartstart Malvern",
+    "charity_number": "1170697",
+    "income_annually_in_british_pounds": "12972.00",
+    "report_date": "2018-08-31",
+    "spending_annually_in_british_pounds": "12862.00"
+   },
+   "pred": {
+    "charity_number": "1174697"
+   }
+  },
+  {
+   "doc": "f4a39c54d1ffcf979477362dd22e5a0a.pdf",
+   "truth": {
+    "address__postcode": "BN16 4HY",
+    "address__street_line": "STATION ROAD",
+    "charity_name": "Cancer United",
+    "charity_number": "1155747",
+    "income_annually_in_british_pounds": "35884.00",
+    "report_date": "2015-01-31",
+    "spending_annually_in_british_pounds": "16823.00"
+   },
+   "pred": {
+    "report_date": "2015-01-31",
+    "charity_number": "1155747",
+    "income_annually_in_british_pounds": "35884.00",
+    "spending_annually_in_british_pounds": "16823.00",
+    "charity_name": "Cancer United"
+   }
+  },
+  {
+   "doc": "e4af8bc7245b774a317a17cfa75edcff.pdf",
+   "truth": {
+    "address__post_town": "GRIMSBY",
+    "address__postcode": "DN32 9DW",
+    "address__street_line": "251-259 FREEMAN STREET",
+    "charity_name": "City Church (Great Grimsby and North East Lincolnshire)",
+    "charity_number": "1131978",
+    "income_annually_in_british_pounds": "398417.00",
+    "report_date": "2017-12-31",
+    "spending_annually_in_british_pounds": "345788.00"
+   },
+   "pred": {
+    "charity_number": "1131978",
+    "report_date": "2017-12-31",
+    "income_annually_in_british_pounds": "398417.00",
+    "spending_annually_in_british_pounds": "345788.00"
+   }
+  },
+  {
+   "doc": "8fc44752fe95d885af588c148c0ba884.pdf",
+   "truth": {
+    "address__post_town": "ROMFORD",
+    "address__postcode": "RM3 9BD",
+    "address__street_line": "57 BROSELEY ROAD",
+    "charity_name": "Focus On Israel",
+    "charity_number": "803140",
+    "income_annually_in_british_pounds": "25267.00",
+    "report_date": "2016-12-31",
+    "spending_annually_in_british_pounds": "23751.00"
+   },
+   "pred": {
+    "charity_number": "803140",
+    "report_date": "2016-12-31",
+    "charity_name": "FOCUS ON ISRAEL",
+    "income_annually_in_british_pounds": "25267.00",
+    "spending_annually_in_british_pounds": "23751.00"
+   }
+  },
+  {
+   "doc": "57859eca38ca103284086d4c4bb23a45.pdf",
+   "truth": {
+    "address__post_town": "MANCHESTER",
+    "address__postcode": "M23 9LT",
+    "charity_name": "Wythenshawe Hospital Transplant Fund",
+    "charity_number": "1049067",
+    "income_annually_in_british_pounds": "157875.00",
+    "report_date": "2016-03-31",
+    "spending_annually_in_british_pounds": "394923.00"
+   },
+   "pred": {
+    "charity_number": "1049067",
+    "report_date": "2016-03-31"
+   }
+  },
+  {
+   "doc": "5b442457c94069fa154ca3385c05fc23.pdf",
+   "truth": {
+    "charity_name": "St Marina Coptic Orthodox Church-Bristol",
+    "charity_number": "1149736",
+    "income_annually_in_british_pounds": "72998.00",
+    "report_date": "2017-03-31",
+    "spending_annually_in_british_pounds": "31077.00"
+   },
+   "pred": {
+    "charity_number": "1149736",
+    "report_date": "2017-03-31",
+    "income_annually_in_british_pounds": "72998.00",
+    "spending_annually_in_british_pounds": "31077.00"
+   }
+  },
+  {
+   "doc": "dd0c6eaa998da639398816b54c03abb4.pdf",
+   "truth": {
+    "address__post_town": "LONDON",
+    "address__postcode": "N16 7AA",
+    "address__street_line": "45 ALKHAM ROAD",
+    "charity_name": "Milkandlead Art Gallery",
+    "charity_number": "1167857",
+    "income_annually_in_british_pounds": "430.00",
+    "report_date": "2017-10-31",
+    "spending_annually_in_british_pounds": "398.00"
+   },
+   "pred": {
+    "report_date": "2017-10-31",
+    "charity_number": "1167857",
+    "income_annually_in_british_pounds": "430.00",
+    "spending_annually_in_british_pounds": "398.00",
+    "charity_name": "MILKandLEAD Art Gallery"
+   }
+  },
+  {
+   "doc": "f1a60ff295660db24521deae3865d8dc.pdf",
+   "truth": {
+    "address__post_town": "LONDON",
+    "address__postcode": "W1J 5HG",
+    "address__street_line": "7 CURZON STREET",
+    "charity_name": "Third Church Of Christ, Scientist, London, England",
+    "charity_number": "236065",
+    "income_annually_in_british_pounds": "267001.00",
+    "report_date": "2014-12-31",
+    "spending_annually_in_british_pounds": "284547.00"
+   },
+   "pred": {
+    "charity_number": "236065",
+    "report_date": "2014-12-31",
+    "charity_name": "Third Church of Christ, Scientist, London",
+    "income_annually_in_british_pounds": "267001.00",
+    "spending_annually_in_british_pounds": "284547.00"
+   }
+  },
+  {
+   "doc": "6ce095a5c4b7e2a3921a070321ddd082.pdf",
+   "truth": {
+    "address__post_town": "TWICKENHAM",
+    "address__postcode": "TW1 2AR",
+    "address__street_line": "13 ROSSLYN ROAD",
+    "charity_name": "Richmond Upon Thames Arts Council",
+    "charity_number": "251359",
+    "income_annually_in_british_pounds": "26862.00",
+    "report_date": "2015-03-31",
+    "spending_annually_in_british_pounds": "34312.00"
+   },
+   "pred": {
+    "charity_number": "251359",
+    "report_date": "2015-03-31",
+    "spending_annually_in_british_pounds": "34312.00",
+    "charity_name": "Richmond upon Thames Arts Council"
+   }
+  },
+  {
+   "doc": "8cdbaa4101db1773ee3b664b469e76db.pdf",
+   "truth": {
+    "address__post_town": "COVENTRY",
+    "address__postcode": "CV1 3HW",
+    "address__street_line": "38 CITY ARCADE",
+    "charity_name": "Theatre Absolute Ltd.",
+    "charity_number": "1134077",
+    "income_annually_in_british_pounds": "231559.00",
+    "report_date": "2018-03-31",
+    "spending_annually_in_british_pounds": "226404.00"
+   },
+   "pred": {
+    "charity_number": "1134077",
+    "report_date": "2018-03-31",
+    "charity_name": "Theatre Absolute Limited"
+   }
+  },
+  {
+   "doc": "f438ccbf9342dda8414506e490b781b7.pdf",
+   "truth": {
+    "address__post_town": "MANCHESTER",
+    "address__postcode": "M23 9LT",
+    "address__street_line": "SOUTHMOOR ROAD",
+    "charity_name": "Wythenshawe Hospital Transplant Fund",
+    "charity_number": "1049067",
+    "income_annually_in_british_pounds": "122929.00",
+    "report_date": "2017-03-31",
+    "spending_annually_in_british_pounds": "214049.00"
+   },
+   "pred": {
+    "charity_number": "1049067",
+    "report_date": "2017-03-31",
+    "spending_annually_in_british_pounds": "175646.00"
+   }
+  },
+  {
+   "doc": "4adf1ba897c000eae31fb30c8e6ad712.pdf",
+   "truth": {
+    "address__post_town": "LONDON",
+    "address__postcode": "N15 4BN",
+    "address__street_line": "312 HIGH ROAD",
+    "charity_name": "Victory Worship Centre International",
+    "charity_number": "1154385",
+    "income_annually_in_british_pounds": "75300.00",
+    "report_date": "2015-07-31",
+    "spending_annually_in_british_pounds": "107142.00"
+   },
+   "pred": {
+    "charity_number": "1154385",
+    "report_date": "2015-07-31",
+    "charity_name": "VICTORY WORSHIP CENTRE INTERNATIONAL",
+    "spending_annually_in_british_pounds": "107142.00"
+   }
+  }
+ ]
+}

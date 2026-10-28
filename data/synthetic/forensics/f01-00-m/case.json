@@ -1,0 +1,17 @@
+{
+  "case_id": "f01-00-m",
+  "seed": 20261027,
+  "family": "f01",
+  "twin": false,
+  "split": "network",
+  "template": "B",
+  "case_date": "2026-04-12",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Fluturașul și adeverința au salariul mărit cu 25% peste o casetă albă; extrasul arată salariul real."
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "s08-03-t",
+  "seed": 20261025073,
+  "family": "s08",
+  "twin": true,
+  "split": "val",
+  "template": "B",
+  "case_date": "2026-10-06",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Extras cu puține tranzacții, dar complet; soldurile se reconciliază."
+}

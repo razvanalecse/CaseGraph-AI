@@ -1,0 +1,17 @@
+{
+  "case_id": "s19-03-t",
+  "seed": 20261025183,
+  "family": "s19",
+  "twin": true,
+  "split": "val",
+  "template": "B",
+  "case_date": "2026-06-09",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Actul de identitate expiră a doua zi după data dosarului."
+}

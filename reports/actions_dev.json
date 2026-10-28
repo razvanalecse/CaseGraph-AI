@@ -1,0 +1,249 @@
+{
+ "summary": {
+  "cases_with_open_findings": 19,
+  "unaddressed_by_any_ranked_action": [],
+  "mean_requests_voi": 1.11,
+  "mean_requests_fixed_order": 1,
+  "mean_requests_random": 1.05,
+  "voi_better": 0,
+  "voi_worse": 2,
+  "ties": 17
+ },
+ "cases": [
+  {
+   "case": "s02-01-t",
+   "open_findings": [
+    "R13"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_payslip"
+   ]
+  },
+  {
+   "case": "s03-01-t",
+   "open_findings": [
+    "R07",
+    "R11"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s05-01-t",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s08-00-m",
+   "open_findings": [
+    "R07",
+    "R14"
+   ],
+   "voi": 2,
+   "fixed": 1,
+   "random_mean": 1.47,
+   "ranked": [
+    "operator_check",
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s08-02-m",
+   "open_findings": [
+    "R07",
+    "R14"
+   ],
+   "voi": 2,
+   "fixed": 1,
+   "random_mean": 1.53,
+   "ranked": [
+    "operator_check",
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s09-00-m",
+   "open_findings": [
+    "R13"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_payslip"
+   ]
+  },
+  {
+   "case": "s09-02-m",
+   "open_findings": [
+    "R13"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_payslip"
+   ]
+  },
+  {
+   "case": "s10-00-m",
+   "open_findings": [
+    "R02"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_certificate_reissue"
+   ]
+  },
+  {
+   "case": "s10-02-m",
+   "open_findings": [
+    "R02"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_certificate_reissue"
+   ]
+  },
+  {
+   "case": "s11-00-m",
+   "open_findings": [
+    "R05",
+    "R12"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_fx_proof"
+   ]
+  },
+  {
+   "case": "s11-02-m",
+   "open_findings": [
+    "R05",
+    "R12"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_fx_proof"
+   ]
+  },
+  {
+   "case": "s12-00-m",
+   "open_findings": [
+    "R13"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_payslip"
+   ]
+  },
+  {
+   "case": "s12-02-m",
+   "open_findings": [
+    "R13"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_payslip"
+   ]
+  },
+  {
+   "case": "s13-01-t",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s15-00-m",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s15-01-m",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s15-02-m",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s20-00-m",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s20-02-m",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  }
+ ]
+}

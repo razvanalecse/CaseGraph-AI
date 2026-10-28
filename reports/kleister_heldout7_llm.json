@@ -1,0 +1,985 @@
+{
+ "range": [
+  240,
+  270
+ ],
+ "llm": "replay",
+ "fields": {
+  "charity_number": {
+   "correct": 29,
+   "wrong": 1,
+   "missing": 0,
+   "total": 30
+  },
+  "report_date": {
+   "correct": 28,
+   "wrong": 1,
+   "missing": 1,
+   "total": 30
+  },
+  "income_annually_in_british_pounds": {
+   "correct": 22,
+   "wrong": 7,
+   "missing": 1,
+   "total": 30
+  },
+  "spending_annually_in_british_pounds": {
+   "correct": 22,
+   "wrong": 6,
+   "missing": 2,
+   "total": 30
+  },
+  "charity_name": {
+   "correct": 28,
+   "wrong": 2,
+   "missing": 0,
+   "total": 30
+  }
+ },
+ "total": {
+  "correct": 129,
+  "wrong": 17,
+  "missing": 4,
+  "total": 150
+ },
+ "rows": [
+  {
+   "doc": "fc1a69d26e82eca688b6ecdf4a258417.pdf",
+   "truth": {
+    "address__post_town": "BRISTOL",
+    "address__postcode": "BS2 0PT",
+    "address__street_line": "AVON STREET",
+    "charity_name": "The Anthony Scholefield Foundation",
+    "charity_number": "1150446",
+    "income_annually_in_british_pounds": "197219.00",
+    "report_date": "2018-11-01",
+    "spending_annually_in_british_pounds": "180275.00"
+   },
+   "pred": {
+    "charity_number": "1150446",
+    "charity_name": "The Anthony Scholefield Foundation",
+    "report_date": "2018-11-01",
+    "income_annually_in_british_pounds": "197219.00",
+    "spending_annually_in_british_pounds": "180275.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "single",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_number": "1150446",
+    "charity_name": "The Anthony Scholefield Foundation",
+    "report_date": "2018-11-01",
+    "income_annually_in_british_pounds": "197219.00",
+    "spending_annually_in_british_pounds": "180275.00"
+   }
+  },
+  {
+   "doc": "f8227ad5b2bd289fa7e3bc53592e003e.pdf",
+   "truth": {
+    "address__post_town": "NEWPORT",
+    "address__postcode": "PO30 1HR",
+    "address__street_line": "SHIDE ROAD",
+    "charity_name": "Island 2000 Trust",
+    "charity_number": "1083233",
+    "income_annually_in_british_pounds": "230504.00",
+    "report_date": "2017-03-31",
+    "spending_annually_in_british_pounds": "180904.00"
+   },
+   "pred": {
+    "charity_number": "1083233",
+    "report_date": "2017-03-31",
+    "income_annually_in_british_pounds": "230504.00",
+    "charity_name": "Natural Enterprise Ltd",
+    "spending_annually_in_british_pounds": "180904.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "single",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "ISLAND 2000 TRUST",
+    "spending_annually_in_british_pounds": "180904.00"
+   }
+  },
+  {
+   "doc": "187af320dbcd07fc0e67252b2e57279f.pdf",
+   "truth": {
+    "address__post_town": "WEST WYCOMBE",
+    "address__postcode": "HP14 3AB",
+    "address__street_line": "HIGH STREET",
+    "charity_name": "West Wycombe Pre-School Playgroup",
+    "charity_number": "1033562",
+    "income_annually_in_british_pounds": "61253.00",
+    "report_date": "2017-08-31",
+    "spending_annually_in_british_pounds": "87993.00"
+   },
+   "pred": {
+    "charity_name": "West Wycombe Pre-school Playgroup",
+    "charity_number": "1033562",
+    "income_annually_in_british_pounds": "61129.00",
+    "spending_annually_in_british_pounds": "91408.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "West Wycombe Pre-School Playgroup",
+    "charity_number": "1033562",
+    "income_annually_in_british_pounds": "61129.00",
+    "spending_annually_in_british_pounds": "91408.00"
+   }
+  },
+  {
+   "doc": "9bea038bc6fecc5b6008fa332b24319f.pdf",
+   "truth": {
+    "address__post_town": "HAVANT",
+    "address__postcode": "PO9 5BN",
+    "address__street_line": "2 BISHOPSTOKE ROAD",
+    "charity_name": "The Momc-Leigh Park Crafts Initiative Trust Ltd.",
+    "charity_number": "1108387",
+    "income_annually_in_british_pounds": "169178.00",
+    "report_date": "2015-03-31",
+    "spending_annually_in_british_pounds": "200381.00"
+   },
+   "pred": {
+    "charity_number": "1108387",
+    "report_date": "2016-03-31",
+    "charity_name": "The Momc-leigh Park Crafts Initiative Trust Limited",
+    "income_annually_in_british_pounds": "169178.00",
+    "spending_annually_in_british_pounds": "200381.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "THE MOMC - LEIGH PARK CRAFTS INITIATIVE TRUST LIMITED",
+    "income_annually_in_british_pounds": "169178.00",
+    "spending_annually_in_british_pounds": "200381.00"
+   }
+  },
+  {
+   "doc": "1820c5a70a5d306dca45d66310cbf7c3.pdf",
+   "truth": {
+    "address__post_town": "SUTTON",
+    "address__postcode": "SM1 4HX",
+    "address__street_line": "99 WESTMEAD ROAD",
+    "charity_name": "Sutton Opportunity Pre-School",
+    "charity_number": "1132408",
+    "income_annually_in_british_pounds": "124552.00",
+    "report_date": "2014-03-31",
+    "spending_annually_in_british_pounds": "124629.00"
+   },
+   "pred": {
+    "charity_number": "1132408",
+    "report_date": "2014-03-31",
+    "charity_name": "Sutton Opportunity Pre-school",
+    "income_annually_in_british_pounds": "124552.00",
+    "spending_annually_in_british_pounds": "124629.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "proved",
+    "spending_annually_in_british_pounds": "proved"
+   },
+   "agent_raw": {
+    "charity_name": "Sutton Opportunity Pre-School",
+    "income_annually_in_british_pounds": "124552.00",
+    "spending_annually_in_british_pounds": "124629.00"
+   }
+  },
+  {
+   "doc": "b7acbd5f429329caa2a7fdf97dbf8290.pdf",
+   "truth": {
+    "address__post_town": "LONDON",
+    "address__postcode": "NW9 0XD",
+    "address__street_line": "29 BOWATER CLOSE",
+    "charity_name": "The Kingsbury Charity",
+    "charity_number": "205797",
+    "income_annually_in_british_pounds": "385847.00",
+    "report_date": "2017-12-31",
+    "spending_annually_in_british_pounds": "227257.00"
+   },
+   "pred": {
+    "charity_number": "205797",
+    "report_date": "2017-12-31",
+    "charity_name": "Kingsbury Charity",
+    "income_annually_in_british_pounds": "385847.00",
+    "spending_annually_in_british_pounds": "227257.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "THE KINGSBURY CHARITY",
+    "spending_annually_in_british_pounds": "227257.00"
+   }
+  },
+  {
+   "doc": "7b43013f9729f3e6c5d487743fca1670.pdf",
+   "truth": {
+    "address__post_town": "BURY",
+    "address__postcode": "BL9 ONP",
+    "address__street_line": "16 ST JOHNS GARDENS",
+    "charity_name": "Mad Theatre Company",
+    "charity_number": "1143209",
+    "income_annually_in_british_pounds": "109370.00",
+    "report_date": "2016-09-30",
+    "spending_annually_in_british_pounds": "90174.00"
+   },
+   "pred": {
+    "charity_number": "1143209",
+    "report_date": "2016-09-30",
+    "charity_name": "Mad Theatre Company",
+    "income_annually_in_british_pounds": "109370.00",
+    "spending_annually_in_british_pounds": "90174.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Mad Theatre Company",
+    "income_annually_in_british_pounds": "109370.00",
+    "spending_annually_in_british_pounds": "90174.00"
+   }
+  },
+  {
+   "doc": "965bcd054de72f2a08f2f52fc7f1238c.pdf",
+   "truth": {
+    "address__post_town": "HOLMFIRTH",
+    "address__postcode": "HD9 1SY",
+    "address__street_line": "47A PARIS ROAD",
+    "charity_name": "Methodist Youth Activities Ltd.",
+    "charity_number": "1028540",
+    "income_annually_in_british_pounds": "27462.00",
+    "report_date": "2016-08-31",
+    "spending_annually_in_british_pounds": "27149.00"
+   },
+   "pred": {
+    "charity_number": "1028540",
+    "report_date": "2016-08-31",
+    "charity_name": "Methodist Youth Activities Limited",
+    "income_annually_in_british_pounds": "27462.00",
+    "spending_annually_in_british_pounds": "27149.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Methodist Youth Activities Limited",
+    "income_annually_in_british_pounds": "27462.00",
+    "spending_annually_in_british_pounds": "27149.00"
+   }
+  },
+  {
+   "doc": "ac4954b3768fc2be0bd3e4bbc9e03a0b.pdf",
+   "truth": {
+    "address__post_town": "BROMSGROVE",
+    "address__postcode": "B61 7DU",
+    "address__street_line": "WORCESTER ROAD",
+    "charity_name": "Bromsgrove School",
+    "charity_number": "1098740",
+    "income_annually_in_british_pounds": "36547676.00",
+    "report_date": "2018-08-31",
+    "spending_annually_in_british_pounds": "32239623.00"
+   },
+   "pred": {
+    "charity_number": "1098740",
+    "report_date": "2018-08-31",
+    "charity_name": "Bromsgrove School"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved"
+   },
+   "agent_raw": {
+    "charity_name": "Bromsgrove School"
+   }
+  },
+  {
+   "doc": "1c7c4ff05a1459cfca598ecb62a17518.pdf",
+   "truth": {
+    "address__postcode": "AL3 7LP",
+    "address__street_line": "FISH STREET",
+    "charity_name": "Christchurch Redbourn",
+    "charity_number": "1153148",
+    "income_annually_in_british_pounds": "127557.60",
+    "report_date": "2018-09-30",
+    "spending_annually_in_british_pounds": "123089.62"
+   },
+   "pred": {
+    "report_date": "2018-09-30",
+    "charity_name": "Christchurch Redbourn",
+    "charity_number": "1153148",
+    "income_annually_in_british_pounds": "127557.60",
+    "spending_annually_in_british_pounds": "123089.62"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "single",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Christchurch Redbourn",
+    "charity_number": "1153148",
+    "income_annually_in_british_pounds": "127557.60",
+    "spending_annually_in_british_pounds": "123089.62"
+   }
+  },
+  {
+   "doc": "c5faeda31c15fcf2a85d9a4b2beb58cf.pdf",
+   "truth": {
+    "address__post_town": "NOTTINGHAM",
+    "address__postcode": "NG14 6EQ",
+    "address__street_line": "30 SUNNINGDALE DRIVE",
+    "charity_name": "John and Eliza Jelley Homes For Old People",
+    "charity_number": "225852",
+    "income_annually_in_british_pounds": "97400.00",
+    "report_date": "2017-12-31",
+    "spending_annually_in_british_pounds": "70199.00"
+   },
+   "pred": {
+    "charity_number": "225852",
+    "report_date": "2017-12-31",
+    "charity_name": "John and Eliza Jelley Homes for Old People",
+    "income_annually_in_british_pounds": "97400.00",
+    "spending_annually_in_british_pounds": "70199.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "John and Eliza Jelley Homes For Old People"
+   }
+  },
+  {
+   "doc": "a701c3fe7d9ff1e4bd30647ed07fb32e.pdf",
+   "truth": {
+    "address__post_town": "MANCHESTER",
+    "address__postcode": "M3 3AW",
+    "address__street_line": "3 HARDMAN STREET",
+    "charity_name": "General Medical Council",
+    "charity_number": "1089278",
+    "income_annually_in_british_pounds": "99261000.00",
+    "report_date": "2015-12-31",
+    "spending_annually_in_british_pounds": "101195000.00"
+   },
+   "pred": {
+    "report_date": "2015-12-31",
+    "charity_name": "General Medical Council",
+    "income_annually_in_british_pounds": "99261000.00",
+    "spending_annually_in_british_pounds": "101195000.00",
+    "charity_number": "1089278"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "proved",
+    "spending_annually_in_british_pounds": "proved"
+   },
+   "agent_raw": {
+    "charity_name": "General Medical Council",
+    "income_annually_in_british_pounds": "99261000.00",
+    "spending_annually_in_british_pounds": "101195000.00"
+   }
+  },
+  {
+   "doc": "f348aef5fc3c680f4ed68fb014a732cc.pdf",
+   "truth": {
+    "address__post_town": "LONDON",
+    "address__postcode": "NW11 0PU",
+    "address__street_line": "1075 FINCHLEY ROAD",
+    "charity_name": "Achisomoch Aid Company Ltd.",
+    "charity_number": "278387",
+    "income_annually_in_british_pounds": "11257478.00",
+    "report_date": "2014-03-31",
+    "spending_annually_in_british_pounds": "10889104.00"
+   },
+   "pred": {
+    "charity_number": "278387",
+    "report_date": "2014-03-31",
+    "charity_name": "Achisomoch Aid Company Limited",
+    "income_annually_in_british_pounds": "11257478.00",
+    "spending_annually_in_british_pounds": "10889104.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Achisomoch Aid Company Limited",
+    "income_annually_in_british_pounds": "11257478.00",
+    "spending_annually_in_british_pounds": "10889104.00"
+   }
+  },
+  {
+   "doc": "7875a55ac7de6af73b78676d12e011cd.pdf",
+   "truth": {
+    "address__post_town": "MIDDLESBROUGH",
+    "address__postcode": "TS1 5BA",
+    "address__street_line": "1 GRANGE ROAD",
+    "charity_name": "The Hope Foundation Ltd.",
+    "charity_number": "1078607",
+    "income_annually_in_british_pounds": "360349.00",
+    "report_date": "2015-07-31",
+    "spending_annually_in_british_pounds": "349484.00"
+   },
+   "pred": {
+    "charity_number": "1078607",
+    "report_date": "2015-07-31",
+    "charity_name": "The Hope Foundation Limited",
+    "income_annually_in_british_pounds": "360349.00",
+    "spending_annually_in_british_pounds": "349484.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "proved",
+    "spending_annually_in_british_pounds": "proved"
+   },
+   "agent_raw": {
+    "charity_name": "The Hope Foundation Limited",
+    "income_annually_in_british_pounds": "360349.00",
+    "spending_annually_in_british_pounds": "349484.00"
+   }
+  },
+  {
+   "doc": "f29cac22c1b558e29054d2ad153f2ce2.pdf",
+   "truth": {
+    "address__post_town": "CHORLEY",
+    "address__postcode": "PR6 9RF",
+    "address__street_line": "RAILWAY ROAD",
+    "charity_name": "Adlington Community Nursery",
+    "charity_number": "1125357",
+    "income_annually_in_british_pounds": "95175.00",
+    "report_date": "2014-08-31",
+    "spending_annually_in_british_pounds": "88725.00"
+   },
+   "pred": {
+    "charity_number": "1125357",
+    "report_date": "2014-08-31",
+    "charity_name": "Adlington Community Nursery",
+    "income_annually_in_british_pounds": "95175.00",
+    "spending_annually_in_british_pounds": "88725.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Adlington Community Nursery",
+    "income_annually_in_british_pounds": "95175.00",
+    "spending_annually_in_british_pounds": "88725.00"
+   }
+  },
+  {
+   "doc": "467388e1ba4a445bbd8a51bee7c6ab50.pdf",
+   "truth": {
+    "address__post_town": "STOW ON THE WOLD",
+    "address__postcode": "GL54 1JZ",
+    "charity_name": "Unicorn Equestrian Centre",
+    "charity_number": "1148612",
+    "income_annually_in_british_pounds": "150464.00",
+    "report_date": "2014-12-31",
+    "spending_annually_in_british_pounds": "161887.00"
+   },
+   "pred": {
+    "charity_number": "1148612",
+    "report_date": "2014-12-31",
+    "charity_name": "Unicorn Equestrian Centre",
+    "income_annually_in_british_pounds": "150464.00",
+    "spending_annually_in_british_pounds": "161887.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Unicorn Equestrian Centre",
+    "income_annually_in_british_pounds": "150464.00",
+    "spending_annually_in_british_pounds": "161887.00"
+   }
+  },
+  {
+   "doc": "66cc0a2718ad06c58504e60a918e6263.pdf",
+   "truth": {
+    "address__post_town": "DROITWICH",
+    "address__postcode": "WR9 OAJ",
+    "charity_name": "Gloverspiece Community Care Farm Ltd.",
+    "charity_number": "1142648",
+    "income_annually_in_british_pounds": "111654.00",
+    "report_date": "2017-12-31",
+    "spending_annually_in_british_pounds": "81579.00"
+   },
+   "pred": {
+    "charity_number": "1142648",
+    "report_date": "2017-12-31",
+    "charity_name": "Gloverspiece Community Care Farm Limited",
+    "income_annually_in_british_pounds": "111654.00",
+    "spending_annually_in_british_pounds": "81579.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "single",
+    "report_date": "single",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "GLOVERSPIECE MINIFARM LTD",
+    "income_annually_in_british_pounds": "111654.00",
+    "spending_annually_in_british_pounds": "81579.00"
+   }
+  },
+  {
+   "doc": "ce1500db5b5762d0357c349566ea4c75.pdf",
+   "truth": {
+    "address__postcode": "SO41 0PH",
+    "address__street_line": "47 SEA ROAD",
+    "charity_name": "Westmark Trust",
+    "charity_number": "1020764",
+    "income_annually_in_british_pounds": "91688.00",
+    "report_date": "2017-03-31",
+    "spending_annually_in_british_pounds": "95086.00"
+   },
+   "pred": {
+    "report_date": "2017-03-31",
+    "charity_number": "1020764",
+    "charity_name": "Westmark Trust",
+    "income_annually_in_british_pounds": "91688.27",
+    "spending_annually_in_british_pounds": "95086.32"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_number": "1020764",
+    "charity_name": "Westmark Trust",
+    "income_annually_in_british_pounds": "91688.27",
+    "spending_annually_in_british_pounds": "95086.32"
+   }
+  },
+  {
+   "doc": "fbbee4cae6e45840ccf67770f20e2d37.pdf",
+   "truth": {
+    "address__post_town": "CHELTENHAM",
+    "address__postcode": "GL53 7LD",
+    "address__street_line": "BATH ROAD",
+    "charity_name": "Cheltenham College and Cheltenham College Preparatory School",
+    "charity_number": "311720",
+    "income_annually_in_british_pounds": "24011000.00",
+    "report_date": "2015-08-31",
+    "spending_annually_in_british_pounds": "22324000.00"
+   },
+   "pred": {
+    "charity_number": "311720",
+    "report_date": "2015-08-31",
+    "charity_name": "Cheltenham College and Cheltenham College Preparatory School",
+    "income_annually_in_british_pounds": "24011000.00",
+    "spending_annually_in_british_pounds": "22324000.00"
+   },
+   "confidence": {
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single",
+    "charity_number": "single",
+    "charity_name": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Cheltenham College",
+    "income_annually_in_british_pounds": "24011000.00",
+    "spending_annually_in_british_pounds": "22324000.00"
+   }
+  },
+  {
+   "doc": "6a7937e65608d3722c0322d4334a3860.pdf",
+   "truth": {
+    "address__post_town": "LONDON",
+    "address__postcode": "E17 9BN",
+    "address__street_line": "56-60 GROVE ROAD",
+    "charity_name": "East London Out Project",
+    "charity_number": "1067474",
+    "income_annually_in_british_pounds": "155080.00",
+    "report_date": "2014-03-31",
+    "spending_annually_in_british_pounds": "151671.00"
+   },
+   "pred": {
+    "charity_number": "1067474",
+    "report_date": "2014-03-31",
+    "charity_name": "East London Out Project",
+    "income_annually_in_british_pounds": "146312.00",
+    "spending_annually_in_british_pounds": "142903.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "East London Out Project",
+    "income_annually_in_british_pounds": "155080.00",
+    "spending_annually_in_british_pounds": "151671.00"
+   }
+  },
+  {
+   "doc": "7689f0afeb21ae1f546f17a6786f4372.pdf",
+   "truth": {
+    "address__post_town": "WIDNES",
+    "address__postcode": "WA8 7SP",
+    "address__street_line": "MINERS WAY",
+    "charity_name": "Community Integrated Care",
+    "charity_number": "519996",
+    "income_annually_in_british_pounds": "119661000.00",
+    "report_date": "2018-03-31",
+    "spending_annually_in_british_pounds": "119665000.00"
+   },
+   "pred": {
+    "charity_number": "519996",
+    "report_date": "2018-03-31",
+    "charity_name": "Community Integrated Care",
+    "income_annually_in_british_pounds": "119661000.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Community Integrated Care",
+    "income_annually_in_british_pounds": "119661000.00"
+   }
+  },
+  {
+   "doc": "80ca8faa4cc82774d1c349c379efe997.pdf",
+   "truth": {
+    "address__post_town": "WORCESTER",
+    "address__postcode": "WR5 2BP",
+    "address__street_line": "72 BATTENHALL ROAD",
+    "charity_name": "Worcester Area Group (U3a)",
+    "charity_number": "702588",
+    "income_annually_in_british_pounds": "59206.83",
+    "report_date": "2018-07-31",
+    "spending_annually_in_british_pounds": "65445.56"
+   },
+   "pred": {
+    "charity_number": "702588",
+    "report_date": "2018-07-31",
+    "charity_name": "Worcester Area Group U3a",
+    "income_annually_in_british_pounds": "59206.83",
+    "spending_annually_in_british_pounds": "65445.56"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "proved",
+    "spending_annually_in_british_pounds": "proved"
+   },
+   "agent_raw": {
+    "charity_name": "WORCESTER AREA GROUP (U3A)",
+    "income_annually_in_british_pounds": "59206.83",
+    "spending_annually_in_british_pounds": "65445.56",
+    "net_result": "-6238.73"
+   }
+  },
+  {
+   "doc": "f3c5a6c8cec7724691fef89dfec205eb.pdf",
+   "truth": {
+    "charity_name": "Lincolnshire Greyhound Trust",
+    "charity_number": "1103656",
+    "income_annually_in_british_pounds": "58843.00",
+    "report_date": "2014-12-31",
+    "spending_annually_in_british_pounds": "62408.12"
+   },
+   "pred": {
+    "charity_number": "1103656",
+    "report_date": "2014-12-31",
+    "charity_name": "Lincolnshire Greyhound Trust",
+    "income_annually_in_british_pounds": "58843.36",
+    "spending_annually_in_british_pounds": "62408.12"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Lincolnshire Greyhound Trust",
+    "income_annually_in_british_pounds": "58843.36",
+    "spending_annually_in_british_pounds": "62408.12"
+   }
+  },
+  {
+   "doc": "2fac540033f08d5eafd8d4d0a15dc05e.pdf",
+   "truth": {
+    "address__post_town": "HORSHAM",
+    "address__postcode": "RH13 0LJ",
+    "address__street_line": "THE AVENUE",
+    "charity_name": "Christ's Hospital Foundation",
+    "charity_number": "306975",
+    "income_annually_in_british_pounds": "39768000.00",
+    "report_date": "2017-08-31",
+    "spending_annually_in_british_pounds": "30950000.00"
+   },
+   "pred": {
+    "charity_number": "306975",
+    "report_date": "2017-08-31",
+    "income_annually_in_british_pounds": "16935000.00",
+    "spending_annually_in_british_pounds": "21650000.00",
+    "charity_name": "Christ's Hospital Foundation"
+   },
+   "confidence": {
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single",
+    "charity_number": "single",
+    "charity_name": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Christ's Hospital Foundation"
+   }
+  },
+  {
+   "doc": "0ad4945ce290413ae4b5a4c9db61947e.pdf",
+   "truth": {
+    "charity_name": "Paddock Wood Athletic Club",
+    "charity_number": "1139343",
+    "income_annually_in_british_pounds": "94516.00",
+    "report_date": "2013-12-31",
+    "spending_annually_in_british_pounds": "94110.00"
+   },
+   "pred": {
+    "report_date": "2013-12-31",
+    "charity_name": "Paddock Wood Athletic Club",
+    "income_annually_in_british_pounds": "221084.00",
+    "spending_annually_in_british_pounds": "358117.00",
+    "charity_number": "1139343"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Paddock Wood Athletic Club",
+    "income_annually_in_british_pounds": "221084.00",
+    "spending_annually_in_british_pounds": "358117.00"
+   }
+  },
+  {
+   "doc": "7d8e6a4e7372624e94d1ee6f949bf497.pdf",
+   "truth": {
+    "address__post_town": "WINCHESTER",
+    "address__postcode": "SO21 1JH",
+    "charity_name": "Marwell Wildlife",
+    "charity_number": "275433",
+    "income_annually_in_british_pounds": "11164279.00",
+    "report_date": "2016-12-31",
+    "spending_annually_in_british_pounds": "9869832.00"
+   },
+   "pred": {
+    "charity_number": "275433",
+    "report_date": "2016-12-31",
+    "charity_name": "Marwell Wildlife",
+    "income_annually_in_british_pounds": "11164279.00",
+    "spending_annually_in_british_pounds": "9869832.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Marwell Wildlife",
+    "income_annually_in_british_pounds": "11164279.00",
+    "spending_annually_in_british_pounds": "9869832.00"
+   }
+  },
+  {
+   "doc": "7acb2adca31cd93b1a802da034dd4e8a.pdf",
+   "truth": {
+    "address__post_town": "SOUTH CROYDON",
+    "address__postcode": "CR2 8LA",
+    "address__street_line": "132 ADDINGTON ROAD",
+    "charity_name": "Selsdon Churches Neighbourhood Care",
+    "charity_number": "1124346",
+    "income_annually_in_british_pounds": "42178.00",
+    "report_date": "2014-03-31",
+    "spending_annually_in_british_pounds": "50574.00"
+   },
+   "pred": {
+    "charity_number": "1124346",
+    "report_date": "2014-03-31",
+    "charity_name": "Selsdon Churches Neighbourhood Care",
+    "income_annually_in_british_pounds": "42538.00",
+    "spending_annually_in_british_pounds": "50934.00"
+   },
+   "confidence": {
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single",
+    "charity_number": "single",
+    "charity_name": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Selsdon Churches Neighbourhood Care",
+    "income_annually_in_british_pounds": "42538.00",
+    "spending_annually_in_british_pounds": "50934.00"
+   }
+  },
+  {
+   "doc": "8899f24e69d7a8112b259edf3efa023c.pdf",
+   "truth": {
+    "address__post_town": "REDCAR",
+    "address__postcode": "TS10 4PJ",
+    "address__street_line": "OFF WEST DYKE ROAD",
+    "charity_name": "New Life Church (Redcar)",
+    "charity_number": "1125886",
+    "income_annually_in_british_pounds": "27974.00",
+    "report_date": "2014-03-31",
+    "spending_annually_in_british_pounds": "12338.00"
+   },
+   "pred": {
+    "charity_number": "1125886",
+    "report_date": "2014-03-31",
+    "charity_name": "New Life Church (redcar)",
+    "income_annually_in_british_pounds": "27974.00",
+    "spending_annually_in_british_pounds": "12338.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "single",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "proved",
+    "spending_annually_in_british_pounds": "proved"
+   },
+   "agent_raw": {
+    "charity_name": "New Life Pentecostal Church - Redcar",
+    "income_annually_in_british_pounds": "27974.00",
+    "spending_annually_in_british_pounds": "12338.00"
+   }
+  },
+  {
+   "doc": "dd3cd3deee23f0867499daa5b82b9a37.pdf",
+   "truth": {
+    "address__post_town": "PEWSEY",
+    "address__postcode": "SN9 5DB",
+    "address__street_line": "RIVER STREET",
+    "charity_name": "Barnabas Fund",
+    "charity_number": "1092935",
+    "income_annually_in_british_pounds": "14585140.00",
+    "report_date": "2015-08-31",
+    "spending_annually_in_british_pounds": "14585140.00"
+   },
+   "pred": {
+    "charity_number": "1155957",
+    "report_date": "2015-08-31",
+    "charity_name": "Barnabas Aid International",
+    "income_annually_in_british_pounds": "14585140.00",
+    "spending_annually_in_british_pounds": "14585140.00"
+   },
+   "confidence": {
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single",
+    "charity_number": "single",
+    "charity_name": "single"
+   },
+   "agent_raw": {
+    "charity_name": "Barnabas Fund",
+    "income_annually_in_british_pounds": "14585140.00",
+    "spending_annually_in_british_pounds": "14585140.00"
+   }
+  },
+  {
+   "doc": "d47bcb11ee78e487ab8cd04e5a998471.pdf",
+   "truth": {
+    "address__post_town": "NOTTINGHAM",
+    "address__postcode": "NG5 1AP",
+    "address__street_line": "PELHAM ROAD",
+    "charity_name": "Nottingham Women's Counselling Service",
+    "charity_number": "1120569",
+    "income_annually_in_british_pounds": "77813.00",
+    "report_date": "2015-05-31",
+    "spending_annually_in_british_pounds": "80743.00"
+   },
+   "pred": {
+    "charity_number": "1120569",
+    "report_date": "2015-05-31",
+    "charity_name": "Nottingham Women's Counselling Service",
+    "income_annually_in_british_pounds": "77813.00",
+    "spending_annually_in_british_pounds": "80743.00"
+   },
+   "confidence": {
+    "charity_number": "proved",
+    "charity_name": "proved",
+    "report_date": "proved",
+    "income_annually_in_british_pounds": "single",
+    "spending_annually_in_british_pounds": "single"
+   },
+   "agent_raw": {
+    "charity_name": "The Nottingham Women\u2019s Counselling Service",
+    "income_annually_in_british_pounds": "77813.00",
+    "spending_annually_in_british_pounds": "80743.00"
+   }
+  }
+ ]
+}

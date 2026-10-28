@@ -1,0 +1,17 @@
+{
+  "case_id": "s14-02-m",
+  "seed": 20261025132,
+  "family": "s14",
+  "twin": false,
+  "split": "dev",
+  "template": "C",
+  "case_date": "2026-09-16",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Netul de pe fluturaș nu rezultă din brut (eroare de calcul a angajatorului)."
+}

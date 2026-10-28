@@ -1,0 +1,183 @@
+{
+ "detection": {
+  "overlay": {
+   "files": 45,
+   "levels": {
+    "high": 45
+   },
+   "detected": 45
+  },
+  "cover": {
+   "files": 45,
+   "levels": {
+    "high": 45
+   },
+   "detected": 45
+  },
+  "redact_font": {
+   "files": 45,
+   "levels": {
+    "medium": 45
+   },
+   "detected": 45
+  },
+  "editor_only": {
+   "files": 44,
+   "levels": {
+    "info": 44
+   },
+   "detected": 44
+  }
+ },
+ "cover_original_recovered": {
+  "recovered": 45,
+  "of": 45
+ },
+ "false_alarms": {
+  "synthetic_clean": {
+   "files": 179,
+   "levels": {
+    "clean": 179
+   },
+   "high": 0,
+   "medium": 0,
+   "errors": 0,
+   "high_rate": 0.0,
+   "ms_per_file": 2.1
+  },
+  "kleister_real": {
+   "files": 240,
+   "levels": {
+    "clean": 198,
+    "info": 33,
+    "high": 9
+   },
+   "high": 9,
+   "medium": 0,
+   "errors": 0,
+   "high_rate": 0.0375,
+   "ms_per_file": 93.5
+  },
+  "kleister_real_heldout": {
+   "files": 200,
+   "levels": {
+    "clean": 159,
+    "info": 34,
+    "high": 7
+   },
+   "high": 7,
+   "medium": 0,
+   "errors": 0,
+   "high_rate": 0.035,
+   "ms_per_file": 97.4
+  },
+  "bankstatemently_real": {
+   "files": 5,
+   "levels": {
+    "clean": 5
+   },
+   "high": 0,
+   "medium": 0,
+   "errors": 0,
+   "high_rate": 0.0,
+   "ms_per_file": 31.1
+  },
+  "ro_templates_real": {
+   "files": 2,
+   "levels": {
+    "clean": 2
+   },
+   "high": 0,
+   "medium": 0,
+   "errors": 0,
+   "high_rate": 0.0,
+   "ms_per_file": 8.3
+  }
+ },
+ "examples": {
+  "kleister_real": [
+   {
+    "file": "75d9b74e96e66ae4f4dd4e4579a85ba7.pdf",
+    "kind": "covered_text",
+    "detail": "Sub casetă se află „opportunities”, peste ea scrie „Playscheme”."
+   },
+   {
+    "file": "75d9b74e96e66ae4f4dd4e4579a85ba7.pdf",
+    "kind": "covered_text",
+    "detail": "Sub casetă se află „opportunities”, peste ea scrie „Playscheme”."
+   },
+   {
+    "file": "75d9b74e96e66ae4f4dd4e4579a85ba7.pdf",
+    "kind": "overlapping_text",
+    "detail": "„opportunities” și „Playscheme” sunt tipărite unul peste altul (11 caractere suprapuse)."
+   },
+   {
+    "file": "2b23b5028695b459ca6d91f48b39fef6.pdf",
+    "kind": "overlapping_text",
+    "detail": "„STATEMENT OF FINANCIAL ACTIVITIES INCLUD” și „(INCLUDING INCOME AND EXPENDITURE ACCOUN” sunt tipărite unul peste altul (31 caractere suprapuse)."
+   },
+   {
+    "file": "d43758f62c6f5b529a528744e6f99ef7.pdf",
+    "kind": "covered_text",
+    "detail": "Sub casetă se află „£15.1m (24%)”, peste ea scrie „£11.4m (18%) Donations £62.6m Leg £1 (2”."
+   },
+   {
+    "file": "a5d29db25976b85b6145c3bb4946cd04.pdf",
+    "kind": "covered_text",
+    "detail": "Sub casetă se află „Ba pla Ce”."
+   },
+   {
+    "file": "a5d29db25976b85b6145c3bb4946cd04.pdf",
+    "kind": "overlapping_text",
+    "detail": "„bartscharity.org.uk” și „www.bartscharity.org.uk” sunt tipărite unul peste altul (18 caractere suprapuse)."
+   },
+   {
+    "file": "a5d29db25976b85b6145c3bb4946cd04.pdf",
+    "kind": "covered_text",
+    "detail": "Sub casetă se află „es ich e the gnosis. fi ciency”."
+   }
+  ],
+  "kleister_real_heldout": [
+   {
+    "file": "4e6dceab5e849bde52be398094853980.pdf",
+    "kind": "overlapping_text",
+    "detail": "„DRAFT 27 JUNE 2012” și „Fair Havens” sunt tipărite unul peste altul (5 caractere suprapuse)."
+   },
+   {
+    "file": "4e6dceab5e849bde52be398094853980.pdf",
+    "kind": "overlapping_text",
+    "detail": "„DRAFT 27 JUNE 2012” și „Operating lease rentals:” sunt tipărite unul peste altul (15 caractere suprapuse)."
+   },
+   {
+    "file": "4e6dceab5e849bde52be398094853980.pdf",
+    "kind": "overlapping_text",
+    "detail": "„DRAFT 27 JUNE 2012” și „At 1 April 2014” sunt tipărite unul peste altul (8 caractere suprapuse)."
+   },
+   {
+    "file": "74fb3c66ae36e87b100ed269b97d8a81.pdf",
+    "kind": "overlapping_text",
+    "detail": "„£100,000” și „£90,000” sunt tipărite unul peste altul (3 caractere suprapuse)."
+   },
+   {
+    "file": "74fb3c66ae36e87b100ed269b97d8a81.pdf",
+    "kind": "overlapping_text",
+    "detail": "„£110,000” și „£99,999” sunt tipărite unul peste altul (7 caractere suprapuse)."
+   },
+   {
+    "file": "9cf29c3b56304057e9472386100f9e8c.pdf",
+    "kind": "covered_text",
+    "detail": "Sub casetă se află „Richard Hutton Chairman of the Finance & Risk Committee”, peste ea scrie „Richard Hutton Chairman of the Finance & Risk Committee”."
+   },
+   {
+    "file": "ca294544dd85905be21320b5c4b861d4.pdf",
+    "kind": "overlapping_text",
+    "detail": "„maintenance” și „Support costs of schooling” sunt tipărite unul peste altul (12 caractere suprapuse)."
+   },
+   {
+    "file": "ca294544dd85905be21320b5c4b861d4.pdf",
+    "kind": "overlapping_text",
+    "detail": "„(adjusted *)” și „Additions” sunt tipărite unul peste altul (8 caractere suprapuse)."
+   }
+  ]
+ }
+}

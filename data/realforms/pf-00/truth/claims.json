@@ -1,0 +1,53 @@
+[
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "employer_name",
+  "value": "VECTRA INDUSTRIAL SA",
+  "printed": "VECTRA INDUSTRIAL SA"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "employer_cui",
+  "value": "112037254",
+  "printed": "112037254"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "person_name",
+  "value": "Ana Stoica",
+  "printed": "Ana Stoica"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "cnp",
+  "value": "2790704068090",
+  "printed": "2790704068090"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "issue_date",
+  "value": "2026-08-06",
+  "printed": "06.08.2026"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "reference_month",
+  "value": "2026-06",
+  "printed": "06.2026"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "declared_income",
+  "value": "9313.00",
+  "printed": "9.313,00",
+  "currency": "RON",
+  "basis": "net"
+ }
+]

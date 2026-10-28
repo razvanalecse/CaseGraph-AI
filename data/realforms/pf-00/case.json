@@ -1,0 +1,17 @@
+{
+ "case_id": "pf-00",
+ "seed": 9100,
+ "family": "real_form",
+ "twin": false,
+ "split": "realform",
+ "template": "porsche",
+ "case_date": "2026-08-10",
+ "documents": [
+  "01_id_record.pdf",
+  "02_employment_contract.pdf",
+  "03_adeverinta_porsche.pdf",
+  "03_payslip.pdf",
+  "04_bank_statement.pdf"
+ ],
+ "description": "Formular public real (Porsche Leasing) completat cu date fictive"
+}

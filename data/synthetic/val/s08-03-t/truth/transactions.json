@@ -1,0 +1,42 @@
+[
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-08",
+    "amount": "-499.15",
+    "currency": "RON",
+    "counterparty": "LEASING TEST IFN",
+    "description": "PLATA RATA"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-08",
+    "amount": "12805.00",
+    "currency": "RON",
+    "counterparty": "LUMEN CONSULT SRL",
+    "description": "TRANSFER SALARIU IUL"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-15",
+    "amount": "-263.55",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-19",
+    "amount": "-359.50",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-11",
+    "amount": "12805.00",
+    "currency": "RON",
+    "counterparty": "LUMEN CONSULT SRL",
+    "description": "PLATA DREPTURI SALARIALE AUG"
+  }
+]

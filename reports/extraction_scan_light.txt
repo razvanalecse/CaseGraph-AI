@@ -1,0 +1,5 @@
+
+== data/scanned/test_light
+documents classified: 223/223
+claims correct: 1566/1614 (97.0%), missing 48, wrong 0 (of the correct: 25 names differ only in diacritics)
+transactions found: 658/660, extra 0

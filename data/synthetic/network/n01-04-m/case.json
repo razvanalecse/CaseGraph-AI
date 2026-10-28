@@ -1,0 +1,17 @@
+{
+  "case_id": "n01-04-m",
+  "seed": 2026102604,
+  "family": "n01",
+  "twin": false,
+  "split": "network",
+  "template": "B",
+  "case_date": "2026-04-16",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Document refolosit: fluturașul este identic, octet cu octet, cu cel din alt dosar."
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "n01-02-m",
+  "seed": 2026102602,
+  "family": "n01",
+  "twin": false,
+  "split": "network",
+  "template": "C",
+  "case_date": "2026-07-07",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Cont comun: salariul intră în același cont ca la alți doi solicitanți."
+}

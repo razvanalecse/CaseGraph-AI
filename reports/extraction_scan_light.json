@@ -1,0 +1,11 @@
+{
+ "claims_total": 1614,
+ "claims_correct": 1566,
+ "claims_missing": 48,
+ "tx_total": 660,
+ "tx_correct": 658,
+ "tx_extra": 0,
+ "docs_total": 223,
+ "docs_classified": 223,
+ "claims_diacritics_only": 25
+}

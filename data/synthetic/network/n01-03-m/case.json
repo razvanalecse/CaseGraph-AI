@@ -1,0 +1,17 @@
+{
+  "case_id": "n01-03-m",
+  "seed": 2026102603,
+  "family": "n01",
+  "twin": false,
+  "split": "network",
+  "template": "A",
+  "case_date": "2026-06-18",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Dosar de referință: fluturașul lui a fost refolosit în alt dosar."
+}

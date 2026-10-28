@@ -1,0 +1,17 @@
+{
+  "case_id": "s17-00-m",
+  "seed": 20261025160,
+  "family": "s17",
+  "twin": false,
+  "split": "dev",
+  "template": "C",
+  "case_date": "2026-08-18",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Luna de pe fluturaș include o primă; adeverința declară salariul obișnuit."
+}

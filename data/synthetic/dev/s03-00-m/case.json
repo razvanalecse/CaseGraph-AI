@@ -1,0 +1,17 @@
+{
+  "case_id": "s03-00-m",
+  "seed": 20261025020,
+  "family": "s03",
+  "twin": false,
+  "split": "dev",
+  "template": "B",
+  "case_date": "2026-09-17",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Salariu plătit în două tranșe (avans + lichidare), ambele pe extras."
+}

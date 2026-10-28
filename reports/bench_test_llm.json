@@ -1,0 +1,137 @@
+{
+  "root": "data/heldout/test",
+  "n_cases": 26,
+  "systems": {
+    "B3": {
+      "metrics": {
+        "findings": 364,
+        "status_accuracy": 0.9972527472527473,
+        "flag_precision": 0.9444444444444444,
+        "flag_recall": 1.0,
+        "flag_f1": 0.9714285714285714,
+        "false_positive_rate": 0.002881844380403458,
+        "correct_reconciliation": 0.8888888888888888,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.9636363636363636,
+        "cases_cleared": 12,
+        "ms_per_case": 0.45753369788424325
+      },
+      "ci95": {
+        "status_accuracy": [
+          0.9917582417582418,
+          1.0
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "errors": [
+        {
+          "system": "B3",
+          "case": "s13-04-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R07",
+          "pred": "insufficient_evidence",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-12.8295.00"
+          ],
+          "routing": "request_evidence"
+        }
+      ]
+    },
+    "B3_llm": {
+      "metrics": {
+        "findings": 364,
+        "status_accuracy": 0.9972527472527473,
+        "flag_precision": 0.9444444444444444,
+        "flag_recall": 1.0,
+        "flag_f1": 0.9714285714285714,
+        "false_positive_rate": 0.002881844380403458,
+        "correct_reconciliation": 0.8888888888888888,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.9636363636363636,
+        "cases_cleared": 12,
+        "ms_per_case": 1506.1588653793128
+      },
+      "ci95": {
+        "status_accuracy": [
+          0.9917582417582418,
+          1.0
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "errors": [
+        {
+          "system": "B3_llm",
+          "case": "s13-04-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R07",
+          "pred": "insufficient_evidence",
+          "true": "explained",
+          "hyp_ok": true,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-02-12.8295.00"
+          ],
+          "routing": "request_evidence"
+        }
+      ]
+    },
+    "A1b_llm_no_critic": {
+      "metrics": {
+        "findings": 364,
+        "status_accuracy": 1.0,
+        "flag_precision": 1.0,
+        "flag_recall": 1.0,
+        "flag_f1": 1.0,
+        "false_positive_rate": 0.0,
+        "correct_reconciliation": 1.0,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.9818181818181818,
+        "cases_cleared": 13,
+        "ms_per_case": 18.28428215902442
+      },
+      "ci95": {
+        "status_accuracy": [
+          1.0,
+          1.0
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "errors": []
+    }
+  },
+  "llm_usage": {
+    "B3_llm": {
+      "calls": 11,
+      "replayed": 0,
+      "input_tokens": 26849,
+      "output_tokens": 1727
+    },
+    "A1b_llm_no_critic": {
+      "calls": 0,
+      "replayed": 2,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  },
+  "llm_mode": "live"
+}

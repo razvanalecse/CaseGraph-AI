@@ -1,0 +1,20 @@
+# docker compose up --build   →  http://localhost:8000
+# The LLM agents are OFF by default (no cost, no data leaves the machine).
+# To enable them: put ANTHROPIC_API_KEY in .env and set CASEGRAPH_LLM_MODE=live and a budget below.
+services:
+  casegraph:
+    build: .
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CASEGRAPH_AUTH: "1"
+      CASEGRAPH_LLM_MODE: ${CASEGRAPH_LLM_MODE:-off}
+      CASEGRAPH_BUDGET_USD: ${CASEGRAPH_BUDGET_USD:-0}
+      CASEGRAPH_DEMO_USERS: ${CASEGRAPH_DEMO_USERS:-1}   # set to 0 and create real users before a pilot
+    volumes:
+      - ./data:/app/data          # database, cases, uploads (keep on encrypted storage)
+      - ./reports:/app/reports    # benchmarks and the LLM spend ledger
+      - ./replay:/app/replay      # cached LLM responses
+    restart: unless-stopped

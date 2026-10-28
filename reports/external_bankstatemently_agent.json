@@ -1,0 +1,109 @@
+[
+ {
+  "id": "bsb-001",
+  "country": "SG",
+  "language": "en",
+  "doc_type": "bank_statement",
+  "tx_expected": 12,
+  "tx_found": 12,
+  "fields": {
+   "holder_name": "Jia Yi Koh",
+   "opening_balance": "15450.75",
+   "closing_balance": "15271.23",
+   "period_end": "2025-01-31"
+  },
+  "balance_check": {
+   "reconciles": true,
+   "convention": "asset",
+   "gap": "0.00"
+  },
+  "rejected_by_grounding": [],
+  "rounds": 1,
+  "error": null
+ },
+ {
+  "id": "bsb-002",
+  "country": "US",
+  "language": "en",
+  "doc_type": "bank_statement",
+  "tx_expected": 15,
+  "tx_found": 15,
+  "fields": {
+   "holder_name": "Linda Davis",
+   "opening_balance": "1847.32",
+   "closing_balance": "9532.91",
+   "period_start": "2025-09-01",
+   "period_end": "2025-09-30"
+  },
+  "balance_check": {
+   "reconciles": true,
+   "convention": "liability",
+   "gap": "0.00"
+  },
+  "rejected_by_grounding": [],
+  "rounds": 1,
+  "error": null
+ },
+ {
+  "id": "bsb-003",
+  "country": "NL",
+  "language": "nl",
+  "doc_type": "bank_statement",
+  "tx_expected": 22,
+  "tx_found": 22,
+  "fields": {
+   "holder_name": "Sanne Hendriks",
+   "iban": "NL78HGGU6821675020",
+   "opening_balance": "15320.00",
+   "period_start": "2025-05-01",
+   "closing_balance": "14674.96",
+   "period_end": "2025-05-31"
+  },
+  "balance_check": {
+   "reconciles": true,
+   "convention": "asset",
+   "gap": "0.00"
+  },
+  "rejected_by_grounding": [],
+  "rounds": 1,
+  "error": null
+ },
+ {
+  "id": "bsb-004",
+  "country": "HK",
+  "language": "en",
+  "doc_type": "bank_statement",
+  "tx_expected": 25,
+  "tx_found": 25,
+  "fields": {
+   "holder_name": "JADE TOWER HOLDINGS LIMITED"
+  },
+  "balance_check": null,
+  "rejected_by_grounding": [],
+  "rounds": 1,
+  "error": null
+ },
+ {
+  "id": "bsb-005",
+  "country": "CA",
+  "language": "fr",
+  "doc_type": "bank_statement",
+  "tx_expected": 25,
+  "tx_found": 25,
+  "fields": {
+   "holder_name": "Jean Morin",
+   "period_start": "2025-01-01",
+   "period_end": "2025-01-31",
+   "opening_balance": "10750.00",
+   "closing_balance": "11133.60"
+  },
+  "balance_check": {
+   "reconciles": true,
+   "convention": "asset",
+   "gap": "0.00"
+  },
+  "rejected_by_grounding": [],
+  "rounds": 1,
+  "error": null
+ }
+]

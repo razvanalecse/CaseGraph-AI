@@ -1,0 +1,6 @@
+da39a3ee5e6b4b0d3255bfef95601890afd80709  src/casegraph/extract/__init__.py
+fd6840b8828f502513e6b13f44a15a357792bb80  src/casegraph/extract/pdf_parser.py
+a8ee9690dec985b762a74fa997b71367c27cacc0  src/casegraph/extract/values.py
+8569c66003613e87a81925af2d3541d3704e2630  src/casegraph/rules.py
+1341e6048a33a0dc3803518994f74e6b65778121  src/casegraph/investigate.py
+5db01ea7832061562bc5470c9bc31e22a1c8ea84  src/casegraph/resolve.py

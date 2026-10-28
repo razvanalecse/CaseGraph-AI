@@ -1,0 +1,19 @@
+[
+  {
+    "kind": "account",
+    "value": "RO93XTST7009891162807004",
+    "cases": [
+      "n01-00-m",
+      "n01-01-m",
+      "n01-02-m"
+    ]
+  },
+  {
+    "kind": "document",
+    "file": "04_payslip.pdf",
+    "cases": [
+      "n01-03-m",
+      "n01-04-m"
+    ]
+  }
+]

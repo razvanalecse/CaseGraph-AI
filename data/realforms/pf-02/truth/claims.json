@@ -1,0 +1,53 @@
+[
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "employer_name",
+  "value": "NOVA AGRO SERV SA",
+  "printed": "NOVA AGRO SERV SA"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "employer_cui",
+  "value": "169972761",
+  "printed": "169972761"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "person_name",
+  "value": "Mihai Stoica",
+  "printed": "Mihai Stoica"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "cnp",
+  "value": "1890404087994",
+  "printed": "1890404087994"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "issue_date",
+  "value": "2026-06-27",
+  "printed": "27.06.2026"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "reference_month",
+  "value": "2026-05",
+  "printed": "05.2026"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "declared_income",
+  "value": "11366.00",
+  "printed": "11.366,00",
+  "currency": "RON",
+  "basis": "net"
+ }
+]

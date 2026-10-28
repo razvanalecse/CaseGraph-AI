@@ -1,0 +1,1 @@
+{"label": "v3 combinat · 48 de rapoarte (120–150 + 18 din 150–180 procesate cu agent)", "correct": 198, "total": 239, "accuracy": 0.8285, "ci95": [0.776, 0.871], "note": "12 reports of 150-180 got no agent call (budget cap); they are excluded here and scored 35.1% rules-only with 0 wrong"}

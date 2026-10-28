@@ -1,0 +1,17 @@
+{
+  "case_id": "s07-03-t",
+  "seed": 20261025063,
+  "family": "s07",
+  "twin": true,
+  "split": "val",
+  "template": "B",
+  "case_date": "2026-10-14",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Adeverința folosește data semnării contractului în locul datei de început."
+}

@@ -1,0 +1,53 @@
+[
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "employer_name",
+  "value": "ALFA SOFT SA",
+  "printed": "ALFA SOFT SA"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "employer_cui",
+  "value": "147100141",
+  "printed": "147100141"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "person_name",
+  "value": "Ion Vasilescu",
+  "printed": "Ion Vasilescu"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "cnp",
+  "value": "1760308328634",
+  "printed": "1760308328634"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "issue_date",
+  "value": "2026-09-04",
+  "printed": "04.09.2026"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "reference_month",
+  "value": "2026-07",
+  "printed": "07.2026"
+ },
+ {
+  "doc_file": "03_adeverinta_porsche.pdf",
+  "doc_type": "salary_certificate",
+  "key": "declared_income",
+  "value": "11021.00",
+  "printed": "11.021,00",
+  "currency": "RON",
+  "basis": "net"
+ }
+]

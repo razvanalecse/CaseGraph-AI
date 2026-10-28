@@ -1,0 +1,17 @@
+{
+  "case_id": "s04-02-m",
+  "seed": 20261025032,
+  "family": "s04",
+  "twin": false,
+  "split": "dev",
+  "template": "C",
+  "case_date": "2026-09-17",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Adeverința indică salariul brut fără să-l eticheteze."
+}

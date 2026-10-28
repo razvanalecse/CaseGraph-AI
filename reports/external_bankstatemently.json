@@ -1,0 +1,1 @@
+{"note":"Deterministic parser on Bankstatemently basic set (5 public statements, EN/FR/NL). Run 2026-10-25.","parser":{"documents_classified":0,"documents":5,"transactions_found":0,"transactions_expected":99},"llm_agent":"not run (no API credit)"}

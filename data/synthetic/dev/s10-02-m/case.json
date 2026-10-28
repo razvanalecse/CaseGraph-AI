@@ -1,0 +1,17 @@
+{
+  "case_id": "s10-02-m",
+  "seed": 20261025092,
+  "family": "s10",
+  "twin": false,
+  "split": "dev",
+  "template": "A",
+  "case_date": "2026-03-19",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Adeverința numește solicitantul fără CNP și cu o variantă de nume."
+}

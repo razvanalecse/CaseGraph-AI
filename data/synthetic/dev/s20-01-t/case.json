@@ -1,0 +1,17 @@
+{
+  "case_id": "s20-01-t",
+  "seed": 20261025191,
+  "family": "s20",
+  "twin": true,
+  "split": "dev",
+  "template": "C",
+  "case_date": "2026-06-17",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Salariu stornat și retrimis două zile mai târziu."
+}

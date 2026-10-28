@@ -1,0 +1,18 @@
+{
+  "case_id": "s21-00-m",
+  "seed": 20261025200,
+  "family": "s21",
+  "twin": false,
+  "split": "dev",
+  "template": "A",
+  "case_date": "2026-03-16",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf",
+    "06_payslip.pdf"
+  ],
+  "description": "Același fluturaș încărcat de două ori."
+}

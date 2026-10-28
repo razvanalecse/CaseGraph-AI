@@ -1,0 +1,17 @@
+{
+  "case_id": "s17-01-t",
+  "seed": 20261025161,
+  "family": "s17",
+  "twin": true,
+  "split": "dev",
+  "template": "C",
+  "case_date": "2026-03-16",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Fluturaș cu primă, dar suma din adeverință nu corespunde nici salariului obișnuit."
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "s18-01-t",
+  "seed": 20261025171,
+  "family": "s18",
+  "twin": true,
+  "split": "dev",
+  "template": "C",
+  "case_date": "2026-10-18",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Contract pe durată determinată, încă activ la data dosarului."
+}

@@ -1,0 +1,10 @@
+{
+  "root_sha256": "ed118fde81102f161ca274d1967f3093b7eb14d55b2defe2d1b0bee7ad7c414b",
+  "cases": [
+    "demo-sig-valid",
+    "demo-sig-modificat",
+    "demo-sig-necunoscut"
+  ],
+  "created_at": "2026-10-27T20:29:56.786523+00:00",
+  "notice": "Certificate generate local exclusiv pentru documente fictive; fără valoare de încredere pentru bănci sau ANAF."
+}

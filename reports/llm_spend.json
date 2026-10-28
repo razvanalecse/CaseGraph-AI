@@ -1,0 +1,20 @@
+{
+ "usd": 9.50214,
+ "calls": 494,
+ "input_tokens": 2089557,
+ "output_tokens": 83404,
+ "by_agent": {
+  "extraction": {
+   "usd": 8.87917,
+   "calls": 459,
+   "input_tokens": 1985092,
+   "output_tokens": 73149
+  },
+  "critic": {
+   "usd": 0.13146,
+   "calls": 9,
+   "input_tokens": 25633,
+   "output_tokens": 1447
+  }
+ }
+}

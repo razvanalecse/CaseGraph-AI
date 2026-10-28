@@ -1,0 +1,17 @@
+{
+  "case_id": "s05-03-t",
+  "seed": 20261025043,
+  "family": "s05",
+  "twin": true,
+  "split": "val",
+  "template": "A",
+  "case_date": "2026-03-14",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "Plata întârziată a salariului cade după sfârșitul extrasului."
+}

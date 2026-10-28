@@ -1,0 +1,210 @@
+{
+  "root": "data/real",
+  "n_cases": 1,
+  "systems": {
+    "B0": {
+      "metrics": {
+        "findings": 15,
+        "status_accuracy": 0.4666666666666667,
+        "flag_precision": 1.0,
+        "flag_recall": 0.38461538461538464,
+        "flag_f1": 0.5555555555555556,
+        "false_positive_rate": 0.0,
+        "correct_reconciliation": NaN,
+        "unsupported_resolution_rate": 0.8,
+        "required_evidence_cited": 0.0,
+        "cases_cleared": 0,
+        "ms_per_case": 0.18287502462044358
+      },
+      "ci95": {},
+      "per_family": {
+        "real": {
+          "accuracy": 0.4666666666666667,
+          "findings": 15,
+          "cases": 1
+        }
+      },
+      "confusion": {
+        "insufficient_evidence": {
+          "consistent": 8,
+          "insufficient_evidence": 5
+        },
+        "consistent": {
+          "consistent": 2
+        }
+      },
+      "errors": [
+        {
+          "system": "B0",
+          "case": "rv-01",
+          "family": "real",
+          "twin": false,
+          "rule": "R01",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "B0",
+          "case": "rv-01",
+          "family": "real",
+          "twin": false,
+          "rule": "R04",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "B0",
+          "case": "rv-01",
+          "family": "real",
+          "twin": false,
+          "rule": "R06",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "B0",
+          "case": "rv-01",
+          "family": "real",
+          "twin": false,
+          "rule": "R09",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "B0",
+          "case": "rv-01",
+          "family": "real",
+          "twin": false,
+          "rule": "R10",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "B0",
+          "case": "rv-01",
+          "family": "real",
+          "twin": false,
+          "rule": "R11",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "B0",
+          "case": "rv-01",
+          "family": "real",
+          "twin": false,
+          "rule": "R13",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "B0",
+          "case": "rv-01",
+          "family": "real",
+          "twin": false,
+          "rule": "R14",
+          "pred": "consistent",
+          "true": "insufficient_evidence",
+          "hyp_ok": false,
+          "cited": [],
+          "required": [],
+          "routing": "request_evidence"
+        }
+      ]
+    },
+    "B2": {
+      "metrics": {
+        "findings": 15,
+        "status_accuracy": 1.0,
+        "flag_precision": 1.0,
+        "flag_recall": 1.0,
+        "flag_f1": 1.0,
+        "false_positive_rate": 0.0,
+        "correct_reconciliation": NaN,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.0,
+        "cases_cleared": 0,
+        "ms_per_case": 0.15899998834356666
+      },
+      "ci95": {},
+      "per_family": {
+        "real": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        }
+      },
+      "confusion": {
+        "insufficient_evidence": {
+          "insufficient_evidence": 13
+        },
+        "consistent": {
+          "consistent": 2
+        }
+      },
+      "errors": []
+    },
+    "B3": {
+      "metrics": {
+        "findings": 15,
+        "status_accuracy": 1.0,
+        "flag_precision": 1.0,
+        "flag_recall": 1.0,
+        "flag_f1": 1.0,
+        "false_positive_rate": 0.0,
+        "correct_reconciliation": NaN,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.0,
+        "cases_cleared": 0,
+        "ms_per_case": 0.9620829951018095
+      },
+      "ci95": {},
+      "per_family": {
+        "real": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        }
+      },
+      "confusion": {
+        "insufficient_evidence": {
+          "insufficient_evidence": 13
+        },
+        "consistent": {
+          "consistent": 2
+        }
+      },
+      "errors": []
+    }
+  },
+  "llm_usage": {},
+  "llm_mode": "off"
+}

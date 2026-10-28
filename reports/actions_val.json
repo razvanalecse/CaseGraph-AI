@@ -1,0 +1,75 @@
+{
+ "summary": {
+  "cases_with_open_findings": 5,
+  "unaddressed_by_any_ranked_action": [],
+  "mean_requests_voi": 1,
+  "mean_requests_fixed_order": 1,
+  "mean_requests_random": 1,
+  "voi_better": 0,
+  "voi_worse": 0,
+  "ties": 5
+ },
+ "cases": [
+  {
+   "case": "s02-03-t",
+   "open_findings": [
+    "R13"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_payslip"
+   ]
+  },
+  {
+   "case": "s03-03-t",
+   "open_findings": [
+    "R07",
+    "R11"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s05-03-t",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s13-03-t",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  },
+  {
+   "case": "s15-03-m",
+   "open_findings": [
+    "R07"
+   ],
+   "voi": 1,
+   "fixed": 1,
+   "random_mean": 1,
+   "ranked": [
+    "request_full_statement"
+   ]
+  }
+ ]
+}

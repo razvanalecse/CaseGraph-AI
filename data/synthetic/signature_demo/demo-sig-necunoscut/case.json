@@ -1,0 +1,17 @@
+{
+  "case_id": "demo-sig-necunoscut",
+  "seed": 20261025000,
+  "family": "demo_signature",
+  "twin": false,
+  "split": "dev",
+  "template": "A",
+  "case_date": "2026-08-18",
+  "documents": [
+    "01_id_record.pdf",
+    "02_employment_contract.pdf",
+    "03_salary_certificate.pdf",
+    "04_payslip.pdf",
+    "05_bank_statement.pdf"
+  ],
+  "description": "DEMO semnătură: document integru, autoritate de test necunoscută."
+}
