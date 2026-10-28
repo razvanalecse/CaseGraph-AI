@@ -23,3 +23,5 @@ data/scanned/
 frontend/dist/
 .DS_Store
 .pytest_cache/
+# server logs change with every request
+reports/*.log
