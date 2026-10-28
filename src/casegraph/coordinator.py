@@ -56,6 +56,7 @@ class State:
     client: object | None = None              # LLMClient for the AI reader and the llm policy
     apply: bool = False                       # write requests and the result to the case
     anaf_check: Callable | None = None        # another ANAF client (the unexpected-situations page points it at a dead address)
+    ai_reader: bool = True                    # False: the AI only chooses the steps, it does not read documents
     extractions: list = field(default_factory=list)
     unreadable: list = field(default_factory=list)
     result: object | None = None
@@ -107,6 +108,8 @@ class State:
         from casegraph import privacy
         if self.client is None or getattr(self.client, "mode", "off") == "off":
             return False, "agenții AI sunt opriți (mod gratuit)"
+        if not self.ai_reader:
+            return False, "citirea cu AI e oprită pentru această rulare"
         if self.case:
             ok, why = privacy.llm_allowed(self.case)
             if not ok:
@@ -445,7 +448,7 @@ def llm_policy(s: State) -> tuple[str, str]:
         raise _Fallback(f"răspuns AI inutilizabil ({type(e).__name__})")
     if out.get("tool") not in ok:
         raise _Fallback(f"agentul AI a ales o unealtă nepermisă acum ({out.get('tool')})")
-    return out["tool"], (out.get("reason") or "").strip()[:300] or "fără motiv dat"
+    return out["tool"], (out.get("reason") or "").strip()[:1200] or "fără motiv dat"
 
 
 class _Fallback(Exception):
@@ -455,9 +458,9 @@ class _Fallback(Exception):
 # ------------------------------------------------------------------ the loop
 
 def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None = None, policy: str = "rules",
-               client=None, apply: bool = False, emit=None, anaf_check: Callable | None = None) -> dict:
+               client=None, apply: bool = False, emit=None, anaf_check: Callable | None = None, ai_reader: bool = True) -> dict:
     s = State(case_id=case_id, docs_dir=Path(docs_dir), case_date=case_date, case=case or {}, client=client, apply=apply,
-              anaf_check=anaf_check)
+              anaf_check=anaf_check, ai_reader=ai_reader)
     steps, t_run = [], time.perf_counter()
     for i in range(1, MAX_STEPS + 1):
         decided_by, note = policy, None

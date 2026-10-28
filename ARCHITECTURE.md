@@ -47,7 +47,7 @@ flowchart LR
     O -- finish --> RT[Traseu calculat de cod]
 ```
 
-Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, documente necesare (`requirements.py`), credite de refinanțat (`refinancing.py`, doar dacă dosarul are documente de credit), documentele imobilului (`property.py`, doar dacă are documente de imobil), angajator la ANAF, sancțiuni UE, grad de îndatorare (limite BNR), cereri către client, încheiere. Fiecare unealtă are o precondiție: de exemplu, gradul de îndatorare nu rulează dacă un document pare editat. O unealtă care eșuează devine un pas cu eroare, iar analiza merge mai departe. Limita e de 14 pași.
+Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, documente necesare (`requirements.py`), credite de refinanțat (`refinancing.py`, doar dacă dosarul are documente de credit), documentele imobilului (`property.py`, doar dacă are documente de imobil), angajator la ANAF, sancțiuni UE, grad de îndatorare (limite BNR), cereri către client, încheiere. Rularea reală cu Claude ca decident (5 dosare demo, $0,27, `reports/coordinator_ai.json`) e înregistrată și se reface gratuit: `scripts/record_coordinator_ai.py --mode replay`, `tests/test_coordinator_ai.py`. Fiecare unealtă are o precondiție: de exemplu, gradul de îndatorare nu rulează dacă un document pare editat. O unealtă care eșuează devine un pas cu eroare, iar analiza merge mai departe. Limita e de 14 pași.
 
 ## Unde stau garanțiile
 
@@ -99,7 +99,7 @@ Autentificarea, rolurile, CSRF-ul și auditul sunt aplicate o singură dată, î
 
 ## Reproductibilitate
 
-- **Fără AI:** totul e determinist. `make test` rulează 280 de teste în ~45 s.
+- **Fără AI:** totul e determinist. `make test` rulează 286 de teste în ~45 s.
 - **Situații neprevăzute:** `resilience.py` strică live, pe copii temporare, câte un lucru (fișier, ANAF, AI, text ascuns, document editat, date originale) și își verifică singur rezultatul; pagina `#/resilience`.
 - **Cu AI:** fiecare răspuns e salvat sub `replay/` după hash-ul cererii. În modul `replay`, aceleași cifre se refac fără rețea și fără cost.
 - **`make verify`:** reface testele și benchmark-urile, compară fiecare cifră cu raportul înregistrat și scrie `reports/verify/VERIFY.md`.

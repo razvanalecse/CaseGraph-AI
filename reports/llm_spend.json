@@ -1,20 +1,26 @@
 {
- "usd": 9.50214,
- "calls": 494,
- "input_tokens": 2089557,
- "output_tokens": 83404,
+ "usd": 9.84408,
+ "calls": 543,
+ "input_tokens": 2131655,
+ "output_tokens": 92081,
  "by_agent": {
   "extraction": {
-   "usd": 8.87917,
-   "calls": 459,
-   "input_tokens": 1985092,
-   "output_tokens": 73149
+   "usd": 8.89647,
+   "calls": 462,
+   "input_tokens": 1989136,
+   "output_tokens": 73205
   },
   "critic": {
    "usd": 0.13146,
    "calls": 9,
    "input_tokens": 25633,
    "output_tokens": 1447
+  },
+  "coordinator": {
+   "usd": 0.32464,
+   "calls": 46,
+   "input_tokens": 38054,
+   "output_tokens": 8621
   }
  }
 }

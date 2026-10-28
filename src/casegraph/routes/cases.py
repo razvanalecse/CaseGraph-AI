@@ -248,6 +248,19 @@ class CoordinateRequest(BaseModel):
     apply: bool = False            # send the drafted requests to the client portal
 
 
+@router.get("/api/cases/{case_id}/coordinate/recorded")
+def coordinate_recorded(case_id: str):
+    """The recorded run with Claude choosing the steps (scripts/record_coordinator_ai.py); 404 when not recorded."""
+    from casegraph.coordinator import TOOLS
+    p = ROOT / "reports" / "coordinator_ai.json"
+    rec = json.loads(p.read_text()) if p.exists() else {"cases": {}}
+    row = rec["cases"].get(case_id)
+    if not row:
+        raise HTTPException(404, "nu există o rulare înregistrată cu Claude pentru acest dosar")
+    steps = [s | {"label": TOOLS[s["tool"]].ro if s["tool"] in TOOLS else s["tool"]} for s in row["steps"]]
+    return row | {"steps": steps, "model": rec.get("model"), "recorded_on": "2026-10-28"}
+
+
 @router.post("/api/cases/{case_id}/coordinate")
 def coordinate_case(case_id: str, req: CoordinateRequest = CoordinateRequest()):
     """The coordinator agent: the tools it chose, why, what each found, and the tools it skipped."""

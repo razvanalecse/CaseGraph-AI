@@ -192,6 +192,21 @@ print("RESULT" + json.dumps(res))
         row("Agent coordonator", f"traseu pe {label} ({len(res[cid]['steps'])} pași)", res[cid]["routing"], want, "tests/test_coordinator.py")
 
 
+def coordinator_ai() -> None:
+    rec = ROOT / "reports" / "coordinator_ai.json"
+    if not rec.exists():
+        return skip("coordonator cu Claude", "nu există o rulare înregistrată (scripts/record_coordinator_ai.py --mode live)")
+    ok, out, _ = sh("coordonator cu Claude, din înregistrări", ["scripts/record_coordinator_ai.py", "--mode", "replay"])
+    if not ok:
+        return
+    lines = [l for l in out.splitlines() if "steps chosen by Claude" in l]
+    same = sum("same steps as recorded: True" in l for l in lines)
+    free = all(" 0 live " in l for l in lines)
+    row("Agent coordonator", "Claude alege pașii (rulare înregistrată): aceiași pași la reluare", f"{same}/{len(lines)}",
+        f"{len(lines)}/{len(lines)}", "reports/coordinator_ai.json")
+    row("Agent coordonator", "reluarea rulării cu Claude e gratuită (0 apeluri plătite)", "da" if free else "NU", "da", "replay/")
+
+
 # ------------------------------------------------------------------ report
 
 def write() -> bool:
@@ -215,6 +230,6 @@ def write() -> bool:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for step in (tests, lint, findings, extraction, forensics, kleister_replay, coordinator):
+    for step in (tests, lint, findings, extraction, forensics, kleister_replay, coordinator, coordinator_ai):
         step()
     sys.exit(0 if write() else 1)

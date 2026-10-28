@@ -550,7 +550,7 @@
   "Pornește coordonatorul ca să vezi ce unelte alege pentru acest dosar, în ce ordine și de ce.": "Start the coordinator to see which tools it selects for this case, in what order and why.",
   "Propunere pentru analist:": "Proposal for the analyst:",
   "pași în": "steps in",
-  "pași aleși de Claude": "steps selected by Claude",
+  "pași aleși de Claude": "steps chosen by Claude",
   "politică deterministă": "deterministic policy",
   "regulă": "rule",
   "Unelte sărite și de ce": "Skipped tools and reasons",
@@ -1549,7 +1549,7 @@
   "Acoperit": "Covered",
   "Generat": "Generated",
   "Agentul coordonator": "Coordinator agent",
-  "ales de Claude": "selected by Claude",
+  "ales de Claude": "chosen by Claude",
   "De ce:": "Why:",
   "Ce a aflat:": "Observation:",
   "Au rulat toate uneltele.": "All tools ran.",
@@ -3909,5 +3909,13 @@
   "Citire cu AI": "AI reading",
   "Un client": "One client",
   "Teanc amestecat, mai mulți clienți": "Mixed batch, several clients",
-  "Economii și cost": "Savings and cost"
+  "Economii și cost": "Savings and cost",
+  "Rularea înregistrată cu Claude": "Recorded run with Claude",
+  "Ascunde rularea cu Claude": "Hide the Claude run",
+  "Rulare reală cu Claude ca decident": "Real run with Claude as the decision-maker",
+  "regulă (plafonul de cost atins)": "rule (cost cap reached)",
+  "Claude a primit starea dosarului și lista uneltelor permise la fiecare pas și a ales una, cu motivul ei. Traseul final l-a calculat codul": "At every step Claude received the case state and the tools allowed at that moment, and chose one with its reason. The final routing was computed by code",
+  ", identic cu cel al politicii deterministe": ", identical to the deterministic policy's",
+  ". Răspunsurile sunt înregistrate, așa că rularea se arată din nou fără cost; motivele sunt textul original al lui Claude.": ". The answers are recorded, so the run can be shown again at no cost; the reasons are Claude's original text (in Romanian).",
+  "Fără Claude, politica deterministă alege:": "Without Claude, the deterministic policy chooses:"
 }

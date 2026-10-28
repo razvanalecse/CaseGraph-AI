@@ -1,0 +1,8 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgUsdXMu5RUhkKskPoTeN",
+ "output": {
+  "tool": "read_documents",
+  "reason": "Niciun document nu a fost citit încă și lipsesc toate tipurile cerute (act de identitate, contract de muncă, adeverință de salariu, fluturaș, extras bancar). Citirea AI este oprită, așa că extragerea se va face doar cu parserul standard. Fără clasificarea PDF-urilor și extragerea valorilor nu se pot face verificările de autenticitate, corelare, ANAF, sancțiuni sau capacitate de plată."
+ }
+}

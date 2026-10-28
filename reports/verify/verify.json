@@ -1,16 +1,16 @@
 {
- "when": "2026-10-28 17:09",
+ "when": "2026-10-28 17:41",
  "ok": true,
  "full": false,
  "rows": [
   {
    "area": "Teste",
    "what": "teste automate trecute",
-   "now": "280 trecute, 0 picate",
+   "now": "286 trecute, 0 picate",
    "recorded": null,
    "same": true,
    "source": "tests/",
-   "now_s": "280 trecute, 0 picate",
+   "now_s": "286 trecute, 0 picate",
    "recorded_s": "—"
   },
   {
@@ -262,6 +262,26 @@
    "source": "tests/test_coordinator.py",
    "now_s": "human_review",
    "recorded_s": "human_review"
+  },
+  {
+   "area": "Agent coordonator",
+   "what": "Claude alege pașii (rulare înregistrată): aceiași pași la reluare",
+   "now": "5/5",
+   "recorded": "5/5",
+   "same": true,
+   "source": "reports/coordinator_ai.json",
+   "now_s": "5/5",
+   "recorded_s": "5/5"
+  },
+  {
+   "area": "Agent coordonator",
+   "what": "reluarea rulării cu Claude e gratuită (0 apeluri plătite)",
+   "now": "da",
+   "recorded": "da",
+   "same": true,
+   "source": "replay/",
+   "now_s": "da",
+   "recorded_s": "da"
   }
  ],
  "steps": [
@@ -269,7 +289,7 @@
    "step": "tests",
    "command": "pytest -q",
    "ok": true,
-   "seconds": 49.7
+   "seconds": 60.0
   },
   {
    "step": "lint (pyflakes)",
@@ -281,13 +301,13 @@
    "step": "findings held-out (șablon D, nefolosit la dezvoltare)",
    "command": "python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json",
    "ok": true,
-   "seconds": 9.7
+   "seconds": 9.8
   },
   {
    "step": "findings validare",
    "command": "python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json",
    "ok": true,
-   "seconds": 5.0
+   "seconds": 4.9
   },
   {
    "step": "extraction held-out",
@@ -311,13 +331,19 @@
    "step": "Kleister doar reguli, aceleași 50 rapoarte",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json",
    "ok": true,
-   "seconds": 13.2
+   "seconds": 13.0
   },
   {
    "step": "coordinator, șase dosare",
    "command": "python -c <script>",
    "ok": true,
-   "seconds": 12.6
+   "seconds": 12.5
+  },
+  {
+   "step": "coordonator cu Claude, din înregistrări",
+   "command": "python scripts/record_coordinator_ai.py --mode replay",
+   "ok": true,
+   "seconds": 20.8
   }
  ]
 }

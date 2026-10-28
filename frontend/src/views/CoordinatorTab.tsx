@@ -1,11 +1,13 @@
-import { useState } from 'react'
-import { AlertTriangle, Bot, CircleSlash, Compass, Play, Send } from 'lucide-react'
-import { post } from '../http'
+import { useEffect, useState } from 'react'
+import { AlertTriangle, Bot, CircleSlash, Compass, Play, Send, Sparkles } from 'lucide-react'
+import { j, post } from '../http'
 import { RoutingBadge } from '../ui'
 
 type Step = { n: number; tool: string; label: string; reason: string; observation: string; status: 'ok' | 'error'; decided_by: string; ms: number; note?: string }
 type Run = { steps: Step[]; skipped: { tool: string; label: string; why: string }[]; final: { routing: any; routing_ro: string; reasons: string[] } | null;
   duration_ms: number; policy: string; requests: { message: string }[] }
+type Recorded = { routing: any; rules_routing: any; model: string; usd?: number; decided_by_claude: number; recorded_on: string
+  steps: { n: number; tool: string; label: string; decided_by: string; reason: string; note?: string }[]; rules_steps: string[] }
 
 export default function CoordinatorTab({ id }: { id: string }) {
   const [run, setRun] = useState<Run | null>(null)
@@ -13,6 +15,9 @@ export default function CoordinatorTab({ id }: { id: string }) {
   const [err, setErr] = useState<string | null>(null)
   const [useAi, setUseAi] = useState(false)
   const [apply, setApply] = useState(false)
+  const [rec, setRec] = useState<Recorded | null>(null)
+  const [showRec, setShowRec] = useState(false)
+  useEffect(() => { setRec(null); setShowRec(false); j<Recorded>(`/api/cases/${id}/coordinate/recorded`).then(setRec).catch(() => null) }, [id])
   const start = () => {
     setBusy(true); setErr(null)
     post<Run>(`/api/cases/${id}/coordinate`, { policy: useAi ? 'llm' : 'rules', use_llm: useAi, apply })
@@ -34,11 +39,34 @@ export default function CoordinatorTab({ id }: { id: string }) {
           <label className="flex items-center gap-2"><input type="checkbox" checked={useAi} onChange={e => setUseAi(e.target.checked)} /> Claude alege pașii (cost mic, politica deterministă ca rezervă)</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={apply} onChange={e => setApply(e.target.checked)} /> Trimite cererile în portalul clientului</label>
         </div>
+        {rec && <button onClick={() => setShowRec(!showRec)} className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/25 hover:bg-white/15">
+          <Sparkles size={15} /> {showRec ? 'Ascunde rularea cu Claude' : 'Rularea înregistrată cu Claude'}</button>}
         <button onClick={start} disabled={busy} className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900 disabled:opacity-60">
           <Play size={15} /> {busy ? 'Rulează…' : run ? 'Rulează din nou' : 'Rulează coordonatorul'}
         </button>
         </div>
       </div>
+
+      {rec && showRec && <div className="rounded-2xl border border-violet-200 bg-violet-50/40 p-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <Sparkles size={17} className="text-violet-600" />
+          <span className="text-[15px] font-semibold text-slate-900">Rulare reală cu Claude ca decident</span>
+          <RoutingBadge r={rec.routing} />
+          <span className="text-[12px] text-slate-500">{rec.decided_by_claude} din {rec.steps.length} pași aleși de Claude · {rec.model} · {rec.recorded_on}{rec.usd != null ? ` · $${rec.usd.toFixed(3)}` : ''}</span>
+        </div>
+        <p className="mt-1 text-[12.5px] text-slate-600">Claude a primit starea dosarului și lista uneltelor permise la fiecare pas și a ales una, cu motivul ei. Traseul final l-a calculat codul{rec.routing === rec.rules_routing ? ', identic cu cel al politicii deterministe' : ''}. Răspunsurile sunt înregistrate, așa că rularea se arată din nou fără cost; motivele sunt textul original al lui Claude.</p>
+        <ol className="mt-3 space-y-2">{rec.steps.map(st => (
+          <li key={st.n} className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-700 text-[11px] font-bold text-white">{st.n}</span>
+              <span className="text-[13.5px] font-semibold text-slate-900">{st.label}</span>
+              <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500">{st.tool}</code>
+              <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-slate-500">{st.decided_by === 'llm' ? <><Bot size={12} /> ales de Claude</> : 'regulă (plafonul de cost atins)'}</span>
+            </div>
+            <div className="mt-1 text-[12.5px] italic text-slate-700" data-original lang="ro">„{st.reason}”</div>
+          </li>))}</ol>
+        <p className="mt-2 text-[11.5px] text-slate-400">Fără Claude, politica deterministă alege: {rec.rules_steps.join(' → ')}.</p>
+      </div>}
 
       {err && <div className="rounded-xl bg-rose-50 p-4 text-sm text-rose-700">{err}</div>}
       {!run && !busy && !err && <div className="rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-500">Pornește coordonatorul ca să vezi ce unelte alege pentru acest dosar, în ce ordine și de ce.</div>}

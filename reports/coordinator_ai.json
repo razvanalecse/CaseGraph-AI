@@ -1,0 +1,426 @@
+{
+ "cases": {
+  "f01-00-m": {
+   "routing": "human_review",
+   "rules_routing": "human_review",
+   "steps": [
+    {
+     "n": 1,
+     "tool": "read_documents",
+     "decided_by": "llm",
+     "reason": "Niciun document nu a fost citit încă și lipsesc toate tipurile cerute (act de identitate, contract de muncă, adeverință de salariu, fluturaș, extras bancar). Citirea AI este oprită, așa că extragerea se va face doar cu parserul standard. Fără clasificarea PDF-urilor și extragerea valorilor nu se pot face verificările de autenticitate, corelare, ANAF, sancțiuni sau capacitate de plată.",
+     "note": null
+    },
+    {
+     "n": 2,
+     "tool": "check_authenticity",
+     "decided_by": "llm",
+     "reason": "Autenticitatea nu a fost verificată încă, iar ea trebuie confirmată înainte de a ne baza pe cifre. Citirea cu AI pentru cele 3 documente cu câmpuri necitite este oprită în această rulare, deci verificăm întâi semnele de editare și eventualele instrucțiuni ascunse. Apoi rulăm verificările între documente.",
+     "note": null
+    },
+    {
+     "n": 3,
+     "tool": "cross_check",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este ridicată și toate documentele sunt prezente, dar verificarea încrucișată nu a fost încă rulată. Trei documente au câmpuri necitite de parser, însă cititorul AI este oprit pentru această rulare, deci read_with_ai nu poate fi folosit. Rulez cele 15 verificări între documente pe datele disponibile.",
+     "note": null
+    },
+    {
+     "n": 4,
+     "tool": "check_employer",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este ridicată, iar CUI-ul angajatorului există, dar nu a fost verificat la ANAF. Citirea cu AI este oprită pentru această rulare, așa că cele 3 documente cu câmpuri necitite rămân pentru analist. Următorul pas util este verificarea angajatorului în registrul ANAF: dacă e activ sau radiat și ce vechime are. Sancțiunile și lista de documente obligatorii sunt și ele încă neverificate.",
+     "note": null
+    },
+    {
+     "n": 5,
+     "tool": "screen_sanctions",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este ridicată, iar verificarea încrucișată nu are constatări deschise. Screeningul de sancțiuni pentru solicitant și angajator nu a fost încă făcut și este o verificare obligatorie. Citirea cu AI a celor 3 documente cu câmpuri necitite nu e posibilă, fiind oprită pentru această rulare. Verificarea documentelor necesare poate urma după screening.",
+     "note": null
+    },
+    {
+     "n": 6,
+     "tool": "check_requirements",
+     "decided_by": "llm",
+     "reason": "Cititorul AI este oprit pentru această rulare, așa că cele 3 documente cu câmpuri necitite nu pot fi completate acum. Lista documentelor obligatorii nu a fost încă verificată pe produs, etapă, titular și codebitori. De aceea verific acum ce lipsește, înainte de închiderea analizei.",
+     "note": null
+    },
+    {
+     "n": 7,
+     "tool": "finish",
+     "decided_by": "llm",
+     "reason": "Există 3 documente cu câmpuri necitite de parser, dar cititorul AI este oprit pentru această rulare, deci read_with_ai nu poate fi folosit. Autenticitatea este ridicată, verificarea încrucișată nu are constatări deschise, sancțiunile sunt 0 și nu lipsesc documente obligatorii. Rămân deschise pentru analist: câmpurile necitite (de verificat manual), verificarea ANAF (serviciu indisponibil) și analiza de suportabilitate (neefectuată). Închid analiza și predau traseul analistului.",
+     "note": null
+    }
+   ],
+   "rules_steps": [
+    "read_documents",
+    "check_authenticity",
+    "cross_check",
+    "check_requirements",
+    "check_employer",
+    "screen_sanctions",
+    "finish"
+   ],
+   "decided_by_claude": 7,
+   "calls": 7,
+   "replayed": 0,
+   "usd": 0.0456
+  },
+  "r01-00-m": {
+   "routing": "request_evidence",
+   "rules_routing": "request_evidence",
+   "steps": [
+    {
+     "n": 1,
+     "tool": "read_documents",
+     "decided_by": "llm",
+     "reason": "Niciun document nu a fost citit încă și lipsesc toate tipurile cerute (act de identitate, contract de muncă, adeverință de salariu, fluturaș, extras bancar). Citirea AI este oprită, așa că extragerea se va face doar cu parserul standard. Fără clasificarea PDF-urilor și extragerea valorilor nu se pot face verificările de autenticitate, corelare, ANAF, sancțiuni sau capacitate de plată.",
+     "note": null
+    },
+    {
+     "n": 2,
+     "tool": "check_authenticity",
+     "decided_by": "llm",
+     "reason": "Autenticitatea nu a fost încă verificată, iar dosarul are multe documente, inclusiv câte trei contracte de credit și trei scrisori de refinanțare. Trebuie să caut semne de editare înainte să ne bazăm pe cifre. Citirea cu AI e oprită pentru această rulare, așa că cele 6 documente cu câmpuri necitite nu pot fi trimise acum la agentul AI. Verificările încrucișate vin după ce știm dacă documentele sunt autentice.",
+     "note": null
+    },
+    {
+     "n": 3,
+     "tool": "cross_check",
+     "decided_by": "llm",
+     "reason": "Citirea cu AI este oprită pentru această rulare, deci cele 6 documente cu câmpuri necitite nu pot fi completate acum. Autenticitatea este curată, iar verificarea încrucișată nu a fost rulată încă, așa că următorul pas util este rularea celor 15 verificări între documente (identitate, contract, adeverință, fluturaș, extras, contractele de credit și scrisorile de refinanțare).",
+     "note": null
+    },
+    {
+     "n": 4,
+     "tool": "check_employer",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată și nu există constatări deschise, iar CUI-ul angajatorului este prezent, dar neverificat la ANAF. Verific întâi angajatorul (activ, radiat, vechime), înainte de a mă baza pe venit. Citirea cu AI a celor 6 documente cu câmpuri necitite nu e posibilă, fiind oprită pentru această rulare. Rămân de făcut ulterior: sancțiunile, cerințele de documente, gruparea celor 3 credite cu refinanțare și calculul gradului de îndatorare.",
+     "note": null
+    },
+    {
+     "n": 5,
+     "tool": "check_loans",
+     "decided_by": "llm",
+     "reason": "Dosarul conține trei contracte de credit și trei adrese de refinanțare, dar creditele nu au fost încă verificate (loans checked: False). Trebuie grupate pe credit, comparate datele și verificată vechimea soldului înainte de calculul gradului de îndatorare. Autenticitatea este curată, iar citirea cu AI pentru cele 6 documente cu câmpuri necitite nu este disponibilă în această rulare.",
+     "note": null
+    },
+    {
+     "n": 6,
+     "tool": "screen_sanctions",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată și nu există constatări deschise, dar verificarea în lista de sancțiuni UE nu a fost făcută pentru solicitant și angajator. Citirea cu AI e oprită pentru această rulare, așa că cele 6 documente cu câmpuri necitite nu pot fi completate acum. Urmează după aceea calculul gradului de îndatorare și verificarea documentelor obligatorii.",
+     "note": null
+    },
+    {
+     "n": 7,
+     "tool": "assess_affordability",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată și nu există constatări deschise la verificarea încrucișată, deci cifrele pot fi folosite. Gradul de îndatorare nu a fost calculat încă, iar creditele de refinanțat au fost deja verificate. Pentru cele 6 documente cu câmpuri necitite nu pot folosi read_with_ai, deoarece citirea cu AI este oprită pentru această rulare. Calculul trebuie revăzut de analist dacă vreunul dintre aceste câmpuri influențează venitul sau ratele. Lista documentelor obligatorii rămâne de verificat la pasul următor.",
+     "note": null
+    },
+    {
+     "n": 8,
+     "tool": "check_requirements",
+     "decided_by": "llm",
+     "reason": "Documentele obligatorii nu au fost încă verificate față de produs, etapă, titular și codebitori. Citirea cu AI nu este disponibilă pentru cele 6 documente cu câmpuri necitite, deci acestea vor rămâne în atenția analistului. Autenticitatea este curată, iar verificarea încrucișată, creditele și gradul de îndatorare sunt deja făcute.",
+     "note": null
+    },
+    {
+     "n": 9,
+     "tool": "request_documents",
+     "decided_by": "llm",
+     "reason": "Există 2 cerințe obligatorii încă deschise și nicio cerere redactată. Mai sunt 6 documente cu câmpuri necitite de parser, dar cititorul AI este oprit pentru această rulare, deci nu le pot recupera. Pregătesc cererile către client pentru ce nu se poate dovedi. Autenticitatea e curată, verificarea încrucișată nu are constatări deschise, iar împrumuturile și gradul de îndatorare sunt verificate. ANAF este indisponibil, așa că angajatorul rămâne de confirmat de analist.",
+     "note": null
+    },
+    {
+     "n": 10,
+     "tool": "finish",
+     "decided_by": "llm",
+     "reason": "Parserul nu a putut citi câmpuri în 6 documente, dar citirea cu AI este oprită pentru această rulare, deci read_with_ai nu poate ajuta. Celelalte verificări sunt încheiate: autenticitatea e curată, nu sunt constatări deschise la verificarea încrucișată, sancțiunile sunt 0, iar gradul de îndatorare și creditele sunt verificate. ANAF este indisponibil și rămân 2 documente obligatorii deschise, cu o solicitare deja redactată. Închid analiza și las analistului traseul, cu aceste goluri semnalate.",
+     "note": null
+    }
+   ],
+   "rules_steps": [
+    "read_documents",
+    "check_authenticity",
+    "cross_check",
+    "check_requirements",
+    "check_loans",
+    "check_employer",
+    "screen_sanctions",
+    "assess_affordability",
+    "request_documents",
+    "finish"
+   ],
+   "decided_by_claude": 10,
+   "calls": 9,
+   "replayed": 1,
+   "usd": 0.0665
+  },
+  "p01-00-m": {
+   "routing": "human_review",
+   "rules_routing": "human_review",
+   "steps": [
+    {
+     "n": 1,
+     "tool": "read_documents",
+     "decided_by": "llm",
+     "reason": "Niciun document nu a fost citit încă și lipsesc toate tipurile cerute (act de identitate, contract de muncă, adeverință de salariu, fluturaș, extras bancar). Citirea AI este oprită, așa că extragerea se va face doar cu parserul standard. Fără clasificarea PDF-urilor și extragerea valorilor nu se pot face verificările de autenticitate, corelare, ANAF, sancțiuni sau capacitate de plată.",
+     "note": null
+    },
+    {
+     "n": 2,
+     "tool": "check_authenticity",
+     "decided_by": "llm",
+     "reason": "Autenticitatea nu a fost verificată, iar cifrele nu trebuie folosite înainte de asta. Toate cele 9 documente sunt citite și nu lipsește niciun tip, deci primul pas este căutarea semnelor de editare și a textului cu instrucțiuni către AI. Cititorul AI este oprit pentru această rulare, așa că cele 3 documente cu câmpuri necitite nu pot fi recuperate acum.",
+     "note": null
+    },
+    {
+     "n": 3,
+     "tool": "cross_check",
+     "decided_by": "llm",
+     "reason": "Citirea cu AI este oprită pentru această rulare, așa că cele 3 documente cu câmpuri necitite nu pot fi completate acum. Autenticitatea iese curată, iar verificarea încrucișată nu a fost rulată încă. Următorul pas util este cross_check, care compară datele dintre documente (identitate, angajator, salariu, extras de cont, imobil). Câmpurile lipsă vor apărea probabil ca neconcordanțe sau goluri de semnalat analistului.",
+     "note": null
+    },
+    {
+     "n": 4,
+     "tool": "check_employer",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată și CUI-ul angajatorului este prezent, dar verificarea ANAF nu a fost făcută. Confirm întâi că angajatorul este activ și nu radiat, apoi mă pot baza pe venit. Citirea cu AI e oprită, deci cele 3 documente cu câmpuri necitite rămân pentru analist.",
+     "note": null
+    },
+    {
+     "n": 5,
+     "tool": "screen_sanctions",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată și nu există constatări deschise, dar solicitantul și angajatorul nu au fost încă verificați în lista de sancțiuni a UE. Această verificare este prioritară înaintea oricărei analize a cifrelor. Citirea cu AI a celor 3 documente cu câmpuri necitite nu este disponibilă în această rulare. Mai rămân de făcut verificarea proprietății, a documentelor cerute și a gradului de îndatorare.",
+     "note": null
+    },
+    {
+     "n": 6,
+     "tool": "assess_affordability",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată și nu există constatări deschise la verificarea încrucișată, deci cifrele din adeverința de salariu, fluturaș și extrasul bancar pot fi folosite. Gradul de îndatorare nu a fost încă evaluat și este pasul central pentru dosar. Citirea cu AI e oprită, așa că cele 3 documente cu câmpuri necitite vor rămâne pentru analist. ANAF e indisponibil, deci angajatorul trebuie confirmat manual. Rămân de rulat ulterior verificarea imobilului și a documentelor obligatorii.",
+     "note": null
+    },
+    {
+     "n": 7,
+     "tool": "check_property",
+     "decided_by": "llm",
+     "reason": "Documentele imobilului (antecontract, extras CF, plan cadastral, certificat energetic) sunt prezente, dar nu au fost încă verificate. Trebuie comparate numărul cadastral, adresa, proprietarul și sarcinile. Cititorul AI e oprit, deci cele 3 documente cu câmpuri necitite nu pot fi trimise acum. Verificarea documentelor obligatorii rămâne de făcut la pasul următor.",
+     "note": null
+    },
+    {
+     "n": 8,
+     "tool": "check_requirements",
+     "decided_by": "llm",
+     "reason": "Cerințele de documente nu au fost încă verificate pe produs, etapă, titular și codebitori. Cititorul AI e oprit pentru această rulare, deci cele 3 documente cu câmpuri necitite nu pot fi trimise acum la AI și rămân de semnalat analistului. Autenticitatea e curată, verificarea încrucișată nu are constatări deschise, iar accesibilitatea și proprietatea sunt verificate. ANAF a fost indisponibil, deci CUI-ul angajatorului rămâne neconfirmat.",
+     "note": null
+    },
+    {
+     "n": 9,
+     "tool": "request_documents",
+     "decided_by": "llm",
+     "reason": "Citirea cu AI este oprită pentru această rulare, deci cele 3 documente cu câmpuri necitite nu pot fi completate automat. Rămân deschise 3 cerințe obligatorii și nu s-a redactat încă nicio cerere. Autenticitatea este curată, verificarea încrucișată nu are constatări deschise, iar accesibilitatea și proprietatea sunt verificate. Următorul pas util este pregătirea cererilor către client pentru elementele obligatorii deschise și pentru câmpurile care nu se pot dovedi. ANAF este indisponibil, deci verificarea angajatorului rămâne de notat pentru analist.",
+     "note": null
+    },
+    {
+     "n": 10,
+     "tool": "finish",
+     "decided_by": "llm",
+     "reason": "Parserul nu a putut citi câmpuri din 3 documente, dar citirea cu AI e oprită pentru această rulare, deci read_with_ai nu ar aduce nimic. Restul verificărilor sunt făcute: autenticitate curată, 0 constatări deschise la verificarea încrucișată, 0 rezultate la sancțiuni, sustenabilitate calculată, proprietate verificată. Cele 3 cerințe deschise și câmpurile necitite trec la analist, iar o cerere de documente e deja redactată. ANAF a fost indisponibil, deci angajatorul (CUI) trebuie reverificat manual.",
+     "note": null
+    }
+   ],
+   "rules_steps": [
+    "read_documents",
+    "check_authenticity",
+    "cross_check",
+    "check_requirements",
+    "check_property",
+    "check_employer",
+    "screen_sanctions",
+    "assess_affordability",
+    "request_documents",
+    "finish"
+   ],
+   "decided_by_claude": 10,
+   "calls": 9,
+   "replayed": 1,
+   "usd": 0.067
+  },
+  "s08-00-m": {
+   "routing": "request_evidence",
+   "rules_routing": "request_evidence",
+   "steps": [
+    {
+     "n": 1,
+     "tool": "read_documents",
+     "decided_by": "llm",
+     "reason": "Niciun document nu a fost citit încă și lipsesc toate tipurile cerute (act de identitate, contract de muncă, adeverință de salariu, fluturaș, extras bancar). Citirea AI este oprită, așa că extragerea se va face doar cu parserul standard. Fără clasificarea PDF-urilor și extragerea valorilor nu se pot face verificările de autenticitate, corelare, ANAF, sancțiuni sau capacitate de plată.",
+     "note": null
+    },
+    {
+     "n": 2,
+     "tool": "check_authenticity",
+     "decided_by": "llm",
+     "reason": "Autenticitatea nu a fost verificată încă, iar ea trebuie confirmată înainte de a ne baza pe cifre. Citirea cu AI pentru cele 3 documente cu câmpuri necitite este oprită în această rulare, deci verificăm întâi semnele de editare și eventualele instrucțiuni ascunse. Apoi rulăm verificările între documente.",
+     "note": null
+    },
+    {
+     "n": 3,
+     "tool": "cross_check",
+     "decided_by": "llm",
+     "reason": "Cititorul AI este oprit pentru această rulare, așa că cele 3 documente cu câmpuri necitite nu pot fi completate acum. Autenticitatea este curată, deci rulez verificarea încrucișată între documentele citite (buletin, contract, adeverință, fluturaș, extras). Câmpurile lipsă vor rămâne marcate pentru analist.",
+     "note": null
+    },
+    {
+     "n": 4,
+     "tool": "check_employer",
+     "decided_by": "llm",
+     "reason": "Autenticitatea documentelor e curată, iar CUI-ul angajatorului există, dar nu a fost verificat la ANAF. Confirm întâi că angajatorul e activ și are vechime, înainte să mă bazez pe veniturile din adeverință și fluturaș. Cititorul AI e oprit pentru această rulare, deci cele 3 documente cu câmpuri necitite nu pot fi trimise la AI acum. Rămân de făcut ulterior: screeningul de sancțiuni, verificarea documentelor necesare, gradul de îndatorare și cele 2 constatări deschise din verificarea încrucișată.",
+     "note": null
+    },
+    {
+     "n": 5,
+     "tool": "screen_sanctions",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată, însă screeningul de sancțiuni nu a fost încă făcut, nici pentru solicitant, nici pentru angajator. Citirea cu AI este oprită în această rulare, deci cele 3 documente cu câmpuri necitite nu pot fi completate acum. ANAF este indisponibil, așa că angajatorul nu poate fi verificat pe altă cale. Verificarea în lista UE de sancțiuni este pasul de conformitate care lipsește și trebuie făcut înainte de calculul de solvabilitate.",
+     "note": null
+    },
+    {
+     "n": 6,
+     "tool": "assess_affordability",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată, deci cifrele din adeverința de salariu, fluturaș și extrasul bancar pot fi folosite pentru calculul venitului eligibil și al ratei maxime după limitele BNR, încă neefectuat. read_with_ai nu ajută acum, deoarece citirea cu AI e oprită pentru această rulare, deși 3 documente au câmpuri necitite. Cele 2 constatări deschise din cross-check și ANAF indisponibil rămân în atenția analistului. Lista documentelor obligatorii nu a fost încă verificată.",
+     "note": null
+    },
+    {
+     "n": 7,
+     "tool": "check_requirements",
+     "decided_by": "llm",
+     "reason": "Lista de documente obligatorii nu a fost încă verificată pentru produs, etapă, titular și codebitori. Citirea cu AI este oprită în această rulare, deci cele 3 documente cu câmpuri necitite nu pot fi recuperate pe această cale. Autenticitatea este curată și accesibilitatea este calculată. Rămân 2 constatări deschise la verificarea încrucișată și ANAF este indisponibil. Verificarea cerințelor arată ce trebuie solicitat clientului înainte de a redacta cererile.",
+     "note": null
+    },
+    {
+     "n": 8,
+     "tool": "request_documents",
+     "decided_by": "llm",
+     "reason": "Trei documente au câmpuri pe care parserul nu le-a putut citi, iar citirea cu AI este oprită pentru această rulare, deci read_with_ai nu poate recupera aceste date. Mai sunt și 2 constatări deschise la verificarea încrucișată. Nu s-a redactat încă nicio cerere, așa că pregătesc cererile către client pentru documente lizibile sau clarificări care să acopere câmpurile necitite și constatările deschise, înainte de a închide analiza.",
+     "note": null
+    },
+    {
+     "n": 9,
+     "tool": "finish",
+     "decided_by": "llm",
+     "reason": "Parserul nu a putut citi câmpuri din 3 documente, dar citirea cu AI e oprită pentru această rulare, deci read_with_ai nu poate aduce nimic. Autenticitatea este curată și gradul de îndatorare este calculat. Nu lipsesc documente obligatorii și există deja o cerere redactată. Cele 2 constatări deschise din verificarea încrucișată și indisponibilitatea ANAF rămân în seama analistului. Închid analiza și propun traseul pe baza dovezilor existente.",
+     "note": null
+    }
+   ],
+   "rules_steps": [
+    "read_documents",
+    "check_authenticity",
+    "cross_check",
+    "check_requirements",
+    "check_employer",
+    "screen_sanctions",
+    "assess_affordability",
+    "request_documents",
+    "finish"
+   ],
+   "decided_by_claude": 9,
+   "calls": 7,
+   "replayed": 2,
+   "usd": 0.0518
+  },
+  "c01-00-m": {
+   "routing": "clear",
+   "rules_routing": "clear",
+   "steps": [
+    {
+     "n": 1,
+     "tool": "read_documents",
+     "decided_by": "llm",
+     "reason": "Niciun document nu a fost citit încă și lipsesc toate tipurile cerute (act de identitate, contract de muncă, adeverință de salariu, fluturaș, extras bancar). Citirea AI este oprită, așa că extragerea se va face doar cu parserul standard. Fără clasificarea PDF-urilor și extragerea valorilor nu se pot face verificările de autenticitate, corelare, ANAF, sancțiuni sau capacitate de plată.",
+     "note": null
+    },
+    {
+     "n": 2,
+     "tool": "check_authenticity",
+     "decided_by": "llm",
+     "reason": "Autenticitatea nu a fost verificată încă, iar dosarul conține documente duplicate (id_record și salary_certificate citite de două ori). Trebuie căutate semne de editare înainte de a ne baza pe cifre în verificarea încrucișată. Cititorul AI este oprit pentru această rulare, deci cele 4 documente cu câmpuri necitite nu pot fi completate acum.",
+     "note": null
+    },
+    {
+     "n": 3,
+     "tool": "cross_check",
+     "decided_by": "llm",
+     "reason": "Citirea cu AI este oprită pentru această rulare, așa că cele 4 documente cu câmpuri necitite nu pot fi completate acum. Autenticitatea e curată, deci rulăm verificările încrucișate între documente (contract, adeverință, fluturaș, extras). Acestea pot scoate la iveală neconcordanțe și pot arăta dacă lipsesc câmpuri importante.",
+     "note": null
+    },
+    {
+     "n": 4,
+     "tool": "check_employer",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată, iar CUI-ul angajatorului există, dar nu a fost încă verificat la ANAF (activ, radiat, vechime). Această verificare trebuie făcută înainte de a ne baza pe venit. Citirea cu AI pentru cele 4 documente cu câmpuri necitite nu e disponibilă în această rulare.",
+     "note": null
+    },
+    {
+     "n": 5,
+     "tool": "screen_sanctions",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată și nu există constatări deschise la verificarea încrucișată, însă screeningul de sancțiuni UE pentru solicitant și angajator nu a fost încă făcut. Citirea cu AI pentru cele 4 documente cu câmpuri necitite nu este disponibilă în această rulare. Prin urmare, următorul pas util este screeningul de sancțiuni.",
+     "note": null
+    },
+    {
+     "n": 6,
+     "tool": "assess_affordability",
+     "decided_by": "llm",
+     "reason": "Autenticitatea este curată și nu există constatări deschise la verificarea încrucișată, deci cifrele pot fi folosite. Citirea cu AI este oprită pentru această rulare, așa că cele 4 documente cu câmpuri necitite nu pot fi recuperate pe această cale. Rămân de semnalat analistului pentru verificare manuală, mai ales dacă privesc venitul. Gradul de îndatorare nu a fost încă calculat, iar adeverința de salariu, fluturașul și extrasul de cont permit calculul venitului eligibil și al ratei maxime după limitele BNR. ANAF este indisponibil, deci angajatorul nu este confirmat independent. Ulterior trebuie rulată și verificarea documentelor obligatorii.",
+     "note": null
+    },
+    {
+     "n": 7,
+     "tool": "check_requirements",
+     "decided_by": "rules",
+     "reason": "Stabilesc ce documente cere produsul pentru fiecare participant și verific ce lipsește.",
+     "note": "agent AI indisponibil (budget: spent $9.84 of $10.00; call could cost up to $0.16); a decis politica deterministă"
+    },
+    {
+     "n": 8,
+     "tool": "request_documents",
+     "decided_by": "rules",
+     "reason": "Lipsesc documente sau dovezi: pregătesc cererile către client.",
+     "note": "agent AI indisponibil (budget: spent $9.84 of $10.00; call could cost up to $0.16); a decis politica deterministă"
+    },
+    {
+     "n": 9,
+     "tool": "finish",
+     "decided_by": "rules",
+     "reason": "Am tot ce pot afla automat; închid și propun traseul.",
+     "note": "agent AI indisponibil (budget: spent $9.84 of $10.00; call could cost up to $0.16); a decis politica deterministă"
+    }
+   ],
+   "rules_steps": [
+    "read_documents",
+    "check_authenticity",
+    "cross_check",
+    "check_requirements",
+    "check_employer",
+    "screen_sanctions",
+    "assess_affordability",
+    "request_documents",
+    "finish"
+   ],
+   "decided_by_claude": 6,
+   "calls": 5,
+   "replayed": 1,
+   "usd": 0.035
+  }
+ },
+ "model": "claude-opus-5-5",
+ "usd_total": 0.2659
+}

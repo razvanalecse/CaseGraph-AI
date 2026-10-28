@@ -1,0 +1,8 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgUsZdX7UJm6Bom3Z3mHC",
+ "output": {
+  "tool": "assess_affordability",
+  "reason": "Autenticitatea este curată și nu există constatări deschise la verificarea încrucișată, deci se poate calcula venitul eligibil și rata maximă conform limitelor BNR, care nu au fost încă evaluate. Atenție: angajatorul figurează ca negăsit în registrul ANAF, iar 2 documente au câmpuri necitite de parser. Venitul calculat trebuie tratat cu rezervă și semnalat analistului."
+ }
+}
