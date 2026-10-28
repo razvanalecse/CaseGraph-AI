@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPZyanDpME8y3uNgaWQL",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Breast Cancer Now",
+    "line": 18
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "27616000.00",
+    "line": 102
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "31702000.00",
+    "line": 108
+   }
+  ]
+ }
+}

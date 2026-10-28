@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPf6nZfKkRJEis7EykGu",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "The Guild of St Mary's Centre Lichfield",
+    "line": 11
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "262674.00",
+    "line": 96
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "327083.00",
+    "line": 158
+   }
+  ]
+ }
+}

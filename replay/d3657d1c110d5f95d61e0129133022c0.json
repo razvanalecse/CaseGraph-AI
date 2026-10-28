@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPejQX1uFc8zL3cTfGCC",
+ "output": {
+  "fields": [
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "161161.00",
+    "line": 56
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "108702.00",
+    "line": 62
+   },
+   {
+    "key": "charity_name",
+    "value": "Victory Worship Centre International",
+    "line": 2
+   }
+  ]
+ }
+}

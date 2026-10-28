@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE7mqdTzo7F5a4JEeED",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1125357",
+    "line": 22
+   },
+   {
+    "key": "report_date",
+    "value": "2014-08-31",
+    "line": 9
+   },
+   {
+    "key": "charity_name",
+    "value": "Adlington Community Nursery",
+    "line": 20
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "95175.00",
+    "line": 81
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "88725.00",
+    "line": 98
+   },
+   {
+    "key": "net_result",
+    "value": "6450.00",
+    "line": 103
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE64pnV8wd8DyiK1Zyp",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1143209",
+    "line": 2
+   },
+   {
+    "key": "charity_name",
+    "value": "Mad Theatre Company",
+    "line": 20
+   },
+   {
+    "key": "report_date",
+    "value": "2016-09-30",
+    "line": 19
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "109370.00",
+    "line": 81
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "90174.00",
+    "line": 100
+   },
+   {
+    "key": "net_result",
+    "value": "19196.00",
+    "line": 108
+   }
+  ]
+ }
+}

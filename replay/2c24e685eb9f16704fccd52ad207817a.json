@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE43dHKuiGbLASJq1NN",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1150446",
+    "line": 20
+   },
+   {
+    "key": "charity_name",
+    "value": "The Anthony Scholefield Foundation",
+    "line": 18
+   },
+   {
+    "key": "report_date",
+    "value": "2018-11-01",
+    "line": 16
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "94927.00",
+    "line": 113
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "180275.00",
+    "line": 155
+   },
+   {
+    "key": "net_result",
+    "value": "-85348.00",
+    "line": 160
+   }
+  ]
+ }
+}

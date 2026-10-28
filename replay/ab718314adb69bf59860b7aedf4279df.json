@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPfdjRFya8Bu4djkeVoB",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "The Rotary Club of Wigan Trust Fund",
+    "line": 32
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "22433.54",
+    "line": 89
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "20160.83",
+    "line": 103
+   }
+  ]
+ }
+}

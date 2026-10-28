@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE7dki64HrzvkscNHxW",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1078607",
+    "line": 3
+   },
+   {
+    "key": "report_date",
+    "value": "2015-07-31",
+    "line": 7
+   },
+   {
+    "key": "charity_name",
+    "value": "The Hope Foundation Limited",
+    "line": 9
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "468163.00",
+    "line": 154
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "410303.00",
+    "line": 117
+   },
+   {
+    "key": "net_result",
+    "value": "57860.00",
+    "line": 138
+   }
+  ]
+ }
+}

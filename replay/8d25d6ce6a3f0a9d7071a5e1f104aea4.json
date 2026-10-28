@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPZe3K69rASqBhtsf6M4",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1157027",
+    "line": 2
+   },
+   {
+    "key": "charity_name",
+    "value": "THE EHLERS-DANLOS SUPPORT UK",
+    "line": 7
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "256747.00",
+    "line": 127
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "334655.00",
+    "line": 139
+   }
+  ]
+ }
+}

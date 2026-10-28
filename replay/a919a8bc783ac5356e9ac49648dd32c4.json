@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPZRXb5bTLnJFYvWyFJR",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1142830",
+    "line": 61
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "165960.00",
+    "line": 81
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "166126.00",
+    "line": 90
+   },
+   {
+    "key": "charity_name",
+    "value": "Christchurch (Methodist and United Reformed) Church, Hitchin",
+    "line": 10
+   }
+  ]
+ }
+}

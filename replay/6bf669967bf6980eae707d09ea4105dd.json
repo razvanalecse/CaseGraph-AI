@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE59yKQigUfF6StyQ4E",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1083233",
+    "line": 2
+   },
+   {
+    "key": "report_date",
+    "value": "2017-03-31",
+    "line": 37
+   },
+   {
+    "key": "charity_name",
+    "value": "ISLAND 2000 TRUST",
+    "line": 6
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "230504.00",
+    "line": 100
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "180904.00",
+    "line": 120
+   },
+   {
+    "key": "net_result",
+    "value": "49600.00",
+    "line": 209
+   }
+  ]
+ }
+}

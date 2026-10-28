@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPbFYsBCMBSrryzYfpRz",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Angelic Stars",
+    "line": 4
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "4418.00",
+    "line": 78
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "4740.00",
+    "line": 81
+   }
+  ]
+ }
+}

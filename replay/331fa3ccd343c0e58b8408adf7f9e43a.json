@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPaKXiE7EPA2Wngb17L2",
+ "output": {
+  "fields": [
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "277879.00",
+    "line": 138
+   },
+   {
+    "key": "charity_name",
+    "value": "Leicester Print Workshop Studios and Resource",
+    "line": 1
+   }
+  ]
+ }
+}

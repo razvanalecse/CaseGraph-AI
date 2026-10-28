@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE9fTDYvkA8SHzcqUjM",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "CHRIST'S HOSPITAL FOUNDATION",
+    "line": 9
+   },
+   {
+    "key": "charity_number",
+    "value": "306975",
+    "line": 21
+   },
+   {
+    "key": "report_date",
+    "value": "2017-08-31",
+    "line": 8
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "28728000.00",
+    "line": 85
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "30950000.00",
+    "line": 121
+   },
+   {
+    "key": "net_result",
+    "value": "-2222000.00",
+    "line": 128
+   }
+  ]
+ }
+}

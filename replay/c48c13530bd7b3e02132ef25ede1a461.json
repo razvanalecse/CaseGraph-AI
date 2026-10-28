@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE87M91oUXCaSZBko6s",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "GLOVERSPIECE MINIFARM LTD",
+    "line": 47
+   },
+   {
+    "key": "charity_number",
+    "value": "1142648",
+    "line": 40
+   },
+   {
+    "key": "report_date",
+    "value": "2017-12-31",
+    "line": 45
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "111654.00",
+    "line": 74
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "81579.00",
+    "line": 93
+   },
+   {
+    "key": "net_result",
+    "value": "30075.00",
+    "line": 102
+   }
+  ]
+ }
+}

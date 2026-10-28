@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgREBApaJA317H2eaZ8gg",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1120569",
+    "line": 25
+   },
+   {
+    "key": "charity_name",
+    "value": "The Nottingham Women's Counselling Service",
+    "line": 22
+   },
+   {
+    "key": "report_date",
+    "value": "2015-05-31",
+    "line": 4
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "92725.00",
+    "line": 64
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "99024.00",
+    "line": 118
+   },
+   {
+    "key": "net_result",
+    "value": "-6299.00",
+    "line": 121
+   }
+  ]
+ }
+}

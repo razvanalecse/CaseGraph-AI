@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPaE1sj6oh37oMwDDyhX",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Lord Wandsworth College",
+    "line": 1
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "14815101.00",
+    "line": 90
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "12667677.00",
+    "line": 115
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgREAxeqrk35FnRRQhm4a",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1092935",
+    "line": 3
+   },
+   {
+    "key": "charity_name",
+    "value": "BARNABAS FUND",
+    "line": 1
+   },
+   {
+    "key": "report_date",
+    "value": "2015-08-31",
+    "line": 5
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "14585140.00",
+    "line": 91
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "14585140.00",
+    "line": 106
+   },
+   {
+    "key": "net_result",
+    "value": "0.00",
+    "line": 46
+   }
+  ]
+ }
+}

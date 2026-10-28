@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPbREvU7nfCbNQDF8ipk",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Oxford Jewish Congregation",
+    "line": 1
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "222136.00",
+    "line": 77
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "269117.00",
+    "line": 104
+   }
+  ]
+ }
+}

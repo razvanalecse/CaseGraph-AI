@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPbgunUj1WL5kTJ64uzR",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Redeemed Christian Church of God Revival Chapel",
+    "line": 15
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "27626.00",
+    "line": 106
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "21378.00",
+    "line": 94
+   }
+  ]
+ }
+}

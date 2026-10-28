@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPf731pGoEx7Pn2EWRWU",
+ "output": {
+  "fields": [
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "411192.00",
+    "line": 54
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "317623.00",
+    "line": 58
+   },
+   {
+    "key": "charity_name",
+    "value": "Sight Advice South Lakes",
+    "line": 3
+   }
+  ]
+ }
+}

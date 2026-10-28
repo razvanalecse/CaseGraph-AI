@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE9UJEuqFghjhNnkAqS",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1103656",
+    "line": 1
+   },
+   {
+    "key": "charity_name",
+    "value": "LINCOLNSHIRE GREYHOUND TRUST",
+    "line": 2
+   },
+   {
+    "key": "report_date",
+    "value": "2014-12-31",
+    "line": 3
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "58843.36",
+    "line": 95
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "62408.12",
+    "line": 129
+   },
+   {
+    "key": "net_result",
+    "value": "-3564.76",
+    "line": 132
+   }
+  ]
+ }
+}

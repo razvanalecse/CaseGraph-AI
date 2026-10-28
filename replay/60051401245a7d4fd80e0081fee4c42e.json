@@ -1,0 +1,33 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgREA5pRMuC5p2qC7oE8S",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Paddock Wood Athletic Club",
+    "line": 1
+   },
+   {
+    "key": "report_date",
+    "value": "2013-12-31",
+    "line": 3
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "19129.00",
+    "line": 120
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "20976.00",
+    "line": 147
+   },
+   {
+    "key": "net_result",
+    "value": "-1847.00",
+    "line": 148
+   }
+  ]
+ }
+}

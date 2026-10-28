@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE93HbbmX7vWaY7HXjZ",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Community Integrated Care",
+    "line": 2
+   },
+   {
+    "key": "charity_number",
+    "value": "519996",
+    "line": 9
+   },
+   {
+    "key": "report_date",
+    "value": "2018-03-31",
+    "line": 6
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "119661.00",
+    "line": 146
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "119665.00",
+    "line": 162
+   },
+   {
+    "key": "net_result",
+    "value": "-4.00",
+    "line": 161
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgREAGYpypotP7XW3Khnb",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "275433",
+    "line": 1
+   },
+   {
+    "key": "charity_name",
+    "value": "Marwell Wildlife",
+    "line": 10
+   },
+   {
+    "key": "report_date",
+    "value": "2016-12-31",
+    "line": 9
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "11164279.00",
+    "line": 96
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "9869832.00",
+    "line": 116
+   },
+   {
+    "key": "net_result",
+    "value": "1294447.00",
+    "line": 127
+   }
+  ]
+ }
+}

@@ -71,7 +71,7 @@ Pe setul held-out (șablon de document nefolosit la scrierea parserului): toate 
 *Dovadă:* `reports/verify/VERIFY.md`, `reports/bench_test.json`, `reports/extraction_test.json`.
 
 **5. Merge și pe documente reale, nu doar pe cele generate?**
-Pe 50 de rapoarte financiare reale (setul public Kleister, 270–320, nevăzute la dezvoltare): 90,8% din câmpuri corecte cu agentul AI, 81,5% doar cu reguli. Rularea live a costat $1,44, adică ~$0,03 pe raport. Se reface fără cheie API, pe orice calculator: `make kleister`, apoi `make verify`; verificat dintr-o clonă curată, cu PDF-urile descărcate din sursa publică: 226/249, exact. Registrul Charity Commission folosit e extrasul din 26.10.2026; un extras mult mai nou poate muta un nume sau un număr. Cele 90 de răspunsuri înregistrate sunt în `replay/`, verificate să nu conțină date personale (`replay/PUBLIC.json`).
+Pe 50 de rapoarte financiare reale (setul public Kleister, 270–320, nevăzute la dezvoltare): 90,8% din câmpuri corecte cu agentul AI, 81,5% doar cu reguli. Rularea live a costat $1,44, adică ~$0,03 pe raport. Se reface fără cheie API, pe orice calculator: `make kleister`, apoi `make verify`; verificat dintr-o clonă curată, cu PDF-urile descărcate din sursa publică: 226/249, exact. Registrul Charity Commission folosit e extrasul din 26.10.2026; un extras mult mai nou poate muta un nume sau un număr. Toate cele 494 de răspunsuri înregistrate sunt în `replay/`, verificate să nu conțină date personale (`replay/PUBLIC.json`); 90 dintre ele sunt citite de codul actual.
 *Dovadă:* `reports/kleister_heldout9_llm.json`, `reports/kleister_heldout9_cost.json`, rândurile „Kleister” din `VERIFY.md`.
 
 **6. Cum prindeți un document falsificat?**
@@ -129,5 +129,5 @@ Butonul **Dosar cu dovezi** din orice dosar investigat generează un PDF. Fiecar
 | `data/heldout/`, `data/scanned/` | se generează determinist | `make data`; `python -m casegen.scan …` |
 | `data/forensics/` | documentele falsificate se generează | `python -m casegen.tamper` |
 | `data/external/kleister/` (5,9 GB) | set public, are depozitul lui | `make kleister`; PDF-urile se descarcă la nevoie, verificate prin SHA-256 |
-| `replay/` (în afară de 90 de fișiere) | răspunsuri AI din versiuni vechi ale prompturilor sau din documente încărcate | în pachet sunt doar cele 90 pe date publice, listate și verificate în `replay/PUBLIC.json` |
+| înregistrări AI viitoare din `replay/` | pot proveni din documente reale încărcate | toate cele 494 existente sunt în pachet (date publice Kleister și Bankstatemently, plus dosare sintetice), fiecare cu sursa în `replay/PUBLIC.json`; folderul rămâne ignorat pentru înregistrările noi |
 | `data/real/`, `.env`, `*.db` | date personale și chei | nu se distribuie |

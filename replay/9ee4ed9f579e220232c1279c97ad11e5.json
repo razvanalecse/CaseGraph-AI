@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE5wCdyycXRQAeS4nXH",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "205797",
+    "line": 2
+   },
+   {
+    "key": "report_date",
+    "value": "2017-12-31",
+    "line": 5
+   },
+   {
+    "key": "charity_name",
+    "value": "THE KINGSBURY CHARITY",
+    "line": 3
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "385847.00",
+    "line": 214
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "227257.00",
+    "line": 215
+   },
+   {
+    "key": "net_result",
+    "value": "158590.00",
+    "line": 216
+   }
+  ]
+ }
+}

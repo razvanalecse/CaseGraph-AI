@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPf6bargJDvjYr6uLHNv",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Inter Madrassah Organisation",
+    "line": 18
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "108610.00",
+    "line": 72
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "118977.00",
+    "line": 82
+   }
+  ]
+ }
+}

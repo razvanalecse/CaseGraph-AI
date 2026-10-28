@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE6Pr2KDbp1cvWo6t9K",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1098740",
+    "line": 40
+   },
+   {
+    "key": "report_date",
+    "value": "2018-08-31",
+    "line": 15
+   },
+   {
+    "key": "charity_name",
+    "value": "BROMSGROVE SCHOOL",
+    "line": 1
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "35200000.00",
+    "line": 360
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "31100000.00",
+    "line": 360
+   },
+   {
+    "key": "net_result",
+    "value": "4100000.00",
+    "line": 360
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPZwTHxDWrE67Gtnsexe",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Sevenoaks Area Youth Trust",
+    "line": 3
+   },
+   {
+    "key": "report_date",
+    "value": "2013-12-31",
+    "line": 26
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "26784.00",
+    "line": 46
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "43780.00",
+    "line": 60
+   }
+  ]
+ }
+}

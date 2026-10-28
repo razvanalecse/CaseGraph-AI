@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE8eFzfc3qzqFsNPqDH",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "EAST LONDON OUT PROJECT",
+    "line": 1
+   },
+   {
+    "key": "charity_number",
+    "value": "1067474",
+    "line": 10
+   },
+   {
+    "key": "report_date",
+    "value": "2014-03-31",
+    "line": 3
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "146312.00",
+    "line": 87
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "142903.00",
+    "line": 107
+   },
+   {
+    "key": "net_result",
+    "value": "3409.00",
+    "line": 113
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE6i1AYwuy8aoczQS7m",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Christchurch Redbourn",
+    "line": 17
+   },
+   {
+    "key": "charity_number",
+    "value": "1153148",
+    "line": 20
+   },
+   {
+    "key": "report_date",
+    "value": "2018-09-30",
+    "line": 78
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "127557.60",
+    "line": 91
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "123089.62",
+    "line": 107
+   },
+   {
+    "key": "net_result",
+    "value": "4467.98",
+    "line": 108
+   }
+  ]
+ }
+}

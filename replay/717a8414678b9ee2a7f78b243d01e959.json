@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE788jYt2iaCmjxdU9j",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "225852",
+    "line": 20
+   },
+   {
+    "key": "charity_name",
+    "value": "John and Eliza Jelley Homes For Old People",
+    "line": 2
+   },
+   {
+    "key": "report_date",
+    "value": "2017-12-31",
+    "line": 4
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "97400.00",
+    "line": 56
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "70199.00",
+    "line": 62
+   },
+   {
+    "key": "net_result",
+    "value": "39553.00",
+    "line": 66
+   }
+  ]
+ }
+}

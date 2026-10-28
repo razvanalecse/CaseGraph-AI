@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE5NvgVZNkoEywxjEHd",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "West Wycombe Pre-School Playgroup",
+    "line": 6
+   },
+   {
+    "key": "charity_number",
+    "value": "1033562",
+    "line": 8
+   },
+   {
+    "key": "report_date",
+    "value": "2017-08-31",
+    "line": 47
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "61129.00",
+    "line": 62
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "91408.00",
+    "line": 80
+   },
+   {
+    "key": "net_result",
+    "value": "-30279.00",
+    "line": 81
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE7K7HsBrUBPoxsKHG5",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "General Medical Council",
+    "line": 10
+   },
+   {
+    "key": "report_date",
+    "value": "2015-12-31",
+    "line": 8
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "99261000.00",
+    "line": 70
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "101195000.00",
+    "line": 97
+   },
+   {
+    "key": "net_result",
+    "value": "-1934000.00",
+    "line": 100
+   }
+  ]
+ }
+}

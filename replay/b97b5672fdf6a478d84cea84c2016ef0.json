@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgREAcwvw7MRRMVrRjwWB",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "NEW LIFE PENTECOSTAL CHURCH - REDCAR",
+    "line": 1
+   },
+   {
+    "key": "charity_number",
+    "value": "1125886",
+    "line": 42
+   },
+   {
+    "key": "report_date",
+    "value": "2014-03-31",
+    "line": 40
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "27974.00",
+    "line": 84
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "12338.00",
+    "line": 152
+   },
+   {
+    "key": "net_result",
+    "value": "15636.00",
+    "line": 114
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPZd95aX2bFnGphPNY5y",
+ "output": {
+  "fields": [
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "56403.00",
+    "line": 134
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "50516.00",
+    "line": 141
+   },
+   {
+    "key": "charity_name",
+    "value": "Arnside Educational Institute",
+    "line": 4
+   }
+  ]
+ }
+}

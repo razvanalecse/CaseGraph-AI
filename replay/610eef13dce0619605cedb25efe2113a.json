@@ -1,0 +1,131 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPRUN4VonixsdT37ni2b",
+ "output": {
+  "fields": [
+   {
+    "key": "holder_name",
+    "value": "Linda Davis",
+    "line": 72
+   },
+   {
+    "key": "opening_balance",
+    "value": "1847.32",
+    "line": 42
+   },
+   {
+    "key": "closing_balance",
+    "value": "9532.91",
+    "line": 50
+   },
+   {
+    "key": "period_start",
+    "value": "2025-09-01",
+    "line": 51
+   },
+   {
+    "key": "period_end",
+    "value": "2025-09-30",
+    "line": 51
+   },
+   {
+    "key": "issue_date",
+    "value": "2025-09-30",
+    "line": 193
+   }
+  ],
+  "doc_type": "bank_statement",
+  "transactions": [
+   {
+    "date": "2025-09-01",
+    "amount": "-531.56",
+    "description": "UBER TRIP",
+    "line": 141
+   },
+   {
+    "date": "2025-09-07",
+    "amount": "-1124.43",
+    "description": "WHOLE FOODS MARKET",
+    "line": 144
+   },
+   {
+    "date": "2025-09-08",
+    "amount": "-5.32",
+    "description": "CHIPOTLE MEXICAN",
+    "line": 147
+   },
+   {
+    "date": "2025-09-10",
+    "amount": "-293.13",
+    "description": "APPLE.COM/BILL",
+    "line": 149
+   },
+   {
+    "date": "2025-09-12",
+    "amount": "13.84",
+    "description": "REWARDS REDEMPTION",
+    "line": 152
+   },
+   {
+    "date": "2025-09-13",
+    "amount": "-1520.75",
+    "description": "STARBUCKS COFFEE",
+    "line": 154
+   },
+   {
+    "date": "2025-09-13",
+    "amount": "-28.13",
+    "description": "WALMART SUPERCENTER",
+    "line": 156
+   },
+   {
+    "date": "2025-09-13",
+    "amount": "-8.52",
+    "description": "SPOTIFY USA",
+    "line": 158
+   },
+   {
+    "date": "2025-09-17",
+    "amount": "-1912.64",
+    "description": "TARGET STORE",
+    "line": 161
+   },
+   {
+    "date": "2025-09-21",
+    "amount": "-1095.48",
+    "description": "APPLE.COM/BILL",
+    "line": 163
+   },
+   {
+    "date": "2025-09-23",
+    "amount": "-30.21",
+    "description": "NETFLIX.COM",
+    "line": 165
+   },
+   {
+    "date": "2025-09-26",
+    "amount": "-42.22",
+    "description": "CLOTHING STORE",
+    "line": 167
+   },
+   {
+    "date": "2025-09-26",
+    "amount": "-5.08",
+    "description": "SPOTIFY USA",
+    "line": 169
+   },
+   {
+    "date": "2025-09-26",
+    "amount": "-1065.49",
+    "description": "WALGREENS",
+    "line": 171
+   },
+   {
+    "date": "2025-09-28",
+    "amount": "-36.47",
+    "description": "COSTCO WHOLESALE",
+    "line": 173
+   }
+  ]
+ }
+}

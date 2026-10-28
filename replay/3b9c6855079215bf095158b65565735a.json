@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPaCXWsaxCu8S3bFNjky",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "212563",
+    "line": 10
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "17375000.00",
+    "line": 69
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "16117000.00",
+    "line": 100
+   },
+   {
+    "key": "charity_name",
+    "value": "Barts Charity",
+    "line": 8
+   }
+  ]
+ }
+}

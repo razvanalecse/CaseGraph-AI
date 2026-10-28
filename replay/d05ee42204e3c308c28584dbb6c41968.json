@@ -1,0 +1,186 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPRX9wpsjLH5iqsT3MyU",
+ "output": {
+  "fields": [
+   {
+    "key": "holder_name",
+    "value": "Jean Morin",
+    "line": 7
+   },
+   {
+    "key": "period_start",
+    "value": "2025-01-01",
+    "line": 6
+   },
+   {
+    "key": "period_end",
+    "value": "2025-01-31",
+    "line": 6
+   },
+   {
+    "key": "opening_balance",
+    "value": "10750.00",
+    "line": 19
+   },
+   {
+    "key": "closing_balance",
+    "value": "11133.60",
+    "line": 22
+   }
+  ],
+  "doc_type": "bank_statement",
+  "transactions": [
+   {
+    "date": "2025-01-02",
+    "amount": "-151.30",
+    "description": "SKIP PLATS",
+    "line": 26
+   },
+   {
+    "date": "2025-01-02",
+    "amount": "10.33",
+    "description": "DEPOT DIRECT SALAIRE",
+    "line": 27
+   },
+   {
+    "date": "2025-01-03",
+    "amount": "-1200.45",
+    "description": "AMAZON.CA",
+    "line": 28
+   },
+   {
+    "date": "2025-01-06",
+    "amount": "101.15",
+    "description": "DEPOT PAIE",
+    "line": 29
+   },
+   {
+    "date": "2025-01-06",
+    "amount": "-29.69",
+    "description": "PETRO-CANADA",
+    "line": 30
+   },
+   {
+    "date": "2025-01-06",
+    "amount": "-541.27",
+    "description": "SPOTIFY CA",
+    "line": 32
+   },
+   {
+    "date": "2025-01-07",
+    "amount": "-712.20",
+    "description": "METRO EPICERIE",
+    "line": 33
+   },
+   {
+    "date": "2025-01-09",
+    "amount": "-323.62",
+    "description": "PHARMAPRIX",
+    "line": 34
+   },
+   {
+    "date": "2025-01-09",
+    "amount": "-588.27",
+    "description": "HYDRO-QUEBEC",
+    "line": 35
+   },
+   {
+    "date": "2025-01-11",
+    "amount": "-18.70",
+    "description": "CANADIAN TIRE",
+    "line": 36
+   },
+   {
+    "date": "2025-01-12",
+    "amount": "-100.28",
+    "description": "MAGASIN VÊTEMENTS",
+    "line": 37
+   },
+   {
+    "date": "2025-01-12",
+    "amount": "31.46",
+    "description": "INTERETS GAGNES",
+    "line": 38
+   },
+   {
+    "date": "2025-01-13",
+    "amount": "33.97",
+    "description": "DEPOT DIRECT SALAIRE",
+    "line": 39
+   },
+   {
+    "date": "2025-01-14",
+    "amount": "-567.79",
+    "description": "STM MONTREAL",
+    "line": 40
+   },
+   {
+    "date": "2025-01-14",
+    "amount": "66.64",
+    "description": "VIREMENT INTERAC RECU",
+    "line": 41
+   },
+   {
+    "date": "2025-01-16",
+    "amount": "-84.98",
+    "description": "STARBUCKS CAFE",
+    "line": 42
+   },
+   {
+    "date": "2025-01-16",
+    "amount": "125.28",
+    "description": "VIREMENT ELECTRONIQUE RECU",
+    "line": 43
+   },
+   {
+    "date": "2025-01-19",
+    "amount": "-72.92",
+    "description": "TIM HORTONS",
+    "line": 44
+   },
+   {
+    "date": "2025-01-20",
+    "amount": "6900.98",
+    "description": "DEPOT PAIE",
+    "line": 45
+   },
+   {
+    "date": "2025-01-21",
+    "amount": "-1895.80",
+    "description": "UBER COURSE",
+    "line": 54
+   },
+   {
+    "date": "2025-01-23",
+    "amount": "-88.96",
+    "description": "LA BAIE",
+    "line": 55
+   },
+   {
+    "date": "2025-01-24",
+    "amount": "-53.50",
+    "description": "TIM HORTONS",
+    "line": 56
+   },
+   {
+    "date": "2025-01-25",
+    "amount": "-17.26",
+    "description": "APPLE.COM/BILL",
+    "line": 57
+   },
+   {
+    "date": "2025-01-26",
+    "amount": "-422.11",
+    "description": "GAZ METRO",
+    "line": 58
+   },
+   {
+    "date": "2025-01-26",
+    "amount": "-17.11",
+    "description": "NETFLIX.COM",
+    "line": 59
+   }
+  ]
+ }
+}

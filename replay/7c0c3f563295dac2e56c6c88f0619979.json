@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPfYYFuxdAVQ1xeVP2x6",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "The Silvers Workshop",
+    "line": 1
+   },
+   {
+    "key": "charity_number",
+    "value": "1159283",
+    "line": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPeoRhpBKJ8t3ujdN15o",
+ "output": {
+  "fields": [
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "15708000.00",
+    "line": 154
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "15955000.00",
+    "line": 168
+   },
+   {
+    "key": "charity_name",
+    "value": "Cranstoun",
+    "line": 46
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE5aCaX5xmkjAqMtfw6",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1108387",
+    "line": 7
+   },
+   {
+    "key": "charity_name",
+    "value": "THE MOMC - LEIGH PARK CRAFTS INITIATIVE TRUST LIMITED",
+    "line": 63
+   },
+   {
+    "key": "report_date",
+    "value": "2016-03-31",
+    "line": 10
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "137801.00",
+    "line": 92
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "118012.00",
+    "line": 120
+   },
+   {
+    "key": "net_result",
+    "value": "19789.00",
+    "line": 124
+   }
+  ]
+ }
+}

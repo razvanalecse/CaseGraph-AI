@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPbi5c6z4TDzgNYLGRED",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "PHARMACO FOUNDATION LTD",
+    "line": 7
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "67056.00",
+    "line": 79
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "19266.00",
+    "line": 99
+   }
+  ]
+ }
+}

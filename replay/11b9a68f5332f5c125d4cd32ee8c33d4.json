@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE9GCiREpiAtp9mUXV1",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "702588",
+    "line": 2
+   },
+   {
+    "key": "report_date",
+    "value": "2018-07-31",
+    "line": 1
+   },
+   {
+    "key": "charity_name",
+    "value": "WORCESTER AREA GROUP (U3A)",
+    "line": 2
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "59206.83",
+    "line": 172
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "65445.56",
+    "line": 176
+   },
+   {
+    "key": "net_result",
+    "value": "-6238.73",
+    "line": 117
+   }
+  ]
+ }
+}

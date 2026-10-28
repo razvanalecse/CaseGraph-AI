@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPbA1LEEkEMMSjM88382",
+ "output": {
+  "fields": [
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "41721.00",
+    "line": 158
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "38246.00",
+    "line": 186
+   },
+   {
+    "key": "charity_name",
+    "value": "1st Bourne End Scout Group",
+    "line": 51
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPaHrsbCmcosPjCMBNUV",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Welsh Ambulance Services NHS Trust Charity",
+    "line": 1
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "190000.00",
+    "line": 70
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "83000.00",
+    "line": 78
+   }
+  ]
+ }
+}

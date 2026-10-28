@@ -1,0 +1,178 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPRVf3UwQ2WNrD46ByfK",
+ "output": {
+  "fields": [
+   {
+    "key": "holder_name",
+    "value": "Sanne Hendriks",
+    "line": 3
+   },
+   {
+    "key": "iban",
+    "value": "NL78HGGU6821675020",
+    "line": 9
+   },
+   {
+    "key": "opening_balance",
+    "value": "15320.00",
+    "line": 12
+   },
+   {
+    "key": "period_start",
+    "value": "2025-05-01",
+    "line": 12
+   },
+   {
+    "key": "closing_balance",
+    "value": "14674.96",
+    "line": 13
+   },
+   {
+    "key": "period_end",
+    "value": "2025-05-31",
+    "line": 13
+   },
+   {
+    "key": "issue_date",
+    "value": "2025-05-31",
+    "line": 17
+   }
+  ],
+  "doc_type": "bank_statement",
+  "transactions": [
+   {
+    "date": "2025-05-01",
+    "amount": "114.83",
+    "description": "THOMAS DE GROOT BINNENKOMENDE OVERBOEKING",
+    "line": 20
+   },
+   {
+    "date": "2025-05-02",
+    "amount": "67.97",
+    "description": "PIETER BOS SALARISBETALING",
+    "line": 22
+   },
+   {
+    "date": "2025-05-07",
+    "amount": "-218.55",
+    "description": "Jumbo SEPA DEBIT",
+    "line": 24
+   },
+   {
+    "date": "2025-05-07",
+    "amount": "-14.57",
+    "description": "Zalando NL TIKKIE BETAALD",
+    "line": 26
+   },
+   {
+    "date": "2025-05-08",
+    "amount": "-337.56",
+    "description": "Q8 ATM",
+    "line": 28
+   },
+   {
+    "date": "2025-05-09",
+    "amount": "5624.95",
+    "description": "JAN JANSEN SALARISBETALING",
+    "line": 31
+   },
+   {
+    "date": "2025-05-10",
+    "amount": "-858.91",
+    "description": "VERZEKERING PREMIE SEPA INCASSO",
+    "line": 33
+   },
+   {
+    "date": "2025-05-11",
+    "amount": "138.59",
+    "description": "DAAN DE VRIES SALARISBETALING",
+    "line": 35
+   },
+   {
+    "date": "2025-05-12",
+    "amount": "-6.90",
+    "description": "Etos SEPA INCASSO",
+    "line": 37
+   },
+   {
+    "date": "2025-05-15",
+    "amount": "-1450.77",
+    "description": "Bol.com TIKKIE BETAALD",
+    "line": 39
+   },
+   {
+    "date": "2025-05-15",
+    "amount": "-578.30",
+    "description": "Thuisbezorgd IDEAL BETALING",
+    "line": 41
+   },
+   {
+    "date": "2025-05-15",
+    "amount": "-392.08",
+    "description": "McDonald's Nederland BETAALVERZOEK",
+    "line": 43
+   },
+   {
+    "date": "2025-05-21",
+    "amount": "-482.22",
+    "description": "Jumbo TIKKIE BETAALD",
+    "line": 45
+   },
+   {
+    "date": "2025-05-22",
+    "amount": "-19.40",
+    "description": "Vattenfall Nederland SEPA DEBIT",
+    "line": 47
+   },
+   {
+    "date": "2025-05-22",
+    "amount": "37.04",
+    "description": "SANNE BOS BIJSCHRIJVING",
+    "line": 51
+   },
+   {
+    "date": "2025-05-24",
+    "amount": "-890.43",
+    "description": "Eneco DOORLOPENDE MACHTIGING",
+    "line": 53
+   },
+   {
+    "date": "2025-05-27",
+    "amount": "-338.26",
+    "description": "Jumbo ATM",
+    "line": 61
+   },
+   {
+    "date": "2025-05-27",
+    "amount": "-183.45",
+    "description": "McDonald's Nederland ACCEPTGIRO",
+    "line": 63
+   },
+   {
+    "date": "2025-05-28",
+    "amount": "-156.96",
+    "description": "Albert Heijn PERIODIEKE OVERBOEKING",
+    "line": 65
+   },
+   {
+    "date": "2025-05-28",
+    "amount": "-592.96",
+    "description": "Albert Heijn GELDAUTOMAAT",
+    "line": 67
+   },
+   {
+    "date": "2025-05-29",
+    "amount": "-15.29",
+    "description": "Zalando NL IDEAL",
+    "line": 69
+   },
+   {
+    "date": "2025-05-31",
+    "amount": "-91.81",
+    "description": "Ziggo OVERSCHRIJVING",
+    "line": 71
+   }
+  ]
+ }
+}

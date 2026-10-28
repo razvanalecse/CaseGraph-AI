@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgRE8SxqqDbtESfv5DGQ4",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "311720",
+    "line": 3
+   },
+   {
+    "key": "charity_name",
+    "value": "CHELTENHAM COLLEGE",
+    "line": 4
+   },
+   {
+    "key": "report_date",
+    "value": "2015-08-31",
+    "line": 2
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "24011000.00",
+    "line": 113
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "22324000.00",
+    "line": 151
+   },
+   {
+    "key": "net_result",
+    "value": "1687000.00",
+    "line": 170
+   }
+  ]
+ }
+}

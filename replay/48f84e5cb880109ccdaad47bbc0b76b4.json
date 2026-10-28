@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPZzBqrivDvYRS3oBCPv",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "THE LESLIE SMITH FOUNDATION",
+    "line": 6
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "81124.00",
+    "line": 67
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "139689.00",
+    "line": 96
+   }
+  ]
+ }
+}

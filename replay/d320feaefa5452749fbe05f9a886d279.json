@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPfYzGLZA24rCaj5Yc2k",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "The Europaeum",
+    "line": 36
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "463615.00",
+    "line": 73
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "343538.00",
+    "line": 99
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "request_id": "req_011CgREARXptwnyDvGpDf8Xu",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "1124346",
+    "line": 4
+   },
+   {
+    "key": "charity_name",
+    "value": "SELSDON CHURCHES NEIGHBOURHOOD CARE",
+    "line": 3
+   },
+   {
+    "key": "report_date",
+    "value": "2014-03-31",
+    "line": 10
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "42178.00",
+    "line": 108
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "50574.00",
+    "line": 145
+   },
+   {
+    "key": "net_result",
+    "value": "-8396.00",
+    "line": 149
+   }
+  ]
+ }
+}

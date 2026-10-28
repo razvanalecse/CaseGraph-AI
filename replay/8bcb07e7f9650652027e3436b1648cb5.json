@@ -1,0 +1,23 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPZhL3VsvNSfCpafztLs",
+ "output": {
+  "fields": [
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "231559.00",
+    "line": 73
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "226404.00",
+    "line": 75
+   },
+   {
+    "key": "charity_name",
+    "value": "Theatre Absolute Limited",
+    "line": 3
+   }
+  ]
+ }
+}

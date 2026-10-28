@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPaFyPwfP9n2gn6f3Ahi",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Cornwall Care Limited",
+    "line": 1
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "31763000.00",
+    "line": 333
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPf9wkecUr8qc7SHCPs4",
+ "output": {
+  "fields": [
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "299545.00",
+    "line": 102
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "71774.00",
+    "line": 115
+   }
+  ]
+ }
+}

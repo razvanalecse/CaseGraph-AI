@@ -1,0 +1,176 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgPRWQsixhX6xL1dymY6C",
+ "output": {
+  "fields": [
+   {
+    "key": "holder_name",
+    "value": "JADE TOWER HOLDINGS LIMITED",
+    "line": 8
+   },
+   {
+    "key": "issue_date",
+    "value": "2025-09-30",
+    "line": 9
+   },
+   {
+    "key": "fx_rate",
+    "value": "7.8000",
+    "line": 19
+   }
+  ],
+  "doc_type": "bank_statement",
+  "transactions": [
+   {
+    "date": "2025-09-01",
+    "amount": "-153.01",
+    "description": "Faster payment TO: Deliveroo",
+    "line": 42
+   },
+   {
+    "date": "2025-09-02",
+    "amount": "-1932.00",
+    "description": "Fps payment TO: Watsons HK",
+    "line": 47
+   },
+   {
+    "date": "2025-09-03",
+    "amount": "-292.69",
+    "description": "Fps transfer TO: Deliveroo",
+    "line": 51
+   },
+   {
+    "date": "2025-09-05",
+    "amount": "298.25",
+    "description": "Fps received MPF",
+    "line": 56
+   },
+   {
+    "date": "2025-09-06",
+    "amount": "-1364.41",
+    "description": "Chats payment TO: MTR",
+    "line": 60
+   },
+   {
+    "date": "2025-09-07",
+    "amount": "-392.44",
+    "description": "Chats payment TO: Fortress",
+    "line": 65
+   },
+   {
+    "date": "2025-09-12",
+    "amount": "-6510.43",
+    "description": "Fps TO: Deliveroo",
+    "line": 70
+   },
+   {
+    "date": "2025-09-13",
+    "amount": "-4771.08",
+    "description": "Fps payment TO: MTR",
+    "line": 74
+   },
+   {
+    "date": "2025-09-13",
+    "amount": "-232.85",
+    "description": "Chats payment TO: H&M HK",
+    "line": 78
+   },
+   {
+    "date": "2025-09-14",
+    "amount": "-181.62",
+    "description": "Fps transfer TO: McDonald's HK",
+    "line": 96
+   },
+   {
+    "date": "2025-09-14",
+    "amount": "-3554.02",
+    "description": "Chats TO: Zara HK",
+    "line": 100
+   },
+   {
+    "date": "2025-09-17",
+    "amount": "-4728.04",
+    "description": "Fps payment TO: Deliveroo",
+    "line": 105
+   },
+   {
+    "date": "2025-09-19",
+    "amount": "235.54",
+    "description": "Fps received Rating and Valuation",
+    "line": 109
+   },
+   {
+    "date": "2025-09-19",
+    "amount": "-263.97",
+    "description": "Fps TO: Amazon",
+    "line": 113
+   },
+   {
+    "date": "2025-09-20",
+    "amount": "-373.11",
+    "description": "Chats TO: H&M HK",
+    "line": 117
+   },
+   {
+    "date": "2025-09-20",
+    "amount": "-181.04",
+    "description": "Fps transfer TO: Mannings",
+    "line": 130
+   },
+   {
+    "date": "2025-09-20",
+    "amount": "303.04",
+    "description": "Chats received MPF",
+    "line": 149
+   },
+   {
+    "date": "2025-09-21",
+    "amount": "-11286.99",
+    "description": "Fps payment TO: PARKnSHOP",
+    "line": 153
+   },
+   {
+    "date": "2025-09-22",
+    "amount": "-219.06",
+    "description": "Fps TO: CLP Power",
+    "line": 157
+   },
+   {
+    "date": "2025-09-23",
+    "amount": "34690.79",
+    "description": "Faster payment received HKTVmall",
+    "line": 162
+   },
+   {
+    "date": "2025-09-23",
+    "amount": "506.03",
+    "description": "Fps received Rating and Valuation",
+    "line": 166
+   },
+   {
+    "date": "2025-09-24",
+    "amount": "-3816.32",
+    "description": "Faster payment TO: Netflix",
+    "line": 170
+   },
+   {
+    "date": "2025-09-27",
+    "amount": "-346.92",
+    "description": "Fps TO: Wellcome",
+    "line": 176
+   },
+   {
+    "date": "2025-09-27",
+    "amount": "631.17",
+    "description": "Fps credit HKIRD",
+    "line": 181
+   },
+   {
+    "date": "2025-09-30",
+    "amount": "-129.85",
+    "description": "Fps payment TO: Shell HK",
+    "line": 199
+   }
+  ]
+ }
+}
