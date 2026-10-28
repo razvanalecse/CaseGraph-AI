@@ -431,8 +431,12 @@ AUDIT_TEXT = {
 def audit_reason(s: State, tool: str, reason: str) -> list[str]:
     """Claims in an AI-written reason that the evidence gathered so far contradicts. The reason does not change
     the route (code computes it), but an analyst reading the trace must not be told something false."""
+    import re
     import unicodedata
     t = unicodedata.normalize("NFKD", reason.lower()).encode("ascii", "ignore").decode()
+    # A purpose/question clause is not an assertion: "check to ensure no issues"
+    # must not be confused with "there are no issues". Keep preceding assertions.
+    t = re.sub(r"\b(?:pentru a|ca sa|to ensure|to check whether|to verify whether|to determine whether)\b[^.!?]*", "", t)
     has = lambda *words: any(w in t for w in words)
     flags = []
     if s.forensic_high and has("sunt autentice", "este autentic", "documente autentice", "par autentice", "sunt originale",
@@ -582,9 +586,23 @@ class ToolUseAgent:
                 self.messages.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": call["id"], "is_error": True,
                                       "content": f"{name} cannot run now: {why}. Tools that can run now: {', '.join(ok)}."}]})
                 continue
+            reason = str((call.get("input") or {}).get("reason") or "").strip()[:1200]
+            flags = audit_reason(s, call["name"], reason)
+            if not reason:
+                flags.append("The tool call must include a reason grounded in the current observations.")
+            if flags:
+                # Return a tool error before executing anything. The agent can correct its
+                # explanation in the same conversation; repeated violations fall back to rules.
+                self.rejected.append({"tool": call["name"], "why": "unsupported_reason" if reason else "missing_reason",
+                                      "reason": reason, "audit": flags})
+                self.messages.append({"role": "user", "content": [{"type": "tool_result",
+                    "tool_use_id": call["id"], "is_error": True,
+                    "content": "Tool not executed: the evidence audit rejected the reason: "
+                               + "; ".join(flags) + ". Correct the reason using only observed facts. "
+                               + _brief(s)}]})
+                continue
             self.pending = call["id"]
-            reason = str((call.get("input") or {}).get("reason") or "").strip()
-            return call["name"], reason[:1200] or "fără motiv dat"
+            return call["name"], reason
         raise _Fallback("agentul AI nu a ales o unealtă permisă")
 
 
@@ -658,7 +676,10 @@ def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None 
     if agent:
         out["agent"] = {"turns": agent.turns, "messages": len(agent.messages), "fallback": agent_off, "model": getattr(client, "model", None),
                         "rejected_calls": sum(len(st.get("rejected", [])) for st in steps),
-                        "unsupported_claims": sum(len(st.get("audit", [])) for st in steps)}
+                        "unsupported_claims": sum(len(st.get("audit", [])) for st in steps)
+                            + sum(len(r.get("audit", [])) for st in steps for r in st.get("rejected", []) if r.get("why") == "unsupported_reason"),
+                        "blocked_claims": sum(len(r.get("audit", [])) for st in steps for r in st.get("rejected", []) if r.get("why") == "unsupported_reason"),
+                        "accepted_unsupported_claims": sum(len(st.get("audit", [])) for st in steps)}
     out["_result"] = s.result
     return out
 

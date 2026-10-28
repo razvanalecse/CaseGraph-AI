@@ -4,7 +4,7 @@ import { j, post } from '../http'
 import { RoutingBadge } from '../ui'
 
 type Step = { n: number; tool: string; label: string; reason: string; observation: string; status: 'ok' | 'error'; decided_by: string; ms: number; note?: string
-  rejected?: { tool: string; why: string }[]; audit?: string[] }
+  rejected?: { tool: string; why: string; reason?: string; audit?: string[] }[]; audit?: string[] }
 type Run = { steps: Step[]; skipped: { tool: string; label: string; why: string }[]; final: { routing: any; routing_ro: string; reasons: string[] } | null;
   duration_ms: number; policy: string; engine?: string | null; requests: { message: string }[] }
 type Recorded = { routing: any; rules_routing: any; model: string; usd?: number; decided_by_claude: number; recorded_on: string; current?: boolean
@@ -98,7 +98,7 @@ export default function CoordinatorTab({ id }: { id: string }) {
                 <div className="mt-2 text-[13px] text-slate-600"><span className="font-medium text-slate-800">De ce: </span>{s.decided_by === 'llm' ? <span data-original lang="ro">{s.reason}</span> : s.reason}</div>
                 <div className={`mt-1 text-[13px] ${s.status === 'error' ? 'text-rose-700' : 'text-slate-600'}`}><span className="font-medium text-slate-800">Ce a aflat: </span>{s.observation}</div>
                 {s.note && <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-2 py-1 text-[12px] text-amber-800"><AlertTriangle size={12} /> {s.note}</div>}
-                {s.rejected?.map((r, i) => <div key={i} className="mt-2 flex items-start gap-1.5 rounded-md bg-slate-50 px-2 py-1 text-[12px] text-slate-600"><CircleSlash size={12} className="mt-0.5 shrink-0" /><span>Înainte de acest pas, agentul a cerut <code className="text-[11px]">{r.tool}</code>; codul a refuzat ({r.why}), iar agentul a ales din nou.</span></div>)}
+                {s.rejected?.map((r, i) => <div key={i} className="mt-2 flex items-start gap-1.5 rounded-md bg-slate-50 px-2 py-1 text-[12px] text-slate-600"><CircleSlash size={12} className="mt-0.5 shrink-0" /><span>{r.why === 'unsupported_reason' ? <><b>Explanation blocked before execution.</b> The model requested <code>{r.tool}</code> with an unsupported reason. {r.audit?.join('; ')}{r.reason && <details className="mt-1"><summary>Original rejected reason</summary><p data-original>{r.reason}</p></details>}</> : <>Înainte de acest pas, agentul a cerut <code className="text-[11px]">{r.tool}</code>; codul a refuzat ({r.why}), iar agentul a ales din nou.</>}</span></div>)}
                 {s.audit?.map((f, i) => <div key={i} className="mt-2 flex items-start gap-1.5 rounded-md bg-rose-50 px-2 py-1 text-[12px] text-rose-800"><AlertTriangle size={12} className="mt-0.5 shrink-0" /><span>Afirmație contrazisă de dovezi: agentul {f}. Traseul nu se bazează pe ea.</span></div>)}
               </div>
             </li>

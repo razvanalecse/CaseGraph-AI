@@ -94,7 +94,7 @@ def evaluate(mode="rules", model="qwen2.5:7b"):
                 rows.append(row)
         finally:
             store.DB_PATH = original_db
-    return {"engine": mode, "model": model if mode != "rules" else None,
+    return {"explanation_guard": "pre_execution_v1", "engine": mode, "model": model if mode != "rules" else None,
             "scope": "Synthetic scenarios; review requirements are not measured human interventions. External registries are offline.",
             "scenarios": rows}
 
@@ -113,6 +113,10 @@ if __name__ == "__main__":
         saved = existing
     else:
         saved = report
+        if path.exists():
+            previous = json.loads(path.read_text())
+            if "incremental_evaluation" in previous:
+                saved["incremental_evaluation"] = previous["incremental_evaluation"]
     path.write_text(json.dumps(saved, indent=2, ensure_ascii=False))
     print(path)
     for r in report["scenarios"]:

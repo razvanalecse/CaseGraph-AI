@@ -220,3 +220,23 @@ Copies prevent AI/analyst edits leaking into cached data. Current learned rules 
 analyst corrections apply on every read. Restarting the process clears the cache;
 there is no guarantee of reuse after restart or cache eviction. Timing is one sample,
 not a claim about production speed or LLM superiority.
+
+### Explanation correction before tool execution
+
+The coordinator now returns an error tool result when the existing reason auditor
+finds a claim contradicted by the observed state. The tool is not executed. The
+model can reformulate in the same conversation, with at most three attempts per
+step; repeated failure hands the remaining run to the deterministic policy.
+Empty reasons are rejected too. Rejected reasons, audit objections and eventual
+fallback remain visible in the trace. Counters distinguish blocked claims from
+unsupported claims attached to executed steps; correction does not erase errors.
+
+The auditor uses explicit patterns for known contradictions (authenticity, open
+findings, missing evidence, employer registration, and credit decisions). It is
+not a general factuality proof and can miss unsupported statements outside those
+patterns. Current scenario reports identify the pre-execution guard separately
+from historical model comparisons recorded before this change.
+
+Purpose clauses are excluded from these assertion patterns: "check to ensure no
+issues" is a verification goal, not a finding of no issues. Regression tests
+cover both this distinction and false assertions preceding a purpose clause.

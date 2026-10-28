@@ -226,10 +226,14 @@ def test_an_agent_cannot_finish_before_the_required_checks():
     assert out["final"]["routing"] == "human_review" and out["agent"]["rejected_calls"] == len(refused)
 
 
-def test_a_false_claim_in_the_reason_is_flagged_not_believed():
+def test_a_false_claim_is_blocked_before_execution_and_stubborn_model_falls_back():
     out = _run("forged", policy="llm", client=_Hasty(None))
     last = out["steps"][-1]
-    assert last["tool"] == "finish" and any("pare editat" in f for f in last["audit"])
+    rejected = [r for step in out["steps"] for r in step.get("rejected", []) if r.get("why") == "unsupported_reason"]
+    assert rejected and any("pare editat" in f for r in rejected for f in r["audit"])
+    assert last["tool"] == "finish" and last["decided_by"] == "rules"
+    assert out["agent"]["fallback"] and out["agent"]["blocked_claims"] >= 1
+    assert out["agent"]["accepted_unsupported_claims"] == 0
     assert out["agent"]["unsupported_claims"] >= 1 and out["final"]["routing"] == "human_review"
 
 
@@ -254,3 +258,68 @@ def test_audit_flags_the_claims_themselves():
     s.forensic_high, s.forensic_level = ["03.pdf"], "high"
     assert coordinator.audit_reason(s, "finish", "Documentele sunt autentice, închid.")
     assert coordinator.audit_reason(s, "finish", "Recomand aprobarea creditului.")
+
+
+class _Correcting(_FakeAI):
+    def __init__(self):
+        super().__init__("first_allowed")
+        self.sent_bad_reason = False
+        self.corrected = False
+
+    def tool_turn(self, system, tools, messages, **kw):
+        last = messages[-1]["content"]
+        text = last if isinstance(last, str) else last[0]["content"]
+        if "evidence audit rejected" in text:
+            self.corrected = True
+        if "finish" in text.rsplit("can run now: ", 1)[-1] and not self.sent_bad_reason:
+            self.sent_bad_reason = True
+            self.calls += 1
+            return {"content": [{"type": "tool_use", "id": "false-reason", "name": "finish",
+                                 "input": {"reason": "All documents are authentic; no issues."}}]}
+        return super().tool_turn(system, tools, messages, **kw)
+
+
+def test_agent_corrects_false_reason_in_same_conversation_without_fallback():
+    ai = _Correcting()
+    out = _run("forged", policy="llm", client=ai)
+    assert ai.corrected
+    assert not out["agent"]["fallback"]
+    assert out["agent"]["blocked_claims"] >= 1
+    assert out["agent"]["accepted_unsupported_claims"] == 0
+    assert out["final"]["routing"] == "human_review"
+    assert all(s["decided_by"] == "llm" for s in out["steps"])
+    assert _tools(out).count("finish") == 1
+    error = next(b for m in ai.seen if isinstance(m["content"], list) for b in m["content"]
+                 if b.get("tool_use_id") == "false-reason")
+    assert error["is_error"] and "Tool not executed" in error["content"]
+
+
+def test_empty_reason_cannot_execute_a_tool_and_retries_are_bounded():
+    out = _run("clean", policy="llm", client=_FakeAI({"tool": "read_documents", "reason": ""}))
+    assert out["agent"]["turns"] == coordinator.ToolUseAgent.TRIES
+    assert out["agent"]["fallback"]
+    assert out["agent"]["rejected_calls"] == coordinator.ToolUseAgent.TRIES
+    assert out["steps"][0]["tool"] == "read_documents"
+    assert out["steps"][0]["decided_by"] == "rules"
+    assert _tools(out).count("read_documents") == 1
+    assert out["final"]["routing"] == "clear"
+
+
+@pytest.mark.parametrize("reason", [
+    "Trebuie să verificăm angajatorul pentru a ne asigura că nu există probleme legale.",
+    "Verific lista pentru a ne asigura că toate documentele necesare sunt prezente.",
+    "Check the documents to ensure no issues remain.",
+    "Run checks to verify whether all required documents are present.",
+])
+def test_audit_does_not_treat_purpose_clauses_as_factual_claims(reason):
+    from types import SimpleNamespace
+    s = coordinator.State("purpose", ROOT, date(2026, 10, 28))
+    s.forensic_high = ["edited.pdf"]
+    s.result = SimpleNamespace(findings=[SimpleNamespace(status=SimpleNamespace(value="contradicted"))])
+    assert coordinator.audit_reason(s, "check_requirements", reason) == []
+
+
+def test_audit_keeps_false_assertions_before_a_purpose_clause():
+    s = coordinator.State("purpose", ROOT, date(2026, 10, 28))
+    s.forensic_high = ["edited.pdf"]
+    assert coordinator.audit_reason(s, "finish", "Documentele sunt autentice; verific din nou pentru a confirma.")

@@ -264,6 +264,7 @@ function AdaptiveScenarios() {
     <div className="grid gap-4 lg:grid-cols-3">{report.scenarios.map((row: any) => <div key={row.scenario} className="rounded-xl border border-slate-200 p-4">
       <h3 className="font-semibold">{({complete: 'Complete case', income_conflict: 'Conflicting income', missing_document: 'Missing document'} as Record<string, string>)[row.scenario]}</h3>
       <p className="mt-2 text-xs text-slate-500">Execution: {row.before.execution_engine || report.engine}{row.before.agent?.fallback && ` · ${row.before.agent.fallback}`}</p>
+      {row.before.agent && <p className="mt-1 text-xs text-slate-600">Evidence guard: {row.before.agent.blocked_claims ?? 'not measured'} claims blocked · {row.before.agent.accepted_unsupported_claims ?? 'not measured'} detected unsupported claims in executed steps.</p>}
       <p className="mt-2 text-xs">Routing: <b>{row.before.final?.routing}</b>{row.after && <> → <b>{row.after.final?.routing}</b> after document delivery</>}</p>
       <p className="mt-2 text-xs text-slate-600">{row.measurement.actual_calls} tool calls · {row.measurement.avoided_calls} baseline calls avoided · {row.measurement.human_reviews_required} human reviews required · {row.measurement.customer_requests} client requests</p>
       {row.measurement.avoided_tools.length > 0 && <p className="mt-1 text-xs">Avoided: {row.measurement.avoided_tools.join(', ')}</p>}
@@ -271,7 +272,10 @@ function AdaptiveScenarios() {
         {[['Initial analysis', row.before], ...(row.after ? [['After document delivery', row.after]] : [])].map(([label, run]: any) => <div key={label}>
           <h4 className="mt-3 font-semibold">{label}</h4>
           <ol className="list-decimal space-y-3 pl-4">{run.steps.map((step: any) => <li key={step.n} className="mt-2 break-words">
-            <b>{step.tool}</b>{step.audit?.map((flag: string) => <div key={flag} className="mt-1 font-medium text-amber-700">Evidence audit: {flag}</div>)}<div className="mt-1">Reason: {step.reason}</div><div className="mt-1 text-slate-500">Observed: {step.observation}</div>
+            <b>{step.tool}</b>{step.rejected?.map((r: any, i: number) => <div key={i} className="mt-2 rounded border border-amber-200 bg-amber-50 p-2 text-amber-900">
+              <b>{r.why === 'unsupported_reason' ? 'Explanation blocked before execution' : 'Tool call rejected'}: {r.tool}</b>
+              <div>{r.audit?.join('; ') || r.why}</div>{r.reason && <details className="mt-1"><summary>Original rejected reason</summary><p data-original>{r.reason}</p></details>}
+            </div>)}{step.audit?.map((flag: string) => <div key={flag} className="mt-1 font-medium text-amber-700">Evidence audit: {flag}</div>)}<div className="mt-1">Reason: {step.reason}</div><div className="mt-1 text-slate-500">Observed: {step.observation}</div>
           </li>)}</ol>
         </div>)}
       </details>
