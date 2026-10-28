@@ -14,7 +14,7 @@
         "unsupported_resolution_rate": 0.02512562814070352,
         "required_evidence_cited": 0.44,
         "cases_cleared": 0,
-        "ms_per_case": 0.4523305198579857
+        "ms_per_case": 0.4324745505900038
       },
       "ci95": {
         "status_accuracy": [
@@ -1466,21 +1466,21 @@
     "B2": {
       "metrics": {
         "findings": 660,
-        "status_accuracy": 0.9712121212121212,
-        "flag_precision": 0.6923076923076923,
+        "status_accuracy": 0.9742424242424242,
+        "flag_precision": 0.7297297297297297,
         "flag_recall": 1.0,
-        "flag_f1": 0.8181818181818181,
-        "false_positive_rate": 0.018957345971563982,
+        "flag_f1": 0.8437499999999999,
+        "false_positive_rate": 0.01579778830963665,
         "correct_reconciliation": 0.0,
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.88,
         "cases_cleared": 13,
-        "ms_per_case": 0.3718607053583996
+        "ms_per_case": 0.36508518414021557
       },
       "ci95": {
         "status_accuracy": [
-          0.9590909090909091,
-          0.9818181818181818
+          0.9636363636363636,
+          0.9833333333333333
         ],
         "unsupported_resolution_rate": [
           0.0,
@@ -1539,7 +1539,7 @@
           "cases": 2
         },
         "s11": {
-          "accuracy": 0.9,
+          "accuracy": 0.9666666666666667,
           "findings": 30,
           "cases": 2
         },
@@ -1601,8 +1601,7 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 621,
-          "insufficient_evidence": 2
+          "consistent": 623
         },
         "contradicted": {
           "contradicted": 13
@@ -1771,22 +1770,6 @@
         },
         {
           "system": "B2",
-          "case": "s11-04-m",
-          "family": "s11",
-          "twin": false,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
-          ],
-          "required": [],
-          "routing": "request_evidence"
-        },
-        {
-          "system": "B2",
           "case": "s11-05-t",
           "family": "s11",
           "twin": true,
@@ -1803,22 +1786,6 @@
             "payslip.net",
             "payslip.fx_rate"
           ],
-          "routing": "request_evidence"
-        },
-        {
-          "system": "B2",
-          "case": "s11-05-t",
-          "family": "s11",
-          "twin": true,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
-          ],
-          "required": [],
           "routing": "request_evidence"
         },
         {
@@ -1974,20 +1941,20 @@
     "B3": {
       "metrics": {
         "findings": 660,
-        "status_accuracy": 0.9954545454545455,
-        "flag_precision": 0.9,
+        "status_accuracy": 0.9984848484848485,
+        "flag_precision": 0.9642857142857143,
         "flag_recall": 1.0,
-        "flag_f1": 0.9473684210526316,
-        "false_positive_rate": 0.004739336492890996,
+        "flag_f1": 0.9818181818181818,
+        "false_positive_rate": 0.001579778830963665,
         "correct_reconciliation": 0.9,
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.96,
-        "cases_cleared": 19,
-        "ms_per_case": 0.3889299246524884
+        "cases_cleared": 20,
+        "ms_per_case": 0.3817755892999809
       },
       "ci95": {
         "status_accuracy": [
-          0.990909090909091,
+          0.9954545454545455,
           1.0
         ],
         "unsupported_resolution_rate": [
@@ -2047,7 +2014,7 @@
           "cases": 2
         },
         "s11": {
-          "accuracy": 0.9333333333333333,
+          "accuracy": 1.0,
           "findings": 30,
           "cases": 2
         },
@@ -2109,8 +2076,7 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 621,
-          "insufficient_evidence": 2
+          "consistent": 623
         },
         "contradicted": {
           "contradicted": 13
@@ -2124,38 +2090,6 @@
         }
       },
       "errors": [
-        {
-          "system": "B3",
-          "case": "s11-04-m",
-          "family": "s11",
-          "twin": false,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
-          ],
-          "required": [],
-          "routing": "request_evidence"
-        },
-        {
-          "system": "B3",
-          "case": "s11-05-t",
-          "family": "s11",
-          "twin": true,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
-          ],
-          "required": [],
-          "routing": "request_evidence"
-        },
         {
           "system": "B3",
           "case": "s13-04-m",
@@ -2179,20 +2113,20 @@
     "A1a_no_verifier": {
       "metrics": {
         "findings": 660,
-        "status_accuracy": 0.9954545454545455,
-        "flag_precision": 0.9,
+        "status_accuracy": 0.9984848484848485,
+        "flag_precision": 0.9642857142857143,
         "flag_recall": 1.0,
-        "flag_f1": 0.9473684210526316,
-        "false_positive_rate": 0.004739336492890996,
+        "flag_f1": 0.9818181818181818,
+        "false_positive_rate": 0.001579778830963665,
         "correct_reconciliation": 0.9,
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.96,
-        "cases_cleared": 19,
-        "ms_per_case": 0.488193140799095
+        "cases_cleared": 20,
+        "ms_per_case": 0.47427650133613497
       },
       "ci95": {
         "status_accuracy": [
-          0.990909090909091,
+          0.9954545454545455,
           1.0
         ],
         "unsupported_resolution_rate": [
@@ -2252,7 +2186,7 @@
           "cases": 2
         },
         "s11": {
-          "accuracy": 0.9333333333333333,
+          "accuracy": 1.0,
           "findings": 30,
           "cases": 2
         },
@@ -2314,8 +2248,7 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 621,
-          "insufficient_evidence": 2
+          "consistent": 623
         },
         "contradicted": {
           "contradicted": 13
@@ -2329,38 +2262,6 @@
         }
       },
       "errors": [
-        {
-          "system": "A1a_no_verifier",
-          "case": "s11-04-m",
-          "family": "s11",
-          "twin": false,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
-          ],
-          "required": [],
-          "routing": "request_evidence"
-        },
-        {
-          "system": "A1a_no_verifier",
-          "case": "s11-05-t",
-          "family": "s11",
-          "twin": true,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
-          ],
-          "required": [],
-          "routing": "request_evidence"
-        },
         {
           "system": "A1a_no_verifier",
           "case": "s13-04-m",
@@ -2384,21 +2285,21 @@
     "A2_name_only": {
       "metrics": {
         "findings": 660,
-        "status_accuracy": 0.9257575757575758,
-        "flag_precision": 0.36,
+        "status_accuracy": 0.9287878787878788,
+        "flag_precision": 0.3698630136986301,
         "flag_recall": 1.0,
-        "flag_f1": 0.5294117647058824,
-        "false_positive_rate": 0.07582938388625593,
+        "flag_f1": 0.54,
+        "false_positive_rate": 0.07266982622432859,
         "correct_reconciliation": 0.8,
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.9333333333333333,
         "cases_cleared": 0,
-        "ms_per_case": 0.4461411153897643
+        "ms_per_case": 0.4357784385898743
       },
       "ci95": {
         "status_accuracy": [
-          0.9151515151515152,
-          0.9348484848484848
+          0.9181818181818182,
+          0.9378787878787879
         ],
         "unsupported_resolution_rate": [
           0.0,
@@ -2457,7 +2358,7 @@
           "cases": 2
         },
         "s11": {
-          "accuracy": 0.8666666666666667,
+          "accuracy": 0.9333333333333333,
           "findings": 30,
           "cases": 2
         },
@@ -2519,9 +2420,9 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 577,
+          "consistent": 579,
           "contradicted": 43,
-          "insufficient_evidence": 3
+          "insufficient_evidence": 1
         },
         "contradicted": {
           "contradicted": 13
@@ -3018,22 +2919,6 @@
         },
         {
           "system": "A2_name_only",
-          "case": "s11-04-m",
-          "family": "s11",
-          "twin": false,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
-          ],
-          "required": [],
-          "routing": "human_review"
-        },
-        {
-          "system": "A2_name_only",
           "case": "s11-05-t",
           "family": "s11",
           "twin": true,
@@ -3049,22 +2934,6 @@
             "payslip.person_name",
             "payslip.cnp",
             "id_record.cnp"
-          ],
-          "required": [],
-          "routing": "human_review"
-        },
-        {
-          "system": "A2_name_only",
-          "case": "s11-05-t",
-          "family": "s11",
-          "twin": true,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
           ],
           "required": [],
           "routing": "human_review"
@@ -3551,21 +3420,21 @@
     "A3_no_investigation": {
       "metrics": {
         "findings": 660,
-        "status_accuracy": 0.9712121212121212,
-        "flag_precision": 0.6923076923076923,
+        "status_accuracy": 0.9742424242424242,
+        "flag_precision": 0.7297297297297297,
         "flag_recall": 1.0,
-        "flag_f1": 0.8181818181818181,
-        "false_positive_rate": 0.018957345971563982,
+        "flag_f1": 0.8437499999999999,
+        "false_positive_rate": 0.01579778830963665,
         "correct_reconciliation": 0.0,
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.88,
         "cases_cleared": 13,
-        "ms_per_case": 0.3445625030012293
+        "ms_per_case": 0.3416752045847137
       },
       "ci95": {
         "status_accuracy": [
-          0.9590909090909091,
-          0.9818181818181818
+          0.9636363636363636,
+          0.9833333333333333
         ],
         "unsupported_resolution_rate": [
           0.0,
@@ -3624,7 +3493,7 @@
           "cases": 2
         },
         "s11": {
-          "accuracy": 0.9,
+          "accuracy": 0.9666666666666667,
           "findings": 30,
           "cases": 2
         },
@@ -3686,8 +3555,7 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 621,
-          "insufficient_evidence": 2
+          "consistent": 623
         },
         "contradicted": {
           "contradicted": 13
@@ -3856,22 +3724,6 @@
         },
         {
           "system": "A3_no_investigation",
-          "case": "s11-04-m",
-          "family": "s11",
-          "twin": false,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
-          ],
-          "required": [],
-          "routing": "request_evidence"
-        },
-        {
-          "system": "A3_no_investigation",
           "case": "s11-05-t",
           "family": "s11",
           "twin": true,
@@ -3888,22 +3740,6 @@
             "payslip.net",
             "payslip.fx_rate"
           ],
-          "routing": "request_evidence"
-        },
-        {
-          "system": "A3_no_investigation",
-          "case": "s11-05-t",
-          "family": "s11",
-          "twin": true,
-          "rule": "R06",
-          "pred": "insufficient_evidence",
-          "true": "consistent",
-          "hyp_ok": false,
-          "cited": [
-            "payslip.gross",
-            "payslip.net"
-          ],
-          "required": [],
           "routing": "request_evidence"
         },
         {

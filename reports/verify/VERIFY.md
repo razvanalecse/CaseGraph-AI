@@ -1,16 +1,16 @@
-# Verificare CaseGraph AI · 2026-10-28 11:35
+# Verificare CaseGraph AI · 2026-10-28 11:39
 
-Rezultat: **DIFERENȚE, vezi rândurile marcate cu ✗**. Fără cheie API, fără rețea, fără cost. Cifrele cu agentul AI vin din răspunsurile înregistrate (`replay/`).
+Rezultat: **totul se reproduce**. Fără cheie API, fără rețea, fără cost. Cifrele cu agentul AI vin din răspunsurile înregistrate (`replay/`).
 
 | Zonă | Ce se măsoară | Acum | Înregistrat | | Sursa |
 |---|---|---|---|---|---|
-| Teste | teste automate trecute | 215 trecute, 0 picate | — | ✓ | `tests/` |
-| Verificări încrucișate | acuratețea stării, held-out (șablon D, nefolosit la dezvoltare) | 99.6% | 99.9% | ✗ | `reports/bench_test.json` |
-| Verificări încrucișate | rată de alarme false, held-out (șablon D, nefolosit la dezvoltare) | 0.5% | 0.2% | ✗ | `reports/bench_test.json` |
+| Teste | teste automate trecute | 218 trecute, 0 picate | — | ✓ | `tests/` |
+| Verificări încrucișate | acuratețea stării, held-out (șablon D, nefolosit la dezvoltare) | 99.9% | 99.9% | ✓ | `reports/bench_test.json` |
+| Verificări încrucișate | rată de alarme false, held-out (șablon D, nefolosit la dezvoltare) | 0.2% | 0.2% | ✓ | `reports/bench_test.json` |
 | Verificări încrucișate | recall pe probleme reale, held-out (șablon D, nefolosit la dezvoltare) | 100.0% | 100.0% | ✓ | `reports/bench_test.json` |
 | Verificări încrucișate | explicații fără dovezi acceptate, held-out (șablon D, nefolosit la dezvoltare) | 0.0% | 0.0% | ✓ | `reports/bench_test.json` |
-| Verificări încrucișate | acuratețea stării, validare | 99.7% | 100.0% | ✗ | `reports/bench_val.json` |
-| Verificări încrucișate | rată de alarme false, validare | 0.3% | 0.0% | ✗ | `reports/bench_val.json` |
+| Verificări încrucișate | acuratețea stării, validare | 100.0% | 100.0% | ✓ | `reports/bench_val.json` |
+| Verificări încrucișate | rată de alarme false, validare | 0.0% | 0.0% | ✓ | `reports/bench_val.json` |
 | Verificări încrucișate | recall pe probleme reale, validare | 100.0% | 100.0% | ✓ | `reports/bench_val.json` |
 | Verificări încrucișate | explicații fără dovezi acceptate, validare | 0.0% | 0.0% | ✓ | `reports/bench_val.json` |
 | Citirea documentelor | valori citite corect (held-out) | 1614/1614 | 1614/1614 | ✓ | `reports/extraction_test.json` |
@@ -31,11 +31,11 @@ Rezultat: **DIFERENȚE, vezi rândurile marcate cu ✗**. Fără cheie API, făr
 
 | Pas | Comandă | Timp |
 |---|---|---|
-| tests | `pytest -q` | 30.7 s |
+| tests | `pytest -q` | 30.5 s |
 | findings held-out (șablon D, nefolosit la dezvoltare) | `python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json` | 9.6 s |
-| findings validare | `python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json` | 5.0 s |
+| findings validare | `python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json` | 4.9 s |
 | extraction held-out | `python -m casegraph.bench.extraction data/heldout/test --out reports/verify/extraction_test.json` | 1.0 s |
-| forensics | `python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real` | 5.9 s |
-| Kleister agent AI + reguli, 50 rapoarte noi (270–320) | `python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json` | 14.5 s |
+| forensics | `python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real` | 5.8 s |
+| Kleister agent AI + reguli, 50 rapoarte noi (270–320) | `python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json` | 13.7 s |
 | Kleister doar reguli, aceleași 50 rapoarte | `python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json` | 13.3 s |
-| coordinator, trei dosare | `python -c <script>` | 5.9 s |
+| coordinator, trei dosare | `python -c <script>` | 6.0 s |

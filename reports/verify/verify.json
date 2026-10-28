@@ -1,36 +1,36 @@
 {
- "when": "2026-10-28 11:35",
- "ok": false,
+ "when": "2026-10-28 11:39",
+ "ok": true,
  "full": false,
  "rows": [
   {
    "area": "Teste",
    "what": "teste automate trecute",
-   "now": "215 trecute, 0 picate",
+   "now": "218 trecute, 0 picate",
    "recorded": null,
    "same": true,
    "source": "tests/",
-   "now_s": "215 trecute, 0 picate",
+   "now_s": "218 trecute, 0 picate",
    "recorded_s": "—"
   },
   {
    "area": "Verificări încrucișate",
    "what": "acuratețea stării, held-out (șablon D, nefolosit la dezvoltare)",
-   "now": 0.9955,
+   "now": 0.9985,
    "recorded": 0.9985,
-   "same": false,
+   "same": true,
    "source": "reports/bench_test.json",
-   "now_s": "99.6%",
+   "now_s": "99.9%",
    "recorded_s": "99.9%"
   },
   {
    "area": "Verificări încrucișate",
    "what": "rată de alarme false, held-out (șablon D, nefolosit la dezvoltare)",
-   "now": 0.0047,
+   "now": 0.0016,
    "recorded": 0.0016,
-   "same": false,
+   "same": true,
    "source": "reports/bench_test.json",
-   "now_s": "0.5%",
+   "now_s": "0.2%",
    "recorded_s": "0.2%"
   },
   {
@@ -56,21 +56,21 @@
   {
    "area": "Verificări încrucișate",
    "what": "acuratețea stării, validare",
-   "now": 0.997,
+   "now": 1.0,
    "recorded": 1.0,
-   "same": false,
+   "same": true,
    "source": "reports/bench_val.json",
-   "now_s": "99.7%",
+   "now_s": "100.0%",
    "recorded_s": "100.0%"
   },
   {
    "area": "Verificări încrucișate",
    "what": "rată de alarme false, validare",
-   "now": 0.0031,
+   "now": 0.0,
    "recorded": 0.0,
-   "same": false,
+   "same": true,
    "source": "reports/bench_val.json",
-   "now_s": "0.3%",
+   "now_s": "0.0%",
    "recorded_s": "0.0%"
   },
   {
@@ -229,7 +229,7 @@
    "step": "tests",
    "command": "pytest -q",
    "ok": true,
-   "seconds": 30.7
+   "seconds": 30.5
   },
   {
    "step": "findings held-out (șablon D, nefolosit la dezvoltare)",
@@ -241,7 +241,7 @@
    "step": "findings validare",
    "command": "python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json",
    "ok": true,
-   "seconds": 5.0
+   "seconds": 4.9
   },
   {
    "step": "extraction held-out",
@@ -253,13 +253,13 @@
    "step": "forensics",
    "command": "python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real",
    "ok": true,
-   "seconds": 5.9
+   "seconds": 5.8
   },
   {
    "step": "Kleister agent AI + reguli, 50 rapoarte noi (270–320)",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json",
    "ok": true,
-   "seconds": 14.5
+   "seconds": 13.7
   },
   {
    "step": "Kleister doar reguli, aceleași 50 rapoarte",
@@ -271,7 +271,7 @@
    "step": "coordinator, trei dosare",
    "command": "python -c <script>",
    "ok": true,
-   "seconds": 5.9
+   "seconds": 6.0
   }
  ]
 }

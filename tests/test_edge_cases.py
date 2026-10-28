@@ -21,6 +21,8 @@ def verdicts(tmp_path, family, twin=False, seed=303):
 @pytest.mark.parametrize("family,twin,rule,expected", [
     ("s14", False, "R06", "contradicted"),     # payslip arithmetic error
     ("s14", True, "R06", "consistent"),        # 1 RON rounding is tolerated
+    ("s11", False, "R06", "consistent"),       # EUR salary, no rate printed: still far above the RON minimum
+    ("s11", True, "R06", "consistent"),        # EUR salary, rate printed on the payslip
     ("s15", False, "R07", "insufficient_evidence"),  # salary never reaches the account
     ("s16", False, "R04", "consistent"),       # joint account, declared IBAN
     ("s16", True, "R04", "contradicted"),      # joint account, other IBAN
@@ -37,6 +39,17 @@ def verdicts(tmp_path, family, twin=False, seed=303):
 def test_exception_families(tmp_path, family, twin, rule, expected):
     st, _, _ = verdicts(tmp_path, family, twin)
     assert st[rule] == expected
+
+
+def test_minimum_wage_threshold_is_compared_in_ron():
+    from types import SimpleNamespace as C
+    from decimal import Decimal
+    from casegraph.rules import _gross_ron
+    eur = lambda v: C(currency="EUR", money=lambda: Decimal(v))
+    assert _gross_ron(C(currency="RON", money=lambda: Decimal("5000")), None) == Decimal("5000")
+    assert _gross_ron(eur("2840"), C(money=lambda: Decimal("5.1243"))) == Decimal("2840") * Decimal("5.1243")
+    assert _gross_ron(eur("2840"), None) == Decimal("2840") * Decimal("4.9")      # prudent floor rate
+    assert _gross_ron(C(currency="CHF", money=lambda: Decimal("3000")), None) is None   # unknown: stays cautious
 
 
 def test_duplicate_document_is_ignored(tmp_path):

@@ -54,7 +54,7 @@ Fiecare valoare citită de agent trebuie să apară pe rândul pe care îl citea
 *Dovadă:* `tests/test_llm_agent.py` (`test_grounded_values_accepted_invented_rejected_then_corrected`, `test_value_from_wrong_line_is_rejected`).
 
 **4. Cât de precis e sistemul?**
-Pe setul held-out (șablon de document nefolosit la scrierea parserului): toate cele 1.614 valori citite corect, 660/660 tranzacții, 100% recall pe problemele reale, 0% explicații acceptate fără dovezi. Acuratețea stării verificărilor e 99,6% în rularea curentă, față de 99,9% în raportul din 25 octombrie; vezi întrebarea 15.
+Pe setul held-out (șablon de document nefolosit la scrierea parserului): toate cele 1.614 valori citite corect, 660/660 tranzacții, 100% recall pe problemele reale, 0% explicații acceptate fără dovezi. Starea verificărilor e corectă în 99,9% din cazuri pe held-out și în 100% pe validare.
 *Dovadă:* `reports/verify/VERIFY.md`, `reports/bench_test.json`, `reports/extraction_test.json`.
 
 **5. Merge și pe documente reale, nu doar pe cele generate?**
@@ -98,9 +98,9 @@ Creditarea e „risc ridicat” (Anexa III). Sistemul are supraveghere umană (d
 Fără AI: 0 lei, 96 de dosare procesate în ~2 s. Cu AI: ~$0,03 pe raport în testul real, cu plafon de buget și cache de răspunsuri. Timpul manual de comparație (13 minute pentru un dosar simplu) e o ipoteză editabilă, etichetată ca atare.
 *Dovadă:* `#/efficiency`, `#/race`, `reports/llm_spend.json`.
 
-**15. Rularea curentă dă 99,6% pe held-out, raportul spune 99,9%. De ce?**
-Regula R06 (brut → net) a devenit mai prudentă pe 27 octombrie: pentru salariile apropiate de minim cere context fiscal complet, ca să nu valideze netul cu o formulă care poate să nu se aplice. Pe dosarele cu salariu în EUR, asta transformă câteva verificări din „în regulă” în „dovezi insuficiente”, adică o cerere de documente în plus, nu o eroare care trece neobservată. `make verify` a prins diferența tocmai pentru că compară cu raportul înregistrat.
-*Dovadă:* `reports/verify/VERIFY.md`, `src/casegraph/rules.py` (`r06_gross_net`).
+**15. Cum știți că o modificare nu strică rezultatele?**
+`make verify` reface toate cifrele și le compară cu rapoartele înregistrate. A prins deja o regresie reală: după o modificare a regulii R06 (brut → net), salariile în EUR erau comparate cu pragul salariului minim în lei, deci un salariu de 2.840 EUR părea „aproape de minim”, iar acuratețea pe held-out a coborât la 99,6%. Acum brutul e convertit în lei înainte de prag: cu cursul de pe fluturaș sau, dacă lipsește, cu un curs minim prudent din configurare. Cifra a revenit la 99,9%, cu teste noi pentru cazul acesta.
+*Dovadă:* `scripts/verify.py`, `src/casegraph/rules.py` (`_gross_ron`), `test_minimum_wage_threshold_is_compared_in_ron`.
 
 ---
 

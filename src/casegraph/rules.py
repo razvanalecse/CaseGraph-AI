@@ -187,6 +187,17 @@ def r05_declared(v: CaseView) -> RuleResult:
                       message=f"Salariul declarat diferă de {ref.key} de pe fluturaș cu {diff}.")
 
 
+def _gross_ron(g: Claim, fx: Claim | None) -> Decimal | None:
+    """Gross in RON for the minimum-wage threshold: the payslip's own rate when printed, else a prudent floor
+    rate from the config (a low rate can only make the salary look closer to the minimum); None when unknown."""
+    if g.currency in (None, "RON"):
+        return g.money()
+    if fx:
+        return g.money() * fx.money()
+    floor = load_config().get("fx_floor_ron", {}).get(g.currency)
+    return g.money() * Decimal(str(floor)) if floor else None
+
+
 def r06_gross_net(v: CaseView) -> RuleResult:
     g, n = v.get("payslip", "gross"), v.get("payslip", "net")
     if not g or not n:
@@ -200,7 +211,9 @@ def r06_gross_net(v: CaseView) -> RuleResult:
     special = any(v.get("payslip", k) for k in ("cas_base", "cass_base", "tax_exempt", "other_deductions", "fiscal_profile"))
     minimum = minimum_wage(v.pay_month() or v.case_date)
     has_net_calculation = any(x['key'] == 'net' and x['label'].startswith('Net ·') for x in check['checks'])
-    if minimum is None or special and check['status'] == 'incomplete' or minimum is not None and g.money() <= minimum + 2000 and not has_net_calculation:
+    gross_ron = _gross_ron(g, v.get("payslip", "fx_rate"))
+    near_minimum = gross_ron is None or minimum is not None and gross_ron <= minimum + 2000
+    if minimum is None or special and check['status'] == 'incomplete' or near_minimum and not has_net_calculation:
         return RuleResult(rule_id="R06", outcome="missing", claim_ids=_ids(g, n, deduction),
                           detail={"payroll": check}, message="Context fiscal incomplet; netul nu poate fi validat cu formula standard.")
     rates = dict(load_config()["payroll"])

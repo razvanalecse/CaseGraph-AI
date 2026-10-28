@@ -17,6 +17,11 @@ tolerances:
   balance_ron: 0.01                 # R14
   certificate_max_age_days: 30      # R10
 
+fx_floor_ron:
+  # Lowest plausible RON per unit, used by R06 only to place a foreign-currency gross against the RON
+  # minimum-wage threshold when the payslip prints no rate. EUR/RON stayed above 4.9 in 2023-2026.
+  EUR: 4.9
+
 pay_window:
   # Salary for month M is expected between day `start_day` of M and day
   # `end_day` of M+1.
