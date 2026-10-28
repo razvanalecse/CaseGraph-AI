@@ -28,7 +28,6 @@ export default function EfficiencyView() {
   const monthHours = perCase * monthly
   const fte = monthHours / 160
   const aiPerCase = d.cases ? d.ai_cost.spent_usd / Math.max(d.runs, 1) : 0
-  const pctAuto = d.cases ? d.routing.clear / d.cases : 0
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-8">
@@ -45,7 +44,12 @@ export default function EfficiencyView() {
         <Big icon={Clock} label={`Potențial estimat (${d.cases} dosare)`} value={`${hours.toFixed(0)} h`} sub={`${(perCase * 60).toFixed(0)} minute pe dosar`} />
         <Big icon={Users} label={`Echivalent echipă la ${monthly.toLocaleString('ro-RO')} dosare/lună`} value={`${fte.toLocaleString('ro-RO', { maximumFractionDigits: 1 })} norme`} sub="normă = 160 de ore pe lună" />
         <Big icon={Wallet} label="Valoarea timpului economisit / lună" value={`${Math.round(monthHours * rate).toLocaleString('ro-RO')} lei`} sub={`la ${rate} lei pe oră`} />
-        <Big icon={Sparkles} label="Cost AI pe dosar" value={`$${(card?.cost?.usd_per_report_live ?? aiPerCase).toFixed(3)}`} sub={`fără AI, modul de bază rămâne funcțional · ${Math.round(pctAuto * 100)}% dosare fără probleme`} />
+        <Big icon={Sparkles} label="Cost AI pe dosar" value={`$${(card?.cost?.usd_per_report_live ?? aiPerCase).toFixed(3)}`} sub={(() => {
+          const rr = card?.evaluation?.real_reports, same = rr?.free_same_reports, ai = rr?.ai
+          const p = (x: number) => `${(x * 100).toFixed(1).replace('.', ',')}%`
+          return same && ai ? `corect pe ${ai.reports} rapoarte reale noi: ${p(same.accuracy)} fără AI (gratuit), ${p(ai.accuracy)} cu AI`
+            : 'fără AI, modul de bază rămâne funcțional'
+        })()} />
       </div>
 
       <RoiPanel monthly={monthly} setMonthly={setMonthly} rate={rate} setRate={setRate} aiShare={aiShare} setAiShare={setAiShare} fx={fx} setFx={setFx}
