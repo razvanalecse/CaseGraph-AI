@@ -318,6 +318,7 @@ document detection.
 .venv/bin/python -m casegraph.bench.extraction data/synthetic/val data/heldout/test
 .venv/bin/python -m casegraph.bench.findings data/synthetic/val --out reports/bench_val.json
 .venv/bin/pytest -q
+PYTHONPATH=src .venv/bin/python scripts/record_jury_demo.py --base http://127.0.0.1:8001  # backup video, on a server with a copy of the DB
 ```
 
 ## Layout

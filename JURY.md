@@ -69,6 +69,8 @@ Butonul **Presentation** (sus) deschide 11 slide-uri în engleză, pe povestea p
 | 4:00 | **Live Room** `#/live/s03-01-t` → demonstrația ghidată | analistul și clientul alături; cererea ajunge în portal, documentul vine înapoi, reanaliza rulează | „Întrebările deschise scad de la 2 la 0, iar diferența numește documentul care a lămurit fiecare verificare.” |
 | 4:40 | **Unexpected situations** → *Run all* și `reports/verify/VERIFY.md` | 6 din 6 trec; tabelul cu dovezi | „Fișier stricat, ANAF căzut, AI căzut, text cu instrucțiuni ascunse: sistemul merge mai departe. Și orice cifră de azi se reface cu `make verify`.” |
 
+**Video de rezervă**, dacă internetul sau laptopul cedează: `demo/casegraph_jury_demo.mp4` (2:38, 1440×900, subtitrări în engleză), exact scenariul de mai sus, plus slide-urile de început și de final. Se regenerează cu `scripts/record_jury_demo.py` pe un server cu o copie a bazei de date (resetează demo-ul și camera live; nu apelează AI plătit, rularea Claude e cea înregistrată).
+
 Dacă rămâne timp: **New case → Mixed batch, several clients** (un teanc amestecat devine dosare), **Bank adoption** (cost măsurat, securitate, pilot), **AI Act readiness** (AI Act articol cu articol), **Audit trail** (lanțul SHA-256 verificat din nou), **Ask the portfolio**.
 
 ---
