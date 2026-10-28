@@ -117,10 +117,12 @@ Autentificarea, rolurile, CSRF-ul și auditul sunt aplicate o singură dată, î
 
 ## Reproductibilitate
 
-- **Fără AI:** totul e determinist. `make test` rulează 286 de teste în ~45 s.
+- **Fără AI:** totul e determinist. `make test` rulează peste 330 de teste.
 - **Situații neprevăzute:** `resilience.py` strică live, pe copii temporare, câte un lucru (fișier, ANAF, AI, text ascuns, document editat, date originale) și își verifică singur rezultatul; pagina `#/resilience`.
 - **Cu AI:** fiecare răspuns e salvat sub `replay/` după hash-ul cererii. În modul `replay`, aceleași cifre se refac fără rețea și fără cost.
 - **`make verify`:** reface testele și benchmark-urile, compară fiecare cifră cu raportul înregistrat și scrie `reports/verify/VERIFY.md`.
+- **CI** (`.github/workflows/ci.yml`, la fiecare push): pe macOS reconstruiește datele din seed și verifică amprenta setului held-out, apoi rulează testele, lint-ul și `make verify` (`scripts/ci/backend.sh`, care se poate rula și local pe o clonă curată); pe Linux construiește imaginea Docker și o pornește; verifică tipurile, traducerea și build-ul interfeței. Generatorul de date folosește fonturile macOS, de aceea jobul de backend rulează pe macOS; aplicația și imaginea ei merg pe Linux.
+- **Rulări lungi ale agentului:** coordonatorul rulează ca job în fundal (`POST /api/cases/{id}/coordinate/jobs`), iar pașii vin live prin SSE (`/api/coordinate/jobs/{id}/stream`); o conexiune căzută se reatașează și primește pașii deja făcuți. Baza SQLite e în mod WAL, cu timeout de așteptare, ca mai mulți analiști și joburi să scrie fără „database is locked”.
 - **Setul held-out:** dosarele de test folosesc un șablon de document (D) pe care parserul nu l-a văzut. Amprenta setului (`find data/heldout -type f | sort | xargs shasum | shasum`) e în `reports/heldout_D_frozen.sha`.
 - **Datele dosarelor demo:** generatorul (`src/casegen/latent.py`, `GENERATED = 28.10.2026`) pune data fiecărui dosar în cele trei săptămâni de dinaintea generării și mută împreună toate datele documentelor lui, deci intervalele dintre ele (luna de plată, vechimea adeverinței, expirarea actului) rămân cele ale scenariului. Numele, sumele și scenariile vin din același seed. După o regenerare, `scripts/refresh_demo_db.py` aliniază baza de date a aplicației.
 - **Interfața în engleză:** textele afișate trec prin catalogul `frontend/src/i18n/en.json`; `npm run check:english` verifică interfața, iar `npm run check:server-english` verifică toate textele trimise de server pe dosarele demo (lista vine din `scripts/collect_server_text.py`).

@@ -36,7 +36,7 @@ LOANS = [
 
 def _page(path: Path, title: str, lines: list[tuple[str, str]], note: str) -> None:
     font = _font("A")
-    c = canvas.Canvas(str(path), pagesize=A4)
+    c = canvas.Canvas(str(path), pagesize=A4, invariant=1)   # same bytes on every run
     w, h = A4
     c.setFont(font + "-Bold", 15)
     c.drawString(60, h - 80, title)
@@ -69,7 +69,7 @@ TITLES_B = {"Contract de credit": "CONTRACT DE ÎMPRUMUT", "Adresă de refinanț
 
 def _page_b(path: Path, title: str, lines: list[tuple[str, str]], note: str) -> None:
     font = _font("B")
-    c = canvas.Canvas(str(path), pagesize=A4)
+    c = canvas.Canvas(str(path), pagesize=A4, invariant=1)   # same bytes on every run
     w, h = A4
     c.setFillColorRGB(0.92, 0.94, 0.97)
     c.rect(40, h - 112, w - 80, 52, fill=1, stroke=0)

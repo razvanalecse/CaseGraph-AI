@@ -4,6 +4,7 @@
  "family": "r01",
  "twin": false,
  "template": "A",
+ "scanned": false,
  "case_date": "2026-10-14",
  "description": "Refinanțare a trei credite: unul complet, unul cu sold vechi de peste 30 de zile, unul cu IBAN diferit între contract și adresă.",
  "documents": [

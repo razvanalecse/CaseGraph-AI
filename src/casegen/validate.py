@@ -19,8 +19,11 @@ from casegraph import romania as ro
 from casegraph.models import RULE_IDS
 
 
+NOT_GENERATED = {"real", "realforms", "uploads", "external", "scanned"}   # annotated real cases, uploads, copies
+
+
 def case_dirs(root: Path):
-    return sorted(p.parent for p in root.rglob("case.json"))
+    return sorted(p.parent for p in root.rglob("case.json") if not NOT_GENERATED & set(p.relative_to(root).parts))
 
 
 def validate_case(case_dir: Path) -> list[str]:
@@ -30,6 +33,10 @@ def validate_case(case_dir: Path) -> list[str]:
     for name in manifest["documents"]:
         with pymupdf.open(case_dir / "docs" / name) as doc:
             texts[name] = "\n".join(page.get_text() for page in doc)
+    if not (case_dir / "truth" / "claims.json").exists():  # demo cases (loans, property, co-borrower) are scored by their tests
+        if "DOCUMENT SINTETIC" not in "".join(texts.values()):
+            errors.append(f"{case_dir.name}: synthetic footer missing")
+        return errors
     for c in json.loads((case_dir / "truth" / "claims.json").read_text()):
         if c["printed"] not in texts.get(c["doc_file"], ""):
             errors.append(f"{case_dir.name}: '{c['printed']}' ({c['key']}) not found in {c['doc_file']}")
@@ -39,8 +46,9 @@ def validate_case(case_dir: Path) -> list[str]:
             errors.append(f"{case_dir.name}: invalid CUI {c['value']}")
         if c["key"] == "iban" and not ro.iban_is_valid(c["value"]):
             errors.append(f"{case_dir.name}: invalid IBAN {c['value']}")
-    findings = json.loads((case_dir / "truth" / "findings.json").read_text())
-    if sorted(f["rule_id"] for f in findings) != RULE_IDS:
+    fpath = case_dir / "truth" / "findings.json"            # the network scenario has claims but no findings
+    findings = json.loads(fpath.read_text()) if fpath.exists() else None
+    if findings is not None and sorted(f["rule_id"] for f in findings) != RULE_IDS:
         errors.append(f"{case_dir.name}: findings do not cover R01..R14")
     if "DOCUMENT SINTETIC" not in "".join(texts.values()):
         errors.append(f"{case_dir.name}: synthetic footer missing")
@@ -53,8 +61,9 @@ def validate(root: Path) -> list[str]:
     templates = defaultdict(set)
     for d in case_dirs(root):
         m = json.loads((d / "case.json").read_text())
-        coverage[m["split"]].add(m["family"])
-        templates[m["split"]].add(m["template"])
+        if m["split"] in ("dev", "val", "test") and not m["family"].startswith("demo"):   # benchmark families only
+            coverage[m["split"]].add(m["family"])
+            templates[m["split"]].add(m["template"])
         errors += validate_case(d)
     families = set().union(*coverage.values()) if coverage else set()
     for split, fams in coverage.items():

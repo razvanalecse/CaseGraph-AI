@@ -16,5 +16,8 @@ set -euo pipefail
 .venv/bin/python -m casegen.coborrower_case --out data
 .venv/bin/python -m casegen.tamper --out data/forensics
 .venv/bin/python -m casegen.validate data
+# the rebuilt held-out set must be the frozen one, file for file (its fingerprint is recorded in reports/)
+fingerprint=$(find data/heldout -type f | sort | xargs shasum | shasum | cut -d' ' -f1)
+test "$fingerprint" = "$(cut -d' ' -f1 reports/heldout_D_frozen.sha)" || { echo "held-out set differs from the frozen one"; exit 1; }
 make lint PY=.venv/bin/python
 .venv/bin/python scripts/verify.py                               # tests + free benchmarks against the recorded reports
