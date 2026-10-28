@@ -1,6 +1,11 @@
 # docker compose up --build   →  http://localhost:8000
 # The LLM agents are OFF by default (no cost, no data leaves the machine).
-# To enable them: put ANTHROPIC_API_KEY in .env and set CASEGRAPH_LLM_MODE=live and a budget below.
+# Claude: put ANTHROPIC_API_KEY in .env and set CASEGRAPH_LLM_MODE=live and a budget below.
+# Free local agents (Ollama, the model runs in the bank's own infrastructure):
+#   docker compose --profile local-ai up --build
+# The first start downloads the model (qwen3:14b is about 9 GB) into the ollama volume. On a Linux host with an NVIDIA
+# GPU, add the GPU to the ollama service; Docker Desktop on macOS runs it on the CPU, which is slow: there, run Ollama
+# natively and set CASEGRAPH_OLLAMA_URL=http://host.docker.internal:11434 instead.
 services:
   casegraph:
     build: .
@@ -13,8 +18,34 @@ services:
       CASEGRAPH_LLM_MODE: ${CASEGRAPH_LLM_MODE:-off}
       CASEGRAPH_BUDGET_USD: ${CASEGRAPH_BUDGET_USD:-0}
       CASEGRAPH_DEMO_USERS: ${CASEGRAPH_DEMO_USERS:-1}   # set to 0 and create real users before a pilot
+      CASEGRAPH_OLLAMA_URL: ${CASEGRAPH_OLLAMA_URL:-http://ollama:11434}   # without it the agents fall back to the rules
+      CASEGRAPH_LOCAL_MODEL: ${CASEGRAPH_LOCAL_MODEL:-qwen3:14b}
     volumes:
       - ./data:/app/data          # database, cases, uploads (keep on encrypted storage)
       - ./reports:/app/reports    # benchmarks and the LLM spend ledger
       - ./replay:/app/replay      # cached LLM responses
     restart: unless-stopped
+
+  ollama:                                  # free local models; only with --profile local-ai
+    image: ollama/ollama:0.40.12
+    profiles: ["local-ai"]
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      retries: 30
+    restart: unless-stopped
+
+  ollama-pull:                             # one-shot: downloads the model once, then exits
+    image: ollama/ollama:0.40.12
+    profiles: ["local-ai"]
+    depends_on:
+      ollama: {condition: service_healthy}
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${CASEGRAPH_LOCAL_MODEL:-qwen3:14b}"]
+    restart: "no"
+
+volumes:
+  ollama:

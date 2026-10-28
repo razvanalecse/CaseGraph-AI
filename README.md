@@ -277,6 +277,12 @@ by default in the container. To turn them on, put `ANTHROPIC_API_KEY` in `.env` 
 `CASEGRAPH_LLM_MODE=live CASEGRAPH_BUDGET_USD=<cap>`. The cap counts the total spent so far, as recorded in
 `reports/llm_spend.json`. `data/` holds the database and uploaded documents, so keep it on encrypted storage.
 
+Free local agents run in the same stack: `docker compose --profile local-ai up --build` adds an Ollama service
+(pinned `ollama/ollama:0.40.12`) and a one-shot service that downloads the model (`CASEGRAPH_LOCAL_MODEL`, default
+`qwen3:14b`, about 9 GB) into a volume. Use a Linux host with a GPU for useful speed; on macOS run Ollama natively
+and point the container at it with `CASEGRAPH_OLLAMA_URL=http://host.docker.internal:11434`. If Ollama is not
+reachable, every agent step falls back to the rules and says so.
+
 ## Datasets
 
 | Set | What | Command |
