@@ -1,7 +1,6 @@
 """Shared full-case entry point: local coordinator by default, explicit rules/Claude alternatives."""
 from __future__ import annotations
 
-import json
 import os
 import time
 from datetime import date
@@ -66,7 +65,7 @@ def run_analysis(case: dict, engine: str | None = None, client=None, emit=None):
         if emit:
             for activity in step.get("assistant_activity", []):
                 emit({"t": 0, "agent": {"extraction": "extract", "investigator": "investigate", "critic": "criticize", "reporter": "report"}[activity["assistant"]],
-                      "kind": "assistant_call", "text": json.dumps(activity), "data": activity})
+                      "kind": "assistant_call", "text": assistant_text(activity), "data": activity})
             emit({"t": 0, "agent": "coordinate", "kind": "tool", "text": step["observation"], "data": step})
     out = coordinate(case["case_id"], folder, day, case=case, policy="llm", client=client,
                      ai_reader=True, specialists=True, emit=forward)
@@ -89,5 +88,16 @@ def run_analysis(case: dict, engine: str | None = None, client=None, emit=None):
         result.events.append({"t": 0, "agent": "coordinate", "kind": "tool", "text": step["observation"], "data": step})
     for activity in out["assistant_activity"]:
         result.events.append({"t": 0, "agent": {"extraction": "extract", "investigator": "investigate", "critic": "criticize", "reporter": "report"}[activity["assistant"]], "kind": "assistant_call",
-                              "text": json.dumps(activity, ensure_ascii=False), "data": activity})
+                              "text": assistant_text(activity), "data": activity})
     return result
+
+
+ASSISTANT_RO = {"extraction": "citire", "investigator": "investigator", "critic": "critic", "reporter": "raportor"}
+
+
+def assistant_text(activity: dict) -> str:
+    """One line for the activity feed instead of the raw record (the record stays in the event's data)."""
+    status = {"returned": "a răspuns", "no_model_response": "nu a primit răspuns de la model",
+              "error": f"a eșuat ({activity.get('error')})"}.get(activity.get("status"), activity.get("status"))
+    calls = activity.get("model_calls", 0) + activity.get("replayed_calls", 0)
+    return f"Asistentul de {ASSISTANT_RO.get(activity['assistant'], activity['assistant'])} {status} · {activity.get('model') or 'fără model'} · {calls} apeluri"

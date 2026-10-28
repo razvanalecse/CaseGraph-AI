@@ -243,7 +243,29 @@ def _investigate_income(s: State) -> str:
     s.income_investigation = {"rules": [f.rule_id for f in conflicts], "sources": claims,
         "findings": [f.model_dump(mode="json") for f in conflicts],
         "requires_human_review": any(f.status.value == "contradicted" for f in conflicts)}
-    return json.dumps(s.income_investigation, ensure_ascii=False)
+    return income_observation(s.income_investigation)
+
+
+INCOME_KEY_RO = {"net": "net pe fluturaș", "gross": "brut pe fluturaș", "declared_income": "venit pe adeverință",
+                 "salary": "salariu", "declared_salary": "salariu declarat", "salary_net": "salariu net"}
+STATUS_RO = {"contradicted": "contrazisă", "insufficient_evidence": "fără dovezi suficiente", "explained": "explicată",
+             "consistent": "în regulă"}
+HYP_RO = {"supported": "susținută", "refuted": "infirmată", "unresolved": "nerezolvată"}
+
+
+def income_observation(inv: dict) -> str:
+    """What the income investigation found, for the analyst: each source value with its page, then each open check
+    and the explanations tested for it. The structured result stays in the run's output."""
+    vals = "; ".join(f"{INCOME_KEY_RO.get(c['key'], c['key'])} {c['value']} ({c['document']}"
+                     + (f", p. {c['sources'][0]['page']}" if c["sources"] else "") + ")" for c in inv["sources"])
+    checks = []
+    for f in inv["findings"]:
+        tested = [f"{h['statement'].rstrip('.')} ({HYP_RO.get(h['status'], h['status'])})" for h in f.get("hypotheses", [])]
+        checks.append(f"{f['rule_id']} {STATUS_RO.get(f['status'], f['status'])}"
+                      + (f"; explicații testate: {'; '.join(tested)}" if tested else ""))
+    verdict = ("rămâne la analist: o valoare e contrazisă de alt document" if inv["requires_human_review"]
+               else "rezultatul verificărilor rămâne cel final; lipsește o dovadă, nu e o contradicție")
+    return f"Surse de venit: {vals or 'niciuna citită'}. Verificări deschise: {' | '.join(checks) or 'niciuna'}. Concluzie: {verdict}."
 
 
 def _assistant(s: State, name: str, operation):
@@ -298,7 +320,8 @@ def _attribute_ai(s: State) -> str:
                                                {o.target_hyp_id for o in finding.objections})
     finding.evidence = evidence_keys(view, finding)
     _refresh_assisted(s, view)
-    return f"Payer attribution returned {len(hypotheses)} verified proposals; R07 is {finding.status.value}."
+    return (f"Asistentul investigator a propus {len(hypotheses)} plătitori verificați în cod; "
+            f"verificarea R07 e acum {STATUS_RO.get(finding.status.value, finding.status.value)}.")
 
 
 def _review_ai(s: State) -> str:
@@ -314,7 +337,7 @@ def _review_ai(s: State) -> str:
         finding.status = investigate.decide_status(finding.rule_result, finding.hypotheses,
                                                    {o.target_hyp_id for o in finding.objections})
     _refresh_assisted(s, view)
-    return f"AI evidence review returned {count} objections with validated evidence IDs."
+    return f"Criticul AI a ridicat {count} obiecții, fiecare cu dovezi verificate în cod."
 
 
 def _report_ai(s: State) -> str:
@@ -329,7 +352,8 @@ def _report_ai(s: State) -> str:
     s.result.report.update(report)
     s.assistant_activity[-1]["accepted"] = report.get("source") == "llm"
     s.result_dict = json.loads(s.result.model_dump_json())
-    return json.dumps({"summary_source": report.get("source"), "summary": report.get("summary_en", "")}, ensure_ascii=False)
+    who = "asistentul de raportare" if report.get("source") == "llm" else "șablonul (răspunsul AI nu a trecut verificarea citărilor)"
+    return f"Rezumat pentru analist scris de {who}: {report.get('summary_ro') or report.get('summary_en', '')}"
 
 
 def _specialists_on(s: State) -> bool:
@@ -488,17 +512,17 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
          _authenticity, lambda s: bool(s.extractions)),
     Tool("cross_check", "Verificări încrucișate", "Rulează cele 15 verificări între documente, testează explicațiile și ascultă criticul.",
          _cross_check, lambda s: bool(s.extractions) and (s.result is None or s.stale), repeat=2),
-    Tool("investigate_income", "Investigate income discrepancies",
-         "Compare conflicting income sources, citations and tested explanations; preserve unresolved findings for human review.",
+    Tool("investigate_income", "Investighează venitul",
+         "Compară sursele de venit în conflict, cu citările lor și explicațiile testate; ce rămâne nerezolvat ajunge la analist.",
          _investigate_income, lambda s: bool(_income_conflicts(s)) and not s.stale),
-    Tool("attribute_payers_ai", "AI payer attribution", "Delegate unresolved salary payer attribution to the AI specialist; code verifies amounts and cited transactions.",
+    Tool("attribute_payers_ai", "Atribuire plătitori cu AI", "Trimite la asistentul investigator plătitorii de salariu nerecunoscuți; codul verifică sumele și tranzacțiile citate.",
          _attribute_ai, lambda s: _specialists_on(s) and not s.used.get("check_requirements")
          and any(f.rule_id == "R07" and f.status.value in ("contradicted", "insufficient_evidence") for f in s.result.findings)),
-    Tool("review_explanations_ai", "AI evidence review", "Delegate explained findings to the AI critic; code validates cited objections.",
+    Tool("review_explanations_ai", "Revizuire dovezi cu AI", "Trimite explicațiile acceptate la criticul AI; codul validează obiecțiile citate.",
          _review_ai, lambda s: _specialists_on(s) and not s.used.get("check_requirements")
          and not (TOOLS["attribute_payers_ai"].ready(s) and not s.used.get("attribute_payers_ai"))
          and any(f.status.value == "explained" for f in s.result.findings)),
-    Tool("write_summary_ai", "AI case summary", "Ask the reporting assistant for a cited operator summary after required checks and specialist reviews.",
+    Tool("write_summary_ai", "Rezumat cu AI", "Cere asistentului de raportare un rezumat cu citări, după verificările obligatorii și revizuirile specialiștilor.",
          _report_ai, _report_ready),
     Tool("check_employer", "Angajator la ANAF", "Caută angajatorul după CUI în registrul public ANAF (activ, radiat, vechime).",
          _employer, lambda s: s.result is not None and bool(s.claim("employer_cui"))),
@@ -652,16 +676,19 @@ def _summary(s: State) -> str:
     return fence("\n".join(lines))
 
 
-def _tool_defs() -> list[dict]:
+def _tool_defs(order: list[str] | None = None) -> list[dict]:
     """The tools as Claude sees them: name, what it does, and one argument, the reason (strict schema)."""
     return [{"name": n, "description": f"{t.ro}. {t.purpose}", "strict": True,
              "input_schema": {"type": "object", "additionalProperties": False, "required": ["reason"], "properties": {
                  "reason": {"type": "string", "description": "Why this tool now, in Romanian, referring to what the case shows."}}}}
-            for n, t in TOOLS.items()]
+            for n, t in ((n, TOOLS[n]) for n in (order or list(TOOLS)))]
 
 
-def _brief(s: State) -> str:
-    return f"<state>\n{_summary(s)}\n</state>\nTools that can run now: {', '.join(allowed(s))}."
+def _brief(s: State, order: list[str] | None = None) -> str:
+    ok = allowed(s)
+    if order:                                                   # robustness test: not the rules' order
+        ok = sorted(ok, key=order.index)
+    return f"<state>\n{_summary(s)}\n</state>\nTools that can run now: {', '.join(ok)}."
 
 
 class ToolUseAgent:
@@ -672,17 +699,19 @@ class ToolUseAgent:
     as an error result with the reason, and Claude chooses again. Every turn is recorded under replay/."""
     TRIES = 3                                     # answers per step before the rules take over
 
-    def __init__(self, s: State):
-        self.s, self.tools, self.pending, self.turns, self.rejected = s, _tool_defs(), None, 0, []
+    def __init__(self, s: State, shuffle: bool = False):
+        import random                                         # shuffle: the evaluation's tool-order robustness test
+        self.order = random.Random(s.case_id).sample(list(TOOLS), len(TOOLS)) if shuffle else None
+        self.s, self.tools, self.pending, self.turns, self.rejected = s, _tool_defs(self.order), None, 0, []
         self.messages: list[dict] = [{"role": "user", "content":
-                                      f"Case {s.case_id}, dated {s.case_date.isoformat()}. Verify it with your tools.\n{_brief(s)}"}]
+                                      f"Case {s.case_id}, dated {s.case_date.isoformat()}. Verify it with your tools.\n{_brief(s, self.order)}"}]
 
     def decide(self, last: dict | None) -> tuple[str, str]:
         from casegraph.llm import LLMUnavailable, fence
         s = self.s
         if self.pending:                                         # the result of the tool Claude called last
             self.messages.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": self.pending,
-                                  "content": f"{fence(last['observation'])}\n{_brief(s)}",
+                                  "content": f"{fence(last['observation'])}\n{_brief(s, self.order)}",
                                   **({"is_error": True} if last["status"] == "error" else {})}]})
             self.pending = None
         for _ in range(self.TRIES):
@@ -708,7 +737,7 @@ class ToolUseAgent:
                        else "a rulat deja" if name in s.used else _why_skipped(s, name) if name in TOOLS else "unealtă necunoscută")
                 self.rejected.append({"tool": name, "why": why})
                 self.messages.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": call["id"], "is_error": True,
-                                      "content": f"{name} cannot run now: {why}. Tools that can run now: {', '.join(ok)}."}]})
+                                      "content": f"{name} cannot run now: {why}. Tools that can run now: {', '.join(sorted(ok, key=self.order.index) if self.order else ok)}."}]})
                 continue
             reason = str((call.get("input") or {}).get("reason") or "").strip()[:1200]
             flags = audit_reason(s, call["name"], reason)
@@ -723,7 +752,7 @@ class ToolUseAgent:
                     "tool_use_id": call["id"], "is_error": True,
                     "content": "Tool not executed: the evidence audit rejected the reason: "
                                + "; ".join(flags) + ". Correct the reason using only observed facts. "
-                               + _brief(s)}]})
+                               + _brief(s, self.order)}]})
                 continue
             self.pending = call["id"]
             return call["name"], reason
@@ -738,11 +767,12 @@ class _Fallback(Exception):
 
 def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None = None, policy: str = "rules",
                client=None, apply: bool = False, emit=None, anaf_check: Callable | None = None, ai_reader: bool = True,
-               read_cache: DocumentReadCache | None = DOCUMENT_READ_CACHE, specialists: bool = False) -> dict:
+               read_cache: DocumentReadCache | None = DOCUMENT_READ_CACHE, specialists: bool = False,
+               shuffle_tools: bool = False) -> dict:
     s = State(case_id=case_id, docs_dir=Path(docs_dir), case_date=case_date, case=case or {}, client=client, apply=apply,
               anaf_check=anaf_check, ai_reader=ai_reader, read_cache=read_cache, specialists=specialists)
     steps, t_run = [], time.perf_counter()
-    agent, agent_off = (ToolUseAgent(s) if policy == "llm" else None), None
+    agent, agent_off = (ToolUseAgent(s, shuffle=shuffle_tools) if policy == "llm" else None), None
     for i in range(1, MAX_STEPS + 1):
         decided_by, note = policy, None
         rejected, flags = [], []

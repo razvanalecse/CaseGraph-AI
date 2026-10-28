@@ -27,6 +27,13 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "agent_eval.json"
 REPLAY = ROOT / "replay" / "agent_eval"
 MODELS = ["qwen2.5:7b", "qwen3:14b", "qwen3:32b"]
+# engine key -> (model, options). "shuffled" lists the tools in a random order per case (does the agent decide, or take
+# the first tool offered?); "team" also lets the coordinator delegate to the AI assistants (reader, investigator,
+# critic, reporter), all on the same local model.
+ENGINES = {m: (m, {}) for m in MODELS} | {
+    "qwen3:14b shuffled": ("qwen3:14b", {"shuffle_tools": True}),
+    "qwen3:14b team": ("qwen3:14b", {"specialists": True, "ai_reader": True}),
+}
 DEMO = ["forensics/f01-00-m", "checklist/r01-00-m", "checklist/p01-00-m", "checklist/c01-00-m", "dev/s08-00-m"]
 
 
@@ -36,12 +43,12 @@ def cases() -> list[Path]:
     return [d for d in picked if (d / "case.json").exists()]
 
 
-def run(d: Path, policy: str, client=None) -> tuple[dict, float]:
+def run(d: Path, policy: str, client=None, **opts) -> tuple[dict, float]:
     from casegraph.coordinator import coordinate
     meta = json.loads((d / "case.json").read_text())
     t = time.perf_counter()
     out = coordinate(d.name, d / "docs", date.fromisoformat(meta["case_date"]), case={"source": "synthetic", "docs_dir": str(d / "docs")},
-                     policy=policy, client=client, ai_reader=False)
+                     policy=policy, client=client, read_cache=None, **({"ai_reader": False} | opts))
     return out, time.perf_counter() - t
 
 
@@ -49,7 +56,7 @@ def main() -> None:
     store.DB_PATH = Path(tempfile.mkdtemp()) / "e.db"
     adjacent.anaf_check = lambda cui, name, **k: {"status": "ANAF indisponibil", "error": "fără rețea în evaluare"}
     from casegraph.llm import LLMClient
-    models = [a for a in sys.argv[1:] if not a.startswith("-")] or MODELS
+    models = [a for a in sys.argv[1:] if not a.startswith("-")] or list(ENGINES)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     ref = {}
     rows = {"rules": []}
@@ -60,10 +67,11 @@ def main() -> None:
     engines = dict(old.get("engines", {}))
     engines["rules"] = summarize(rows["rules"], ref, policy="rules")
     for model in models:
+        name, opts = ENGINES.get(model, (model, {}))
         per = []
         for d in cases():
-            client = LLMClient(mode="local", model=model, replay_dir=REPLAY)
-            out, sec = run(d, "llm", client)
+            client = LLMClient(mode="local", model=name, replay_dir=REPLAY)
+            out, sec = run(d, "llm", client, **opts)
             tools = [s["tool"] for s in out["steps"]]
             prev = next((r for r in (old.get("engines", {}).get(model) or {}).get("per_case", []) if r["case"] == d.name), {})
             per.append({"case": d.name, "route": out["final"]["routing"], "reference": ref[d.name]["final"]["routing"],
@@ -72,6 +80,10 @@ def main() -> None:
                         "rejected": out["agent"]["rejected_calls"], "claims": out["agent"]["unsupported_claims"],
                         "claim_examples": [f for s in out["steps"] for f in s.get("audit", [])][:2],
                         "fallback": out["agent"]["fallback"],
+                        "blocked_claims": out["agent"].get("blocked_claims", 0),
+                        "same_order": tools == [s["tool"] for s in ref[d.name]["steps"]],
+                        "assistant_calls": len(out.get("assistant_activity") or []),
+                        "assistant_answers": sum(a.get("status") == "returned" for a in out.get("assistant_activity") or []),
                         "auth_first": "check_authenticity" in tools and tools.index("check_authenticity") < min(
                             [tools.index(t) for t in ("cross_check", "assess_affordability") if t in tools] or [99]),
                         "skipped_vs_rules": sorted(set(s["tool"] for s in ref[d.name]["steps"]) - set(tools)),
@@ -104,6 +116,10 @@ def summarize(per: list[dict], ref: dict, policy: str) -> dict:
             "unsupported_claims": sum(r["claims"] for r in per), "cases_with_claims": sum(r["claims"] > 0 for r in per),
             "auth_first": round(sum(r["auth_first"] for r in per) / n, 3),
             "fallbacks": sum(bool(r["fallback"]) for r in per),
+            "blocked_claims": sum(r.get("blocked_claims", 0) for r in per),
+            "same_order_as_rules": round(sum(r.get("same_order", False) for r in per) / n, 3),
+            "assistant_calls": sum(r.get("assistant_calls", 0) for r in per),
+            "assistant_answers": sum(r.get("assistant_answers", 0) for r in per),
             "avg_seconds": round(sum(secs) / len(secs), 1) if secs else None, "usd": 0.0, "per_case": per}
 
 
