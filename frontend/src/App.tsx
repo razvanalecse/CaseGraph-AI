@@ -28,6 +28,7 @@ const ResilienceView = lazy(() => import('./views/ResilienceView'))
 const AdoptionView = lazy(() => import('./views/AdoptionView'))
 const PileView = lazy(() => import('./views/PileView'))
 const RaceView = lazy(() => import('./views/RaceView'))
+const HubTabs = lazy(() => import('./views/HubTabs'))
 const AskView = lazy(() => import('./views/AskView'))
 import DemoGuide from './views/DemoGuide'
 import PrefsMenu from './views/PrefsMenu'
@@ -144,7 +145,7 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
     </button>
   )
   const SECTION: Record<string, [string, string]> = {
-    dash: ['Operațiuni', 'Dashboard'], intake: ['Operațiuni', 'Dosar nou'], pile: ['Operațiuni', 'Teanc de documente'], race: ['Inteligență', 'Manual vs. agenți'], ask: ['Inteligență', 'Întreabă portofoliul'], cases: ['Operațiuni', 'Dosare'], queue: ['Operațiuni', 'Coadă de lucru'],
+    dash: ['Operațiuni', 'Dashboard'], intake: ['Operațiuni', 'Dosar nou'], pile: ['Operațiuni', 'Dosar nou'], race: ['Inteligență', 'Eficiență și economii'], ask: ['Inteligență', 'Întreabă portofoliul'], cases: ['Operațiuni', 'Dosare'], queue: ['Operațiuni', 'Coadă de lucru'],
     network: ['Operațiuni', 'Rețea de dosare'], batch: ['Operațiuni', 'Procesare în lot'], automations: ['Operațiuni', 'Automatizări'],
     efficiency: ['Inteligență', 'Eficiență și economii'], agents: ['Inteligență', 'Agenți AI'], model: ['Inteligență', 'Fișa modelului'],
     data: ['Inteligență', 'Laborator de date'], bench: ['Inteligență', 'Benchmark și impact'], resilience: ['Inteligență', 'Situații neprevăzute'], adoption: ['Inteligență', 'Adoptare în bancă'], audit: ['Guvernanță', 'Jurnal de audit'],
@@ -170,8 +171,7 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
         {label('Operațiuni')}
         <nav className="space-y-0.5">
           {item('Dashboard', LayoutDashboard, { name: 'dash' }, view.name === 'dash')}
-          {item('Dosar nou', FilePlus2, { name: 'intake' }, view.name === 'intake')}
-          {item('Teanc de documente', FileArchive, { name: 'pile' }, view.name === 'pile')}
+          {item('Dosar nou', FilePlus2, { name: 'intake' }, view.name === 'intake' || view.name === 'pile')}
           {item('Dosare', FolderKanban, { name: 'cases' }, view.name === 'cases' || view.name === 'case')}
           {item('Coadă de lucru', ListChecks, { name: 'queue' }, view.name === 'queue')}
           {item('Rețea de dosare', Network, { name: 'network' }, view.name === 'network')}
@@ -180,8 +180,7 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
         </nav>
         {label('Inteligență')}
         <nav className="space-y-0.5">
-          {item('Eficiență și economii', Gauge, { name: 'efficiency' }, view.name === 'efficiency')}
-          {item('Manual vs. agenți', Timer, { name: 'race' }, view.name === 'race')}
+          {item('Eficiență și economii', Gauge, { name: 'efficiency' }, view.name === 'efficiency' || view.name === 'race')}
           {item('Adoptare în bancă', Building2, { name: 'adoption' }, view.name === 'adoption')}
           {item('Întreabă portofoliul', MessageSquareText, { name: 'ask' }, view.name === 'ask')}
           {item('Agenți AI', Bot, { name: 'agents' }, view.name === 'agents')}
@@ -240,10 +239,14 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
         {view.name === 'network' && <NetworkView onOpen={open} />}
         {view.name === 'batch' && <BatchView onOpen={open} />}
         {view.name === 'compliance' && <ComplianceView />}
-        {view.name === 'intake' && <IntakeView onOpen={open} />}
+        {(view.name === 'intake' || view.name === 'pile') && <HubTabs active={view.name} onChange={k => setView({ name: k } as View)}
+          tabs={[['intake', 'Un client', FilePlus2], ['pile', 'Teanc amestecat, mai mulți clienți', FileArchive]]}>
+          {view.name === 'intake' ? <IntakeView onOpen={open} /> : <PileView onOpen={open} />}</HubTabs>}
         {view.name === 'integrations' && <IntegrationsView />}
         {view.name === 'monitoring' && <MonitoringView />}
-        {view.name === 'efficiency' && <EfficiencyView />}
+        {(view.name === 'efficiency' || view.name === 'race') && <HubTabs active={view.name} onChange={k => setView({ name: k } as View)}
+          tabs={[['efficiency', 'Economii și cost', Gauge], ['race', 'Manual vs. agenți', Timer]]}>
+          {view.name === 'efficiency' ? <EfficiencyView /> : <RaceView onOpen={open} />}</HubTabs>}
         {view.name === 'automations' && <AutomationsView onOpen={open} user={user} />}
         {view.name === 'live' && <LiveRoom key={view.id} id={view.id} onBack={() => setView({ name: 'case', id: view.id })} />}
         {view.name === 'queue' && <QueueBoard user={user} onOpen={open} />}
@@ -252,8 +255,6 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
         {view.name === 'model' && <ModelCard />}
         {view.name === 'resilience' && <ResilienceView />}
         {view.name === 'adoption' && <AdoptionView />}
-        {view.name === 'pile' && <PileView onOpen={open} />}
-        {view.name === 'race' && <RaceView onOpen={open} />}
         {view.name === 'ask' && <AskView onOpen={open} />}
         {view.name === 'pitch' && <Pitch onExit={() => setView({ name: 'dash' })} onDemo={goHash} />}
       </Suspense></main>

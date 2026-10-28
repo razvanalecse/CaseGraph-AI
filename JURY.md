@@ -10,16 +10,29 @@ make verify          # ~1,5 minute; scrie reports/verify/VERIFY.md
 
 Comanda rulează din nou testele și benchmark-urile gratuite, compară fiecare cifră cu raportul înregistrat din care provine și marchează orice diferență cu ✗.
 
+## Cum răspunde la provocare
+
+Provocarea VibeHack (Raiffeisen Bank, *AI for Operational Efficiency*): un agent AI care preia munca bancară repetitivă cu documente, date și reguli predefinite, demonstrat ca un proces care primește o intrare, aplică regulile relevante și produce un rezultat sau semnalează o excepție, pe date sintetice.
+
+| Direcția cerută | Unde se vede (interfața e în engleză) |
+|---|---|
+| *Reconcile records and identify discrepancies* | **Findings** (15 verificări încrucișate cu explicațiile testate), **Loans to refinance**, fișa **Property** |
+| *Validate applications against requirements* | **Required documents**: lista pe produs, etapă și participant, fiecare cerință cu sursa ei |
+| *Triage and summarise requests* | **Coordinator agent**: traseu propus (no open issues / request documents / human review) și o singură cerere către client |
+| *Detect anomalies* | **Forensics** (document editat după emitere), **Case network** (același IBAN sau același fluturaș în mai multe dosare), sancțiuni UE |
+| *Intrare → reguli → rezultat sau excepție* | exact pașii coordonatorului: fiecare cu *De ce* și *Ce a aflat*, cu uneltele sărite și motivul |
+| *Date sintetice* | toate dosarele demo sunt generate (`src/casegen/`), datate în ultimele trei săptămâni; niciun document bancar real |
+
 ## Unde se vede fiecare criteriu
 
 | Criteriu | Pondere | Unde se vede în aplicație | Unde e în cod și documente |
 |---|---|---|---|
-| Designul agenților | 25% | dosar → tab **Agent coordonator**; **Situații neprevăzute**; **Agenți AI** | `coordinator.py`, `agents.py`, `extract/llm_extractor.py`; [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Designul agenților | 25% | dosar → tab **Coordinator agent**; **Unexpected situations**; **Agenți AI** | `coordinator.py`, `agents.py`, `extract/llm_extractor.py`; [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Funcționalitate și testabilitate | 20% | tot fluxul: încărcare → analiză → cereri → portal → reanaliză (Live Room) | `make verify` → `reports/verify/VERIFY.md`; peste 260 de teste; `make lint` |
 | Arhitectură și reproductibilitate | 15% | — | [ARCHITECTURE.md](ARCHITECTURE.md), `api.py` + `routes/`, Docker, modul `replay` |
 | Cunoașterea domeniului | 15% | dosar → **Constatări**, **Credit**; **Conformitate AI Act** | [DOMAIN.md](DOMAIN.md): fiecare regulă legată de lege, catalogul de excepții testat |
-| Originalitate | 15% | coordonatorul care explică ce sare; butonul **Dosar cu dovezi**; criminalistica PDF | `coordinator.py`, `evidence_pack.py`, `forensics.py` |
-| Valoare de business | 10% | **Adoptare în bancă**; **Eficiență și economii**; raportul pentru conducere | `adoption.py`, `executive.py` |
+| Originalitate | 15% | coordonatorul care explică ce sare; butonul **Evidence dossier**; criminalistica PDF | `coordinator.py`, `evidence_pack.py`, `forensics.py` |
+| Valoare de business | 10% | **Bank adoption**; **Eficiență și economii**; raportul pentru conducere | `adoption.py`, `executive.py` |
 
 ---
 
@@ -39,20 +52,20 @@ Scenariul de mai jos a fost repetat cap-coadă cu autentificarea pornită, ca `o
 
 ## Scenariul de 5 minute
 
-**Înainte de prezentare:** login cu `admin` → **Ghid demo** (sus) → *Resetează demo-ul*. Termenele și dosarul clientului demo revin la început, iar cele cinci dosare din scenariu sunt analizate din nou, cu profilurile și confirmările șterse. Apoi login cu `operator`. Același scenariu e și în aplicație, pas cu pas, în **Ghid demo**.
+**Înainte de prezentare:** login cu `admin` → **Demo guide** (sus) → *Reset demo*. Termenele și dosarul clientului demo revin la început, iar cele cinci dosare din scenariu sunt analizate din nou, cu profilurile și confirmările șterse. Apoi login cu `operator`. Același scenariu e și în aplicație, pas cu pas, în **Demo guide**.
 
 | Min. | Unde | Ce arăți | Ce spui |
 |---|---|---|---|
 | 0:00 | **Dashboard** | coada de lucru, dosarele peste termen | „Fiecare dosar intră aici cu o propunere de traseu și cu motivul ei. Decizia rămâne la analist.” |
-| 0:20 | `f01-00-m` → tab **Agent coordonator** → *Rulează coordonatorul* | 7 pași, fiecare cu *De ce* și *Ce a aflat*; uneltele sărite, cu motivul | „Agentul vede adeverința editată la pasul 2, **sare** peste gradul de îndatorare și spune de ce, apoi trimite la revizuire umană.” |
-| 1:00 | Același dosar → tab **Criminalistică** → butonul **Dosar cu dovezi** | caseta albă peste salariu; în PDF, linkurile E1, E2… F1 spre decupajele din original | „Sub casetă era 9.126, deasupra scrie 11.407. Orice cifră din raport se urmărește cu un click până la locul de unde a fost citită.” |
-| 1:45 | `r01-00-m` → **Agent coordonator** → *Rulează*, apoi tab **Documente necesare** | 10 pași: verifică creditele, **sare** peste imobil; tabelul „Credite de refinanțat” cu sursa fiecărui câmp; cererea consolidată | „Alt dosar, alt traseu. Trei credite de refinanțat: la unul soldul are 59 de zile, la altul contractul și adresa dau IBAN-uri diferite. Clientul primește o singură cerere, credit cu credit.” |
-| 2:45 | `p01-00-m` → tab **Documente necesare**, secțiunea **Imobilul** | numărul cadastral diferit între antecontract și cartea funciară, certificatul energetic pe nr. 16 în loc de 14, ipoteca înscrisă | „Pe un credit ipotecar compară documentele imobilului și trimite la specialist. Sistemul pregătește verificarea; interpretarea juridică rămâne la notar.” |
-| 3:25 | `c01-00-m` → tab **Documente necesare** | titular și codebitor detectați după CNP; lista pe fiecare persoană; cererea doar pentru codebitor → *Trimite în portalul clientului* | „Documentele codebitorului nu se amestecă cu ale titularului. Lista vine din produs, etapă și tipul venitului, cu sursa fiecărei cerințe.” |
+| 0:20 | `f01-00-m` → tab **Coordinator agent** → *Run coordinator* | 7 pași, fiecare cu *De ce* și *Ce a aflat*; uneltele sărite, cu motivul | „Agentul vede adeverința editată la pasul 2, **sare** peste gradul de îndatorare și spune de ce, apoi trimite la revizuire umană.” |
+| 1:00 | Același dosar → tab **Forensics** → butonul **Evidence dossier** | caseta albă peste salariu; în PDF, linkurile E1, E2… F1 spre decupajele din original | „Sub casetă era 9.126, deasupra scrie 11.407. Orice cifră din raport se urmărește cu un click până la locul de unde a fost citită.” |
+| 1:45 | `r01-00-m` → **Coordinator agent** → *Run coordinator*, apoi tab **Required documents** | 10 pași: verifică creditele, **sare** peste imobil; tabelul „Loans to refinance” cu sursa fiecărui câmp; cererea consolidată | „Alt dosar, alt traseu. Trei credite de refinanțat: la unul soldul are 59 de zile, la altul contractul și adresa dau IBAN-uri diferite. Clientul primește o singură cerere, credit cu credit.” |
+| 2:45 | `p01-00-m` → tab **Required documents**, secțiunea **Property** | numărul cadastral diferit între antecontract și cartea funciară, certificatul energetic pe nr. 16 în loc de 14, ipoteca înscrisă | „Pe un credit ipotecar compară documentele imobilului și trimite la specialist. Sistemul pregătește verificarea; interpretarea juridică rămâne la notar.” |
+| 3:25 | `c01-00-m` → tab **Required documents** | titular și codebitor detectați după CNP; lista pe fiecare persoană; cererea doar pentru codebitor → *Send to client portal* | „Documentele codebitorului nu se amestecă cu ale titularului. Lista vine din produs, etapă și tipul venitului, cu sursa fiecărei cerințe.” |
 | 4:00 | **Live Room** `#/live/s03-01-t` → demonstrația ghidată | analistul și clientul alături; cererea ajunge în portal, documentul vine înapoi, reanaliza rulează | „Întrebările deschise scad de la 2 la 0, iar diferența numește documentul care a lămurit fiecare verificare.” |
-| 4:40 | **Situații neprevăzute** → *Rulează toate* și `reports/verify/VERIFY.md` | 6 din 6 trec; tabelul cu dovezi | „Fișier stricat, ANAF căzut, AI căzut, text cu instrucțiuni ascunse: sistemul merge mai departe. Și orice cifră de azi se reface cu `make verify`.” |
+| 4:40 | **Unexpected situations** → *Run all* și `reports/verify/VERIFY.md` | 6 din 6 trec; tabelul cu dovezi | „Fișier stricat, ANAF căzut, AI căzut, text cu instrucțiuni ascunse: sistemul merge mai departe. Și orice cifră de azi se reface cu `make verify`.” |
 
-Dacă rămâne timp: **Teanc de documente** (un teanc amestecat devine dosare), **Adoptare în bancă** (cost măsurat, securitate, pilot), **Conformitate** (AI Act articol cu articol), **Jurnal de audit** (lanțul SHA-256 verificat din nou), **Întreabă portofoliul**.
+Dacă rămâne timp: **New case → Mixed batch, several clients** (un teanc amestecat devine dosare), **Bank adoption** (cost măsurat, securitate, pilot), **AI Act readiness** (AI Act articol cu articol), **Audit trail** (lanțul SHA-256 verificat din nou), **Ask the portfolio**.
 
 ---
 
@@ -95,7 +108,7 @@ Doar dacă dosarul e anonimizat sau fictiv. Un dosar cu date originale e blocat 
 *Dovadă:* `tests/test_privacy_gate.py`, `src/casegraph/privacy.py`.
 
 **10. Ce se întâmplă când ANAF, AI-ul sau un fișier cad?**
-Fiecare unealtă care eșuează e înregistrată ca pas cu eroare, iar analiza continuă. Un fișier stricat devine o cerere de retrimitere. ANAF indisponibil apare ca „de reluat”. AI-ul indisponibil sau peste buget lasă lucrul pe parser și pe reguli. Toate se pot arăta live, în pagina **Situații neprevăzute** (`#/resilience`).
+Fiecare unealtă care eșuează e înregistrată ca pas cu eroare, iar analiza continuă. Un fișier stricat devine o cerere de retrimitere. ANAF indisponibil apare ca „de reluat”. AI-ul indisponibil sau peste buget lasă lucrul pe parser și pe reguli. Toate se pot arăta live, în pagina **Unexpected situations** (`#/resilience`).
 *Dovadă:* `src/casegraph/resilience.py`, `tests/test_resilience.py`, `test_a_failing_tool_is_reported_not_fatal`, `test_anaf_down_is_recorded_and_the_run_goes_on`, `tests/test_hostile_inputs.py`.
 *Notă:* pe dosarele sintetice, ANAF răspunde „CUI negăsit”, pentru că CUI-urile sunt fictive. Traseul nu se schimbă din cauza asta.
 
@@ -113,7 +126,7 @@ Creditarea e „risc ridicat” (Anexa III). Sistemul are supraveghere umană (d
 
 **14. Cât costă și cât timp economisește?**
 Fără AI: 0 lei, 96 de dosare procesate în ~2 s. Cu AI: ~$0,03 pe raport în testul real, cu plafon de buget și cache de răspunsuri. Timpul manual de comparație (13 minute pentru un dosar simplu) e o ipoteză editabilă, etichetată ca atare.
-Pagina **Adoptare în bancă** (`#/adoption`) arată costul măsurat pe dosar, un calculator pe volumul băncii, integrarea în trei pași, cerințele de securitate verificate pe instanța care rulează și planul de pilot de 6 săptămâni.
+Pagina **Bank adoption** (`#/adoption`) arată costul măsurat pe dosar, un calculator pe volumul băncii, integrarea în trei pași, cerințele de securitate verificate pe instanța care rulează și planul de pilot de 6 săptămâni.
 *Dovadă:* `#/adoption`, `#/efficiency`, `#/race`, `src/casegraph/adoption.py`, `reports/llm_spend.json`.
 
 **15. Cum știți că o modificare nu strică rezultatele?**
@@ -121,11 +134,11 @@ Pagina **Adoptare în bancă** (`#/adoption`) arată costul măsurat pe dosar, u
 *Dovadă:* `scripts/verify.py`, `src/casegraph/rules.py` (`_gross_ron`), `test_minimum_wage_threshold_is_compared_in_ron`.
 
 **16. De unde știu că o cifră din raport chiar apare în document?**
-Butonul **Dosar cu dovezi** din orice dosar investigat generează un PDF. Fiecare valoare cheie și fiecare dovadă citată de o verificare are un link (E1, E2, …) spre regiunea decupată din pagina originală, cu valoarea evidențiată, pagina, poziția, textul citit și amprenta SHA-256 a fișierului. Semnele de editare apar ca F1, F2, … Dacă un fișier s-a schimbat după analiză, PDF-ul e refuzat (409).
+Butonul **Evidence dossier** din orice dosar investigat generează un PDF. Fiecare valoare cheie și fiecare dovadă citată de o verificare are un link (E1, E2, …) spre regiunea decupată din pagina originală, cu valoarea evidențiată, pagina, poziția, textul citit și amprenta SHA-256 a fișierului. Semnele de editare apar ca F1, F2, … Dacă un fișier s-a schimbat după analiză, PDF-ul e refuzat (409).
 *Dovadă:* `src/casegraph/evidence_pack.py`, `tests/test_evidence_pack.py`.
 
 **17. Cum știe sistemul ce documente să ceară?**
-Din profilul dosarului: produs (nevoi personale, ipotecar, refinanțare), etapă, titular și codebitori, tipul venitului fiecăruia. Regulile stau în `config/requirements.yaml`, fiecare cu sursa ei publică. Pentru fiecare persoană, fiecare cerință e *îndeplinită, lipsă, incompletă, necesită confirmare* sau *neaplicabilă*, iar tot ce lipsește devine o singură cerere către client. Documentele codebitorului sunt atribuite după CNP și nu intră în verificările titularului. Demo: dosarul `c01-00-m` → tab **Documente necesare** (titular și codebitor); dosarul `r01-00-m` → același tab (refinanțarea a trei credite: tabel centralizator cu sursa fiecărui câmp, sold vechi, IBAN-uri diferite); dosarul `p01-00-m` → același tab (fișa imobilului: număr cadastral diferit, certificat energetic pe altă adresă, ipotecă înscrisă).
+Din profilul dosarului: produs (nevoi personale, ipotecar, refinanțare), etapă, titular și codebitori, tipul venitului fiecăruia. Regulile stau în `config/requirements.yaml`, fiecare cu sursa ei publică. Pentru fiecare persoană, fiecare cerință e *îndeplinită, lipsă, incompletă, necesită confirmare* sau *neaplicabilă*, iar tot ce lipsește devine o singură cerere către client. Documentele codebitorului sunt atribuite după CNP și nu intră în verificările titularului. Demo: dosarul `c01-00-m` → tab **Required documents** (titular și codebitor); dosarul `r01-00-m` → același tab (refinanțarea a trei credite: tabel centralizator cu sursa fiecărui câmp, sold vechi, IBAN-uri diferite); dosarul `p01-00-m` → același tab (fișa imobilului: număr cadastral diferit, certificat energetic pe altă adresă, ipotecă înscrisă).
 *Dovadă:* `src/casegraph/requirements.py`, `src/casegraph/refinancing.py`, `src/casegraph/property.py`, `tests/test_requirements.py`, `tests/test_refinancing.py`, `tests/test_property.py`, [DOMAIN.md](DOMAIN.md).
 
 ---
