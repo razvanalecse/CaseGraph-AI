@@ -1,0 +1,162 @@
+# Document requirements per product, stage, participant role and income type.
+# Every requirement is an assumption to confirm with the bank before real use.
+#
+# Sources:
+#   [L] public list of documents for secured retail loans published by a Romanian commercial bank,
+#       consulted 2026-10-28 (preapproval: identity, income per income type, refinancing; final approval:
+#       property documents). The rules below are a neutral transcription, not that bank's procedure.
+#   [P] product page of a green mortgage of the same bank: identity and ANAF consent for holder and co-borrower,
+#       energy certificate class B issued after 15.02.2023, A or higher, or RoGBC.
+#   [C] CaseGraph: documents the cross-checks need (payslip and statement for R05-R07, R11, R14).
+#
+# A requirement is met by ANY of its alternatives. An alternative is either a document type the parser
+# recognises (doc), with the fields it must carry and an optional age limit, or a document the system cannot
+# classify yet (manual): the analyst confirms it and the confirmation is recorded.
+#
+# when: product / stage / income / role lists restrict where a requirement applies; missing = always.
+# level: required | recommended (recommended items never block "complete").
+# rules: cross-checks that must also hold (a present document that the checks find wanting is incompleta).
+
+products:
+  nevoi_personale: "Credit de nevoi personale"
+  ipotecar_achizitie: "Credit ipotecar pentru achiziție"
+  refinantare: "Refinanțare"
+stages:
+  preaprobare: "Preaprobare (evaluarea bonității)"
+  aprobare_finala: "Aprobare finală"
+roles:
+  titular: "Titular"
+  codebitor: "Codebitor"
+incomes:
+  salariu: "Salariat"
+  pensie: "Pensionar"
+  independent: "Activități independente / profesii liberale"
+  chirii: "Venituri din chirii"
+
+requirements:
+  - id: identitate
+    label: "Act de identitate valabil"
+    scope: participant
+    source: "[L] I.1, [P]"
+    alternatives:
+      - {doc: id_record, fields: [person_name, cnp, id_valid_until], valid_until: id_valid_until}
+
+  - id: conventie_matrimoniala
+    label: "Convenție matrimonială și extras din Registrul Național al Regimurilor Matrimoniale (dacă există)"
+    scope: participant
+    when: {role: [titular]}
+    level: recommended
+    source: "[L] I.2-3"
+    alternatives:
+      - {manual: "Convenție matrimonială sau confirmarea că nu există"}
+
+  - id: venit_salariu
+    label: "Dovada venitului din salariu"
+    scope: participant
+    when: {income: [salariu]}
+    source: "[L] II.1, [P]"
+    alternatives:
+      - {doc: salary_certificate, fields: [employer_name, employer_cui, declared_income, issue_date], max_age_days: 30, date: issue_date}
+      - {manual: "Acord de consultare a veniturilor în baza de date ANAF"}
+
+  - id: venit_an_precedent
+    label: "Venitul brut din anul precedent (dacă adeverința nu îl are)"
+    scope: participant
+    when: {income: [salariu]}
+    level: recommended
+    source: "[L] II.1"
+    alternatives:
+      - {manual: "Declarație informativă privind veniturile din salarii sau formular tipizat al angajatorului"}
+
+  - id: fluturas
+    label: "Fluturaș de salariu pentru luna din adeverință"
+    scope: participant
+    when: {income: [salariu]}
+    level: recommended
+    source: "[C] R05-R06, R13"
+    rules: [R13]
+    alternatives:
+      - {doc: payslip, fields: [gross, net, pay_month]}
+
+  - id: extras_cont
+    label: "Extras de cont care acoperă luna de plată a salariului"
+    scope: participant
+    when: {income: [salariu]}
+    level: recommended
+    source: "[C] R07, R11, R14"
+    rules: [R11, R14]
+    alternatives:
+      - {doc: bank_statement, fields: [iban, period_start, period_end]}
+
+  - id: venit_pensie
+    label: "Talonul de pensie din luna curentă sau precedentă, ori extras cu încasarea pensiei"
+    scope: participant
+    when: {income: [pensie]}
+    source: "[L] II.4"
+    alternatives:
+      - {manual: "Ultimul talon de pensie"}
+      - {doc: bank_statement, fields: [iban, period_end], max_age_days: 62, date: period_end}
+
+  - id: decizie_pensionare
+    label: "Decizia de pensionare"
+    scope: participant
+    when: {income: [pensie]}
+    source: "[L] II.4"
+    alternatives:
+      - {manual: "Decizia de pensionare"}
+
+  - id: venit_independent
+    label: "Declarația unică și registrul de încasări și plăți (sau centralizatorul lunar)"
+    scope: participant
+    when: {income: [independent]}
+    source: "[L] II.2"
+    alternatives:
+      - {manual: "Declarația unică cu recipisa ANAF, plus registrul de încasări și plăți"}
+
+  - id: venit_chirii
+    label: "Contractul de închiriere înregistrat la ANAF și declarația unică"
+    scope: participant
+    when: {income: [chirii]}
+    source: "[L] II.3"
+    alternatives:
+      - {manual: "Contract de închiriere înregistrat, act de proprietate, declarația unică"}
+
+  - id: credit_refinantat
+    label: "Contractul de credit sau adresa de refinanțare: IBAN de rambursare, titular, număr și dată contract, creditor"
+    scope: case
+    when: {product: [refinantare]}
+    source: "[L] III.1"
+    alternatives:
+      - {manual: "Contract de credit cu actele adiționale sau adresă de refinanțare"}
+
+  - id: sold_la_zi
+    label: "Soldul la zi al creditului refinanțat (document de cel mult 30 de zile)"
+    scope: case
+    when: {product: [refinantare]}
+    source: "[L] III.1"
+    alternatives:
+      - {manual: "Document cu soldul la zi, emis în ultimele 30 de zile"}
+
+  - id: antecontract
+    label: "Antecontract de vânzare-cumpărare: părți, preț, monedă, identificarea imobilului, valabilitate"
+    scope: case
+    when: {product: [ipotecar_achizitie]}
+    source: "[L] aprobare finală, 2; [P]"
+    alternatives:
+      - {manual: "Antecontract sau declarație privind prețul de achiziție"}
+
+  - id: carte_funciara
+    label: "Extras de carte funciară recent (cel mult 30 de zile) și documentația cadastrală"
+    scope: case
+    when: {product: [ipotecar_achizitie], stage: [aprobare_finala]}
+    source: "[L] aprobare finală, 1"
+    alternatives:
+      - {manual: "Extras CF de cel mult 30 de zile și documentație cadastrală"}
+
+  - id: certificat_energetic
+    label: "Certificat de performanță energetică valabil (10 ani de la emitere dacă nu are dată de expirare)"
+    scope: case
+    when: {product: [ipotecar_achizitie], stage: [aprobare_finala]}
+    source: "[L] aprobare finală, 4; [P] clasa B emisă după 15.02.2023, A sau RoGBC pentru produsul verde"
+    alternatives:
+      - {manual: "Certificat de performanță energetică"}

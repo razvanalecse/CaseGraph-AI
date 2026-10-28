@@ -19,7 +19,7 @@ from casegraph import integrations, security, store, workflow
 from casegraph.config import ROOT
 from casegraph.llm import load_env
 from casegraph.routes import (auth, back_office, batch, case_workflow, cases, common, datalab, integrations as integrations_routes,
-                              operations, resilience)
+                              operations, resilience, checklist)
 # re-exported: automations files e-mail attachments through the same path as a portal upload, and tests patch these
 from casegraph.routes.common import DEMO_CLIENT_CASE, _client, _receive_document, _require_anonymization, _token
 
@@ -109,7 +109,7 @@ def _on_save(case_id, run_id, result_json, routing, previous):
                                previous, r.get("report", {}).get("forensics", {}).get("level"))
 
 
-for _r in (auth, operations, integrations_routes, back_office, batch, case_workflow, cases, datalab, resilience):
+for _r in (auth, operations, integrations_routes, back_office, batch, case_workflow, checklist, cases, datalab, resilience):
     app.include_router(_r.router)                  # registration order kept from the single-file version
 
 

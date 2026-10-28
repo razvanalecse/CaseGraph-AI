@@ -16,6 +16,25 @@ Ce verifică CaseGraph AI într-un dosar de credit pentru persoane fizice, de un
 | **AI Act** (Regulamentul UE 2024/1689), Anexa III pct. 5 lit. (b) | evaluarea bonității persoanelor fizice e un sistem cu **risc ridicat**: gestionarea riscului, jurnalizare, supraveghere umană, monitorizare după punerea în funcțiune | `#/compliance` articol cu articol, jurnal de audit SHA-256, `monitoring.py` (art. 72) |
 | **Standardele de identificatori**: CNP (cifră de control), CUI (cifră de control), IBAN (ISO 13616, mod 97) | un identificator citit greșit nu trebuie să lege două persoane | `romania.py`; un identificator invalid nu creează nicio legătură |
 
+## Documentele necesare, pe produs, etapă și participant
+
+Lista de documente nu e fixă. Profilul dosarului (produs, etapă, titular și codebitori, tipul venitului fiecăruia) alege cerințele din `config/requirements.yaml`. Ele sunt transcrise neutru dintr-o listă publică de documente pentru credite garantate a unei bănci comerciale din România (consultată la 28.10.2026) și dintr-o pagină publică de produs. Fiecare cerință are sursa ei și trebuie confirmată cu banca înainte de folosirea reală.
+
+| Grup | Cerințe | Pentru cine |
+|---|---|---|
+| Identitate | act de identitate valabil; convenție matrimonială (dacă există) | fiecare participant; titularul |
+| Venit din salariu | adeverință de cel mult 30 de zile **sau** acord ANAF; venitul anului precedent; fluturaș și extras (recomandate, pentru verificările încrucișate) | fiecare salariat |
+| Pensie | talonul din luna curentă sau precedentă **sau** extras cu încasarea; decizia de pensionare | fiecare pensionar |
+| Activități independente, chirii | declarația unică, registrul de încasări; contractul de închiriere înregistrat | după tipul venitului |
+| Refinanțare | contractul de credit sau adresa de refinanțare (IBAN de rambursare, titular, contract, creditor); soldul la zi de cel mult 30 de zile | dosarul |
+| Ipotecar, achiziție | antecontract; la aprobarea finală: extras CF de cel mult 30 de zile, documentație cadastrală, certificat energetic | dosarul |
+
+Fiecare cerință primește, pentru fiecare persoană, una dintre stările *îndeplinită*, *lipsă*, *incompletă* (lipsește un câmp, documentul e prea vechi sau expirat, ori verificările încrucișate îl găsesc incomplet), *necesită confirmare* (un document pe care parserul nu îl poate clasifica încă, sau unul al cărui proprietar e ambiguu) și *neaplicabilă*.
+
+**Titular și codebitori.** Fiecare act de identitate cu alt CNP aduce o persoană. Documentele sunt atribuite după CNP, apoi după nume, în orice ordine a cuvintelor. Un document care nu poate fi atribuit sigur nu e dat nimănui automat. Documentele codebitorului sunt scoase din verificările titularului, ca veniturile unor persoane diferite să nu fie combinate. Dosarul demo `c01-00-m` arată un titular complet și un codebitor căruia îi lipsesc fluturașul și extrasul.
+
+**Cererea consolidată.** Tot ce lipsește devine un singur mesaj către client, grupat pe persoană, fără repetiții și fără coduri interne; se trimite în portal cu un click.
+
 ## Cele 15 verificări
 
 Fiecare regulă dă *în regulă*, *contrazis* sau *dovezi insuficiente*. Lipsa unei dovezi nu e tratată niciodată drept contradicție.

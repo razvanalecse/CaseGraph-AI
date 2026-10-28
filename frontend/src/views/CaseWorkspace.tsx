@@ -2,7 +2,7 @@ import { toast } from '../toast'
 import CaseBrief from './CaseBrief'
 import CreditForm from './CreditForm'
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowLeft, ChevronDown, ClipboardCheck, Lock, Bot, Mail, Workflow, GitFork, LineChart, ListChecks, FlaskConical, PenLine, RefreshCw, RotateCcw, ScanText, History, Radio, FileSearch, ShieldAlert, Calculator, Compass } from 'lucide-react'
+import { ArrowLeft, ChevronDown, ClipboardCheck, Lock, Bot, Mail, Workflow, GitFork, LineChart, ListChecks, FlaskConical, PenLine, RefreshCw, RotateCcw, ScanText, History, Radio, FileSearch, ShieldAlert, Calculator, Compass, ClipboardList } from 'lucide-react'
 import { api, type CaseDetail, type Status } from '../api'
 import { RoutingBadge, fmtMoney, PageSkeleton } from '../ui'
 import Arena from './Arena'
@@ -16,11 +16,12 @@ import HistoryTab from './HistoryTab'
 import ForensicsTab from './ForensicsTab'
 import AdjacentTab from './AdjacentTab'
 import CoordinatorTab from './CoordinatorTab'
+import ChecklistTab from './ChecklistTab'
 import { AuditButton, CopilotDrawer, EvidenceButton, LetterModal } from './Copilot'
 import { EraseButton } from './AccountSecurity'
 
 const TABS = [
-  ['investigation', 'Constatări', ListChecks], ['coordinator', 'Agent coordonator', Compass], ['documents', 'Documente', ScanText], ['finance', 'Financiar', LineChart],
+  ['investigation', 'Constatări', ListChecks], ['checklist', 'Documente necesare', ClipboardList], ['coordinator', 'Agent coordonator', Compass], ['documents', 'Documente', ScanText], ['finance', 'Financiar', LineChart],
   ['adjacent', 'Credit', Calculator], ['forensics', 'Criminalistică', FileSearch], ['history', 'Istoric și cereri', History], ['arena', 'Analiză pas cu pas', Workflow],
   ['graph', 'Graf', GitFork], ['counterfactual', 'Scenarii', FlaskConical], ['annotate', 'Adnotare', PenLine],
 ] as const
@@ -133,6 +134,7 @@ export default function CaseWorkspace({ id, onBack, initialTab, role }: { id: st
       {tab === 'arena' && <Arena id={id} result={r} onDone={load} />}
       {tab === 'forensics' && <ForensicsTab id={id} />}
       {tab === 'coordinator' && <CoordinatorTab id={id} />}
+      {tab === 'checklist' && r && <ChecklistTab id={id} />}
       {tab === 'adjacent' && r && <AdjacentTab id={id} />}
       {tab !== 'arena' && !r && tab !== 'documents' && tab !== 'forensics' && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">

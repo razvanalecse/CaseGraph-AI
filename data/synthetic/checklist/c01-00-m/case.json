@@ -1,0 +1,18 @@
+{
+ "case_id": "c01-00-m",
+ "split": "demo",
+ "family": "c01",
+ "twin": false,
+ "template": "A",
+ "case_date": "2026-08-18",
+ "description": "Titular și codebitor: titularul are dosarul complet; codebitorul a trimis doar actul de identitate și adeverința.",
+ "documents": [
+  "01_id_record.pdf",
+  "02_employment_contract.pdf",
+  "03_salary_certificate.pdf",
+  "04_payslip.pdf",
+  "05_bank_statement.pdf",
+  "06_id_record_codebitor.pdf",
+  "07_salary_certificate_codebitor.pdf"
+ ]
+}

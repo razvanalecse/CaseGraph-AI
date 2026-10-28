@@ -122,6 +122,10 @@ Pagina **Adoptare în bancă** (`#/adoption`) arată costul măsurat pe dosar, u
 Butonul **Dosar cu dovezi** din orice dosar investigat generează un PDF. Fiecare valoare cheie și fiecare dovadă citată de o verificare are un link (E1, E2, …) spre regiunea decupată din pagina originală, cu valoarea evidențiată, pagina, poziția, textul citit și amprenta SHA-256 a fișierului. Semnele de editare apar ca F1, F2, … Dacă un fișier s-a schimbat după analiză, PDF-ul e refuzat (409).
 *Dovadă:* `src/casegraph/evidence_pack.py`, `tests/test_evidence_pack.py`.
 
+**17. Cum știe sistemul ce documente să ceară?**
+Din profilul dosarului: produs (nevoi personale, ipotecar, refinanțare), etapă, titular și codebitori, tipul venitului fiecăruia. Regulile stau în `config/requirements.yaml`, fiecare cu sursa ei publică. Pentru fiecare persoană, fiecare cerință e *îndeplinită, lipsă, incompletă, necesită confirmare* sau *neaplicabilă*, iar tot ce lipsește devine o singură cerere către client. Documentele codebitorului sunt atribuite după CNP și nu intră în verificările titularului. Demo: dosarul `c01-00-m` → tab **Documente necesare**.
+*Dovadă:* `src/casegraph/requirements.py`, `tests/test_requirements.py`, [DOMAIN.md](DOMAIN.md).
+
 ---
 
 ## Ce nu e în arhivă și de ce

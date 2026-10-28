@@ -108,6 +108,11 @@ def run_case(case_id: str, docs_dir: Path, case_date: date, opts: Options | None
             seen[e.document.sha256] = e.document.filename
             unique.append(e)
         exs = unique
+        from casegraph.requirements import split_coborrowers
+        exs, co_exs, coborrowers = split_coborrowers(exs)
+        for p in coborrowers:
+            ev("extract", "coborrower", f"Codebitor {p['name']}: {len(p['documents'])} documente, verificate separat de ale titularului.",
+               documents=p["documents"])
         claims = [c for e in exs for c in e.claims]
         if overrides:
             from casegraph.models import EvidenceState
@@ -201,12 +206,15 @@ def run_case(case_id: str, docs_dir: Path, case_date: date, opts: Options | None
         routing = "request_evidence"
     else:
         routing = "clear"
-    result = CaseResult(case_id=case_id, system=opts.system, documents=docs, claims=claims,
-                        transactions=txs, entities=res.entities, entity_links=res.links,
+    result = CaseResult(case_id=case_id, system=opts.system, documents=docs + [e.document for e in co_exs],
+                        claims=claims + [c for e in co_exs for c in e.claims],
+                        transactions=txs + [t for e in co_exs for t in e.transactions], entities=res.entities, entity_links=res.links,
                         findings=findings, routing=routing, actions=actions, log=log.entries)
     with log.stage("report") as s:
         result.report = agents.reporter(result, client if (llm_on and opts.llm_report) else None)
         s.detail = f"summary from {result.report.get('source')}"
+        if coborrowers:
+            result.report["coborrowers"] = coborrowers
         ev("report", "report", f"Rezumat generat ({'agent LLM, citări verificate' if result.report.get('source') == 'llm' else 'șablon'}); "
            f"propunere pentru operator: {ROUTE_RO[routing]}", routing=routing)
     ev("intake", "done", f"Investigație încheiată în {round((time.perf_counter() - t_start) * 1000)} ms.", routing=routing)

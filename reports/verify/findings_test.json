@@ -14,7 +14,7 @@
         "unsupported_resolution_rate": 0.02512562814070352,
         "required_evidence_cited": 0.44,
         "cases_cleared": 0,
-        "ms_per_case": 0.4744952470487492
+        "ms_per_case": 0.453185653896071
       },
       "ci95": {
         "status_accuracy": [
@@ -1475,7 +1475,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.88,
         "cases_cleared": 13,
-        "ms_per_case": 0.5011836844708093
+        "ms_per_case": 0.4889830650592392
       },
       "ci95": {
         "status_accuracy": [
@@ -1950,7 +1950,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.96,
         "cases_cleared": 20,
-        "ms_per_case": 0.3926873826210133
+        "ms_per_case": 0.3836931110444394
       },
       "ci95": {
         "status_accuracy": [
@@ -2122,7 +2122,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.96,
         "cases_cleared": 20,
-        "ms_per_case": 0.35545640804974193
+        "ms_per_case": 0.3604867220432921
       },
       "ci95": {
         "status_accuracy": [
@@ -2294,7 +2294,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.9333333333333333,
         "cases_cleared": 0,
-        "ms_per_case": 0.45592509559355676
+        "ms_per_case": 0.462185497533276
       },
       "ci95": {
         "status_accuracy": [
@@ -3429,7 +3429,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.88,
         "cases_cleared": 13,
-        "ms_per_case": 0.34643279716626485
+        "ms_per_case": 0.35607854078989476
       },
       "ci95": {
         "status_accuracy": [
