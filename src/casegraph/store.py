@@ -35,16 +35,33 @@ CREATE TABLE IF NOT EXISTS reviews (
 """
 
 
+BUSY_MS = 15000                      # how long a writer waits for another writer before giving up
+_READY: set[str] = set()             # database files whose schema is in place
+
+
 @contextmanager
 def connect(path: Path | None = None):
+    """One connection per unit of work. Several analysts (and background jobs) write at once: WAL lets readers go on
+    while one writer commits, and a writer that finds the database busy waits up to BUSY_MS instead of failing with
+    "database is locked". The schema is applied once per database file, not on every connection."""
     path = path or DB_PATH          # read at call time so tests can redirect it
     path.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(path)
+    if not Path(path).exists():                          # a deleted or new file needs its schema again
+        _READY.discard(str(Path(path).resolve()))
+    con = sqlite3.connect(path, timeout=BUSY_MS / 1000)
     con.row_factory = sqlite3.Row
     try:
-        con.executescript(SCHEMA)
+        con.execute(f"PRAGMA busy_timeout = {BUSY_MS}")
+        key = str(Path(path).resolve())
+        if key not in _READY:
+            con.execute("PRAGMA journal_mode = WAL")       # stored in the file: once is enough
+            con.executescript(SCHEMA)
+            _READY.add(key)
         yield con
         con.commit()
+    except BaseException:
+        con.rollback()
+        raise
     finally:
         con.close()
 
