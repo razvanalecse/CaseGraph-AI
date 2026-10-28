@@ -63,7 +63,7 @@
    "medium": 0,
    "errors": 0,
    "high_rate": 0.0,
-   "ms_per_file": 82.9
+   "ms_per_file": 84.5
   },
   "ro_templates_real": {
    "files": 2,
@@ -74,7 +74,7 @@
    "medium": 0,
    "errors": 0,
    "high_rate": 0.0,
-   "ms_per_file": 44.6
+   "ms_per_file": 44.7
   }
  },
  "examples": {}

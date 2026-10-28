@@ -695,6 +695,22 @@ def audit(case_id: str, request: Request):
                     headers={"Content-Disposition": f'inline; filename="audit_{case_id}.pdf"'})
 
 
+@router.get("/api/cases/{case_id}/evidence.pdf")
+def evidence(case_id: str):
+    """The evidence dossier: every number links to the crop of the original document it was read from."""
+    from casegraph.evidence_pack import DocumentChanged, evidence_pdf
+    c = _case(case_id)
+    r = store.latest_result(case_id)
+    if not r:
+        raise HTTPException(400, "investighează întâi dosarul")
+    try:
+        pdf = evidence_pdf(CaseResult.model_validate(r), c)
+    except DocumentChanged as e:
+        raise HTTPException(409, str(e))
+    return Response(pdf, media_type="application/pdf",
+                    headers={"Content-Disposition": f'inline; filename="dovezi_{case_id}.pdf"'})
+
+
 class TruthRequest(BaseModel):
     claims: list[dict]          # {doc_file, doc_type, key, value, currency?, basis?}
     findings: list[dict]        # {rule_id, status, acceptable_hypotheses, required_evidence}

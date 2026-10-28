@@ -16,7 +16,7 @@ import HistoryTab from './HistoryTab'
 import ForensicsTab from './ForensicsTab'
 import AdjacentTab from './AdjacentTab'
 import CoordinatorTab from './CoordinatorTab'
-import { AuditButton, CopilotDrawer, LetterModal } from './Copilot'
+import { AuditButton, CopilotDrawer, EvidenceButton, LetterModal } from './Copilot'
 import { EraseButton } from './AccountSecurity'
 
 const TABS = [
@@ -96,6 +96,7 @@ export default function CaseWorkspace({ id, onBack, initialTab, role }: { id: st
             {r && r.actions.some(a => a.customer_contact) && <button onClick={() => setLetter(true)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[13px] font-medium text-slate-700 hover:bg-slate-50"><Mail size={14} /> Scrisoare client</button>}
             {r && <button onClick={() => setForm(true)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[13px] font-medium text-slate-700 hover:bg-slate-50"><ClipboardCheck size={14} /> Fișă de credit</button>}
             {r && <AuditButton id={id} />}
+            {r && <EvidenceButton id={id} />}
             <MoreMenu>
               {d.extra_documents.length > 0 && <a href={`#/live/${id}`} className="flex items-center gap-2 px-3 py-2 text-[13px] text-slate-700 hover:bg-slate-50"><Radio size={14} /> Sesiune cu clientul</a>}
               {d.case.source !== 'upload' && <button onClick={reset} className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-slate-700 hover:bg-slate-50"><RotateCcw size={14} /> Resetează dosarul</button>}

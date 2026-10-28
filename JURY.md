@@ -30,7 +30,7 @@ Conturi demo locale, toate cu parola `demo`: `operator`, `supervizor`, `admin`, 
 |---|---|---|---|
 | 0:00 | Login cu `operator` → **Dashboard** | coada de lucru, traseele, harta verificărilor | „Fiecare dosar intră aici cu o propunere de traseu și cu motivul ei.” |
 | 0:45 | **Dosare** → `f01-00-m` → tab **Agent coordonator** → *Rulează coordonatorul* | cronologia: 6 pași, fiecare cu *De ce* și *Ce a aflat* | „Agentul vede adeverința editată la pasul 2, **sare** peste calculul gradului de îndatorare și spune de ce, apoi trimite la revizuire umană.” |
-| 1:45 | Același dosar → tab **Criminalistică** | caseta albă peste sumă și suma recuperată de sub ea | „Pe ecran scrie 9.126, sub casetă era 11.407. Regulile singure ar fi trecut dosarul.” |
+| 1:45 | Același dosar → tab **Criminalistică**, apoi butonul **Dosar cu dovezi** | caseta albă peste sumă; în PDF, fiecare cifră are un link (E1, E2… F1) spre decupajul din documentul original | „Sub casetă era 9.126, deasupra scrie 11.407. Și orice cifră din raport se poate urmări, cu un click, până la locul de unde a fost citită.” |
 | 2:30 | `s08-00-m` → **Agent coordonator** | 8 pași; apare singur pasul *Cere documente* | „Pe alt dosar, alt traseu: lipsesc tranzacții, deci pregătește cererea pentru extrasul complet.” |
 | 3:15 | **Live Room** `#/live/s03-01-t` → demonstrația ghidată | analistul și clientul alături; cererea ajunge în portal, documentul vine înapoi, reanaliza rulează | „Întrebările deschise scad de la 2 la 0, iar diferența numește documentul care a lămurit fiecare verificare.” |
 | 4:15 | `reports/verify/VERIFY.md` | tabelul cu dovezi | „Orice cifră din prezentare are aici sursa și se poate reface pe loc.” |
@@ -103,6 +103,10 @@ Fără AI: 0 lei, 96 de dosare procesate în ~2 s. Cu AI: ~$0,03 pe raport în t
 **15. Cum știți că o modificare nu strică rezultatele?**
 `make verify` reface toate cifrele și le compară cu rapoartele înregistrate. A prins deja o regresie reală: după o modificare a regulii R06 (brut → net), salariile în EUR erau comparate cu pragul salariului minim în lei, deci un salariu de 2.840 EUR părea „aproape de minim”, iar acuratețea pe held-out a coborât la 99,6%. Acum brutul e convertit în lei înainte de prag: cu cursul de pe fluturaș sau, dacă lipsește, cu un curs minim prudent din configurare. Cifra a revenit la 99,9%, cu teste noi pentru cazul acesta.
 *Dovadă:* `scripts/verify.py`, `src/casegraph/rules.py` (`_gross_ron`), `test_minimum_wage_threshold_is_compared_in_ron`.
+
+**16. De unde știu că o cifră din raport chiar apare în document?**
+Butonul **Dosar cu dovezi** din orice dosar investigat generează un PDF. Fiecare valoare cheie și fiecare dovadă citată de o verificare are un link (E1, E2, …) spre regiunea decupată din pagina originală, cu valoarea evidențiată, pagina, poziția, textul citit și amprenta SHA-256 a fișierului. Semnele de editare apar ca F1, F2, … Dacă un fișier s-a schimbat după analiză, PDF-ul e refuzat (409).
+*Dovadă:* `src/casegraph/evidence_pack.py`, `tests/test_evidence_pack.py`.
 
 ---
 

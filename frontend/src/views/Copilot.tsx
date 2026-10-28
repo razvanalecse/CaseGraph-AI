@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bot, Copy, FileDown, Mail, Send, Sparkles, X } from 'lucide-react'
+import { Bot, Copy, FileDown, FileSearch, Mail, Send, Sparkles, X } from 'lucide-react'
 import { api } from '../api'
 
 type Msg = { role: 'user' | 'ai'; text: string; meta?: string; warn?: string | null; cites?: string[] }
@@ -106,6 +106,15 @@ export function AuditButton({ id }: { id: string }) {
     <a href={`/api/cases/${id}/audit.pdf`} target="_blank" rel="noreferrer"
       className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[13px] font-medium text-slate-600 hover:bg-slate-50">
       <FileDown size={14} /> Raport PDF
+    </a>
+  )
+}
+
+export function EvidenceButton({ id }: { id: string }) {
+  return (
+    <a href={`/api/cases/${id}/evidence.pdf`} target="_blank" rel="noreferrer" title="Fiecare cifră are un link spre bucata decupată din documentul original"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[13px] font-medium text-slate-600 hover:bg-slate-50">
+      <FileSearch size={14} /> Dosar cu dovezi
     </a>
   )
 }

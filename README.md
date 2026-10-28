@@ -251,6 +251,9 @@ Not included, because there is no free official API: ONRC company officers, the 
   - two fictitious TEHNOVA certificates are seeded for the demo, and the demo reset forgets what was learned on them.
 - **Executive report** (`#/efficiency`, `/api/executive[.pdf]`): one page with measured impact, accuracy on
   held-out real reports, manual vs agents and the recommended pilot. Volume and hourly cost are inputs.
+- **Evidence dossier** (case button *Dosar cu dovezi*, `/api/cases/<id>/evidence.pdf`): every key value and every piece of
+  evidence a check cites links (E1, E2, …) to the crop of the original page, with page, position, read text and the
+  file's SHA-256; editing signals appear as F1, F2, … A file changed after the analysis is refused (409).
 - **Model card** (`#/model`, `/api/model-card`) and the public proof on the login page, built from the report files.
 - **Privacy gate:**
   - each uploaded case records whether it was anonymised (`privacy.json`: *anonimizat*, *fictiv*, *original*);

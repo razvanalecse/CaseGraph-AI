@@ -60,6 +60,7 @@ Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, angajato
 | Datele originale nu ajung la AI extern | `privacy.py`, `routes/common._client` | `tests/test_privacy_gate.py` |
 | Un document încărcat nu înlocuiește altul | `store.add_document` | `test_upload_with_an_existing_name_never_replaces_the_original` |
 | Jurnalul de audit nu poate fi modificat pe ascuns | `security.py` (lanț SHA-256) | `test_audit_chain_detects_tampering` |
+| Fiecare cifră din raport se poate urmări până la document | `evidence_pack.py` (dosar cu dovezi, linkuri E1… spre decupaje) | `tests/test_evidence_pack.py` |
 | Imaginile de dovezi corespund fișierului analizat | `routes/cases._verified_doc` (SHA-256, altfel 409) | `tests/test_workflow.py` |
 | Cheltuiala AI are plafon | `llm.py` (estimare pesimistă înainte de apel) | `test_live_call_over_budget_is_refused_before_any_request` |
 | Cifrele raportate se pot reface | `scripts/verify.py` | `make verify` |
@@ -97,7 +98,7 @@ Autentificarea, rolurile, CSRF-ul și auditul sunt aplicate o singură dată, î
 
 ## Reproductibilitate
 
-- **Fără AI:** totul e determinist. `make test` rulează 254 de teste în ~45 s.
+- **Fără AI:** totul e determinist. `make test` rulează 258 de teste în ~45 s.
 - **Situații neprevăzute:** `resilience.py` strică live, pe copii temporare, câte un lucru (fișier, ANAF, AI, text ascuns, document editat, date originale) și își verifică singur rezultatul; pagina `#/resilience`.
 - **Cu AI:** fiecare răspuns e salvat sub `replay/` după hash-ul cererii. În modul `replay`, aceleași cifre se refac fără rețea și fără cost.
 - **`make verify`:** reface testele și benchmark-urile, compară fiecare cifră cu raportul înregistrat și scrie `reports/verify/VERIFY.md`.
