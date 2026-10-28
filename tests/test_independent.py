@@ -187,10 +187,11 @@ KLEISTER = ROOT / "data" / "external" / "kleister"
 def test_kleister_rules_regression_on_real_reports():
     """Rules alone on real reports: charity number and report date, official labels."""
     from casegraph.bench.kleister import extract_rules, items, read_text, fetch
+    cached = [(n, t) for n, t in items(90, 30) if (KLEISTER / "text_cache" / (Path(n).stem + ".json")).exists()]
+    if len(cached) < 25:                          # another slice of Kleister was downloaded, not reports 90-120
+        pytest.skip(f"only {len(cached)} of reports 90-120 are downloaded")
     ok = tot = 0
-    for name, truth in items(90, 30):
-        if not (KLEISTER / "text_cache" / (Path(name).stem + ".json")).exists():
-            continue
+    for name, truth in cached:
         pred = extract_rules(read_text(fetch(name)))
         for f in ("charity_number", "report_date"):
             if f in truth:

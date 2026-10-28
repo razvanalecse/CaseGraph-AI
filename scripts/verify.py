@@ -148,7 +148,7 @@ def forensics() -> None:
 
 
 def kleister_replay() -> None:
-    if not (ROOT / "data/external/kleister/pdf").exists() or not (ROOT / "replay").exists():
+    if not (ROOT / "data/external/kleister/dev-0").exists() or not (ROOT / "replay").exists():   # PDFs download on demand
         return skip("Kleister cu agentul AI (din înregistrări)",
                     "lipsesc rapoartele Kleister sau înregistrările replay/; vezi JURY.md, întrebarea despre reproducere")
     for label, args, rec in [
