@@ -43,7 +43,7 @@
    "medium": 0,
    "errors": 0,
    "high_rate": 0.0,
-   "ms_per_file": 14.0
+   "ms_per_file": 13.4
   },
   "kleister_real": {
    "files": 0,
@@ -63,7 +63,7 @@
    "medium": 0,
    "errors": 0,
    "high_rate": 0.0,
-   "ms_per_file": 90.3
+   "ms_per_file": 82.9
   },
   "ro_templates_real": {
    "files": 2,
@@ -74,7 +74,7 @@
    "medium": 0,
    "errors": 0,
    "high_rate": 0.0,
-   "ms_per_file": 47.6
+   "ms_per_file": 44.6
   }
  },
  "examples": {}

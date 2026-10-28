@@ -201,20 +201,22 @@ def screen(names: list[str], threshold: float = 0.86) -> dict:
 
 # ------------------------------------------------------------------ ANAF employer check
 
-def anaf_check(cui: str | None, employer_name: str | None) -> dict:
+def anaf_check(cui: str | None, employer_name: str | None, url: str = ANAF_URL, cache: bool = True) -> dict:
     """Public ANAF register (free web service), cached for a day. Fictitious CUIs from demo cases are
-    reported as not found, which is correct."""
+    reported as not found, which is correct. `url` and `cache=False` let the resilience page reach a dead address."""
     if not cui:
         return {"status": "fără CUI în dosar"}
     cui = re.sub(r"\D", "", cui)
-    with store.connect() as con:
-        con.execute("CREATE TABLE IF NOT EXISTS anaf_cache (cui TEXT PRIMARY KEY, at TEXT, payload TEXT)")
-        row = con.execute("SELECT at, payload FROM anaf_cache WHERE cui=?", (cui,)).fetchone()
+    row = None
+    if cache:
+        with store.connect() as con:
+            con.execute("CREATE TABLE IF NOT EXISTS anaf_cache (cui TEXT PRIMARY KEY, at TEXT, payload TEXT)")
+            row = con.execute("SELECT at, payload FROM anaf_cache WHERE cui=?", (cui,)).fetchone()
     if row and row["at"] > (datetime.now() - timedelta(days=1)).isoformat():
         data = json.loads(row["payload"])
     else:
         try:
-            req = urllib.request.Request(ANAF_URL, data=json.dumps([{"cui": int(cui), "data": date.today().isoformat()}]).encode(),
+            req = urllib.request.Request(url, data=json.dumps([{"cui": int(cui), "data": date.today().isoformat()}]).encode(),
                                          headers={"Content-Type": "application/json"}, method="POST")
             data = json.loads(urllib.request.urlopen(req, timeout=15).read())
         except urllib.error.HTTPError as e:
@@ -224,8 +226,9 @@ def anaf_check(cui: str | None, employer_name: str | None) -> dict:
                 return {"status": "ANAF indisponibil", "error": f"HTTP {e.code}"}
         except Exception as e:
             return {"status": "ANAF indisponibil", "error": str(e)[:120]}
-        with store.connect() as con:
-            con.execute("INSERT OR REPLACE INTO anaf_cache VALUES (?,?,?)", (cui, datetime.now().isoformat(), json.dumps(data)))
+        if cache:
+            with store.connect() as con:
+                con.execute("INSERT OR REPLACE INTO anaf_cache VALUES (?,?,?)", (cui, datetime.now().isoformat(), json.dumps(data)))
     found = (data.get("found") or [])
     if not found:
         return {"status": "negăsit în registrul ANAF", "cui": cui, "found": False}

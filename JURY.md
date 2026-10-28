@@ -35,6 +35,8 @@ Conturi demo locale, toate cu parola `demo`: `operator`, `supervizor`, `admin`, 
 | 3:15 | **Live Room** `#/live/s03-01-t` → demonstrația ghidată | analistul și clientul alături; cererea ajunge în portal, documentul vine înapoi, reanaliza rulează | „Întrebările deschise scad de la 2 la 0, iar diferența numește documentul care a lămurit fiecare verificare.” |
 | 4:15 | `reports/verify/VERIFY.md` | tabelul cu dovezi | „Orice cifră din prezentare are aici sursa și se poate reface pe loc.” |
 
+Dacă juriul întreabă „și dacă se strică ceva?”: **Inteligență → Situații neprevăzute** → *Rulează toate*. Pagina rulează live cele șase situații (fișier stricat, ANAF căzut, AI indisponibil, text cu instrucțiuni ascunse, document editat, date neanonimizate), fiecare cu verificările ei, în ~15 s.
+
 Dacă rămâne timp: **Dosar nou** (încărcare cu anonimizare), **Conformitate** (AI Act articol cu articol), **Jurnal de audit** (lanțul SHA-256 verificat din nou).
 
 ---
@@ -78,8 +80,8 @@ Doar dacă dosarul e anonimizat sau fictiv. Un dosar cu date originale e blocat 
 *Dovadă:* `tests/test_privacy_gate.py`, `src/casegraph/privacy.py`.
 
 **10. Ce se întâmplă când ANAF, AI-ul sau un fișier cad?**
-Fiecare unealtă care eșuează e înregistrată ca pas cu eroare, iar analiza continuă. Un fișier stricat devine o cerere de retrimitere. ANAF indisponibil apare ca „de reluat”. AI-ul indisponibil sau peste buget lasă lucrul pe parser și pe reguli.
-*Dovadă:* `test_a_failing_tool_is_reported_not_fatal`, `test_anaf_down_is_recorded_and_the_run_goes_on`, `tests/test_hostile_inputs.py`.
+Fiecare unealtă care eșuează e înregistrată ca pas cu eroare, iar analiza continuă. Un fișier stricat devine o cerere de retrimitere. ANAF indisponibil apare ca „de reluat”. AI-ul indisponibil sau peste buget lasă lucrul pe parser și pe reguli. Toate se pot arăta live, în pagina **Situații neprevăzute** (`#/resilience`).
+*Dovadă:* `src/casegraph/resilience.py`, `tests/test_resilience.py`, `test_a_failing_tool_is_reported_not_fatal`, `test_anaf_down_is_recorded_and_the_run_goes_on`, `tests/test_hostile_inputs.py`.
 *Notă:* pe dosarele sintetice, ANAF răspunde „CUI negăsit”, pentru că CUI-urile sunt fictive. Traseul nu se schimbă din cauza asta.
 
 **11. Cum recunoaște sistemul o excepție legitimă, ca să nu dea alarme degeaba?**

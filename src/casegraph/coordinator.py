@@ -52,6 +52,7 @@ class State:
     case: dict = field(default_factory=dict)
     client: object | None = None              # LLMClient for the AI reader and the llm policy
     apply: bool = False                       # write requests and the result to the case
+    anaf_check: Callable | None = None        # another ANAF client (the unexpected-situations page points it at a dead address)
     extractions: list = field(default_factory=list)
     unreadable: list = field(default_factory=list)
     result: object | None = None
@@ -104,8 +105,13 @@ class State:
 
 def _read(s: State) -> str:
     from casegraph.extract.pdf_parser import extract_document
+    from casegraph.intake import pdf_problem
     out, bad = [], []
     for p in sorted(s.docs_dir.glob("*.pdf")):
+        problem = pdf_problem(p.read_bytes())               # a truncated file can still "extract" as an empty document
+        if problem:
+            bad.append({"file": p.name, "error": problem})
+            continue
         try:
             out.append(extract_document(s.case_id, p))
         except Exception as e:                                 # a damaged file must not stop the case
@@ -183,8 +189,8 @@ def _cross_check(s: State) -> str:
 
 
 def _employer(s: State) -> str:
-    from casegraph.adjacent import anaf_check
-    s.anaf = anaf_check(s.claim("employer_cui"), s.claim("employer_name"))
+    from casegraph import adjacent
+    s.anaf = (s.anaf_check or adjacent.anaf_check)(s.claim("employer_cui"), s.claim("employer_name"))
     a = s.anaf
     if a.get("status") == "ANAF indisponibil":
         return f"ANAF nu răspunde ({a.get('error', '')[:60]}); verificarea rămâne de reluat, dosarul merge mai departe."
@@ -358,8 +364,9 @@ class _Fallback(Exception):
 # ------------------------------------------------------------------ the loop
 
 def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None = None, policy: str = "rules",
-               client=None, apply: bool = False, emit=None) -> dict:
-    s = State(case_id=case_id, docs_dir=Path(docs_dir), case_date=case_date, case=case or {}, client=client, apply=apply)
+               client=None, apply: bool = False, emit=None, anaf_check: Callable | None = None) -> dict:
+    s = State(case_id=case_id, docs_dir=Path(docs_dir), case_date=case_date, case=case or {}, client=client, apply=apply,
+              anaf_check=anaf_check)
     steps, t_run = [], time.perf_counter()
     for i in range(1, MAX_STEPS + 1):
         decided_by, note = policy, None

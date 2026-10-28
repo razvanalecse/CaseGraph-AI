@@ -97,7 +97,8 @@ Autentificarea, rolurile, CSRF-ul și auditul sunt aplicate o singură dată, î
 
 ## Reproductibilitate
 
-- **Fără AI:** totul e determinist. `make test` rulează 219 teste în ~30 s.
+- **Fără AI:** totul e determinist. `make test` rulează 254 de teste în ~45 s.
+- **Situații neprevăzute:** `resilience.py` strică live, pe copii temporare, câte un lucru (fișier, ANAF, AI, text ascuns, document editat, date originale) și își verifică singur rezultatul; pagina `#/resilience`.
 - **Cu AI:** fiecare răspuns e salvat sub `replay/` după hash-ul cererii. În modul `replay`, aceleași cifre se refac fără rețea și fără cost.
 - **`make verify`:** reface testele și benchmark-urile, compară fiecare cifră cu raportul înregistrat și scrie `reports/verify/VERIFY.md`.
 - **Setul held-out:** dosarele de test folosesc un șablon de document (D) pe care parserul nu l-a văzut. Amprentele SHA ale setului sunt în `reports/heldout_D_frozen.sha`.

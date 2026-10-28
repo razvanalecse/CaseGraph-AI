@@ -1,6 +1,6 @@
 import { PageSkeleton } from './ui'
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { LayoutDashboard, FolderKanban, ChevronRight, FileArchive, Timer, MessageSquareText, Bot, PlayCircle, FileBadge, BarChart3, ShieldCheck, Database, Presentation, Search, ListChecks, ScrollText, Settings, LogOut, Network, Zap, Scale, FilePlus2, Plug, Activity, Gauge, Workflow } from 'lucide-react'
+import { LayoutDashboard, FolderKanban, ChevronRight, FileArchive, Timer, MessageSquareText, Bot, PlayCircle, FileBadge, BarChart3, ShieldCheck, Database, Presentation, Search, ListChecks, ScrollText, Settings, LogOut, Network, Zap, Scale, FilePlus2, Plug, Activity, Gauge, Workflow, FlaskConical } from 'lucide-react'
 import { api } from './api'
 const Dashboard = lazy(() => import('./views/Dashboard'))
 const CommandCenter = lazy(() => import('./views/CommandCenter'))
@@ -23,6 +23,7 @@ const IntegrationsView = lazy(() => import('./views/IntegrationsView'))
 const MonitoringView = lazy(() => import('./views/MonitoringView'))
 const LiveRoom = lazy(() => import('./views/LiveRoom'))
 const ModelCard = lazy(() => import('./views/ModelCard'))
+const ResilienceView = lazy(() => import('./views/ResilienceView'))
 const PileView = lazy(() => import('./views/PileView'))
 const RaceView = lazy(() => import('./views/RaceView'))
 const AskView = lazy(() => import('./views/AskView'))
@@ -51,7 +52,7 @@ window.fetch = async (...args) => {
 const RANK: Record<string, number> = { operator: 1, supervisor: 2, admin: 3 }
 const ROLE_RO: Record<string, string> = { operator: 'Operator', supervisor: 'Supervizor', admin: 'Administrator' }
 
-type View = { name: 'dash' } | { name: 'cases' } | { name: 'case'; id: string; tab?: string } | { name: 'agents' } | { name: 'bench' } | { name: 'data' } | { name: 'pitch' } | { name: 'queue' } | { name: 'network' } | { name: 'live'; id: string } | { name: 'batch' } | { name: 'compliance' } | { name: 'intake' } | { name: 'integrations' } | { name: 'monitoring' } | { name: 'efficiency' } | { name: 'automations' } | { name: 'audit' } | { name: 'settings' } | { name: 'model' } | { name: 'pile' } | { name: 'race' } | { name: 'ask' }
+type View = { name: 'dash' } | { name: 'cases' } | { name: 'case'; id: string; tab?: string } | { name: 'agents' } | { name: 'bench' } | { name: 'data' } | { name: 'pitch' } | { name: 'queue' } | { name: 'network' } | { name: 'live'; id: string } | { name: 'batch' } | { name: 'compliance' } | { name: 'intake' } | { name: 'integrations' } | { name: 'monitoring' } | { name: 'efficiency' } | { name: 'automations' } | { name: 'audit' } | { name: 'settings' } | { name: 'model' } | { name: 'pile' } | { name: 'race' } | { name: 'ask' } | { name: 'resilience' }
 
 function fromHash(): View {
   const [, a, b, c] = window.location.hash.split('/')
@@ -77,6 +78,7 @@ function fromHash(): View {
   if (a === 'pile') return { name: 'pile' }
   if (a === 'race') return { name: 'race' }
   if (a?.startsWith('ask')) return { name: 'ask' }
+  if (a === 'resilience') return { name: 'resilience' }
   return { name: 'dash' }
 }
 const toHash = (v: View) => v.name === 'live' ? `#/live/${v.id}` : v.name === 'case' ? `#/case/${v.id}${v.tab ? `/${v.tab}` : ''}` : v.name === 'dash' ? '#/' : `#/${v.name}`
@@ -114,7 +116,7 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
     const T: Record<string, string> = { dash: 'Dashboard', cases: 'Dosare', queue: 'Coadă de lucru', network: 'Rețea de dosare', batch: 'Procesare în lot',
       automations: 'Automatizări', efficiency: 'Eficiență și economii', agents: 'Agenți AI', data: 'Laborator de date', bench: 'Benchmark',
       intake: 'Dosar nou', audit: 'Jurnal de audit', monitoring: 'Monitorizare', compliance: 'Conformitate AI Act', integrations: 'Integrări',
-      settings: 'Setări', model: 'Fișa modelului', pitch: 'Prezentare', pile: 'Teanc de documente', race: 'Manual vs. agenți', ask: 'Întreabă portofoliul' }
+      settings: 'Setări', model: 'Fișa modelului', pitch: 'Prezentare', pile: 'Teanc de documente', race: 'Manual vs. agenți', ask: 'Întreabă portofoliul', resilience: 'Situații neprevăzute' }
     const t = view.name === 'case' ? `Dosar ${view.id}` : view.name === 'live' ? `Live · ${view.id}` : T[view.name] ?? ''
     document.title = t ? `${t} · CaseGraph AI` : 'CaseGraph AI'
   }, [view])
@@ -142,7 +144,7 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
     dash: ['Operațiuni', 'Dashboard'], intake: ['Operațiuni', 'Dosar nou'], pile: ['Operațiuni', 'Teanc de documente'], race: ['Inteligență', 'Manual vs. agenți'], ask: ['Inteligență', 'Întreabă portofoliul'], cases: ['Operațiuni', 'Dosare'], queue: ['Operațiuni', 'Coadă de lucru'],
     network: ['Operațiuni', 'Rețea de dosare'], batch: ['Operațiuni', 'Procesare în lot'], automations: ['Operațiuni', 'Automatizări'],
     efficiency: ['Inteligență', 'Eficiență și economii'], agents: ['Inteligență', 'Agenți AI'], model: ['Inteligență', 'Fișa modelului'],
-    data: ['Inteligență', 'Laborator de date'], bench: ['Inteligență', 'Benchmark și impact'], audit: ['Guvernanță', 'Jurnal de audit'],
+    data: ['Inteligență', 'Laborator de date'], bench: ['Inteligență', 'Benchmark și impact'], resilience: ['Inteligență', 'Situații neprevăzute'], audit: ['Guvernanță', 'Jurnal de audit'],
     monitoring: ['Guvernanță', 'Monitorizare'], compliance: ['Guvernanță', 'Conformitate AI Act'], integrations: ['Guvernanță', 'Integrări'],
     settings: ['Guvernanță', 'Setări'], pitch: ['Prezentare', ''],
   }
@@ -182,6 +184,7 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
           {item('Fișa modelului', FileBadge, { name: 'model' }, view.name === 'model')}
           {item('Laborator de date', Database, { name: 'data' }, view.name === 'data')}
           {item('Benchmark și impact', BarChart3, { name: 'bench' }, view.name === 'bench')}
+          {item('Situații neprevăzute', FlaskConical, { name: 'resilience' }, view.name === 'resilience')}
         </nav>
         {can('supervisor') && <>
           {label('Guvernanță')}
@@ -243,6 +246,7 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
         {view.name === 'audit' && <AuditView />}
         {view.name === 'settings' && <SettingsView />}
         {view.name === 'model' && <ModelCard />}
+        {view.name === 'resilience' && <ResilienceView />}
         {view.name === 'pile' && <PileView onOpen={open} />}
         {view.name === 'race' && <RaceView onOpen={open} />}
         {view.name === 'ask' && <AskView onOpen={open} />}
