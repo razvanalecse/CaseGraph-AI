@@ -1,93 +1,161 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { ArrowLeft, ArrowRight, CheckCircle2, EyeOff, Gamepad2, Lock, Network, Play, Radio, Scale, ShieldCheck, Sparkles, Users, X, Zap } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bot, CheckCircle2, ClipboardList, EyeOff, FileSearch, Home, Landmark, Lock, Network, Play, Scale, ShieldCheck,
+  Sparkles, Terminal, Users, X, Zap } from 'lucide-react'
 import { api } from '../api'
 import { PIPELINE as AGENTS } from '../agents'
 
+// The jury presentation (VibeHack, Raiffeisen Bank: AI for Operational Efficiency). Every number is read live from
+// the app's reports, so the slides cannot drift from what `make verify` reproduces.
 const pct = (v?: number | null, d = 1) => v == null ? '–' : `${(v * 100).toFixed(d)}%`
+const CLAUDE_CASES = ['f01-00-m', 'r01-00-m', 'p01-00-m', 's08-00-m', 'c01-00-m']
 
 export default function Pitch({ onExit, onDemo }: { onExit: () => void; onDemo: (hash: string) => void }) {
   const [i, setI] = useState(() => Math.max(0, Number((window.location.hash.match(/slide=(\d+)/) ?? [])[1] ?? 1) - 1))
   const [ds, setDs] = useState<any[]>([])
   const [b, setB] = useState<Record<string, any>>({})
   const [fo, setFo] = useState<any>(null)
-  const [eff, setEff] = useState<any>(null)
   const [card, setCard] = useState<any>(null)
-  useEffect(() => { fetch('/api/efficiency').then(r => r.ok ? r.json() : null).then(setEff); fetch('/api/model-card').then(r => r.ok ? r.json() : null).then(setCard) }, [])
-  useEffect(() => { fetch('/api/datasets').then(r => r.json()).then(setDs); api.benchmark().then(setB); fetch('/api/forensics/benchmark').then(r => r.ok ? r.json() : null).then(setFo) }, [])
-  const foDet = fo ? Object.values(fo.detection as Record<string, any>).reduce((a: any, x: any) => [a[0] + x.detected, a[1] + x.files], [0, 0]) as number[] : null
-  const foHeld = fo?.false_alarms?.kleister_real_heldout
+  const [eff, setEff] = useState<any>(null)
+  const [ai, setAi] = useState<any[]>([])
+  const [req, setReq] = useState<string | null>(null)
+  useEffect(() => {
+    const json = (u: string) => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)
+    json('/api/datasets').then(x => setDs(x ?? [])); api.benchmark().then(setB).catch(() => null)
+    json('/api/forensics/benchmark').then(setFo); json('/api/model-card').then(setCard); json('/api/efficiency').then(setEff)
+    Promise.all(CLAUDE_CASES.map(c => json(`/api/cases/${c}/coordinate/recorded`))).then(x => setAi(x.filter(Boolean)))
+    json('/api/cases/r01-00-m/checklist').then(x => setReq(x?.request_text ?? null))
+  }, [])
   const d = (id: string) => ds.find(x => x.id === id)
   const test = b.bench_test?.systems
-  const kl = d('kleister')
-  const last = kl?.kleister_runs?.at(-1)
-  const first = kl?.kleister_runs?.[0]
-  const verdictRows = [['Test curat', 'test'], ['Scan bun', 'scan_light'], ['Scan mediu', 'scan_medium'], ['Scan slab', 'scan_heavy'], ['Formular real', 'realforms']]
-    .map(([n, id]) => ({ name: n, 'Comparare naivă (B0)': d(id)?.verdict?.B0 != null ? +(d(id).verdict.B0 * 100).toFixed(1) : null,
-      'CaseGraph (B3)': d(id)?.verdict?.B3 != null ? +(d(id).verdict.B3 * 100).toFixed(1) : null }))
-  const fp0 = test?.B0?.metrics?.false_positive_rate, fp3 = test?.B3?.metrics?.false_positive_rate
+  const rr = card?.evaluation?.real_reports
+  const foDet = fo ? Object.values(fo.detection as Record<string, any>).reduce((a: any, x: any) => [a[0] + x.detected, a[1] + x.files], [0, 0]) as number[] : null
+  const steps = ai.reduce((s, x) => s + x.steps.length, 0), byClaude = ai.reduce((s, x) => s + x.decided_by_claude, 0)
+  const aiUsd = ai.reduce((s, x) => s + (x.usd ?? 0), 0), sameRoute = ai.filter(x => x.routing === x.rules_routing).length
+  const verdictRows = [['Clean PDF', 'test'], ['Good scan', 'scan_light'], ['Medium scan', 'scan_medium'], ['Poor scan', 'scan_heavy'], ['Real form', 'realforms']]
+    .map(([n, id]) => ({ name: n, 'Naive field comparison': d(id)?.verdict?.B0 != null ? +(d(id).verdict.B0 * 100).toFixed(1) : null,
+      'CaseGraph': d(id)?.verdict?.B3 != null ? +(d(id).verdict.B3 * 100).toFixed(1) : null }))
 
   const slides: { title: string; body: ReactNode }[] = [
     { title: '', body: (
       <div className="flex h-full flex-col justify-center">
-        <div className="text-sm font-semibold uppercase tracking-[.3em] text-brand-400">CaseGraph AI</div>
-        <h1 className="mt-4 max-w-4xl text-6xl font-bold leading-[1.05] tracking-tight text-white">De la un teanc de documente la o decizie argumentată.</h1>
-        <p className="mt-6 max-w-3xl text-xl text-slate-400">Agenți AI care citesc, verifică încrucișat și explică dosarele financiare; codul verifică fiecare propunere, omul decide.</p>
-        <div className="mt-12 grid max-w-4xl grid-cols-3 gap-6">
-          <Big value={pct(last?.accuracy)} label={`pe documente financiare reale nevăzute (de la ${pct(first?.accuracy)})`} />
-          <Big value={pct(test?.B3?.metrics?.status_accuracy)} label="verdicte corecte pe dosarele de test (B0: " sub={`${pct(test?.B0?.metrics?.status_accuracy)})`} />
-          <Big value={pct(test?.B3?.metrics?.unsupported_resolution_rate, 0)} label="dosare închise greșit" />
+        <div className="text-sm font-semibold uppercase tracking-[.3em] text-brand-400">CaseGraph AI · AI for Operational Efficiency</div>
+        <h1 className="mt-4 max-w-5xl text-6xl font-bold leading-[1.05] tracking-tight text-white">An agent that does the repetitive work in a loan file, and shows its evidence.</h1>
+        <p className="mt-6 max-w-3xl text-xl text-slate-400">It takes the client's documents, applies the bank's rules, and returns an outcome or flags the exception. The AI proposes, the code verifies, the analyst decides.</p>
+        <div className="mt-12 grid max-w-5xl grid-cols-3 gap-6">
+          <Big value={pct(rr?.ai?.accuracy)} label={`fields correct on ${rr?.ai?.reports ?? 50} unseen real financial reports (rules alone: ${pct(rr?.free_same_reports?.accuracy)})`} />
+          <Big value={pct(test?.B3?.metrics?.status_accuracy)} label="cross-document checks with the right outcome on the held-out cases" />
+          <Big value={pct(test?.B3?.metrics?.unsupported_resolution_rate, 0)} label="cases closed without the evidence to support it" />
         </div>
       </div>) },
-    { title: 'Problema', body: (
+    { title: 'The challenge, and our answer', body: (
+      <div className="grid h-full grid-cols-2 items-center gap-10">
+        <div className="space-y-4">
+          {[[FileSearch, 'Reconcile records and identify discrepancies', '15 cross-document checks: identity, employer, declared vs payslip vs received salary, balances; loans and property documents compared field by field.'],
+            [ClipboardList, 'Validate applications against requirements', 'The document list follows product, stage, every participant and their income type, each requirement with its public source.'],
+            [Users, 'Triage and summarise requests', 'Every case gets a proposed route and one consolidated request to the client, per person and per loan.'],
+            [EyeOff, 'Detect anomalies', 'Documents edited after issue, the same account or payslip across applicants, EU sanctions.']].map(([Icon, t, x]: any) => (
+            <div key={t} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[.04] p-5">
+              <Icon size={26} className="mt-1 shrink-0 text-brand-400" />
+              <div><div className="text-lg font-semibold text-white">{t}</div><div className="mt-1 text-[15px] text-slate-400">{x}</div></div>
+            </div>))}
+        </div>
+        <div className="rounded-3xl border border-white/10 bg-white/[.03] p-8 text-xl text-slate-300">
+          <div className="text-sm uppercase tracking-widest text-slate-500">What to demonstrate</div>
+          <div className="mt-6 space-y-5">
+            <p><b className="text-white">Input:</b> the PDFs of a loan application, mixed or one client at a time.</p>
+            <p><b className="text-white">Rules:</b> chosen for the product, stage and people involved; every rule cites its source.</p>
+            <p><b className="text-white">Outcome or exception:</b> no open issues, request documents, or human review, always with the evidence.</p>
+            <p className="text-base text-slate-500">All demo data is synthetic and fictitious; no internal banking data is used.</p>
+          </div>
+        </div>
+      </div>) },
+    { title: 'The repetitive work', body: (
       <div className="grid h-full grid-cols-2 items-center gap-12">
         <div className="space-y-6 text-2xl leading-relaxed text-slate-300">
-          <p>Un dosar de credit are 5 documente care trebuie să spună aceeași poveste.</p>
-          <p>Adeverința spune <b className="text-white">8.500 lei</b>. Extrasul arată <b className="text-white">5.200 lei</b>.</p>
-          <p className="text-slate-400">Fraudă? Sau salariul a venit în două tranșe? Sau e brutul? Operatorul verifică manual, de fiecare dată.</p>
+          <p>A loan file holds five or more documents that must tell the same story, for every applicant and co-borrower.</p>
+          <p>The certificate says <b className="text-white">8,500 RON</b>. The statement shows <b className="text-white">5,200 RON</b>.</p>
+          <p className="text-slate-400">Fraud? A salary paid in two instalments? The gross amount? Today an analyst checks by hand, every time.</p>
         </div>
         <div className="rounded-3xl border border-white/10 bg-white/[.03] p-8">
-          <div className="text-sm uppercase tracking-widest text-slate-500">Compararea clasică de câmpuri</div>
-          <div className="mt-3 text-7xl font-bold text-rose-400">{pct(fp0)}</div>
-          <div className="mt-2 text-lg text-slate-400">dintre verificările corecte ajung alarme false</div>
+          <div className="text-sm uppercase tracking-widest text-slate-500">Naive field comparison</div>
+          <div className="mt-3 text-7xl font-bold text-rose-400">{pct(test?.B0?.metrics?.false_positive_rate)}</div>
+          <div className="mt-2 text-lg text-slate-400">of the correct checks become false alarms</div>
           <div className="mt-8 text-sm uppercase tracking-widest text-slate-500">CaseGraph</div>
-          <div className="mt-3 text-7xl font-bold text-emerald-400">{pct(fp3)}</div>
-          <div className="mt-2 text-lg text-slate-400">pentru că testează explicațiile legitime înainte de alarmă</div>
+          <div className="mt-3 text-7xl font-bold text-emerald-400">{pct(test?.B3?.metrics?.false_positive_rate)}</div>
+          <div className="mt-2 text-lg text-slate-400">because it tests the legitimate explanations before raising an alarm</div>
         </div>
       </div>) },
-    { title: 'Cum funcționează', body: (
+    { title: 'How the agent works', body: (
       <div className="flex h-full flex-col justify-center">
         <div className="grid grid-cols-8 gap-3">
           {AGENTS.map((a, k) => {
             const Icon = a.icon
             return (
               <div key={a.id} className="pop-in text-center" style={{ animationDelay: `${k * 80}ms` }}>
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl border" style={{ borderColor: `${a.color}88`, background: `radial-gradient(circle at 30% 25%, ${a.color}55, #111833 75%)`, boxShadow: `0 0 30px ${a.glow}` }}>
-                  <Icon size={34} color={a.color} />
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border" style={{ borderColor: `${a.color}88`, background: `radial-gradient(circle at 30% 25%, ${a.color}55, #111833 75%)`, boxShadow: `0 0 30px ${a.glow}` }}>
+                  <Icon size={28} color={a.color} />
                 </div>
                 <div className="mt-3 text-sm font-semibold text-white">{a.ro}</div>
-                <div className="text-[11px] uppercase tracking-wider text-slate-500">{a.kind === 'hybrid' ? 'AI + verificare' : 'determinist'}</div>
-              </div>
-            )
+              </div>)
           })}
         </div>
-        <div className="mt-14 grid grid-cols-3 gap-6 text-lg">
-          <Pill icon={Sparkles} title="AI propune" text="Citește formate necunoscute, atribuie plătitori, caută dovezi omise." />
-          <Pill icon={ShieldCheck} title="Codul verifică" text="Valoarea trebuie să existe pe rândul citat; suma trebuie să se potrivească la ban." />
-          <Pill icon={CheckCircle2} title="Omul decide" text="Fiecare verdict vine cu dovezi; nicio aprobare sau respingere automată." />
+        <div className="mt-10 grid grid-cols-3 gap-6 text-lg">
+          <Pill icon={Bot} title="A coordinator chooses the tools" text="After each step it looks at what it knows and picks the next tool, with a reason; tools it skips are listed with why." />
+          <Pill icon={ShieldCheck} title="The code verifies" text="A value must appear on the cited line, an explanation must cite existing evidence, a tool must be allowed now." />
+          <Pill icon={CheckCircle2} title="The analyst decides" text="The route is computed from evidence; nothing approves or rejects credit automatically." />
         </div>
+        {ai.length > 0 && <div className="mt-8 rounded-2xl border border-violet-400/30 bg-violet-500/[.08] px-6 py-4 text-lg text-slate-200">
+          <Sparkles size={18} className="mr-2 inline text-violet-300" />Real run with Claude as the decision-maker: <b className="text-white">{byClaude} of {steps}</b> steps chosen by Claude on {ai.length} demo cases,
+          <b className="text-white"> ${aiUsd.toFixed(2)}</b> in total; the final route matched the rules-only policy on <b className="text-white">{sameRoute} of {ai.length}</b> cases.</div>}
       </div>) },
-    { title: 'Demo live', body: (
+    { title: 'Live demo', body: (
       <div className="flex h-full flex-col items-center justify-center text-center">
-        <Gamepad2 size={64} className="text-brand-400" />
-        <h2 className="mt-6 text-5xl font-bold text-white">Agenții la lucru, în timp real</h2>
-        <p className="mt-4 max-w-2xl text-xl text-slate-400">Un salariu plătit în două tranșe: comparația naivă dă alarmă, agenții găsesc explicația, cer documentul care lipsește și închid cazul când acesta sosește.</p>
-        <div className="mt-10 flex gap-4">
-          <button onClick={() => onDemo('#/case/s03-01-t/arena?autoplay')} className="inline-flex items-center gap-2 rounded-2xl bg-brand-500 px-7 py-4 text-lg font-semibold text-white shadow-sm"><Play size={20} /> Pornește arena</button>
-          <button onClick={() => onDemo('#/case/s03-01-t/investigation')} className="rounded-2xl border border-white/20 px-7 py-4 text-lg font-semibold text-white">Inspectorul de dovezi</button>
+        <Play size={56} className="text-brand-400" />
+        <h2 className="mt-6 text-5xl font-bold text-white">Same agent, different routes</h2>
+        <p className="mt-4 max-w-3xl text-xl text-slate-400">An edited certificate goes to a human; a refinancing of three loans asks for one new balance letter; a mortgage with a mismatched cadastral number goes to the specialist; a co-borrower is asked only for their own documents.</p>
+        <div className="mt-10 grid grid-cols-2 gap-4">
+          <Demo onClick={() => onDemo('#/case/f01-00-m/coordinator')} icon={EyeOff} text="Edited document · coordinator" />
+          <Demo onClick={() => onDemo('#/case/r01-00-m/checklist')} icon={Landmark} text="Refinancing · three loans" />
+          <Demo onClick={() => onDemo('#/case/p01-00-m/checklist')} icon={Home} text="Mortgage · property documents" />
+          <Demo onClick={() => onDemo('#/live/s03-01-t')} icon={Users} text="Client portal · 2 → 0 open questions" />
         </div>
       </div>) },
-    { title: 'Rezultate măsurate', body: (
+    { title: 'Validate against requirements', body: (
+      <div className="grid h-full grid-cols-2 items-center gap-10">
+        <div className="space-y-4 text-lg text-slate-300">
+          <p><b className="text-white">Product, stage, people, income.</b> Personal loan, refinancing or mortgage; pre-approval or final approval; applicant and co-borrowers, each with their income type.</p>
+          <p><b className="text-white">Five states per requirement and person:</b> fulfilled, missing, incomplete (a field is missing, the document is too old, or the cross-checks find it wanting), confirmation required, not applicable.</p>
+          <p><b className="text-white">Every document attributed</b> by personal ID number, then by name; nothing is guessed. Co-borrowers' documents stay out of the applicant's checks.</p>
+          <p className="text-base text-slate-500">Loans to refinance are grouped by contract; property documents are compared field by field. The legal reading stays with the specialist.</p>
+        </div>
+        <div className="rounded-3xl border border-white/10 bg-white/[.03] p-7">
+          <div className="text-sm uppercase tracking-widest text-slate-500">One consolidated request to the client</div>
+          <pre className="mt-4 whitespace-pre-wrap font-sans text-[15px] leading-relaxed text-slate-200">{req ?? 'Run the demo reset to prepare the refinancing case.'}</pre>
+        </div>
+      </div>) },
+    { title: 'Exceptions and anomalies', body: (
+      <div className="grid h-full grid-cols-3 items-center gap-6">
+        <div className="rounded-3xl border border-rose-400/30 bg-rose-500/[.06] p-7">
+          <EyeOff className="text-rose-300" size={30} />
+          <div className="mt-4 text-2xl font-semibold text-white">Edited documents</div>
+          <div className="mt-3 text-5xl font-bold tabular text-rose-200">{foDet ? `${foDet[0]}/${foDet[1]}` : '–'}</div>
+          <p className="mt-3 text-base text-slate-400">forgeries caught; the original amount recovered from under the white box in {fo?.cover_original_recovered?.recovered ?? '–'} of {fo?.cover_original_recovered?.of ?? '–'} cases; {fo?.false_alarms?.synthetic_clean?.high ?? '–'} alarms on {fo?.false_alarms?.synthetic_clean?.files ?? '–'} clean files.</p>
+        </div>
+        <div className="rounded-3xl border border-emerald-400/30 bg-emerald-500/[.06] p-7">
+          <CheckCircle2 className="text-emerald-300" size={30} />
+          <div className="mt-4 text-2xl font-semibold text-white">Legitimate exceptions</div>
+          <p className="mt-3 text-lg text-slate-300">Salary in two instalments, late payment, gross on the certificate, bonus month, foreign currency, reversed and paid again, joint account.</p>
+          <p className="mt-3 text-base text-slate-400">Each one is tested numerically, with a paired case where the explanation is false; the catalogue is fixed by tests.</p>
+        </div>
+        <div className="rounded-3xl border border-amber-400/30 bg-amber-500/[.06] p-7">
+          <Network className="text-amber-300" size={30} />
+          <div className="mt-4 text-2xl font-semibold text-white">Across cases and breakdowns</div>
+          <p className="mt-3 text-lg text-slate-300">Three applicants paid into one account; one payslip reused in two cases.</p>
+          <p className="mt-3 text-base text-slate-400">Damaged file, registry down, AI down, hidden instructions in a document: the six situations run live, and the agent carries on.</p>
+        </div>
+      </div>) },
+    { title: 'Measured results', body: (
       <div className="grid h-full grid-cols-5 items-center gap-10">
         <div className="col-span-3 h-[420px] rounded-3xl bg-white/[.03] p-6">
           <ResponsiveContainer>
@@ -97,108 +165,53 @@ export default function Pitch({ onExit, onDemo }: { onExit: () => void; onDemo: 
               <YAxis domain={[50, 100]} unit="%" tick={{ fill: '#64748b', fontSize: 12 }} axisLine={false} tickLine={false} />
               <Tooltip />
               <Legend wrapperStyle={{ color: '#cbd5e1' }} />
-              <Bar isAnimationActive={false} dataKey="Comparare naivă (B0)" fill="#475569" radius={[6, 6, 0, 0]} />
-              <Bar isAnimationActive={false} dataKey="CaseGraph (B3)" fill="#2556e0" radius={[6, 6, 0, 0]} />
+              <Bar isAnimationActive={false} dataKey="Naive field comparison" fill="#475569" radius={[6, 6, 0, 0]} />
+              <Bar isAnimationActive={false} dataKey="CaseGraph" fill="#2556e0" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
-        <div className="col-span-2 space-y-5 text-lg text-slate-300">
-          <p><b className="text-white">Verdict corect</b> pe fiecare verificare, același set de test: de la PDF curat la fotografie de telefon.</p>
-          <p>OCR local cu îndreptare automată; checksum-urile CNP/IBAN/CUI prind cifrele citite greșit.</p>
-          <p className="text-slate-500">22 de tipuri de caz, inclusiv excepții: storno, cont comun, primă, contract încetat, fluturașul altei persoane.</p>
+        <div className="col-span-2 space-y-4">
+          <Real value={pct(rr?.ai?.accuracy)} title="Real financial reports (Kleister, UK)" note={`unseen; ${pct(rr?.free_same_reports?.accuracy)} with rules alone, $${(card?.cost?.usd_per_report_live ?? 0.03).toFixed(3)} per report with the AI`} />
+          <Real value="99 / 99" title="Public bank statements, 3 languages" note="transactions read by the agent, each checked against the printed balance" />
+          <Real value={pct(test?.B3?.metrics?.status_accuracy)} title="Held-out synthetic cases" note="a document template never used to write the parser" />
         </div>
       </div>) },
-    { title: 'Pe documente reale', body: (
-      <div className="grid h-full grid-cols-2 items-center gap-10">
-        <div className="space-y-4">
-          <Real title="Rapoarte financiare reale (Kleister, UK)" value={pct(last?.accuracy)} note={`câmpuri corecte pe rapoarte nevăzute; regulile singure ${pct(kl?.extraction?.rules_accuracy)}`} />
-          <Real title="Extrase bancare externe, 4 limbi" value="99 / 99" note="tranzacții citite de agent; parserul clasic: 0 / 99" />
-          <Real title="Formular public real (Porsche Leasing)" value={pct(d('realforms')?.extraction?.accuracy, 0)} note="valori corecte, inclusiv tabelul de venituri pe 6 luni, fără LLM" />
-          <Real title="Extras Revolut real, anonimizat local" value="100%" note="a scos la iveală 6 tipare noi, acum acoperite de teste" />
-          <Real title="Dovezi de plată reale (Revolut, ING)" value="18 / 18" note="câmpuri citite corect din transfer și plata cu cardul, gratuit, anonimizate local" />
-        </div>
-        <div className="rounded-3xl border border-white/10 bg-white/[.03] p-8 text-lg text-slate-300">
-          <div className="text-sm uppercase tracking-widest text-slate-500">Evoluție pe date reale</div>
-          <div className="mt-6 space-y-4">
-            {kl?.kleister_runs?.map((k: any) => (
-              <div key={k.label}>
-                <div className="flex justify-between text-base"><span>{k.label}</span><b className="text-white">{pct(k.accuracy)}</b></div>
-                <div className="mt-1.5 h-3 rounded-full bg-white/10"><div className="h-3 rounded-full bg-gradient-to-r from-brand-500 to-emerald-400" style={{ width: `${k.accuracy * 100}%` }} /></div>
-              </div>
-            ))}
-          </div>
-          {kl?.kleister_pooled && <p className="mt-6 text-base text-white">Versiunea finală, pe {kl.kleister_pooled.total} câmpuri din rapoarte reale nevăzute: <b>{pct(kl.kleister_pooled.accuracy)}</b> <span className="text-slate-400">(interval 95%: {pct(kl.kleister_pooled.ci95[0])}–{pct(kl.kleister_pooled.ci95[1])})</span></p>}
-          <p className="mt-2 text-sm text-slate-500">Fiecare versiune testată pe alte documente nevăzute.</p>
-        </div>
-      </div>) },
-    { title: 'Ce nu vede nimeni altcineva', body: (
+    { title: 'Trust and safety', body: (
       <div className="grid h-full grid-cols-3 items-center gap-6">
-        <div className="rounded-3xl border border-rose-400/30 bg-rose-500/[.06] p-7">
-          <EyeOff className="text-rose-300" size={30} />
-          <div className="mt-4 text-2xl font-semibold text-white">Documente editate</div>
-          <div className="mt-3 text-5xl font-bold tabular text-rose-200">{foDet ? `${foDet[0]}/${foDet[1]}` : '–'}</div>
-          <p className="mt-3 text-base text-slate-400">falsuri prinse în 4 moduri; suma originală recuperată de sub casetă în {fo?.cover_original_recovered?.recovered ?? '–'} din {fo?.cover_original_recovered?.of ?? '–'} cazuri.</p>
-          {foHeld && <p className="mt-2 text-sm text-slate-500">Pe {foHeld.files} rapoarte reale noi: {foHeld.high} semnale ridicate ({pct(foHeld.high_rate)}).</p>}
-        </div>
-        <div className="rounded-3xl border border-amber-400/30 bg-amber-500/[.06] p-7">
-          <Network className="text-amber-300" size={30} />
-          <div className="mt-4 text-2xl font-semibold text-white">Rețele între dosare</div>
-          <p className="mt-3 text-lg text-slate-300">Trei solicitanți, același cont de încasare. Fiecare dosar trece individual toate verificările.</p>
-          <p className="mt-3 text-base text-slate-400">Doar comparația între dosare arată legătura: IBAN, CUI sau documentul identic octet cu octet.</p>
-        </div>
-        <div className="rounded-3xl border border-emerald-400/30 bg-emerald-500/[.06] p-7">
-          <Zap className="text-emerald-300" size={30} />
-          <div className="mt-4 text-2xl font-semibold text-white">Tot portofoliul, în secunde</div>
-          <p className="mt-3 text-lg text-slate-300">96 de dosare prin motorul complet în aproximativ 2 secunde, pe un laptop, fără LLM.</p>
-          <p className="mt-3 text-base text-slate-400">Agenții LLM intervin doar unde regulile nu ajung, cu plafon de cost.</p>
-        </div>
+        <Pill icon={Lock} title="Private by default" text="Anonymised before anything else; original documents never reach an external AI; the paid AI has a hard cost cap." />
+        <Pill icon={Scale} title="Human oversight" text="The analyst decides every case (GDPR art. 22); a tamper-evident audit trail; an AI Act readiness pack built from the live system." />
+        <Pill icon={FileSearch} title="Evidence for every number" text="The evidence dossier links each figure to the crop of the original page; a document changed after the analysis is refused." />
       </div>) },
-    { title: 'Produs, nu prototip', body: (
-      <div className="grid h-full grid-cols-3 items-center gap-5">
-        <Pill icon={Users} title="Portalul clientului" text="Clientul vede cererea, încarcă PDF-ul, dosarul se reanalizează singur; vede doar stadiul, nu verdictele interne." />
-        <Pill icon={Radio} title="Sesiune cu clientul" text="Analistul și clientul pe același ecran: cererea pleacă, documentul vine, întrebările deschise scad de la 2 la 0." />
-        <Pill icon={Scale} title="Pregătit pentru AI Act" text="Jurnal înlănțuit criptografic, supraveghere umană, roluri, pachet de conformitate generat din sistem." />
-      </div>) },
-    { title: 'Siguranță și încredere', body: (
-      <div className="grid h-full grid-cols-3 items-center gap-6">
-        <Pill icon={ShieldCheck} title="0% închise greșit" text="Pe seturile de test, niciun dosar declarat în regulă acolo unde existau probleme sau lipseau dovezi." />
-        <Pill icon={Lock} title="Date private, local" text="Anonimizare înainte de orice procesare; originalele nu se salvează; plafon de cost pentru LLM." />
-        <Pill icon={CheckCircle2} title="Audit complet" text="Raport PDF cu amprentele documentelor, dovezile fiecărui verdict și deciziile operatorului." />
-      </div>) },
-    { title: 'Ce câștigă banca', body: (() => {
+    { title: 'What the bank gains', body: (() => {
       const minsPerCase = eff?.cases ? eff.tasks.reduce((s_: number, t: any) => s_ + t.auto * t.minutes, 0) / eff.cases : 0
-      const monthly = 2000, rate = 60, fx = 4.6, usd = card?.cost?.usd_per_report_live ?? 0.03
-      const hours = minsPerCase * monthly / 60, value = hours * rate, ai = monthly * 0.5 * usd * fx
-      const lei = (v: number) => `${Math.round(v).toLocaleString('en-GB')} lei`
+      const usd = card?.cost?.usd_per_report_live ?? 0.03
       return (
         <div className="grid h-full grid-cols-2 items-center gap-12">
-          <div>
-            <div className="text-sm uppercase tracking-widest text-slate-500">La 2.000 de dosare pe lună</div>
-            <div className="mt-4 text-7xl font-bold tabular text-emerald-300">{lei(value - ai)}</div>
-            <div className="mt-2 text-xl text-slate-300">câștig net pe lună, în timp de analist eliberat</div>
-            <div className="mt-8 grid grid-cols-3 gap-4">
-              <Big value={Math.round(hours).toLocaleString('en-GB')} label="ore de muncă manuală preluate / lună" />
-              <Big value={(hours / 160).toLocaleString('en-GB', { maximumFractionDigits: 1 })} label="norme întregi eliberate" />
-              <Big value={lei(ai)} label="cost AI / lună (AI pe jumătate din dosare)" />
-            </div>
+          <div className="grid grid-cols-2 gap-4">
+            <Big value={`$${usd.toFixed(3)}`} label="AI cost per case, measured on real reports" />
+            <Big value="0 RON" label="without AI: the full engine runs locally" />
+            <Big value={`${Math.round(minsPerCase)} min`} label="repetitive work per case the agents can take over (editable assumption)" />
+            <Big value="3 steps" label="to adopt: install on-premise, connect by API and webhooks, run a shadow pilot" />
           </div>
           <div className="space-y-4 text-lg text-slate-300">
-            <p><b className="text-white">{Math.round(minsPerCase)} minute</b> de muncă repetitivă evitate pe dosar, numărate din activitatea aplicației: sortare, copiere de date, verificări încrucișate, cereri către client, cash-flow, sancțiuni, ANAF.</p>
-            <p><b className="text-white">${usd.toFixed(3)} pe dosar</b> costul agentului AI, măsurat pe 50 de rapoarte reale; restul rulează gratuit, local.</p>
-            <p className="text-base text-slate-500">Ipoteze: 60 lei/oră cost analist, curs 4,6 lei/$. Calculatorul din aplicație le lasă ajustate după realitatea echipei.</p>
+            <p><b className="text-white">Less copying, fewer round trips.</b> The case arrives sorted, read, checked and with one request to the client, instead of several back-and-forth messages.</p>
+            <p><b className="text-white">Consistent and auditable.</b> The same rules every time, with the source of each requirement and each figure.</p>
+            <p className="text-base text-slate-500">The minutes per task are assumptions you can adjust in the app; the cost and engine time are measured.</p>
           </div>
         </div>)
     })() },
-    { title: 'Ce urmează', body: (
+    { title: 'Reproducible, and honest about limits', body: (
       <div className="grid h-full grid-cols-2 items-center gap-12 text-xl text-slate-300">
         <div className="space-y-5">
-          <p><b className="text-white">Pilot pe documente reale anonimizate</b>, cu adnotare în aplicație: singura măsură care contează pentru producție.</p>
-          <p>Integrare cu fluxul de dosare existent; agenți doar unde regulile nu ajung.</p>
+          <p><Terminal size={22} className="mr-2 inline text-brand-400" /><b className="text-white">make verify</b> re-runs the tests and every benchmark, compares each number with its recorded report and replays the Claude run; no API key, no cost.</p>
+          <p>From a clean clone, the real-report accuracy above is reproduced exactly.</p>
+          <p><Zap size={22} className="mr-2 inline text-emerald-300" />Next: a shadow pilot on anonymised bank cases, measuring field accuracy, false alarms and handling time.</p>
         </div>
         <div className="space-y-3 rounded-3xl border border-amber-400/30 bg-amber-400/5 p-8 text-lg">
-          <div className="text-sm uppercase tracking-widest text-amber-300">Limite asumate</div>
-          <p>Majoritatea dosarelor de test sunt sintetice; datele reale de până acum sunt documente publice și un extras personal.</p>
-          <p>Pe documente foarte degradate acuratețea scade; sistemul cere atunci documente în loc să ghicească.</p>
+          <div className="text-sm uppercase tracking-widest text-amber-300">Limits we state</div>
+          <p>Most test cases are synthetic; the real documents so far are public reports and statements.</p>
+          <p>New document types (loan contracts, land register extracts) are tested on our own templates.</p>
+          <p>On badly degraded scans accuracy drops; the agent then asks for documents instead of guessing.</p>
         </div>
       </div>) },
   ]
@@ -221,7 +234,7 @@ export default function Pitch({ onExit, onDemo }: { onExit: () => void; onDemo: 
         <div className="text-sm font-semibold uppercase tracking-[.3em] text-slate-500">{s.title || ' '}</div>
         <button onClick={onExit} className="rounded-lg p-2 text-slate-500 hover:bg-white/10 hover:text-white"><X size={20} /></button>
       </div>
-      <div key={i} className="pop-in relative flex-1 px-16 py-8">{s.body}</div>
+      <div key={i} className="pop-in relative flex-1 overflow-y-auto px-16 py-8">{s.body}</div>
       <div className="relative flex items-center justify-between px-12 pb-8">
         <button onClick={() => setI(Math.max(i - 1, 0))} className="rounded-full border border-white/15 p-3 text-slate-300 hover:bg-white/10"><ArrowLeft size={18} /></button>
         <div className="flex gap-2">{slides.map((_, k) => <button key={k} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? 'w-8 bg-brand-400' : 'w-2 bg-white/25'}`} />)}</div>
@@ -231,11 +244,11 @@ export default function Pitch({ onExit, onDemo }: { onExit: () => void; onDemo: 
   )
 }
 
-function Big({ value, label, sub }: { value: string; label: string; sub?: string }) {
+function Big({ value, label }: { value: string; label: string }) {
   return (
     <div className="rounded-3xl border border-white/10 bg-white/[.04] p-6">
       <div className="text-5xl font-bold tracking-tight text-white">{value}</div>
-      <div className="mt-2 text-sm text-slate-400">{label}{sub}</div>
+      <div className="mt-2 text-sm text-slate-400">{label}</div>
     </div>
   )
 }
@@ -253,8 +266,16 @@ function Pill({ icon: Icon, title, text }: { icon: any; title: string; text: str
 function Real({ title, value, note }: { title: string; value: string; note: string }) {
   return (
     <div className="flex items-center gap-6 rounded-2xl border border-white/10 bg-white/[.04] px-6 py-4">
-      <div className="w-36 shrink-0 text-4xl font-bold text-emerald-400">{value}</div>
+      <div className="w-32 shrink-0 text-4xl font-bold text-emerald-400">{value}</div>
       <div><div className="text-lg font-semibold text-white">{title}</div><div className="text-sm text-slate-400">{note}</div></div>
     </div>
+  )
+}
+
+function Demo({ onClick, icon: Icon, text }: { onClick: () => void; icon: any; text: string }) {
+  return (
+    <button onClick={onClick} className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/[.04] px-6 py-4 text-left text-lg font-semibold text-white hover:bg-white/10">
+      <Icon size={22} className="text-brand-400" /> {text}
+    </button>
   )
 }

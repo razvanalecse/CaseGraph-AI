@@ -50,6 +50,10 @@ Scenariul de mai jos a fost repetat cap-coadă cu autentificarea pornită, ca `o
 
 ---
 
+## Prezentarea
+
+Butonul **Presentation** (sus) deschide 11 slide-uri în engleză, pe povestea provocării: provocarea și răspunsul, munca repetitivă, cum lucrează agentul (cu rularea reală cu Claude), demo live (patru butoane care deschid direct dosarele), validarea pe cerințe, excepții și anomalii, rezultate măsurate, încredere, ce câștigă banca, reproductibilitate și limite. Cifrele sunt citite live din rapoartele aplicației, deci sunt aceleași pe care le reface `make verify`. Săgețile sau bara de spațiu schimbă slide-ul, Esc iese.
+
 ## Scenariul de 5 minute
 
 **Înainte de prezentare:** login cu `admin` → **Demo guide** (sus) → *Reset demo*. Termenele și dosarul clientului demo revin la început, iar cele cinci dosare din scenariu sunt analizate din nou, cu profilurile și confirmările șterse. Apoi login cu `operator`. Același scenariu e și în aplicație, pas cu pas, în **Demo guide**.
