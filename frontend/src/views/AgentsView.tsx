@@ -1,206 +1,74 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Cpu, Power, ShieldCheck, Sparkles, TrendingUp, Wallet, X } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import { api } from '../api'
 import { j } from '../http'
-import { AGENT_BY_ID, PIPELINE } from '../agents'
 import { Panel, PageSkeleton } from '../ui'
 
 const pct = (v?: number | null) => v == null ? '–' : `${(v * 100).toFixed(1)}%`
 
+const COMPONENTS: Record<string, {name: string; when: string; fallback: string}> = {
+  extract: {name: 'Document reading assistant', when: 'The parser cannot reliably read fields. AI proposals must cite the source text.', fallback: 'PDF parsing and local OCR; unread fields remain unresolved.'},
+  investigate: {name: 'Payer attribution assistant', when: 'In the AI-enabled pipeline, R07 is unresolved and bank credits cannot be linked to the employer. Proposes payer attribution.', fallback: 'Deterministic hypothesis catalogue and numeric tests.'},
+  criticize: {name: 'Explanation review assistant', when: 'In the AI-enabled pipeline, a finding has an explanation. Looks for omitted contradictory evidence.', fallback: 'Deterministic evidence verifier.'},
+  report: {name: 'Summary writing assistant', when: 'The AI-enabled pipeline requests an operator summary. Cited evidence IDs are validated.', fallback: 'A template built from the verified findings.'},
+}
+const TOOL_NAMES: Record<string, string> = {intake: 'Intake and routing', resolve: 'Identity matching', verify: 'Cross-document rules', plan: 'Evidence request planner', cashflow: 'Cash-flow analysis', eligibility: 'Affordability calculator', sanctions: 'EU sanctions lookup', anaf: 'ANAF employer lookup'}
+
 export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }) {
   const [d, setD] = useState<any>(null)
-  const [sel, setSel] = useState<string | null>(null)
-  const [pulse, setPulse] = useState(0)
+  const [selected, setSelected] = useState<string | null>(null)
   useEffect(() => { api.agents().then(setD) }, [])
-  useEffect(() => { const t = setInterval(() => setPulse(p => (p + 1) % 8), 700); return () => clearInterval(t) }, [])
   if (!d) return <PageSkeleton />
-  const t = d.totals
-  const spent = d.ledger.usd ?? 0
-  const a = d.agents.find((x: any) => x.id === sel)
-  const flow = PIPELINE.map(p => d.agents.find((x: any) => x.id === p.id)).filter(Boolean)
-  const aiAgents = d.agents.filter((x: any) => x.kind === 'agent')
-  const tools = d.agents.filter((x: any) => x.kind === 'tool')
-
-  return (
-    <div className="mx-auto max-w-7xl space-y-6 p-8">
-      <div className="flex flex-wrap items-end gap-4">
-        <div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-slate-900">Agenți AI și unelte cu reguli</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-500">Agenții AI (Claude) decid sau propun; uneltele cu reguli calculează, fără AI. Agentul coordonator alege uneltele pas cu pas, codul verifică fiecare propunere, omul decide. Clic pe oricare pentru ce a făcut recent.</p>
-        </div>
-        <div className={`ml-auto flex items-center gap-3 rounded-2xl border px-4 py-3 ${d.llm_blocked ? 'border-slate-200 bg-white' : 'border-emerald-200 bg-emerald-50'}`}>
-          <Power size={18} className={d.llm_blocked ? 'text-slate-500' : 'text-emerald-600'} />
-          <div className="text-[12.5px]">
-            <div className={`font-semibold ${d.llm_blocked ? 'text-slate-900' : 'text-emerald-900'}`}>{d.llm_blocked ? 'Mod gratuit: AI plătit oprit' : 'AI plătit activ'}</div>
-            <div className="text-slate-500">{d.llm_blocked ? `plafonul de buget ($${d.budget_usd.toFixed(2)}) e atins; regulile, criminalistica și sarcinile adiacente funcționează integral` : `${d.llm_mode} · cheltuit $${spent.toFixed(2)} din plafonul de $${d.budget_usd.toFixed(2)}`}</div>
-          </div>
-        </div>
-      </div>
-
-      <div className="arena-bg relative overflow-hidden rounded-3xl p-6">
-        <div className="arena-grid pointer-events-none absolute inset-0 opacity-40" />
-        <div className="relative mb-2 text-[11px] font-semibold uppercase tracking-[.2em] text-brand-300">Fluxul de verificare a dosarului</div>
-        <div className="relative flex items-center justify-between gap-1 overflow-x-auto pb-2">
-          {flow.map((x: any, i: number) => {
-            const meta = AGENT_BY_ID[x.id]; const Icon = meta.icon
-            const paused = x.kind === 'agent' && d.llm_blocked
-            return (
-              <div key={x.id} className="flex items-center">
-                <button onClick={() => setSel(x.id)} className="group flex w-[118px] flex-col items-center text-center">
-                  <div className={`relative flex h-16 w-16 items-center justify-center rounded-2xl border transition ${sel === x.id ? 'scale-110' : 'group-hover:scale-105'}`}
-                    style={{ borderColor: `${meta.color}99`, background: `radial-gradient(circle at 30% 25%, ${meta.color}66, #111833 75%)`, boxShadow: pulse === i ? `0 0 34px ${meta.glow}` : `0 0 12px ${meta.glow}` }}>
-                    <Icon size={28} color={meta.color} strokeWidth={1.7} />
-                    <span className={`absolute -right-1.5 -top-1.5 rounded-full px-1.5 text-[9px] font-bold ${x.kind === 'tool' ? 'bg-slate-600 text-slate-100' : paused ? 'bg-slate-500 text-white' : 'bg-violet-500 text-white'}`}>{x.kind === 'tool' ? 'reguli' : paused ? 'în pauză' : 'AI'}</span>
-                  </div>
-                  <div className="mt-2 text-[12px] font-semibold text-white">{meta.ro}</div>
-                  <div className="text-[10.5px] tabular text-slate-400">{x.avg_ms != null ? `${x.avg_ms} ms` : '–'}</div>
-                </button>
-                {i < 7 && <ArrowRight size={16} className={`mx-0.5 shrink-0 transition ${pulse === i ? 'text-brand-300' : 'text-slate-600'}`} />}
-              </div>)
-          })}
-        </div>
-        <div className="relative mt-5 mb-2 text-[11px] font-semibold uppercase tracking-[.2em] text-emerald-300">Unelte cu reguli pentru sarcini adiacente · fără AI</div>
-        <div className="relative grid grid-cols-2 gap-3 md:grid-cols-4">
-          {tools.filter((x: any) => !PIPELINE.some(p => p.id === x.id)).map((x: any) => {
-            const meta = AGENT_BY_ID[x.id]; if (!meta) return null; const Icon = meta.icon
-            return (
-              <button key={x.id} onClick={() => setSel(x.id)} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.04] p-3 text-left hover:bg-white/[.08]">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border" style={{ borderColor: `${meta.color}99`, background: `radial-gradient(circle at 30% 25%, ${meta.color}55, #111833 75%)`, boxShadow: `0 0 14px ${meta.glow}` }}><Icon size={20} color={meta.color} /></div>
-                <div><div className="text-[13px] font-semibold text-white">{x.ro}</div><div className="line-clamp-2 text-[11px] text-slate-400">{x.role}</div></div>
-              </button>)
-          })}
-        </div>
-        <div className="relative mt-3 text-center text-[11.5px] text-slate-400">Timp mediu de decizie pe dosar: <b className="text-white">{d.total_ms} ms</b> (după citirea PDF-urilor; fără apeluri AI)</div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Tile icon={Cpu} label="Agenți AI și unelte" value={`${aiAgents.length} + ${tools.length}`} sub={`${aiAgents.length} agenți cu Claude · ${tools.length} unelte cu reguli, fără AI`} />
-        <Tile icon={Sparkles} label="Ipoteze testate" value={`${(t.hyp_supported ?? 0) + (t.hyp_refuted ?? 0) + (t.hyp_unresolved ?? 0)}`} sub={`${t.hyp_supported ?? 0} susținute · ${t.hyp_refuted ?? 0} infirmate · ${t.hyp_unresolved ?? 0} deschise`} />
-        <Tile icon={ShieldCheck} label="Valori nesigure blocate" value={`${t.dropped ?? 0}`} sub="ambigue sau neplauzibile: aruncate, nu ghicite" />
-        <Tile icon={Wallet} label="Cost AI cumulat" value={`$${spent.toFixed(2)}`} sub={`${d.ledger.calls ?? 0} apeluri · plafon $${d.budget_usd.toFixed(2)}`} />
-      </div>
-
-      <Panel title="Contribuția măsurată a fiecărui agent" sub="cât pierde sistemul când scoți agentul; cifre din testele pe date ținute deoparte">
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          {d.agents.filter((x: any) => x.impact).map((x: any) => {
-            const meta = AGENT_BY_ID[x.id], im = x.impact
-            return (
-              <button key={x.id} onClick={() => setSel(x.id)} className="rounded-2xl border border-slate-200 p-4 text-left hover:border-slate-300 hover:shadow-sm">
-                <div className="flex items-center gap-2 text-[13px] font-semibold" style={{ color: meta.color }}><meta.icon size={15} />{meta.ro}</div>
-                <div className="mt-1 text-[11.5px] text-slate-500">{im.text}</div>
-                <div className="mt-3 flex items-end gap-2">
-                  <div className="text-[26px] font-bold tabular text-slate-900">{pct(im.with)}</div>
-                  <div className="pb-1 text-[12px] text-slate-400">cu agent</div>
-                </div>
-                <div className="mt-1 h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-emerald-500" style={{ width: pct(im.with) }} /></div>
-                <div className="mt-1 h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-slate-400" style={{ width: pct(im.without) }} /></div>
-                <div className="mt-1.5 text-[12px] text-slate-600">fără agent: <b>{pct(im.without)}</b> <span className="font-semibold text-emerald-700">(+{((im.with - im.without) * 100).toFixed(1)} puncte)</span></div>
-                {im.fp_without != null && <div className="mt-0.5 text-[11.5px] text-slate-500">alarme false: {pct(im.fp_without)} → {pct(im.fp_with)}</div>}
-                {im.cleared_with != null && <div className="mt-0.5 text-[11.5px] text-slate-500">dosare închise corect: {im.cleared_without} → {im.cleared_with}</div>}
-                {im.real && <div className="mt-1 inline-block rounded-full bg-emerald-50 px-2 text-[10.5px] font-semibold text-emerald-700">documente reale</div>}
-              </button>)
-          })}
-        </div>
-      </Panel>
-
-      {[['Agenți AI', 'Claude decide sau propune; codul verifică fiecare propunere. Fără AI, fiecare are o variantă cu reguli.', aiAgents],
-        ['Unelte cu reguli', 'Cod determinist: aceleași documente dau mereu același rezultat. Agentul coordonator le folosește ca unelte.', tools]].map(([title, sub, group]: any) => (
-      <div key={title}>
-        <div className="mb-3 flex items-baseline gap-3"><h2 className="text-[16px] font-semibold text-slate-900">{title}</h2><span className="text-[12.5px] text-slate-500">{sub}</span></div>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {group.map((x: any, i: number) => {
-          const meta = AGENT_BY_ID[x.id]; const Icon = meta.icon
-          return (
-            <button key={x.id} onClick={() => setSel(x.id)} className={`group relative overflow-hidden rounded-2xl border bg-white text-left shadow-[0_1px_2px_rgba(16,24,40,.04)] transition hover:-translate-y-0.5 hover:shadow-lg ${sel === x.id ? 'border-brand-400' : 'border-slate-200/80'}`}>
-              <div className="relative h-20 overflow-hidden bg-ink-950">
-                <div className="arena-grid absolute inset-0 opacity-60" />
-                <div className="absolute inset-0" style={{ background: `radial-gradient(260px 120px at 20% 0%, ${meta.color}55, transparent 70%)` }} />
-                <div className="absolute left-4 top-3 flex h-12 w-12 items-center justify-center rounded-2xl border" style={{ borderColor: `${meta.color}88`, background: `radial-gradient(circle at 30% 25%, ${meta.color}55, #111833 75%)`, boxShadow: `0 0 22px ${meta.glow}` }}>
-                  <Icon size={22} color={meta.color} strokeWidth={1.7} /></div>
-                <div className="absolute right-4 top-3 text-right">
-                  <div className="font-mono text-[10px] text-slate-500">#{String(i + 1).padStart(2, '0')}</div>
-                  <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${x.kind === 'agent' ? (d.llm_blocked ? 'bg-amber-400/20 text-amber-200' : 'bg-violet-500/20 text-violet-200') : 'bg-white/10 text-slate-300'}`}>
-                    {x.kind === 'agent' ? (d.llm_blocked ? 'AI în pauză' : 'agent AI') : 'reguli, fără AI'}</span>
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="text-[15px] font-semibold text-slate-900">{x.ro}</div>
-                <p className="mt-1.5 line-clamp-3 text-[12.5px] leading-relaxed text-slate-600">{x.role}</p>
-                <div className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3 text-center">
-                  <Mini label="dosare" value={x.stats?.cases ?? 0} /><Mini label="acțiuni" value={x.stats?.events ?? 0} />
-                  <Mini label="apeluri AI" value={x.llm?.calls ?? (x.kind === 'agent' ? 0 : '–')} />
-                </div>
-              </div>
-            </button>)
-        })}
-      </div>
-      </div>))}
-
-      <AdaptiveScenarios />
-      <EngineComparison />
-
-      <Panel title="Cum colaborează" sub="propunere → verificare → decizie">
-        <div className="grid gap-4 text-[12.5px] text-slate-600 md:grid-cols-3">
-          <div><b className="text-slate-900">1. Agenții AI aleg și propun.</b> Coordonatorul alege uneltele pas cu pas; ceilalți citesc formate necunoscute, atribuie plătitori prescurtați, caută dovezi omise, scriu rezumatul.</div>
-          <div><b className="text-slate-900">2. Codul verifică.</b> Valoarea trebuie să apară pe rândul citat, tranzacția trebuie să existe, suma trebuie să se potrivească la ban. Altfel propunerea e respinsă.</div>
-          <div><b className="text-slate-900">3. Omul decide.</b> Fiecare verificare vine cu dovezi citate; operatorul acceptă, contestă sau cere documente. Nicio decizie de credit automată.</div>
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-3 border-t border-slate-100 pt-4 text-center">
-          <Mini label="obiecții ale criticului AI" value={t.objections_llm ?? 0} /><Mini label="obiecții ale verificatorului" value={t.objections_code ?? 0} /><Mini label="ipoteze propuse de AI" value={t.hyp_llm ?? 0} />
-        </div>
-      </Panel>
-
-      {a && (() => {
-        const meta = AGENT_BY_ID[a.id]; const Icon = meta.icon
-        return (
-          <div className="fixed inset-0 z-40 flex justify-end bg-black/30" onClick={() => setSel(null)}>
-            <div className="h-full w-full max-w-md overflow-y-auto bg-white p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
-              <div className="flex items-start gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: `${meta.color}22`, color: meta.color }}><Icon size={24} /></div>
-                <div className="flex-1"><div className="text-lg font-semibold text-slate-900">{a.ro}</div><div className="text-[12.5px] text-slate-500">{a.kind === 'agent' ? 'agent AI, cu verificare în cod' : 'unealtă cu reguli, fără AI'}</div></div>
-                <button onClick={() => setSel(null)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"><X size={18} /></button>
-              </div>
-              <p className="mt-4 text-[13px] leading-relaxed text-slate-700">{a.role}</p>
-              <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center">
-                <Mini label="timp mediu" value={a.avg_ms != null ? `${a.avg_ms} ms` : '–'} /><Mini label="dosare" value={a.stats?.cases ?? 0} /><Mini label="acțiuni" value={a.stats?.events ?? 0} />
-              </div>
-              {a.llm && <div className="mt-2 text-center text-[11.5px] text-slate-500">AI: {a.llm.calls} apeluri · {a.llm.input_tokens.toLocaleString('en-GB')} tokeni in · {a.llm.output_tokens.toLocaleString('en-GB')} out · ${a.llm.usd.toFixed(3)} ({a.llm.calls ? `$${(a.llm.usd / a.llm.calls).toFixed(4)} / apel` : ''})</div>}
-              {a.impact && <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-[12.5px] text-emerald-900"><TrendingUp size={14} className="mr-1 inline" />{a.impact.text}: {pct(a.impact.without)} → cu agent {pct(a.impact.with)}{a.impact.free_heldout != null && <span className="block text-emerald-800">Gratuit, pe {a.impact.free_heldout_n} câmpuri din 170 de rapoarte noi: {pct(a.impact.free_heldout)}</span>}</div>}
-              <div className="mt-5 text-[12px] font-semibold uppercase tracking-wider text-slate-500">Reguli de siguranță</div>
-              <div className="mt-2 space-y-1.5">{a.guardrails.map((g: string) => <div key={g} className="flex gap-2 text-[12.5px] text-slate-700"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-emerald-500" />{g}</div>)}</div>
-              <div className="mt-5 text-[12px] font-semibold uppercase tracking-wider text-slate-500">Ultimele acțiuni</div>
-              <div className="mt-2 space-y-2">
-                {a.recent.length === 0 && <div className="text-[12.5px] text-slate-400">Nimic înregistrat încă.</div>}
-                {a.recent.map((e: any, i: number) => (
-                  <div key={i} className="rounded-xl border border-slate-100 p-2.5 text-[12.5px]">
-                    <div className="flex items-center gap-2 text-[11px] text-slate-400"><button onClick={() => onOpen?.(e.case_id)} className="font-mono text-brand-600 hover:underline">{e.case_id}</button><span>{e.kind}</span><span className="ml-auto">{e.at.slice(11, 16)}</span></div>
-                    <div className="mt-0.5 text-slate-700">{e.text}</div>
-                  </div>))}
-              </div>
-            </div>
-          </div>)
-      })()}
+  const helpers = d.agents.filter((a: any) => COMPONENTS[a.id])
+  const tools = d.agents.filter((a: any) => TOOL_NAMES[a.id])
+  const detail = d.agents.find((a: any) => a.id === selected)
+  return <div className="mx-auto max-w-7xl space-y-6 p-8">
+    <div><h1 className="text-2xl font-semibold text-slate-900">AI agents and verification tools</h1>
+      <p className="mt-2 max-w-4xl text-sm text-slate-600">One tool-use coordinator, four optional AI assistants, and deterministic verification tools. These are different execution roles, not five autonomous agents communicating with one another.</p>
     </div>
-  )
-}
-
-function Tile({ icon: Icon, label, value, sub }: { icon: any; label: string; value: string; sub: string }) {
-  return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
-      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500"><Icon size={14} />{label}</div>
-      <div className="mt-2 text-[26px] font-bold tabular text-slate-900">{value}</div>
-      <div className="text-[11.5px] text-slate-500">{sub}</div>
-    </div>
-  )
-}
-
-function Mini({ label, value }: { label: string; value: number | string }) {
-  return (
-    <div>
-      <div className="text-[17px] font-bold tabular text-slate-900">{value}</div>
-      <div className="text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
-    </div>
-  )
+    <Panel title="1. Coordinator agent" sub="The component with a multi-step agent loop">
+      <div className="rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm text-slate-700">
+        <p className="font-semibold text-violet-950">Observe → choose a tool → validate the call → execute → return the observation → choose again</p>
+        <p className="mt-2">Claude through the Anthropic SDK, or a local model through Ollama, chooses the next tool in one conversation. Code checks tool preconditions and known contradictions in its reason. Repeated invalid choices hand execution to the rules policy.</p>
+        <p className="mt-2">The coordinator runs when you explicitly start it on a case. Normal case analysis uses the pipeline; it does not automatically start the coordinator. In rules mode, the same loop uses a deterministic policy and makes no model decisions.</p>
+        <p className="mt-2">Implementation: custom orchestration with native tool use. No A2A protocol or OpenAI Agents SDK. The final routing is computed by code; credit decisions remain with a person.</p>
+      </div>
+    </Panel>
+    <Panel title="2. Optional AI assistants" sub="Structured model calls for specific tasks; no independent tool-use loops">
+      <div className="grid gap-4 md:grid-cols-2">{helpers.map((a: any) => <button key={a.id} onClick={() => setSelected(a.id)} className="rounded-xl border border-slate-200 p-4 text-left hover:border-violet-300">
+        <h3 className="font-semibold text-slate-900">{COMPONENTS[a.id].name}</h3>
+        <p className="mt-2 text-sm text-slate-600"><b>Used when:</b> {COMPONENTS[a.id].when}</p>
+        <p className="mt-2 text-sm text-slate-600"><b>Without AI:</b> {COMPONENTS[a.id].fallback}</p>
+        <p className="mt-3 text-xs text-slate-500">Paid calls in the saved ledger, across all runs: {a.llm?.calls ?? 0}. Local calls and replay are not included.</p>
+      </button>)}</div>
+    </Panel>
+    <Panel title="3. How the two execution paths differ" sub="Capabilities shown here are not all active in every case">
+      <div className="grid gap-4 text-sm text-slate-600 md:grid-cols-2">
+        <div className="rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-slate-900">Coordinator run</h3><p className="mt-2">The model or rules policy selects tools. The cross-check tool runs B3 without an LLM client. The coordinator can separately call the document-reading assistant when enabled and permitted; local coordinator runs disable that reader. Payer attribution, AI review and AI reporting are not delegated by this coordinator.</p></div>
+        <div className="rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-slate-900">Analysis pipeline</h3><p className="mt-2">Code runs the analysis stages. When AI is enabled and a stage needs it, the pipeline can call the reading, attribution, review and summary assistants. They return proposals to code, rather than sending tasks directly to each other.</p></div>
+      </div>
+      <p className="mt-3 text-xs text-slate-500">Configured model mode: {d.llm_mode}. This is configuration, not proof that an AI component is currently running. Paid API budget spent: ${(d.ledger.usd ?? 0).toFixed(2)} of ${d.budget_usd.toFixed(2)}.</p>
+    </Panel>
+    <Panel title="4. Deterministic tools" sub="Rules, arithmetic, parsing and registry queries; these are not AI agents">
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">{tools.map((a: any) => <button key={a.id} onClick={() => setSelected(a.id)} className="rounded-xl border border-slate-200 p-4 text-left hover:border-slate-400">
+        <h3 className="text-sm font-semibold">{TOOL_NAMES[a.id]}</h3><p className="mt-2 text-xs text-slate-600">{a.role}</p>
+      </button>)}</div>
+      <p className="mt-3 text-xs text-slate-500">The coordinator also exposes document authenticity, requirements, income investigation and document-request tools. Stage names above describe the wider application, not a one-to-one list of callable coordinator tools.</p>
+    </Panel>
+    <Panel title="5. What the benchmark comparisons measure" sub="System component comparisons; not a measurement of autonomous agent contribution">
+      <div className="grid gap-3 md:grid-cols-2">{d.agents.filter((a: any) => a.impact).map((a: any) => <div key={a.id} className="rounded-xl border border-slate-200 p-4 text-sm">
+        <b>{a.id === 'extract' ? 'LLM-assisted financial-report extraction' : a.id === 'investigate' ? 'Deterministic investigation and verification' : TOOL_NAMES[a.id]}</b>
+        <p className="mt-2 text-slate-600">{a.id === 'extract' ? 'Same financial-report evaluation set, with and without the AI reading path.' : 'Synthetic held-out evaluation of B3 against a simplified or ablated system. These figures do not establish an LLM benefit.'}</p>
+        <p className="mt-2">Comparison: {pct(a.impact.without)} → {pct(a.impact.with)}</p>
+      </div>)}</div>
+    </Panel>
+    <AdaptiveScenarios />
+    <EngineComparison />
+    {detail && <Panel title={`${COMPONENTS[detail.id]?.name || TOOL_NAMES[detail.id] || detail.id}: stage history`} sub="Stage events can come from deterministic execution; they do not establish AI use">
+      <button className="mb-3 text-sm text-brand-600" onClick={() => setSelected(null)}>Close details</button>
+      <div className="space-y-2">{detail.recent?.length ? detail.recent.map((e: any, i: number) => <div key={i} className="rounded-lg border border-slate-200 p-3 text-sm"><button className="font-mono text-brand-600" onClick={() => onOpen?.(e.case_id)}>{e.case_id}</button><p className="mt-1 text-slate-600">{e.text}</p></div>) : <p className="text-sm text-slate-500">No stored stage events.</p>}</div>
+    </Panel>}
+  </div>
 }
 
 const ENGINE_LABEL: Record<string, string> = { rules: 'Reguli (referință)', 'qwen2.5:7b': 'Qwen 2.5 · 7B local', 'qwen3:14b': 'Qwen3 · 14B local', 'qwen3:32b': 'Qwen3 · 32B local' }
