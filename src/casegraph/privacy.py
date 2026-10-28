@@ -39,7 +39,6 @@ def erase_case(case_id: str, by: str, reason: str) -> dict:
     if c.get("extra_dir"):
         folders.add(Path(c["extra_dir"]))
     working = store.UPLOADS / case_id
-    owned = c["source"] in ("upload", "real") or working.exists()
     files = sorted({p for f in folders | {working} if f.exists() for p in f.rglob("*.pdf")})
     fingerprints = [{"file": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]
     counts = {}

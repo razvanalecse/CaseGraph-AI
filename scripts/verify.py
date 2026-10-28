@@ -75,6 +75,12 @@ def tests() -> None:
         rows[-1]["same"] = False
 
 
+def lint() -> None:
+    ok, out, _ = sh("lint (pyflakes)", ["-m", "pyflakes", "src", "tests", "scripts"])
+    n = len([l for l in out.splitlines() if l.strip()])
+    row("Teste", "avertismente de lint (nume nedefinite, importuri nefolosite)", n, 0, "make lint")
+
+
 def findings() -> None:
     for split, root, rec in [("held-out (șablon D, nefolosit la dezvoltare)", "data/heldout/test", "bench_test.json"),
                              ("validare", "data/synthetic/val", "bench_val.json")]:
@@ -205,6 +211,6 @@ def write() -> bool:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for step in (tests, findings, extraction, forensics, kleister_replay, coordinator):
+    for step in (tests, lint, findings, extraction, forensics, kleister_replay, coordinator):
         step()
     sys.exit(0 if write() else 1)

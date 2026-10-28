@@ -14,7 +14,6 @@ All agents receive document-derived text as untrusted data and have no tools.
 from __future__ import annotations
 
 import json
-from decimal import Decimal
 from itertools import combinations
 
 from casegraph.investigate import _h

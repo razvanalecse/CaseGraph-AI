@@ -53,7 +53,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     tok = json.loads(post("/api/auth/login", json.dumps({"username": USER, "password": PASSWORD}).encode()))["token"]
     _auth["Authorization"] = f"Bearer {tok}"
-    post(f"/api/cases/f01-00-m/investigate", b'{"system": "B3", "use_llm": false}')
+    post("/api/cases/f01-00-m/investigate", b'{"system": "B3", "use_llm": false}')
     post(f"/api/live/{DEMO_CASE}/restart")              # the Live Room opens on a clean demo case
 
     with sync_playwright() as p:

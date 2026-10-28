@@ -63,7 +63,6 @@ def test_upload_rejects_non_pdf(client):
 
 def test_real_case_flow(client, tmp_path, monkeypatch):
     """Upload (anonymised) -> investigate -> annotate -> scored by the benchmark."""
-    import shutil
     from pathlib import Path
     from casegraph.bench.findings import evaluate, metrics
     monkeypatch.setattr(store, "DATA", tmp_path)

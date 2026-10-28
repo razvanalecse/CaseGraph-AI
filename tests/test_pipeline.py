@@ -1,5 +1,4 @@
 """End-to-end checks on freshly generated cases (one per scenario of interest)."""
-from datetime import date
 
 import pytest
 

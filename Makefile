@@ -1,13 +1,16 @@
 PY=.venv/bin/python
 NODE_PATH_BIN=$(HOME)/.local/node/bin
 
-.PHONY: data test bench app dev ui verify verify-full
+.PHONY: data test lint bench app dev ui verify verify-full
 
 data:            ## generate and validate the synthetic dataset
 	$(PY) -m casegen.build --out data && $(PY) -m casegen.validate data
 
 test:
 	.venv/bin/pytest -q
+
+lint:            ## undefined names, unused imports and variables
+	$(PY) -m pyflakes src tests scripts
 
 verify:          ## tests + free benchmarks re-run and compared with the recorded reports -> reports/verify/VERIFY.md
 	$(PY) scripts/verify.py

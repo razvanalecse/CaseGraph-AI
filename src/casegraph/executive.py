@@ -56,7 +56,7 @@ def pdf(x: dict) -> bytes:
 
     from casegraph.services import _font
     reg, bold = _font(), _font(bold=True)
-    navy, muted, line, brand = colors.HexColor("#0f2240"), colors.HexColor("#64748b"), colors.HexColor("#dfe4ec"), colors.HexColor("#2556e0")
+    navy, muted, line = colors.HexColor("#0f2240"), colors.HexColor("#64748b"), colors.HexColor("#dfe4ec")
     base = ParagraphStyle("b", fontName=reg, fontSize=9.4, leading=12.6, textColor=colors.HexColor("#1e293b"))
     small = ParagraphStyle("s", parent=base, fontSize=7.6, leading=9.6, textColor=muted)
     h1 = ParagraphStyle("h1", parent=base, fontName=bold, fontSize=20, leading=24, textColor=navy)
@@ -96,7 +96,7 @@ def pdf(x: dict) -> bytes:
                  ("Compararea salariului și căutarea plăților în extras", "3,5 min"), ("Documente editate, sancțiuni UE, ANAF", "2 min"),
                  ("Grad de îndatorare, cererea către client, fișa de credit", "4 min")]
         rows = [[P("Pas", lab), P("Scenariu manual", lab), P("Agenți", lab)]] + [[P(t), P(m), P("motor software")] for t, m in steps] + \
-               [[Paragraph("<b>Total pe dosar</b>", base), Paragraph("<b>13 min (ipoteză)</b>", base), Paragraph(f'<b><font color="#047857">vezi rularea live</font></b>', base)]]
+               [[Paragraph("<b>Total pe dosar</b>", base), Paragraph("<b>13 min (ipoteză)</b>", base), Paragraph('<b><font color="#047857">vezi rularea live</font></b>', base)]]
         t = Table(rows, colWidths=[W * .62, W * .19, W * .19])
         t.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), .4, line), ("TOPPADDING", (0, 0), (-1, -1), 3.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
                                ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#f6f8fb"))]))

@@ -4,6 +4,9 @@ Evidence-grounded reconciliation of financial case documents (Romanian
 employment and bank documents). It prepares decisions; it never approves,
 rejects or scores fraud.
 
+See [JURY.md](JURY.md) for the 5-minute demo and likely questions, [ARCHITECTURE.md](ARCHITECTURE.md) for the
+design, and run `make verify` to re-run every reported number (no API key needed).
+
 ## Setup
 
 ```bash
@@ -315,14 +318,16 @@ document detection.
 | `src/casegraph/romania.py` | CNP, CUI, IBAN checksums; gross-to-net; Romanian formats |
 | `src/casegraph/extract/` | PDF classification and extraction with page/bbox provenance |
 | `src/casegraph/resolve.py` | Entity resolution (identifiers first, names second) |
-| `src/casegraph/rules.py` | 14 deterministic rules |
+| `src/casegraph/rules.py` | 15 deterministic rules (R01–R15) |
 | `src/casegraph/investigate.py` | Explanation catalogue, hypothesis tests, status decision rule |
 | `src/casegraph/critic.py` | Evidence verifier (citations exist, units compatible) |
 | `src/casegraph/plan.py` | Ranked verification requests (expected information gain / effort) |
 | `src/casegraph/pipeline.py` | Controller; systems B0, B2, B3 and ablations |
 | `src/casegraph/graph.py` | NetworkX evidence graph, JSON export |
 | `src/casegraph/agents.py`, `extract/llm_extractor.py`, `llm.py` | LLM agents, budget guard, replay |
-| `src/casegraph/api.py`, `store.py`, `counterfactual.py` | FastAPI, SQLite, what-if lab |
+| `src/casegraph/api.py`, `routes/` | FastAPI app and middleware; HTTP routes, one module per domain |
+| `src/casegraph/store.py`, `counterfactual.py` | SQLite, what-if lab |
+| `src/casegraph/coordinator.py` | Coordinator agent: chooses the next tool after every step |
 | `frontend/` | React + Tailwind + React Flow + Recharts UI |
 | `src/casegen/` | Synthetic case generator, renderer, validator |
 | `config/default.yaml` | Tax rates, tolerances, action costs (all assumptions) |

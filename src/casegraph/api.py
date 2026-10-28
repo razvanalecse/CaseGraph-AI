@@ -21,7 +21,9 @@ from casegraph.llm import load_env
 from casegraph.routes import (auth, back_office, batch, case_workflow, cases, common, datalab, integrations as integrations_routes,
                               operations)
 # re-exported: automations files e-mail attachments through the same path as a portal upload, and tests patch these
-from casegraph.routes.common import DEMO_CLIENT_CASE, _client, _receive_document, _require_anonymization, _token  # noqa: F401
+from casegraph.routes.common import DEMO_CLIENT_CASE, _client, _receive_document, _require_anonymization, _token
+
+__all__ = ["app", "_client", "_receive_document", "_require_anonymization"]
 
 load_env()
 app = FastAPI(title="CaseGraph AI", version="0.2.0")

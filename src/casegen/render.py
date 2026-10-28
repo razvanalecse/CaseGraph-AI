@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 
 from casegraph import romania as ro
 from casegraph.models import TruthClaim, TruthTransaction
-from casegen.latent import LatentCase, add_months
+from casegen.latent import LatentCase
 
 FONT_DIR = Path("/System/Library/Fonts/Supplemental")
 FONTS = {"A": "Arial", "B": "Times New Roman", "C": "Verdana", "D": "Georgia"}

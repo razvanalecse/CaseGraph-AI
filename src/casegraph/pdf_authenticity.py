@@ -14,7 +14,6 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import pymupdf
-from casegraph.romania import fold
 
 
 def trust_files() -> list[Path]:

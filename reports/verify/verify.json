@@ -1,17 +1,27 @@
 {
- "when": "2026-10-28 11:53",
+ "when": "2026-10-28 12:01",
  "ok": true,
  "full": false,
  "rows": [
   {
    "area": "Teste",
    "what": "teste automate trecute",
-   "now": "218 trecute, 0 picate",
+   "now": "219 trecute, 0 picate",
    "recorded": null,
    "same": true,
    "source": "tests/",
-   "now_s": "218 trecute, 0 picate",
+   "now_s": "219 trecute, 0 picate",
    "recorded_s": "—"
+  },
+  {
+   "area": "Teste",
+   "what": "avertismente de lint (nume nedefinite, importuri nefolosite)",
+   "now": 0,
+   "recorded": 0,
+   "same": true,
+   "source": "make lint",
+   "now_s": 0,
+   "recorded_s": 0
   },
   {
    "area": "Verificări încrucișate",
@@ -229,49 +239,55 @@
    "step": "tests",
    "command": "pytest -q",
    "ok": true,
-   "seconds": 30.4
+   "seconds": 32.0
+  },
+  {
+   "step": "lint (pyflakes)",
+   "command": "python -m pyflakes src tests scripts",
+   "ok": true,
+   "seconds": 0.3
   },
   {
    "step": "findings held-out (șablon D, nefolosit la dezvoltare)",
    "command": "python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json",
    "ok": true,
-   "seconds": 9.7
+   "seconds": 9.6
   },
   {
    "step": "findings validare",
    "command": "python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json",
    "ok": true,
-   "seconds": 5.0
+   "seconds": 4.9
   },
   {
    "step": "extraction held-out",
    "command": "python -m casegraph.bench.extraction data/heldout/test --out reports/verify/extraction_test.json",
    "ok": true,
-   "seconds": 1.1
+   "seconds": 1.0
   },
   {
    "step": "forensics",
    "command": "python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real",
    "ok": true,
-   "seconds": 6.0
+   "seconds": 6.1
   },
   {
    "step": "Kleister agent AI + reguli, 50 rapoarte noi (270–320)",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json",
    "ok": true,
-   "seconds": 14.4
+   "seconds": 14.3
   },
   {
    "step": "Kleister doar reguli, aceleași 50 rapoarte",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json",
    "ok": true,
-   "seconds": 13.8
+   "seconds": 13.0
   },
   {
    "step": "coordinator, trei dosare",
    "command": "python -c <script>",
    "ok": true,
-   "seconds": 6.1
+   "seconds": 6.0
   }
  ]
 }

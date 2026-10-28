@@ -1,6 +1,5 @@
 """Deterministic layer around the extraction agent: snapping amounts to the document, OCR date quirks,
 register lookups (skipped when the public register file is absent)."""
-from decimal import Decimal
 
 import pytest
 

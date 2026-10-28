@@ -2,9 +2,8 @@
 from __future__ import annotations
 
 import io
-import json
 import re
-from datetime import date, datetime
+from datetime import datetime
 
 from casegraph.llm import LLMClient, LLMUnavailable, fence
 from casegraph.models import CaseResult

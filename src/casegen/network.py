@@ -12,7 +12,6 @@ Truth for the links is in <out>/synthetic/network/links.json.
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 from pathlib import Path
 

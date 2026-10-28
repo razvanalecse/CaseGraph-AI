@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import json
 from decimal import Decimal
-from pathlib import Path
 
 from casegraph.config import ROOT
 from casegraph.extract.llm_extractor import run_agent

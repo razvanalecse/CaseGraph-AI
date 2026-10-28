@@ -73,7 +73,6 @@ def create_upload_case(files: list[tuple[str, bytes]], case_date: date, anonymiz
     """Store an uploaded case. With `anonymize` (default) originals live only in a
     temporary directory that is deleted after anonymisation."""
     import shutil
-    import tempfile
     case_id = "up-" + uuid.uuid4().hex[:8]
     docs = UPLOADS / case_id / "docs"
     docs.mkdir(parents=True)

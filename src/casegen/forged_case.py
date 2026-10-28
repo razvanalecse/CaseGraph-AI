@@ -9,7 +9,6 @@ untouched, so the amount recovered from under the box matches the salary actuall
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 from pathlib import Path
 

@@ -85,3 +85,16 @@ def test_replay_mode_without_recording_is_unavailable(tmp_path):
         assert False
     except LLMUnavailable:
         pass
+
+
+def test_live_call_over_budget_is_refused_before_any_request(tmp_path, monkeypatch):
+    import casegraph.llm as llm
+    monkeypatch.setenv("CASEGRAPH_BUDGET_USD", "0")
+    monkeypatch.setattr(llm, "spent_usd", lambda: 0.0)
+    c = LLMClient(mode="live", replay_dir=tmp_path)
+    try:
+        c.json_call("s", "u", {"type": "object"})
+        assert False
+    except LLMUnavailable as e:
+        assert "budget" in str(e)
+    assert c._client is None and c.usage.calls == 0          # the API client was never created

@@ -108,7 +108,7 @@ def recheck(by: str = "system", apply: bool = False, today: date | None = None) 
         if apply:
             for a in actions:
                 if a["type"] == "request" and not a["skipped"]:
-                    workflow.create_request(c["case_id"], DOC_REQUEST[a["doc"]][0], a["message"], [], f"agent:recheck")
+                    workflow.create_request(c["case_id"], DOC_REQUEST[a["doc"]][0], a["message"], [], "agent:recheck")
                 elif a["type"] == "reminder" and client:
                     workflow.notify(client, c["case_id"], "reminder", "Te rugăm să ne trimiți documentul cerut, ca să putem continua verificarea.")
                 elif a["type"] == "reanalyze":

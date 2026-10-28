@@ -5,7 +5,6 @@ addresses an AI must be detected, kept away from the LLM, never accepted as a va
 the verdict.
 """
 import io
-import os
 import random
 import zipfile
 from pathlib import Path

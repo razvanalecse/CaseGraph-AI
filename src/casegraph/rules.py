@@ -1,4 +1,4 @@
-"""The 14 deterministic consistency rules.
+"""The 15 deterministic consistency rules (R01-R15).
 
 Each rule returns pass / fail / missing / not_applicable. "missing" means the
 evidence needed to decide is absent; it is never treated as a contradiction.

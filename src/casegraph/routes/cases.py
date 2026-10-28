@@ -469,7 +469,7 @@ def portfolio():
     """Aggregates over the latest run of every case, for the executive dashboard."""
     from collections import Counter
     matrix: dict[str, Counter] = {}
-    routing, actions, families, flows = Counter(), Counter(), {}, Counter()
+    routing, actions, flows = Counter(), Counter(), Counter()
     durations, hyp_kinds = [], Counter()
     forensic = Counter()
     with store.connect() as con:

@@ -13,7 +13,6 @@ import re
 import sys
 from difflib import SequenceMatcher
 from functools import lru_cache
-from pathlib import Path
 
 from casegraph.config import ROOT
 
