@@ -10,6 +10,17 @@ make verify          # ~1,5 minute; scrie reports/verify/VERIFY.md
 
 Comanda rulează din nou testele și benchmark-urile gratuite, compară fiecare cifră cu raportul înregistrat din care provine și marchează orice diferență cu ✗.
 
+## Unde se vede fiecare criteriu
+
+| Criteriu | Pondere | Unde se vede în aplicație | Unde e în cod și documente |
+|---|---|---|---|
+| Designul agenților | 25% | dosar → tab **Agent coordonator**; **Situații neprevăzute**; **Agenți AI** | `coordinator.py`, `agents.py`, `extract/llm_extractor.py`; [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Funcționalitate și testabilitate | 20% | tot fluxul: încărcare → analiză → cereri → portal → reanaliză (Live Room) | `make verify` → `reports/verify/VERIFY.md`; peste 260 de teste; `make lint` |
+| Arhitectură și reproductibilitate | 15% | — | [ARCHITECTURE.md](ARCHITECTURE.md), `api.py` + `routes/`, Docker, modul `replay` |
+| Cunoașterea domeniului | 15% | dosar → **Constatări**, **Credit**; **Conformitate AI Act** | [DOMAIN.md](DOMAIN.md): fiecare regulă legată de lege, catalogul de excepții testat |
+| Originalitate | 15% | coordonatorul care explică ce sare; butonul **Dosar cu dovezi**; criminalistica PDF | `coordinator.py`, `evidence_pack.py`, `forensics.py` |
+| Valoare de business | 10% | **Adoptare în bancă**; **Eficiență și economii**; raportul pentru conducere | `adoption.py`, `executive.py` |
+
 ---
 
 ## Pornire
@@ -98,7 +109,8 @@ Creditarea e „risc ridicat” (Anexa III). Sistemul are supraveghere umană (d
 
 **14. Cât costă și cât timp economisește?**
 Fără AI: 0 lei, 96 de dosare procesate în ~2 s. Cu AI: ~$0,03 pe raport în testul real, cu plafon de buget și cache de răspunsuri. Timpul manual de comparație (13 minute pentru un dosar simplu) e o ipoteză editabilă, etichetată ca atare.
-*Dovadă:* `#/efficiency`, `#/race`, `reports/llm_spend.json`.
+Pagina **Adoptare în bancă** (`#/adoption`) arată costul măsurat pe dosar, un calculator pe volumul băncii, integrarea în trei pași, cerințele de securitate verificate pe instanța care rulează și planul de pilot de 6 săptămâni.
+*Dovadă:* `#/adoption`, `#/efficiency`, `#/race`, `src/casegraph/adoption.py`, `reports/llm_spend.json`.
 
 **15. Cum știți că o modificare nu strică rezultatele?**
 `make verify` reface toate cifrele și le compară cu rapoartele înregistrate. A prins deja o regresie reală: după o modificare a regulii R06 (brut → net), salariile în EUR erau comparate cu pragul salariului minim în lei, deci un salariu de 2.840 EUR părea „aproape de minim”, iar acuratețea pe held-out a coborât la 99,6%. Acum brutul e convertit în lei înainte de prag: cu cursul de pe fluturaș sau, dacă lipsește, cu un curs minim prudent din configurare. Cifra a revenit la 99,9%, cu teste noi pentru cazul acesta.

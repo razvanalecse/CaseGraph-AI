@@ -319,3 +319,9 @@ def monitoring_report():
 def compliance_pack():
     from casegraph import compliance
     return compliance.pack()
+
+
+@router.get("/api/adoption")
+def adoption_view():
+    from casegraph import adoption
+    return adoption.build()

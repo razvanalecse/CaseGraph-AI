@@ -1,16 +1,16 @@
 {
- "when": "2026-10-28 12:44",
+ "when": "2026-10-28 12:52",
  "ok": true,
  "full": false,
  "rows": [
   {
    "area": "Teste",
    "what": "teste automate trecute",
-   "now": "258 trecute, 0 picate",
+   "now": "260 trecute, 0 picate",
    "recorded": null,
    "same": true,
    "source": "tests/",
-   "now_s": "258 trecute, 0 picate",
+   "now_s": "260 trecute, 0 picate",
    "recorded_s": "—"
   },
   {
@@ -239,7 +239,7 @@
    "step": "tests",
    "command": "pytest -q",
    "ok": true,
-   "seconds": 49.0
+   "seconds": 48.9
   },
   {
    "step": "lint (pyflakes)",
@@ -251,13 +251,13 @@
    "step": "findings held-out (șablon D, nefolosit la dezvoltare)",
    "command": "python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json",
    "ok": true,
-   "seconds": 9.6
+   "seconds": 9.7
   },
   {
    "step": "findings validare",
    "command": "python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json",
    "ok": true,
-   "seconds": 4.9
+   "seconds": 5.0
   },
   {
    "step": "extraction held-out",
@@ -275,19 +275,19 @@
    "step": "Kleister agent AI + reguli, 50 rapoarte noi (270–320)",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json",
    "ok": true,
-   "seconds": 14.1
+   "seconds": 14.2
   },
   {
    "step": "Kleister doar reguli, aceleași 50 rapoarte",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json",
    "ok": true,
-   "seconds": 13.4
+   "seconds": 13.5
   },
   {
    "step": "coordinator, trei dosare",
    "command": "python -c <script>",
    "ok": true,
-   "seconds": 6.2
+   "seconds": 6.1
   }
  ]
 }
