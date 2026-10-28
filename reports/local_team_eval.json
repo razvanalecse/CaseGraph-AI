@@ -1,0 +1,529 @@
+{
+  "model": "qwen2.5:7b",
+  "mode": "local",
+  "scope": "Synthetic cases, offline registries, no paid calls; temporary files and isolated database.",
+  "cases": [
+    {
+      "case": "s13-00-m",
+      "routing": "request_evidence",
+      "usage": {
+        "mode": "local",
+        "model": "qwen2.5:7b",
+        "calls": 22,
+        "live_calls": 18,
+        "replayed_calls": 4,
+        "coordinator_live_calls": 14,
+        "coordinator_replayed_calls": 0,
+        "input_tokens": 43999,
+        "output_tokens": 7481
+      },
+      "assistant_activity": [
+        {
+          "assistant": "extraction",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 1,
+          "replayed_calls": 1,
+          "error": null,
+          "status": "returned"
+        },
+        {
+          "assistant": "extraction",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 1,
+          "replayed_calls": 1,
+          "error": null,
+          "status": "returned"
+        },
+        {
+          "assistant": "extraction",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 1,
+          "replayed_calls": 1,
+          "error": null,
+          "status": "returned"
+        },
+        {
+          "assistant": "investigator",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 0,
+          "replayed_calls": 1,
+          "error": null,
+          "status": "returned"
+        },
+        {
+          "assistant": "reporter",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 1,
+          "replayed_calls": 0,
+          "error": null,
+          "status": "returned",
+          "accepted": false
+        }
+      ],
+      "agent": {
+        "turns": 14,
+        "messages": 28,
+        "fallback": null,
+        "model": "qwen2.5:7b",
+        "rejected_calls": 1,
+        "unsupported_claims": 0,
+        "blocked_claims": 0,
+        "accepted_unsupported_claims": 0
+      },
+      "steps": [
+        {
+          "n": 1,
+          "tool": "read_documents",
+          "label": "Citește documentele",
+          "reason": "Trebuie să citim documentele pentru a verifica dacă există documentele lipsă, cum ar fi recunoașterea identității, contractul de muncă, certificatul de salariu și altele, deoarece aceste documente sunt lipsite din caz.",
+          "observation": "5 documente citite (fișa de identificare, contractul de muncă, adeverința de venit, fluturașul de salariu, extrasul de cont); 36 valori, 18 tranzacții. 3 documente au valori necitite de parser.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 54.2,
+          "assistant_activity": [],
+          "rejected": [
+            {
+              "tool": "read_documents",
+              "why": "missing_reason",
+              "reason": "",
+              "audit": [
+                "The tool call must include a reason grounded in the current observations."
+              ]
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "tool": "read_with_ai",
+          "label": "Citire cu AI",
+          "reason": "Există 3 valori necitite de parser, deci este necesar să verificăm aceste câmpuri pentru a ne asigura că sunt corecte.",
+          "observation": "Agentul AI a completat 0 valori, fiecare verificată pe rândul citat. AI indisponibil pentru unele documente (local model returned malformed JSON); rămân la parser.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 98578.9,
+          "assistant_activity": [
+            {
+              "assistant": "extraction",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 1,
+              "replayed_calls": 1,
+              "error": null,
+              "status": "returned"
+            },
+            {
+              "assistant": "extraction",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 1,
+              "replayed_calls": 1,
+              "error": null,
+              "status": "returned"
+            },
+            {
+              "assistant": "extraction",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 1,
+              "replayed_calls": 1,
+              "error": null,
+              "status": "returned"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "tool": "check_authenticity",
+          "label": "Verifică autenticitatea",
+          "reason": "Există câmpuri care nu au fost citite corect de parser și ar putea fi editate, deci este necesar să verificăm autenticitatea acestor documente.",
+          "observation": "Niciun semn de editare.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 352.7,
+          "assistant_activity": []
+        },
+        {
+          "n": 4,
+          "tool": "cross_check",
+          "label": "Verificări încrucișate",
+          "reason": "Avem documente citite și autenticitățile verificate, deci este necesar să rulăm verificările încrucișate pentru a identifica eventualele inconcordanțe sau anomalii.",
+          "observation": "15 verificări: 14 în regulă, 0 explicate, 0 contrazise, 1 fără dovezi suficiente. Deschise: R07 Nicio încasare unică de la angajator nu egalează netul în fereastra de plată.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 37.9,
+          "assistant_activity": []
+        },
+        {
+          "n": 5,
+          "tool": "investigate_income",
+          "label": "Investigate income discrepancies",
+          "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, necesitând investigație pentru a determina dacă există o explicație valabilă pentru această discrepanță.",
+          "observation": "{\"rules\": [\"R07\"], \"sources\": [{\"document\": \"03_salary_certificate.pdf\", \"key\": \"declared_income\", \"value\": \"10659.00\", \"sources\": [{\"doc_id\": \"03_salary_certificate\", \"page\": 1, \"bbox\": [50.0, 138.4, 363.2, 148.1], \"text\": \"În luna august 2026 a realizat un venit net de 10659.00 RON.\"}]}, {\"document\": \"04_payslip.pdf\", \"key\": \"gross\", \"value\": \"18220.00\", \"sources\": [{\"doc_id\": \"04_payslip\", \"page\": 1, \"bbox\": [50.0, 161.4, 193.9, 171.1], \"text\": \"Brut realizat: 18220.00 RON\"}]}, {\"document\": \"04_payslip.pdf\", \"key\": \"net\", \"value\": \"10659.00\", \"sources\": [{\"doc_id\": \"04_payslip\", \"page\": 1, \"bbox\": [50.0, 221.4, 193.6, 231.1], \"text\": \"Net de plată: 10659.00 RON\"}]}], \"findings\": [{\"finding_id\": \"s13-00-m:R07\", \"rule_id\": \"R07\", \"status\": \"insufficient_evidence\", \"summary\": \"Nicio încasare unică de la angajator nu egalează netul în fereastra de plată.\", \"rule_result\": {\"rule_id\": \"R07\", \"outcome\": \"fail\", \"claim_ids\": [\"04_payslip:net\"], \"tx_ids\": [], \"detail\": {\"window\": [\"2026-08-15\", \"2026-09-15\"], \"net\": \"10659.00\", \"employer_credits\": []}, \"message\": \"Nicio încasare unică de la angajator nu egalează netul în fereastra de plată.\"}, \"hypotheses\": [{\"hyp_id\": \"R07:multiple_payments\", \"rule_id\": \"R07\", \"kind\": \"multiple_payments\", \"statement\": \"Mai multe încasări de la angajator însumează netul.\", \"supporting\": [], \"contradicting\": [], \"untested_assumptions\": [], \"status\": \"refuted\", \"proposed_by\": \"catalogue\"}, {\"hyp_id\": \"R07:period_shift\", \"rule_id\": \"R07\", \"kind\": \"period_shift\", \"statement\": \"Salariul poate fi plătit după sfârșitul extrasului.\", \"supporting\": [], \"contradicting\": [], \"untested_assumptions\": [\"statement ends 2026-09-30, before 2026-10-10\"], \"status\": \"unresolved\", \"proposed_by\": \"catalogue\"}], \"objections\": [], \"actions\": [{\"action_id\": \"act:request_full_statement\", \"rule_id\": \"R07\", \"kind\": \"request_full_statement\", \"question_ro\": \"Vă rugăm să transmiteți extrasul de cont complet pentru perioada 2026-08-15 - 2026-10-10.\", \"question_en\": \"Please provide the complete bank statement for 2026-08-15 - 2026-10-10.\", \"effort_min\": 5.0, \"customer_contact\": true, \"expected_entropy_reduction\": 1.0, \"utility\": 0.1}], \"evidence\": [\"payslip.net\"]}], \"requires_human_review\": false}",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 0.1,
+          "assistant_activity": []
+        },
+        {
+          "n": 6,
+          "tool": "attribute_payers_ai",
+          "label": "AI payer attribution",
+          "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, necesitând atribuirea corectă a pătrocniților pentru a determina dacă există o explicație valabilă pentru această discrepanță.",
+          "observation": "Payer attribution returned 0 verified proposals; R07 is insufficient_evidence.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 32.2,
+          "assistant_activity": [
+            {
+              "assistant": "investigator",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 0,
+              "replayed_calls": 1,
+              "error": null,
+              "status": "returned"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "tool": "check_employer",
+          "label": "Angajator la ANAF",
+          "reason": "Avem documente care indică că angajatorul este activ în ANAF, dar trebuie să verificăm dacă există alte informații relevante despre acest angajator.",
+          "observation": "ANAF nu răspunde (offline evaluation); verificarea rămâne de reluat, dosarul merge mai departe.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 0.0,
+          "assistant_activity": []
+        },
+        {
+          "n": 8,
+          "tool": "screen_sanctions",
+          "label": "Sancțiuni UE",
+          "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, iar ANAF este indisponibilă, deci este necesar să verificăm dacă cliențul sau angajatorul se află în lista consolidată de sancțiuni a UE.",
+          "observation": "Lista de sancțiuni UE nu e descărcată pe acest server; verificarea e marcată de făcut.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 0.0,
+          "assistant_activity": []
+        },
+        {
+          "n": 9,
+          "tool": "assess_affordability",
+          "label": "Grad de îndatorare",
+          "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, iar ANAF și lista de sancțiuni UE sunt indisponibile, deci este necesar să evaluăm capacitatea de plătire a cliențului pentru a determina dacă poate finanța îndatorarea.",
+          "observation": "Venit eligibil 10659.00 lei (minimul dintre netul de pe fluturaș și media încasată); rate existente 335.43 lei; rată nouă maximă 3928.17 lei la limita BNR de 40%.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 1.1,
+          "assistant_activity": []
+        },
+        {
+          "n": 10,
+          "tool": "check_requirements",
+          "label": "Documente necesare",
+          "reason": "Avem documente citite, autenticități verificate, verificarea încrucișată și evaluarea capacitații de plătire, dar trebuie să verificăm dacă toate documentele necesare sunt prezentă și dacă sunt corect atribuite pătrocniții.",
+          "observation": "Credit de nevoi personale, preaprobare; titular Mureșan Mihai. Documentele obligatorii sunt complete.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 13.1,
+          "assistant_activity": []
+        },
+        {
+          "n": 11,
+          "tool": "request_documents",
+          "label": "Cere documente",
+          "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, iar ANAF și lista de sancțiuni UE sunt indisponibile, deci este necesar să cerem documentele lipsă pentru a completa procesul.",
+          "observation": "1 cereri către client pregătite (simulare): Vă rugăm să transmiteți extrasul de cont complet pentru perioada 2026-08-15 - 2026-10-10..",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 0.0,
+          "assistant_activity": []
+        },
+        {
+          "n": 12,
+          "tool": "write_summary_ai",
+          "label": "AI case summary",
+          "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, iar ANAF și lista de sancțiuni UE sunt indisponibile, deci este necesar să scriem un rezumat pentru a evidenția starea actuală a cazului și sugestii pentru următoarele pași.",
+          "observation": "{\"summary_source\": \"template\", \"summary\": \"R07 - insufficient_evidence: Nicio încasare unică de la angajator nu egalează netul în fereastra de plată. [payslip.net]\"}",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 3113.7,
+          "assistant_activity": [
+            {
+              "assistant": "reporter",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 1,
+              "replayed_calls": 0,
+              "error": null,
+              "status": "returned",
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "tool": "finish",
+          "label": "Încheie",
+          "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, iar ANAF și lista de sancțiuni UE sunt indisponibile. S-au cerut documentele lipsă și s-au verificat documentele existente. S-a evaluat capacitatea de plătire a cliențului. Traseul pentru analist este calculat din dovezi.",
+          "observation": "Propunere pentru analist: cere documente (R07: Nicio încasare unică de la angajator nu egalează netul în fereastra de plată).",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 0.0,
+          "assistant_activity": []
+        }
+      ]
+    },
+    {
+      "case": "s03-00-m",
+      "routing": "clear",
+      "usage": {
+        "mode": "local",
+        "model": "qwen2.5:7b",
+        "calls": 18,
+        "live_calls": 14,
+        "replayed_calls": 4,
+        "coordinator_live_calls": 9,
+        "coordinator_replayed_calls": 2,
+        "input_tokens": 23974,
+        "output_tokens": 2897
+      },
+      "assistant_activity": [
+        {
+          "assistant": "extraction",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 2,
+          "replayed_calls": 0,
+          "error": null,
+          "status": "returned"
+        },
+        {
+          "assistant": "extraction",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 0,
+          "replayed_calls": 1,
+          "error": null,
+          "status": "returned"
+        },
+        {
+          "assistant": "extraction",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 1,
+          "replayed_calls": 1,
+          "error": null,
+          "status": "returned"
+        },
+        {
+          "assistant": "critic",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 1,
+          "replayed_calls": 0,
+          "error": null,
+          "status": "returned"
+        },
+        {
+          "assistant": "reporter",
+          "mode": "local",
+          "model": "qwen2.5:7b",
+          "model_calls": 1,
+          "replayed_calls": 0,
+          "error": null,
+          "status": "returned",
+          "accepted": false
+        }
+      ],
+      "agent": {
+        "turns": 11,
+        "messages": 22,
+        "fallback": null,
+        "model": "qwen2.5:7b",
+        "rejected_calls": 0,
+        "unsupported_claims": 0,
+        "blocked_claims": 0,
+        "accepted_unsupported_claims": 0
+      },
+      "steps": [
+        {
+          "n": 1,
+          "tool": "read_documents",
+          "label": "Citește documentele",
+          "reason": "Trebuie verificat documentele pentru a confirma identitatea cliențului și a verifica documentele necesare, deoarece documentele necesare nu au fost încă citite.",
+          "observation": "5 documente citite (fișa de identificare, contractul de muncă, adeverința de venit, fluturașul de salariu, extrasul de cont); 36 valori, 18 tranzacții. 3 documente au valori necitite de parser.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 33.6,
+          "assistant_activity": []
+        },
+        {
+          "n": 2,
+          "tool": "read_with_ai",
+          "label": "Citire cu AI",
+          "reason": "Parserul nu a citit trei valori din documente, astfel că trebuie verificat cu AI dacă aceste valori sunt corecte.",
+          "observation": "Agentul AI a completat 1 valori, fiecare verificată pe rândul citat. AI indisponibil pentru unele documente (local model returned malformed JSON); rămân la parser.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 23185.0,
+          "assistant_activity": [
+            {
+              "assistant": "extraction",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 2,
+              "replayed_calls": 0,
+              "error": null,
+              "status": "returned"
+            },
+            {
+              "assistant": "extraction",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 0,
+              "replayed_calls": 1,
+              "error": null,
+              "status": "returned"
+            },
+            {
+              "assistant": "extraction",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 1,
+              "replayed_calls": 1,
+              "error": null,
+              "status": "returned"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "tool": "check_authenticity",
+          "label": "Verifică autenticitatea",
+          "reason": "Parserul și AI-ul au identificat câteva valori care pot fi suprapuse sau editate, astfel că este necesară verificarea autenticității documentelor.",
+          "observation": "Niciun semn de editare.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 250.6,
+          "assistant_activity": []
+        },
+        {
+          "n": 4,
+          "tool": "cross_check",
+          "label": "Verificări încrucișate",
+          "reason": "Există documente care pot fi comparate între ele pentru a confirma coerența informațiilor, deoarece documentele necesare nu au fost încă verificate între ele.",
+          "observation": "15 verificări: 14 în regulă, 1 explicate, 0 contrazise, 0 fără dovezi suficiente.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 24.5,
+          "assistant_activity": []
+        },
+        {
+          "n": 5,
+          "tool": "review_explanations_ai",
+          "label": "AI evidence review",
+          "reason": "Există o verificare care necesită explicații, deoarece informațiile pot fi suplimentare pentru continuarea procesului.",
+          "observation": "AI evidence review returned 0 objections with validated evidence IDs.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 2351.9,
+          "assistant_activity": [
+            {
+              "assistant": "critic",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 1,
+              "replayed_calls": 0,
+              "error": null,
+              "status": "returned"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "tool": "check_employer",
+          "label": "Angajator la ANAF",
+          "reason": "Angajatorul nu a fost încă verificat în ANAF, deoarece informația CUI este prezentă și ar trebui verificată pentru a confirma că angajatorul este activ și că vechimea de muncă este corectă.",
+          "observation": "ANAF nu răspunde (offline evaluation); verificarea rămâne de reluat, dosarul merge mai departe.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 0.0,
+          "assistant_activity": []
+        },
+        {
+          "n": 7,
+          "tool": "screen_sanctions",
+          "label": "Sancțiuni UE",
+          "reason": "Angajatorul și solicitantul nu au fost încă verificat în lista consolidată de sancțiuni a UE, deoarece aceste verificări sunt esențiale pentru a confirma că clienții nu sunt implicați în activități ilegale sau sancționate.",
+          "observation": "Lista de sancțiuni UE nu e descărcată pe acest server; verificarea e marcată de făcut.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 0.0,
+          "assistant_activity": []
+        },
+        {
+          "n": 8,
+          "tool": "check_requirements",
+          "label": "Documente necesare",
+          "reason": "Încă nu s-au verificat documentele necesare pentru a confirma că toate cerințele pentru acordarea creditului sunt îndeplinite.",
+          "observation": "Credit de nevoi personale, preaprobare; titular Constantinescu Ana. Documentele obligatorii sunt complete.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 8.8,
+          "assistant_activity": []
+        },
+        {
+          "n": 9,
+          "tool": "assess_affordability",
+          "label": "Grad de îndatorare",
+          "reason": "Este necesară verificarea solidarității financiare a solicitantului pentru a confirma că are capacitatea de a rambursa creditul.",
+          "observation": "Venit eligibil 4655.50 lei (minimul dintre netul de pe fluturaș și media încasată); rate existente 248.05 lei; rată nouă maximă 1614.15 lei la limita BNR de 40%.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 1.1,
+          "assistant_activity": []
+        },
+        {
+          "n": 10,
+          "tool": "write_summary_ai",
+          "label": "AI case summary",
+          "reason": "Toate documentele necesare sunt verificate și verificate, afordabilitatea este confirmată și nu există documente suplimentare necesare. Este timpul să scriem un resumă al cazului.",
+          "observation": "{\"summary_source\": \"template\", \"summary\": \"R07 - explained: Nicio încasare unică de la angajator nu egalează netul în fereastra de plată. [payslip.net] [bank_statement.tx.2026-08-26.2345.00] [bank_statement.tx.2026-09-09.3475.00]\"}",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 817.9,
+          "assistant_activity": [
+            {
+              "assistant": "reporter",
+              "mode": "local",
+              "model": "qwen2.5:7b",
+              "model_calls": 1,
+              "replayed_calls": 0,
+              "error": null,
+              "status": "returned",
+              "accepted": false
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "tool": "finish",
+          "label": "Încheie",
+          "reason": "Toate verificările obligatorii au fost efectuate și nu există documente suplimentare necesare. Este timpul să încheiem analiza și să propunem traseul pentru analist.",
+          "observation": "Propunere pentru analist: fără probleme deschise.",
+          "status": "ok",
+          "decided_by": "llm",
+          "ms": 0.0,
+          "assistant_activity": []
+        }
+      ]
+    }
+  ]
+}

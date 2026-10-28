@@ -86,7 +86,7 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
 
   const startLive = () => {
     reset(); setMode('live')
-    const es = new EventSource(`/api/cases/${id}/investigate/stream?use_llm=${useLlm}`)
+    const es = new EventSource(`/api/cases/${id}/investigate/stream?use_llm=${useLlm}&engine=${useLlm ? 'claude' : 'local'}`)
     es.addEventListener('event', m => setQueue(q => [...q, JSON.parse((m as MessageEvent).data)]))
     es.addEventListener('done', m => { setStreamDone(JSON.parse((m as MessageEvent).data)); es.close() })
     es.addEventListener('error', m => {
@@ -120,10 +120,10 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
         <Hud icon={Timer} label="timp real" value={`${realMs < 10 ? realMs.toFixed(1) : realMs.toFixed(0)} ms`} />
         <Hud icon={Zap} label="evenimente" value={String(shown.length)} />
         <Hud icon={Gauge} label="misiune" value={`${closed}/${N_RULES} închise`} />
-        <Hud icon={Coins} label="LLM" value={streamDone?.llm?.calls ? `${streamDone.llm.calls} apeluri` : useLlm ? 'pornit' : 'oprit'} />
+        <Hud icon={Coins} label="LLM" value={streamDone?.llm?.calls ? `${streamDone.llm.calls} apeluri` : useLlm ? 'Claude' : 'Local AI'} />
         <div className="ml-auto flex items-center gap-3">
           <label className="flex items-center gap-2 text-xs text-slate-400">
-            <input type="checkbox" checked={useLlm} onChange={e => setUseLlm(e.target.checked)} className="accent-brand-500" /> agenți LLM (cost real)
+            <input type="checkbox" checked={useLlm} onChange={e => setUseLlm(e.target.checked)} className="accent-brand-500" /> Use Claude instead of local AI (paid API)
           </label>
           <button onClick={startReplay} disabled={!result?.events?.length || queue.length > 0}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/5 disabled:opacity-40">

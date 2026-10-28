@@ -29,7 +29,7 @@ from typing import Callable
 
 from casegraph.extract.incremental import DOCUMENT_READ_CACHE, DocumentReadCache
 
-MAX_STEPS = 14
+MAX_STEPS = 20
 REQUIRED = ["id_record", "employment_contract", "salary_certificate", "payslip", "bank_statement"]
 DOC_RO = {"id_record": "fișa de identificare", "employment_contract": "contractul de muncă", "salary_certificate": "adeverința de venit",
           "payslip": "fluturașul de salariu", "bank_statement": "extrasul de cont", "addendum": "actul adițional",
@@ -59,6 +59,8 @@ class State:
     client: object | None = None              # LLMClient for the AI reader and the llm policy
     apply: bool = False                       # write requests and the result to the case
     anaf_check: Callable | None = None        # another ANAF client (the unexpected-situations page points it at a dead address)
+    specialists: bool = False
+    assistant_activity: list = field(default_factory=list)
     ai_reader: bool = True                    # False: the AI only chooses the steps, it does not read documents
     read_cache: DocumentReadCache | None = None
     reading: dict = field(default_factory=lambda: {"parsed": 0, "reused": 0})
@@ -110,17 +112,20 @@ class State:
             return []
         return [f for f in self.result.findings if f.status.value in ("contradicted", "insufficient_evidence")]
 
-    def ai_status(self) -> tuple[bool, str]:
+    def model_status(self) -> tuple[bool, str]:
         from casegraph import privacy
         if self.client is None or getattr(self.client, "mode", "off") == "off":
-            return False, "agenții AI sunt opriți (mod gratuit)"
-        if not self.ai_reader:
-            return False, "citirea cu AI e oprită pentru această rulare"
+            return False, "AI is disabled"
+        if getattr(self.client, "mode", "off") == "local":
+            return True, "local model; no external document transfer"
         if self.case:
-            ok, why = privacy.llm_allowed(self.case)
-            if not ok:
-                return False, why
+            return privacy.llm_allowed(self.case)
         return True, ""
+
+    def ai_status(self) -> tuple[bool, str]:
+        if not self.ai_reader:
+            return False, "AI document reading is disabled for this run"
+        return self.model_status()
 
 
 # ------------------------------------------------------------------ tools
@@ -162,7 +167,10 @@ def _read_ai(s: State) -> str:
         return f"Nu am trimis documentele la AI: {why}. Valorile lipsă rămân de cerut sau de completat de analist."
     added, errors = 0, []
     for e in s.needing_ai():
-        rep = run_agent(e, s.client)
+        rep = _assistant(s, "extraction", lambda: run_agent(e, s.client))
+        if rep is None:
+            errors.append("Document assistant unavailable")
+            continue
         added += len(rep.accepted) + rep.tx_added
         if rep.error:
             errors.append(rep.error)
@@ -236,6 +244,103 @@ def _investigate_income(s: State) -> str:
         "findings": [f.model_dump(mode="json") for f in conflicts],
         "requires_human_review": any(f.status.value == "contradicted" for f in conflicts)}
     return json.dumps(s.income_investigation, ensure_ascii=False)
+
+
+def _assistant(s: State, name: str, operation):
+    usage = getattr(s.client, "usage", None)
+    before = (getattr(usage, "calls", 0), getattr(usage, "replayed", 0))
+    try:
+        value = operation()
+        error = None
+    except Exception as exc:
+        value, error = None, f"{type(exc).__name__}: {str(exc)[:120]}"
+    after = (getattr(usage, "calls", 0), getattr(usage, "replayed", 0))
+    s.assistant_activity.append({"assistant": name, "mode": getattr(s.client, "mode", "off"),
+        "model": getattr(s.client, "model", None), "model_calls": after[0] - before[0],
+        "replayed_calls": after[1] - before[1], "error": error,
+        "status": "error" if error else "returned" if after != before else "no_model_response"})
+    return value
+
+
+def _specialist_view(s: State):
+    from casegraph.requirements import split_coborrowers
+    from casegraph.resolve import resolve
+    from casegraph.rules import CaseView
+    unique = {e.document.sha256: e for e in reversed(s.extractions)}
+    primary, _, _ = split_coborrowers(list(reversed(list(unique.values()))))
+    claims = [c for e in primary for c in e.claims]
+    view = CaseView(claims=claims, transactions=[t for e in primary for t in e.transactions],
+                    resolution=resolve(claims), case_date=s.case_date)
+    view.rule_results = [f.rule_result for f in s.result.findings]
+    return view
+
+
+def _refresh_assisted(s: State, view):
+    from casegraph import plan
+    from casegraph.forensics import apply_to_result
+    from casegraph.models import FindingStatus
+    s.result.actions = plan.plan(view, s.result.findings)
+    s.result.routing = ("human_review" if any(f.status == FindingStatus.CONTRADICTED for f in s.result.findings)
+                        else "request_evidence" if s.open_findings() else "clear")
+    apply_to_result(s.result, s.docs_dir)
+    s.result_dict = json.loads(s.result.model_dump_json())
+
+
+def _attribute_ai(s: State) -> str:
+    from casegraph import agents, critic, investigate
+    from casegraph.pipeline import evidence_keys
+    view = _specialist_view(s)
+    finding = next(f for f in s.result.findings if f.rule_id == "R07")
+    hypotheses = _assistant(s, "investigator", lambda: agents.investigator_attribution(view, s.client, finding.hypotheses)) or []
+    finding.hypotheses.extend(hypotheses)
+    finding.objections.extend(critic.verify(view, hypotheses))
+    finding.status = investigate.decide_status(finding.rule_result, finding.hypotheses,
+                                               {o.target_hyp_id for o in finding.objections})
+    finding.evidence = evidence_keys(view, finding)
+    _refresh_assisted(s, view)
+    return f"Payer attribution returned {len(hypotheses)} verified proposals; R07 is {finding.status.value}."
+
+
+def _review_ai(s: State) -> str:
+    from casegraph import agents, investigate
+    view = _specialist_view(s)
+    count = 0
+    for finding in s.result.findings:
+        if finding.status.value != "explained":
+            continue
+        objections = _assistant(s, "critic", lambda f=finding: agents.llm_critic(view, f, s.client)) or []
+        finding.objections.extend(objections)
+        count += len(objections)
+        finding.status = investigate.decide_status(finding.rule_result, finding.hypotheses,
+                                                   {o.target_hyp_id for o in finding.objections})
+    _refresh_assisted(s, view)
+    return f"AI evidence review returned {count} objections with validated evidence IDs."
+
+
+def _report_ai(s: State) -> str:
+    import copy
+    from casegraph import agents
+    shadow = copy.copy(s)
+    _finish(shadow)
+    s.result.routing = shadow.final["routing"]
+    report = _assistant(s, "reporter", lambda: agents.reporter(s.result, s.client))
+    if report is None:
+        report = agents.template_report(s.result)
+    s.result.report.update(report)
+    s.assistant_activity[-1]["accepted"] = report.get("source") == "llm"
+    s.result_dict = json.loads(s.result.model_dump_json())
+    return json.dumps({"summary_source": report.get("source"), "summary": report.get("summary_en", "")}, ensure_ascii=False)
+
+
+def _specialists_on(s: State) -> bool:
+    return s.specialists and s.model_status()[0] and s.result is not None and not s.stale
+
+
+def _report_ready(s: State) -> bool:
+    required = ("check_authenticity", "cross_check", "check_requirements", "request_documents",
+                "investigate_income", "attribute_payers_ai", "review_explanations_ai",
+                "check_employer", "screen_sanctions", "assess_affordability", "check_loans", "check_property")
+    return _specialists_on(s) and not any(not s.used.get(n) and TOOLS[n].ready(s) for n in required)
 
 
 def _employer(s: State) -> str:
@@ -386,6 +491,15 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
     Tool("investigate_income", "Investigate income discrepancies",
          "Compare conflicting income sources, citations and tested explanations; preserve unresolved findings for human review.",
          _investigate_income, lambda s: bool(_income_conflicts(s)) and not s.stale),
+    Tool("attribute_payers_ai", "AI payer attribution", "Delegate unresolved salary payer attribution to the AI specialist; code verifies amounts and cited transactions.",
+         _attribute_ai, lambda s: _specialists_on(s) and not s.used.get("check_requirements")
+         and any(f.rule_id == "R07" and f.status.value in ("contradicted", "insufficient_evidence") for f in s.result.findings)),
+    Tool("review_explanations_ai", "AI evidence review", "Delegate explained findings to the AI critic; code validates cited objections.",
+         _review_ai, lambda s: _specialists_on(s) and not s.used.get("check_requirements")
+         and not (TOOLS["attribute_payers_ai"].ready(s) and not s.used.get("attribute_payers_ai"))
+         and any(f.status.value == "explained" for f in s.result.findings)),
+    Tool("write_summary_ai", "AI case summary", "Ask the reporting assistant for a cited operator summary after required checks and specialist reviews.",
+         _report_ai, _report_ready),
     Tool("check_employer", "Angajator la ANAF", "Caută angajatorul după CUI în registrul public ANAF (activ, radiat, vechime).",
          _employer, lambda s: s.result is not None and bool(s.claim("employer_cui"))),
     Tool("screen_sanctions", "Sancțiuni UE", "Caută solicitantul și angajatorul în lista consolidată de sancțiuni a UE.",
@@ -393,7 +507,8 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
     Tool("assess_affordability", "Grad de îndatorare", "Calculează venitul eligibil și rata maximă după limitele BNR.",
          _affordability, lambda s: s.result is not None and {"payslip", "bank_statement"} <= s.types() and not s.forensic_high),
     Tool("check_requirements", "Documente necesare", "Alege lista de documente după produs, etapă, titular și codebitori și verifică ce lipsește pentru fiecare.",
-         _requirements, lambda s: s.result is not None and not s.stale),
+         _requirements, lambda s: s.result is not None and not s.stale
+         and not any(TOOLS[n].ready(s) and not s.used.get(n) for n in ("attribute_payers_ai", "review_explanations_ai"))),
     Tool("check_loans", "Credite de refinanțat", "Grupează contractele și adresele de refinanțare pe credit, compară datele și verifică vechimea soldului.",
          _loans, lambda s: s.result is not None and s.has(("loan_contract", "refinancing_letter"))),
     Tool("check_property", "Documentele imobilului", "Compară antecontractul, cartea funciară, cadastrul și certificatul energetic: număr cadastral, adresă, proprietar, sarcini.",
@@ -408,13 +523,16 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
 ]}
 
 
-MUST_BEFORE_FINISH = ("check_authenticity", "cross_check", "check_requirements", "request_documents", "investigate_income")
+MUST_BEFORE_FINISH = ("check_authenticity", "cross_check", "check_requirements", "request_documents", "investigate_income", "attribute_payers_ai", "review_explanations_ai", "write_summary_ai")
 
 
 def missing_before_finish(s: State) -> list[str]:
     """The checks finish waits for, whoever picks the steps: an agent may choose the order and the extras, but it
     cannot close a case whose authenticity, cross-checks or required documents were never looked at."""
-    return [n for n in MUST_BEFORE_FINISH if not s.used.get(n) and TOOLS[n].ready(s)]
+    required = list(MUST_BEFORE_FINISH)
+    if s.specialists:
+        required += ["check_employer", "screen_sanctions", "assess_affordability", "check_loans", "check_property"]
+    return [n for n in required if not s.used.get(n) and TOOLS[n].ready(s)]
 
 
 AUDIT_TEXT = {
@@ -483,6 +601,8 @@ def rules_policy(s: State) -> tuple[str, str]:
         lambda: pick("cross_check", "Am valori noi de la agentul AI; refac verificările încrucișate." if s.result is not None
                      else "Compar documentele între ele: identitate, angajator, salariu declarat, încasat și calculat."),
         lambda: pick("investigate_income", "Income checks disagree; inspect the cited sources and tested explanations before continuing."),
+        lambda: pick("attribute_payers_ai", "Delegate the unresolved payer attribution, then validate its evidence."),
+        lambda: pick("review_explanations_ai", "Ask the evidence critic to challenge the explanations before requesting documents."),
         lambda: pick("check_requirements", "Stabilesc ce documente cere produsul pentru fiecare participant și verific ce lipsește."),
         lambda: pick("check_loans", "Dosarul are documente de credit: le grupez pe credite și verific soldul și contul de rambursare."),
         lambda: pick("check_property", "Dosarul are documentele unui imobil: le compar între ele înainte de evaluarea juridică."),
@@ -490,6 +610,7 @@ def rules_policy(s: State) -> tuple[str, str]:
         lambda: pick("screen_sanctions", "Verific numele solicitantului și al angajatorului în lista de sancțiuni UE."),
         lambda: pick("assess_affordability", "Am fluturaș și extras, fără semne de editare: calculez venitul eligibil și gradul de îndatorare."),
         lambda: pick("request_documents", "Lipsesc documente sau dovezi: pregătesc cererile către client."),
+        lambda: pick("write_summary_ai", "Delegate the final cited summary after completing required checks."),
         lambda: pick("finish", "Am tot ce pot afla automat; închid și propun traseul."),
     ]
     for st in steps:
@@ -566,7 +687,10 @@ class ToolUseAgent:
             self.pending = None
         for _ in range(self.TRIES):
             try:
-                out = s.client.tool_turn(AGENT_SYSTEM, self.tools, self.messages, agent="coordinator")
+                available = set(allowed(s))
+                current_tools = ([tool for tool in self.tools if tool["name"] in available]
+                                 if getattr(s.client, "mode", None) == "local" else self.tools)
+                out = s.client.tool_turn(AGENT_SYSTEM, current_tools, self.messages, agent="coordinator")
             except LLMUnavailable as e:
                 raise _Fallback(f"agent AI indisponibil ({str(e)[:60]})")
             except Exception as e:                               # malformed answer, SDK error: never abort the run
@@ -614,9 +738,9 @@ class _Fallback(Exception):
 
 def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None = None, policy: str = "rules",
                client=None, apply: bool = False, emit=None, anaf_check: Callable | None = None, ai_reader: bool = True,
-               read_cache: DocumentReadCache | None = DOCUMENT_READ_CACHE) -> dict:
+               read_cache: DocumentReadCache | None = DOCUMENT_READ_CACHE, specialists: bool = False) -> dict:
     s = State(case_id=case_id, docs_dir=Path(docs_dir), case_date=case_date, case=case or {}, client=client, apply=apply,
-              anaf_check=anaf_check, ai_reader=ai_reader, read_cache=read_cache)
+              anaf_check=anaf_check, ai_reader=ai_reader, read_cache=read_cache, specialists=specialists)
     steps, t_run = [], time.perf_counter()
     agent, agent_off = (ToolUseAgent(s) if policy == "llm" else None), None
     for i in range(1, MAX_STEPS + 1):
@@ -629,19 +753,23 @@ def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None 
                 flags = audit_reason(s, name, reason)
             except _Fallback as e:                               # the rest of the run goes to the rules
                 agent_off = str(e)
+                s.specialists = False
+                s.ai_reader = False
             rejected = agent.rejected
         if not agent or agent_off:
             name, reason = rules_policy(s)
             if agent:
                 decided_by, note = "rules", f"{agent_off}; a decis politica deterministă"
         t0 = time.perf_counter()
+        activity_start = len(s.assistant_activity)
         try:
             obs, status = TOOLS[name].run(s), "ok"
         except Exception as e:                                   # a failing tool is reported, not fatal
             obs, status = f"Unealta a eșuat: {type(e).__name__}: {str(e)[:120]}. Continui fără ea.", "error"
         s.used[name] = s.used.get(name, 0) + 1
         step = {"n": i, "tool": name, "label": TOOLS[name].ro, "reason": reason, "observation": obs, "status": status,
-                "decided_by": decided_by, "ms": round((time.perf_counter() - t0) * 1000, 1)}
+                "decided_by": decided_by, "ms": round((time.perf_counter() - t0) * 1000, 1),
+                "assistant_activity": s.assistant_activity[activity_start:]}
         if note:
             step["note"] = note
         if rejected:
@@ -667,6 +795,7 @@ def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None 
            "duration_ms": round((time.perf_counter() - t_run) * 1000, 1),
            "income_investigation": s.income_investigation,
            "reading": s.reading,
+           "assistant_activity": s.assistant_activity,
            "metrics": {"tool_calls": len(steps),
                        "human_review_required": bool(s.final and s.final["routing"] == "human_review"),
                        "customer_requests": len(s.requests),

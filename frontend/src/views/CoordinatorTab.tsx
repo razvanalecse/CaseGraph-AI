@@ -4,7 +4,7 @@ import { j, post } from '../http'
 import { RoutingBadge } from '../ui'
 
 type Step = { n: number; tool: string; label: string; reason: string; observation: string; status: 'ok' | 'error'; decided_by: string; ms: number; note?: string
-  rejected?: { tool: string; why: string; reason?: string; audit?: string[] }[]; audit?: string[] }
+  assistant_activity?: {assistant: string; mode: string; model_calls: number; replayed_calls: number; status: string; accepted?: boolean; error?: string | null}[]; rejected?: { tool: string; why: string; reason?: string; audit?: string[] }[]; audit?: string[] }
 type Run = { steps: Step[]; skipped: { tool: string; label: string; why: string }[]; final: { routing: any; routing_ro: string; reasons: string[] } | null;
   duration_ms: number; policy: string; engine?: string | null; requests: { message: string }[] }
 type Recorded = { routing: any; rules_routing: any; model: string; usd?: number; decided_by_claude: number; recorded_on: string; current?: boolean
@@ -14,7 +14,7 @@ export default function CoordinatorTab({ id }: { id: string }) {
   const [run, setRun] = useState<Run | null>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
-  const [engine, setEngine] = useState<'rules' | 'llm' | 'local'>('rules')
+  const [engine, setEngine] = useState<'rules' | 'llm' | 'local'>('local')
   const [apply, setApply] = useState(false)
   const [rec, setRec] = useState<Recorded | null>(null)
   const [showRec, setShowRec] = useState(false)
@@ -97,6 +97,7 @@ export default function CoordinatorTab({ id }: { id: string }) {
                 </div>
                 <div className="mt-2 text-[13px] text-slate-600"><span className="font-medium text-slate-800">De ce: </span>{s.decided_by === 'llm' ? <span data-original lang="ro">{s.reason}</span> : s.reason}</div>
                 <div className={`mt-1 text-[13px] ${s.status === 'error' ? 'text-rose-700' : 'text-slate-600'}`}><span className="font-medium text-slate-800">Ce a aflat: </span>{s.observation}</div>
+                {s.assistant_activity?.map((a, i) => <div key={i} className="mt-2 rounded-md border border-violet-100 bg-violet-50 px-2 py-1 text-xs text-violet-950">Assistant: <b>{a.assistant}</b> · {a.mode} · {a.model_calls} model calls · {a.replayed_calls} replayed · {a.status}{a.accepted === false && ' · AI output rejected; template used'}{a.error && ` · ${a.error}`}</div>)}
                 {s.note && <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-2 py-1 text-[12px] text-amber-800"><AlertTriangle size={12} /> {s.note}</div>}
                 {s.rejected?.map((r, i) => <div key={i} className="mt-2 flex items-start gap-1.5 rounded-md bg-slate-50 px-2 py-1 text-[12px] text-slate-600"><CircleSlash size={12} className="mt-0.5 shrink-0" /><span>{r.why === 'unsupported_reason' ? <><b>Explanation blocked before execution.</b> The model requested <code>{r.tool}</code> with an unsupported reason. {r.audit?.join('; ')}{r.reason && <details className="mt-1"><summary>Original rejected reason</summary><p data-original>{r.reason}</p></details>}</> : <>Înainte de acest pas, agentul a cerut <code className="text-[11px]">{r.tool}</code>; codul a refuzat ({r.why}), iar agentul a ales din nou.</>}</span></div>)}
                 {s.audit?.map((f, i) => <div key={i} className="mt-2 flex items-start gap-1.5 rounded-md bg-rose-50 px-2 py-1 text-[12px] text-rose-800"><AlertTriangle size={12} className="mt-0.5 shrink-0" /><span>Afirmație contrazisă de dovezi: agentul {f}. Traseul nu se bazează pe ea.</span></div>)}

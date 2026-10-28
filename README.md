@@ -369,3 +369,20 @@ prin conținut sau șablon. Limitele și configurarea sunt descrise în
 Pagina „Manual vs. agenți” folosește acum un scenariu editabil de 13 minute pentru un
 dosar simplu, etichetat ca ipoteză. Timpul motorului este măsurat separat, iar validarea
 umană a rezultatului rămâne necesară.
+
+### Free local case analysis
+
+Start Ollama with the selected model available. Normal UI analysis now sends
+`engine: "local"`; choosing Claude explicitly sends `engine: "claude"`.
+`CASEGRAPH_LOCAL_MODEL` selects the local model; `CASEGRAPH_ANALYSIS_ENGINE`
+selects the background-job default (`local`, `rules`, or `claude`). Setting
+`CASEGRAPH_LLM_MODE=off` keeps the automatic default deterministic.
+
+The coordinator can delegate to the four optional AI assistants using the same
+local or external client. They run only when needed. A local failure falls back
+to rules and never incurs an external API charge. Reproduce the full local flow
+on temporary synthetic cases with:
+
+```sh
+PYTHONPATH=src CASEGRAPH_LEARNING=0 .venv/bin/python scripts/eval_local_team.py
+```

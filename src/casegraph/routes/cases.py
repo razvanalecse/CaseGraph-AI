@@ -186,18 +186,26 @@ def intake_sample_file(key: str, name: str):
 
 class InvestigateRequest(BaseModel):
     system: str = "B3"
-    use_llm: bool = True
+    use_llm: bool = False
+    engine: str | None = None
 
 
 @router.post("/api/cases/{case_id}/investigate")
 def investigate(case_id: str, req: InvestigateRequest = InvestigateRequest()):
     c = _case(case_id)
     docs = Path(c["docs_dir"])
-    client = _client(req.use_llm and req.system == "B3", case_id)
     t0 = time.perf_counter()
-    exs = None if (client and client.mode != "off") else _extractions(case_id, docs)
-    res = run_case(case_id, docs, date.fromisoformat(c["case_date"]), Options(system=req.system),
-                   extractions=exs, client=client)
+    if req.system == "B3":
+        from casegraph.analysis import run_analysis
+        engine = req.engine or ("claude" if req.use_llm else "rules" if "use_llm" in req.model_fields_set else None)
+        if engine not in (None, "rules", "local", "claude"):
+            raise HTTPException(400, "engine must be local, rules or claude")
+        if engine == "claude":
+            _client(True, case_id)  # enforce the existing HTTP privacy gate
+        res = run_analysis(c, engine=engine)
+    else:
+        res = run_case(case_id, docs, date.fromisoformat(c["case_date"]), Options(system=req.system),
+                       extractions=_extractions(case_id, docs))
     ms = (time.perf_counter() - t0) * 1000
     if req.system == "B3":
         forensics.apply_to_result(res, docs)
@@ -207,26 +215,31 @@ def investigate(case_id: str, req: InvestigateRequest = InvestigateRequest()):
 
 
 @router.get("/api/cases/{case_id}/investigate/stream")
-def investigate_stream(case_id: str, use_llm: bool = False):
+def investigate_stream(case_id: str, use_llm: bool = False, engine: str | None = None):
     """Server-sent events: every agent event as it happens, then the saved result."""
     import queue
     import threading
 
     c = _case(case_id)
     docs = Path(c["docs_dir"])
-    client = _client(use_llm, case_id)
+    engine = engine or ("claude" if use_llm else None)
+    if engine not in (None, "rules", "local", "claude"):
+        raise HTTPException(400, "engine must be local, rules or claude")
+    if engine == "claude":
+        _client(True, case_id)
     q: queue.Queue = queue.Queue()
 
     def work():
         try:
             t0 = time.perf_counter()
-            exs = None if (client and client.mode != "off") else _extractions(case_id, docs)
-            res = run_case(case_id, docs, date.fromisoformat(c["case_date"]), Options(system="B3"),
-                           extractions=exs, client=client, emit=lambda e: q.put(("event", e)))
+            from casegraph.analysis import run_analysis
+            # The normal streaming path uses the configured (local by default) coordinator.
+            res = run_analysis(c, engine=engine, emit=lambda e: q.put(("event", e)))
             forensics.apply_to_result(res, docs)
             ms = (time.perf_counter() - t0) * 1000
             store.save_result(case_id, "B3", res.model_dump_json(), res.routing, ms)
             security.assign_on_result(case_id, res.routing)
+            q.put(("event", {"t": 0, "agent": "intake", "kind": "done", "text": "Coordinated case analysis completed", "data": {"routing": res.routing}}))
             q.put(("done", {"routing": res.routing, "duration_ms": round(ms, 1), "llm": res.llm}))
         except Exception as e:  # surfaced to the client, never swallowed
             q.put(("error", {"message": str(e)}))
@@ -276,7 +289,7 @@ def coordinate_case(case_id: str, req: CoordinateRequest = CoordinateRequest()):
         client = _client(req.use_llm or req.policy == "llm", case_id)
     out = coordinate(case_id, Path(c["docs_dir"]), date.fromisoformat(c["case_date"]), case=c,
                      policy="llm" if client and req.policy != "rules" else "rules", client=client, apply=req.apply,
-                     ai_reader=req.policy != "local")
+                     ai_reader=True, specialists=True)
     out["engine"] = client.model if client and req.policy != "rules" else None
     out.pop("_result", None)
     return json.loads(json.dumps(out, ensure_ascii=False, default=str))
@@ -396,6 +409,7 @@ def agents_info():
     from casegraph.llm import LEDGER
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {}
     by = ledger.get("by_agent", {})
+    execution = {}
     stats = {a["id"]: {"events": 0, "cases": 0} for a in AGENTS}
     extra = {"llm_fields": 0, "hyp_llm": 0, "objections_llm": 0, "objections_code": 0, "hyp_supported": 0,
              "hyp_refuted": 0, "hyp_unresolved": 0, "dropped": 0, "actions": 0}
@@ -418,6 +432,18 @@ def agents_info():
                 extra["objections_llm" if d.get("source") == "llm_critic" else "objections_code"] += 1
             if e["kind"] == "action":
                 extra["actions"] += 1
+        orchestration = json.loads(rj).get("report", {}).get("orchestration", {})
+        activity = list(orchestration.get("assistant_activity", []))
+        if orchestration.get("agent"):
+            usage = json.loads(rj).get("llm", {})
+            activity.append({"assistant": "coordinate", "model_calls": usage.get("coordinator_live_calls", 0),
+                             "replayed_calls": usage.get("coordinator_replayed_calls", 0), "mode": usage.get("mode")})
+        for event in activity:
+            component = {"extraction": "extract", "investigator": "investigate", "critic": "criticize", "reporter": "report"}.get(event["assistant"], event["assistant"])
+            total = execution.setdefault(component, {"model_calls": 0, "replayed_calls": 0, "runs": 0})
+            total["model_calls"] += event.get("model_calls", 0)
+            total["replayed_calls"] += event.get("replayed_calls", 0)
+            total["runs"] += 1
         for a in seen:
             stats[a]["cases"] += 1
     # time per stage and the latest concrete actions of each agent, from the stored analyses
@@ -460,8 +486,9 @@ def agents_info():
     from casegraph.llm import spent_usd
     budget = float(os.environ.get("CASEGRAPH_BUDGET_USD", "1.50"))
     mode = LLMClient().mode
-    return {"agents": [{**a, "stats": stats.get(a["id"], {}), "llm": by.get(a.get("llm_agent", ""), None),
-                        "avg_ms": avg.get(a["id"]), "recent": recent.get(a["id"], []), "impact": impact.get(a["id"])} for a in AGENTS],
+    from casegraph.analysis import default_engine
+    return {"analysis_engine": default_engine(), "agents": [{**a, "stats": stats.get(a["id"], {}), "llm": by.get(a.get("llm_agent", ""), None),
+                        "execution": execution.get(a["id"], {}), "avg_ms": avg.get(a["id"]), "recent": recent.get(a["id"], []), "impact": impact.get(a["id"])} for a in AGENTS],
             "totals": extra, "ledger": {k: v for k, v in ledger.items() if k != "by_agent"},
             "budget_usd": budget, "llm_mode": mode, "llm_blocked": mode == "off" or spent_usd() >= budget,
             "total_ms": round(sum(avg.values()), 2)}

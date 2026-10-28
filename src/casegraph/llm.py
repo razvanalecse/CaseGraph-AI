@@ -240,13 +240,14 @@ class LLMClient:
         import urllib.error
         import urllib.request
         body = body | {"model": self.model, "stream": False,
-                       "options": {"temperature": 0, "seed": 7, "num_ctx": 16384}}   # as repeatable as the model allows
+                       "options": {"temperature": 0, "seed": 7, "num_ctx": 16384,
+                                   "num_predict": int(os.environ.get("CASEGRAPH_LOCAL_MAX_TOKENS", "2048"))}}   # as repeatable as the model allows
         if self.model.startswith("qwen3"):                     # one short decision per turn: no long hidden reasoning
             body["think"] = os.environ.get("CASEGRAPH_LOCAL_THINK", "0") == "1"
         req = urllib.request.Request(OLLAMA_URL + "/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=300) as r:
+            with urllib.request.urlopen(req, timeout=float(os.environ.get("CASEGRAPH_LOCAL_TIMEOUT", "60"))) as r:
                 out = json.loads(r.read())
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
             raise LLMUnavailable(f"local model unavailable ({type(e).__name__}); is Ollama running?") from e

@@ -68,7 +68,7 @@ export const api = {
   cases: () => j<CaseRow[]>(fetch('/api/cases')),
   detail: (id: string) => j<CaseDetail>(fetch(`/api/cases/${id}`)),
   investigate: (id: string, useLlm: boolean) =>
-    j<{ duration_ms: number; result: CaseResult }>(post(`/api/cases/${id}/investigate`, { system: 'B3', use_llm: useLlm })),
+    j<{ duration_ms: number; result: CaseResult }>(post(`/api/cases/${id}/investigate`, { system: 'B3', use_llm: useLlm, engine: useLlm ? 'claude' : 'local' })),
   compare: (id: string) => j<Record<string, { routing: Routing; findings: Record<string, Status> }>>(fetch(`/api/cases/${id}/compare`)),
   graph: (id: string) => j<{ nodes: any[]; edges: any[] }>(fetch(`/api/cases/${id}/graph`)),
   addExtra: (id: string, name: string) => {

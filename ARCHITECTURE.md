@@ -124,3 +124,28 @@ Autentificarea, rolurile, CSRF-ul și auditul sunt aplicate o singură dată, î
 - **Datele dosarelor demo:** generatorul (`src/casegen/latent.py`, `GENERATED = 28.10.2026`) pune data fiecărui dosar în cele trei săptămâni de dinaintea generării și mută împreună toate datele documentelor lui, deci intervalele dintre ele (luna de plată, vechimea adeverinței, expirarea actului) rămân cele ale scenariului. Numele, sumele și scenariile vin din același seed. După o regenerare, `scripts/refresh_demo_db.py` aliniază baza de date a aplicației.
 - **Interfața în engleză:** textele afișate trec prin catalogul `frontend/src/i18n/en.json`; `npm run check:english` verifică interfața, iar `npm run check:server-english` verifică toate textele trimise de server pe dosarele demo (lista vine din `scripts/collect_server_text.py`).
 - **Configurare:** cote fiscale, toleranțe, limite și costuri de acțiune stau în `config/default.yaml`, fiecare marcată ca ipoteză.
+
+## Unified local orchestration
+
+`casegraph.analysis.run_analysis` is the shared B3 entry point for normal case
+analysis, streaming execution, and document-delivery background jobs. The default
+engine is `CASEGRAPH_ANALYSIS_ENGINE=local` (unless AI is explicitly off). Explicit
+`rules` and `claude` alternatives remain available. The UI sends an explicit
+engine: the free choice uses local AI; the paid checkbox selects Claude. A local
+run never falls through to an external provider.
+
+The coordinator exposes grounded document reading, payer attribution, evidence
+review and reporting as callable specialist tools. All use the selected client.
+Specialists return proposals to the coordinator; they are not independent A2A
+peers. Attribution is numerically verified, objections require existing evidence,
+and report citations are checked. Co-borrowers remain separated when constructing
+the specialist evidence view. Required specialist work precedes checklist/request
+creation, and the summary follows required checks. If model decisions fail, the
+remaining run uses deterministic tools without further AI assistant calls.
+
+Saved results contain `report.orchestration`, per-step assistant activity, provider,
+model, live-call and replay counts, fallback and rejection history. The agents page
+aggregates actual calls separately from historical paid API ledger totals and
+stage events. Original documents may use the local model; the existing privacy
+gate continues to block external AI for originals. Local reading operates on
+parser/OCR text; it does not require a vision-capable Ollama model.

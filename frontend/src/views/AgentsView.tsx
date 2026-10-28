@@ -26,24 +26,25 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
       <div className="flex flex-wrap items-end gap-4">
         <div>
           <h1 className="text-[24px] font-semibold tracking-tight text-slate-900">Agenți AI și unelte cu reguli</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-500">One coordinator chooses tools step by step. Four optional AI assistants handle reading, payer attribution, evidence review and summaries; they do not run in every case. Rule-based tools calculate and verify. Click a component for its recorded activity.</p>
+          <p className="mt-1 max-w-3xl text-sm text-slate-500">One coordinator chooses tools step by step. The coordinator delegates reading, payer attribution, evidence review and summaries to optional AI assistants on the same model backend; they run only when needed. Rule-based tools calculate and verify. Click a component for its recorded activity.</p>
         </div>
         <div className={`ml-auto flex items-center gap-3 rounded-2xl border px-4 py-3 ${d.llm_blocked ? 'border-slate-200 bg-white' : 'border-emerald-200 bg-emerald-50'}`}>
           <Power size={18} className={d.llm_blocked ? 'text-slate-500' : 'text-emerald-600'} />
           <div className="text-[12.5px]">
-            <div className={`font-semibold ${d.llm_blocked ? 'text-slate-900' : 'text-emerald-900'}`}>{d.llm_blocked ? 'Mod gratuit: AI plătit oprit' : 'AI plătit activ'}</div>
-            <div className="text-slate-500">{d.llm_blocked ? `plafonul de buget ($${d.budget_usd.toFixed(2)}) e atins; regulile, criminalistica și sarcinile adiacente funcționează integral` : `${d.llm_mode} · cheltuit $${spent.toFixed(2)} din plafonul de $${d.budget_usd.toFixed(2)}`}</div>
+            <div className={`font-semibold ${d.llm_blocked ? 'text-slate-900' : 'text-emerald-900'}`}>Claude API budget</div>
+            <div className="text-slate-500">{`Paid API ledger: $${spent.toFixed(2)} of $${d.budget_usd.toFixed(2)}. Local AI uses no API budget.`}</div>
           </div>
         </div>
       </div>
 
+      <div className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-950">Default case analysis: <b>{d.analysis_engine ?? 'local'}</b>. Local AI has no API charge. Claude is an explicit paid alternative. The coordinator and assistants share the selected backend; rules remain available as fallback.</div>
       <div className="arena-bg relative overflow-hidden rounded-3xl p-6">
         <div className="arena-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative mb-2 text-[11px] font-semibold uppercase tracking-[.2em] text-brand-300">Fluxul de verificare a dosarului</div>
         <div className="relative flex items-center justify-between gap-1 overflow-x-auto pb-2">
           {flow.map((x: any, i: number) => {
             const meta = AGENT_BY_ID[x.id]; const Icon = meta.icon
-            const paused = x.kind === 'agent' && d.llm_blocked
+            const paused = x.kind === 'agent' && d.llm_blocked && d.analysis_engine !== 'local'
             return (
               <div key={x.id} className="flex items-center">
                 <button onClick={() => setSel(x.id)} className="group flex w-[118px] flex-col items-center text-center">
@@ -103,7 +104,7 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
         </div>
       </Panel>
 
-      {[['AI coordinator and assistants', 'The coordinator has a tool-use loop. The other four are optional AI assistants; the analysis pipeline calls them when needed.', aiAgents],
+      {[['AI coordinator and assistants', 'The coordinator has a tool-use loop and delegates to these four optional AI assistants when needed, using the same local or Claude backend.', aiAgents],
         ['Unelte cu reguli', 'Cod determinist: aceleași documente dau mereu același rezultat. Agentul coordonator le folosește ca unelte.', tools]].map(([title, sub, group]: any) => (
       <div key={title}>
         <div className="mb-3 flex items-baseline gap-3"><h2 className="text-[16px] font-semibold text-slate-900">{title}</h2><span className="text-[12.5px] text-slate-500">{sub}</span></div>
@@ -119,8 +120,8 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
                   <Icon size={22} color={meta.color} strokeWidth={1.7} /></div>
                 <div className="absolute right-4 top-3 text-right">
                   <div className="font-mono text-[10px] text-slate-500">#{String(i + 1).padStart(2, '0')}</div>
-                  <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${x.kind === 'agent' ? (d.llm_blocked ? 'bg-amber-400/20 text-amber-200' : 'bg-violet-500/20 text-violet-200') : 'bg-white/10 text-slate-300'}`}>
-                    {x.kind === 'agent' ? (d.llm_blocked ? 'AI în pauză' : 'agent AI') : 'reguli, fără AI'}</span>
+                  <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${x.kind === 'agent' ? (d.llm_blocked && d.analysis_engine !== 'local' ? 'bg-amber-400/20 text-amber-200' : 'bg-violet-500/20 text-violet-200') : 'bg-white/10 text-slate-300'}`}>
+                    {x.kind === 'agent' ? (d.llm_blocked && d.analysis_engine !== 'local' ? 'AI în pauză' : 'agent AI') : 'reguli, fără AI'}</span>
                 </div>
               </div>
               <div className="p-4">
@@ -128,7 +129,7 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
                 <p className="mt-1.5 line-clamp-3 text-[12.5px] leading-relaxed text-slate-600">{x.role}</p>
                 <div className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3 text-center">
                   <Mini label="dosare" value={x.stats?.cases ?? 0} /><Mini label="acțiuni" value={x.stats?.events ?? 0} />
-                  <Mini label="apeluri AI" value={x.llm?.calls ?? (x.kind === 'agent' ? 0 : '–')} />
+                  <Mini label="AI calls in latest case runs" value={x.execution?.model_calls ?? 0} />
                 </div>
               </div>
             </button>)
@@ -141,7 +142,7 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
 
       <Panel title="Cum colaborează" sub="propunere → verificare → decizie">
         <div className="grid gap-4 text-[12.5px] text-slate-600 md:grid-cols-3">
-          <div><b className="text-slate-900">1. Agenții AI aleg și propun.</b> Coordonatorul alege uneltele pas cu pas; ceilalți citesc formate necunoscute, atribuie plătitori prescurtați, caută dovezi omise, scriu rezumatul.</div>
+          <div><b className="text-slate-900">1. Coordinator delegates.</b> The local model or Claude chooses tools, receives each result and can delegate reading, attribution, evidence review and summaries. Recorded activity distinguishes actual model calls from replay and rules.</div>
           <div><b className="text-slate-900">2. Codul verifică.</b> Valoarea trebuie să apară pe rândul citat, tranzacția trebuie să existe, suma trebuie să se potrivească la ban. Altfel propunerea e respinsă.</div>
           <div><b className="text-slate-900">3. Omul decide.</b> Fiecare verificare vine cu dovezi citate; operatorul acceptă, contestă sau cere documente. Nicio decizie de credit automată.</div>
         </div>
@@ -164,7 +165,8 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
               <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center">
                 <Mini label="timp mediu" value={a.avg_ms != null ? `${a.avg_ms} ms` : '–'} /><Mini label="dosare" value={a.stats?.cases ?? 0} /><Mini label="acțiuni" value={a.stats?.events ?? 0} />
               </div>
-              {a.llm && <div className="mt-2 text-center text-[11.5px] text-slate-500">AI: {a.llm.calls} apeluri · {a.llm.input_tokens.toLocaleString('en-GB')} tokeni in · {a.llm.output_tokens.toLocaleString('en-GB')} out · ${a.llm.usd.toFixed(3)} ({a.llm.calls ? `$${(a.llm.usd / a.llm.calls).toFixed(4)} / apel` : ''})</div>}
+              <div className="mt-2 text-center text-[11.5px] text-slate-500">Latest stored case runs: {a.execution?.model_calls ?? 0} actual model calls · {a.execution?.replayed_calls ?? 0} replayed responses. Stage event counts also include deterministic work.</div>
+              {a.llm && <div className="mt-2 text-center text-[11.5px] text-slate-500">Paid API ledger: {a.llm.calls} calls · {a.llm.input_tokens.toLocaleString('en-GB')} tokeni in · {a.llm.output_tokens.toLocaleString('en-GB')} out · ${a.llm.usd.toFixed(3)} ({a.llm.calls ? `$${(a.llm.usd / a.llm.calls).toFixed(4)} / apel` : ''})</div>}
               {a.impact && <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-[12.5px] text-emerald-900"><TrendingUp size={14} className="mr-1 inline" />{a.impact.text}: {pct(a.impact.without)} → cu agent {pct(a.impact.with)}{a.impact.free_heldout != null && <span className="block text-emerald-800">Gratuit, pe {a.impact.free_heldout_n} câmpuri din 170 de rapoarte noi: {pct(a.impact.free_heldout)}</span>}</div>}
               <div className="mt-5 text-[12px] font-semibold uppercase tracking-wider text-slate-500">Reguli de siguranță</div>
               <div className="mt-2 space-y-1.5">{a.guardrails.map((g: string) => <div key={g} className="flex gap-2 text-[12.5px] text-slate-700"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-emerald-500" />{g}</div>)}</div>
