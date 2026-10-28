@@ -36,8 +36,10 @@ def run(forged_root: Path, kleister_n: int, seed: int, heldout_real: bool = True
     held = Path("reports/forensics_heldout_files.json")
     held_names = set(json.loads(held.read_text())) if held.exists() else set()
     # the reports seen while setting the thresholds: dev-0 0-240, a fixed list (not whatever else is on disk)
-    from casegraph.bench.kleister import K, items
-    k = [K / "pdf" / name for name, _ in items(0, min(kleister_n, 240))]
+    k = []
+    if kleister_n > 0:                                # the Kleister set is only read when it is asked for
+        from casegraph.bench.kleister import K, items
+        k = [K / "pdf" / name for name, _ in items(0, min(kleister_n, 240))]
     k = sorted(p for p in k if p.exists() and p.name not in held_names)
     random.Random(seed).shuffle(k)
     sets["kleister_real"] = k[:kleister_n]

@@ -1,16 +1,21 @@
 PY=.venv/bin/python
 NODE_PATH_BIN=$(HOME)/.local/node/bin
 
-.PHONY: data kleister test lint bench app dev ui verify verify-full
+.PHONY: data kleister external test lint bench app dev ui verify verify-full
 
 data:            ## generate and validate the synthetic dataset
 	$(PY) -m casegen.build --out data && $(PY) -m casegen.validate data
 
 kleister:        ## public Kleister dataset (PDFs download on demand, checked by SHA-256) + Charity Commission register
-	test -d data/external/kleister || git clone --depth 1 https://github.com/applicaai/kleister-charity data/external/kleister
+	test -d data/external/kleister || (git clone -q https://github.com/applicaai/kleister-charity data/external/kleister \
+	  && git -C data/external/kleister checkout -q 2309f4861cc49864ac653a7fa108efc2144400b3)
 	mkdir -p data/external/charity_register
 	test -f data/external/charity_register/publicextract.charity.txt || (curl -fL -o data/external/charity_register/register.zip https://ccewuksprdoneregsadata1.blob.core.windows.net/data/txt/publicextract.charity.zip && unzip -o -d data/external/charity_register data/external/charity_register/register.zip)
 	test -f data/external/charity_register/publicextract.charity_other_names.txt || (curl -fL -o data/external/charity_register/other.zip https://ccewuksprdoneregsadata1.blob.core.windows.net/data/txt/publicextract.charity_other_names.zip && unzip -o -d data/external/charity_register data/external/charity_register/other.zip)
+
+external:        ## public bank statements (MIT, for the forensics false-alarm check), pinned to one commit
+	test -d data/external/bankstatemently || (git clone -q https://github.com/bankstatemently/bank-statement-parsing-benchmark data/external/bankstatemently \
+	  && git -C data/external/bankstatemently checkout -q 2d8d31d68dcedbf9028b87f6c7df286f53a6c7de)
 
 test:
 	.venv/bin/pytest -q
