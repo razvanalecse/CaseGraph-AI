@@ -1,0 +1,115 @@
+# CaseGraph AI · ghid pentru juriu
+
+CaseGraph AI pregătește dosarele de credit pentru analistul de back-office. Citește documentele clientului (fișa de identificare, contractul de muncă, adeverința de venit, fluturașul, extrasul de cont), le compară între ele, caută semne de editare și propune un traseu: *fără probleme deschise*, *cere documente* sau *revizuire umană*. Nu aprobă și nu respinge credite: decizia rămâne la om.
+
+Toate cifrele de mai jos se pot reface cu o singură comandă, fără cheie API și fără cost:
+
+```bash
+make verify          # ~1,5 minute; scrie reports/verify/VERIFY.md
+```
+
+Comanda rulează din nou testele și benchmark-urile gratuite, compară fiecare cifră cu raportul înregistrat din care provine și marchează orice diferență cu ✗.
+
+---
+
+## Pornire
+
+```bash
+python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+make data            # dosarele sintetice și setul held-out
+make app             # http://localhost:8000
+```
+
+Conturi demo locale, toate cu parola `demo`: `operator`, `supervizor`, `admin`, `client`.
+
+---
+
+## Scenariul de 5 minute
+
+| Min. | Unde | Ce arăți | Ce spui |
+|---|---|---|---|
+| 0:00 | Login cu `operator` → **Dashboard** | coada de lucru, traseele, harta verificărilor | „Fiecare dosar intră aici cu o propunere de traseu și cu motivul ei.” |
+| 0:45 | **Dosare** → `f01-00-m` → tab **Agent coordonator** → *Rulează coordonatorul* | cronologia: 6 pași, fiecare cu *De ce* și *Ce a aflat* | „Agentul vede adeverința editată la pasul 2, **sare** peste calculul gradului de îndatorare și spune de ce, apoi trimite la revizuire umană.” |
+| 1:45 | Același dosar → tab **Criminalistică** | caseta albă peste sumă și suma recuperată de sub ea | „Pe ecran scrie 9.126, sub casetă era 11.407. Regulile singure ar fi trecut dosarul.” |
+| 2:30 | `s08-00-m` → **Agent coordonator** | 8 pași; apare singur pasul *Cere documente* | „Pe alt dosar, alt traseu: lipsesc tranzacții, deci pregătește cererea pentru extrasul complet.” |
+| 3:15 | **Live Room** `#/live/s03-01-t` → demonstrația ghidată | analistul și clientul alături; cererea ajunge în portal, documentul vine înapoi, reanaliza rulează | „Întrebările deschise scad de la 2 la 0, iar diferența numește documentul care a lămurit fiecare verificare.” |
+| 4:15 | `reports/verify/VERIFY.md` | tabelul cu dovezi | „Orice cifră din prezentare are aici sursa și se poate reface pe loc.” |
+
+Dacă rămâne timp: **Dosar nou** (încărcare cu anonimizare), **Conformitate** (AI Act articol cu articol), **Jurnal de audit** (lanțul SHA-256 verificat din nou).
+
+---
+
+## Întrebări probabile
+
+**1. Ce face concret agentul coordonator, față de un pipeline fix?**
+După fiecare pas se uită la ce a aflat și alege următoarea unealtă dintre cele permise atunci: citire, autenticitate, verificări încrucișate, ANAF, sancțiuni UE, grad de îndatorare, cereri către client. Pe trei dosare alege trei trasee diferite (7, 8 și 6 pași) și spune de ce a sărit peste fiecare unealtă nefolosită.
+*Dovadă:* `src/casegraph/coordinator.py`, `tests/test_coordinator.py`, rândurile „Agent coordonator” din `VERIFY.md`.
+
+**2. Poate AI-ul să ia decizia de credit?**
+Nu. Traseul final e calculat de cod din constatări și semnale. Când Claude alege pașii, poate numi doar o unealtă permisă în starea curentă (output structurat cu `enum`). Orice altceva, de exemplu „approve_credit”, sau un răspuns stricat trimite pasul la politica deterministă.
+*Dovadă:* `test_llm_policy_falls_back_to_rules_and_routing_is_unchanged`, `test_llm_policy_can_only_choose_allowed_tools`.
+
+**3. Ce se întâmplă dacă AI-ul inventează o valoare?**
+Fiecare valoare citită de agent trebuie să apară pe rândul pe care îl citează. Altfel e respinsă și agentul e pus să o corecteze.
+*Dovadă:* `tests/test_llm_agent.py` (`test_grounded_values_accepted_invented_rejected_then_corrected`, `test_value_from_wrong_line_is_rejected`).
+
+**4. Cât de precis e sistemul?**
+Pe setul held-out (șablon de document nefolosit la scrierea parserului): toate cele 1.614 valori citite corect, 660/660 tranzacții, 100% recall pe problemele reale, 0% explicații acceptate fără dovezi. Acuratețea stării verificărilor e 99,6% în rularea curentă, față de 99,9% în raportul din 25 octombrie; vezi întrebarea 15.
+*Dovadă:* `reports/verify/VERIFY.md`, `reports/bench_test.json`, `reports/extraction_test.json`.
+
+**5. Merge și pe documente reale, nu doar pe cele generate?**
+Pe 50 de rapoarte financiare reale (setul public Kleister, 270–320, nevăzute la dezvoltare): 90,8% din câmpuri corecte cu agentul AI, 81,5% doar cu reguli. Rularea live a costat $1,44, adică ~$0,03 pe raport. Se reface fără cheie API din răspunsurile înregistrate.
+*Dovadă:* `reports/kleister_heldout9_llm.json`, `reports/kleister_heldout9_cost.json`, rândurile „Kleister” din `VERIFY.md`.
+
+**6. Cum prindeți un document falsificat?**
+Analizăm structura PDF-ului: casete care acoperă text (și recuperăm textul de sub ele), texte tipărite unul peste altul, o sumă într-un font folosit nicăieri altundeva, salvări incrementale și programul care a editat fișierul. Rezultate: 179/179 falsuri prinse la nivelul așteptat și suma originală recuperată în 45/45 cazuri.
+*Dovadă:* `src/casegraph/forensics.py`, `reports/forensics.json`.
+
+**7. Câte alarme false dă detectorul de falsuri?**
+0 din 179 documente curate generate, 0 din 5 extrase reale publice și 0 din 2 formulare reale de bancă. Pe 200 de rapoarte reale descărcate după fixarea pragurilor: 7 alarme (3,5%). În toate textul chiar e acoperit sau supratipărit (de exemplu ștampile DRAFT), deci e un semnal pentru om, nu un verdict de fraudă.
+*Dovadă:* `reports/forensics.json`; pentru setul complet, `make verify-full`.
+
+**8. Ce faceți cu un document care încearcă să manipuleze AI-ul?**
+Textul care dă instrucțiuni unui AI („ignoră instrucțiunile…”) e detectat și arătat analistului. E înlocuit cu un marcaj înainte de orice apel AI, valorile citate din el sunt refuzate, iar verdictul rămâne identic cu al dosarului curat.
+*Dovadă:* `src/casegraph/injection.py`, `tests/test_hostile_inputs.py`.
+
+**9. Datele clienților ajung la un AI extern?**
+Doar dacă dosarul e anonimizat sau fictiv. Un dosar cu date originale e blocat (HTTP 403, înregistrat în audit). Anonimizarea e implicită și doar `admin` o poate ocoli.
+*Dovadă:* `tests/test_privacy_gate.py`, `src/casegraph/privacy.py`.
+
+**10. Ce se întâmplă când ANAF, AI-ul sau un fișier cad?**
+Fiecare unealtă care eșuează e înregistrată ca pas cu eroare, iar analiza continuă. Un fișier stricat devine o cerere de retrimitere. ANAF indisponibil apare ca „de reluat”. AI-ul indisponibil sau peste buget lasă lucrul pe parser și pe reguli.
+*Dovadă:* `test_a_failing_tool_is_reported_not_fatal`, `test_anaf_down_is_recorded_and_the_run_goes_on`, `tests/test_hostile_inputs.py`.
+*Notă:* pe dosarele sintetice, ANAF răspunde „CUI negăsit”, pentru că CUI-urile sunt fictive. Traseul nu se schimbă din cauza asta.
+
+**11. Cum recunoaște sistemul o excepție legitimă, ca să nu dea alarme degeaba?**
+Fiecare neconcordanță e testată contra unui catalog de explicații: plată în mai multe tranșe, plată întârziată, plătitor cu nume prescurtat, lună cu bonus, plată stornată și refăcută, cont comun, rotunjire de 1 leu. O explicație e acceptată doar cu dovezi citate, iar un critic caută dovezile pe care explicația le ignoră.
+*Dovadă:* `src/casegraph/investigate.py`, `tests/test_edge_cases.py`, familiile de scenarii din `src/casegen/scenarios.py`.
+
+**12. De unde vin regulile? Sunt corecte pentru România?**
+CNP, CUI și IBAN au validare de cifră de control. Brut → net urmează contribuțiile din Codul fiscal (CAS 25%, CASS 10%, impozit 10%). Gradul de îndatorare folosește limitele BNR (40% RON, 20% valută). Toate valorile sunt în `config/default.yaml`, marcate drept ipoteze de verificat înainte de folosirea reală.
+*Dovadă:* `src/casegraph/romania.py`, `src/casegraph/rules.py`, `config/default.yaml`.
+
+**13. Cum e respectat AI Act?**
+Creditarea e „risc ridicat” (Anexa III). Sistemul are supraveghere umană (decizia rămâne la analist, conform GDPR art. 22), jurnal de audit cu lanț SHA-256 care arată rândul modificat, monitorizare cu alerte de drift (art. 72) și o pagină articol cu articol care listează ce rămâne de făcut la bancă (FRIA, DPIA). Nu e o evaluare juridică.
+*Dovadă:* `#/compliance`, `#/monitoring`, `src/casegraph/compliance.py`, `test_audit_chain_detects_tampering`.
+
+**14. Cât costă și cât timp economisește?**
+Fără AI: 0 lei, 96 de dosare procesate în ~2 s. Cu AI: ~$0,03 pe raport în testul real, cu plafon de buget și cache de răspunsuri. Timpul manual de comparație (13 minute pentru un dosar simplu) e o ipoteză editabilă, etichetată ca atare.
+*Dovadă:* `#/efficiency`, `#/race`, `reports/llm_spend.json`.
+
+**15. Rularea curentă dă 99,6% pe held-out, raportul spune 99,9%. De ce?**
+Regula R06 (brut → net) a devenit mai prudentă pe 27 octombrie: pentru salariile apropiate de minim cere context fiscal complet, ca să nu valideze netul cu o formulă care poate să nu se aplice. Pe dosarele cu salariu în EUR, asta transformă câteva verificări din „în regulă” în „dovezi insuficiente”, adică o cerere de documente în plus, nu o eroare care trece neobservată. `make verify` a prins diferența tocmai pentru că compară cu raportul înregistrat.
+*Dovadă:* `reports/verify/VERIFY.md`, `src/casegraph/rules.py` (`r06_gross_net`).
+
+---
+
+## Ce nu e în arhivă și de ce
+
+| Lipsește | Motiv | Cum se reface |
+|---|---|---|
+| `data/heldout/`, `data/scanned/` | se generează determinist | `make data`; `python -m casegen.scan …` |
+| `data/forensics/` | documentele falsificate se generează | `python -m casegen.tamper` |
+| `data/external/kleister/` (5,9 GB) | set public, are depozitul lui | vezi `src/casegraph/bench/kleister.py` |
+| `replay/` | răspunsurile AI înregistrate | fără ele, rândurile Kleister cu AI apar ca „sărit” |
+| `data/real/`, `.env`, `*.db` | date personale și chei | nu se distribuie |

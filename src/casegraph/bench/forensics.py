@@ -19,7 +19,7 @@ EXPECT = {"overlay": "high", "cover": "high", "redact_font": "medium", "editor_o
 RANK = {"clean": 0, "info": 1, "medium": 2, "high": 3}
 
 
-def run(forged_root: Path, kleister_n: int, seed: int) -> dict:
+def run(forged_root: Path, kleister_n: int, seed: int, heldout_real: bool = True) -> dict:
     labels = json.loads((forged_root / "labels.json").read_text())
     det = defaultdict(Counter)
     recovered = 0
@@ -38,7 +38,7 @@ def run(forged_root: Path, kleister_n: int, seed: int) -> dict:
     k = sorted(p for p in Path("data/external/kleister/pdf").glob("*.pdf") if p.exists() and p.name not in held_names)
     random.Random(seed).shuffle(k)
     sets["kleister_real"] = k[:kleister_n]           # the 240 reports seen while setting the thresholds
-    if held_names:                                    # 200 reports downloaded after the thresholds were fixed
+    if held_names and heldout_real:                   # 200 reports downloaded after the thresholds were fixed
         sets["kleister_real_heldout"] = [Path("data/external/kleister/pdf") / n for n in sorted(held_names)]
     sets["bankstatemently_real"] = sorted(Path("data/external/bankstatemently").rglob("*.pdf"))
     sets["ro_templates_real"] = sorted(Path("data/external/ro_templates").rglob("*.pdf"))
@@ -68,8 +68,9 @@ def main() -> None:
     ap.add_argument("--kleister", type=int, default=600)
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--no-heldout-real", action="store_true", help="skip the 200 held-out Kleister reports (slow)")
     a = ap.parse_args()
-    res = run(a.forged, a.kleister, a.seed)
+    res = run(a.forged, a.kleister, a.seed, heldout_real=not a.no_heldout_real)
     for m, d in res["detection"].items():
         print(f"forged {m:12s} detected {d['detected']}/{d['files']}  levels {d['levels']}")
     print("cover: original amount recovered", res["cover_original_recovered"])

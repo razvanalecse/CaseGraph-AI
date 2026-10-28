@@ -1,13 +1,19 @@
 PY=.venv/bin/python
 NODE_PATH_BIN=$(HOME)/.local/node/bin
 
-.PHONY: data test bench app dev ui
+.PHONY: data test bench app dev ui verify verify-full
 
 data:            ## generate and validate the synthetic dataset
 	$(PY) -m casegen.build --out data && $(PY) -m casegen.validate data
 
 test:
 	.venv/bin/pytest -q
+
+verify:          ## tests + free benchmarks re-run and compared with the recorded reports -> reports/verify/VERIFY.md
+	$(PY) scripts/verify.py
+
+verify-full:     ## same, plus forensics on 440 real Kleister reports (several minutes)
+	$(PY) scripts/verify.py --full
 
 bench:           ## all benchmarks without LLM (free)
 	for s in dev val; do $(PY) -m casegraph.bench.findings data/synthetic/$$s --out reports/bench_$$s.json; $(PY) -m casegraph.bench.actions data/synthetic/$$s --out reports/actions_$$s.json; done

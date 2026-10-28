@@ -1,0 +1,81 @@
+{
+ "detection": {
+  "overlay": {
+   "files": 45,
+   "levels": {
+    "high": 45
+   },
+   "detected": 45
+  },
+  "cover": {
+   "files": 45,
+   "levels": {
+    "high": 45
+   },
+   "detected": 45
+  },
+  "redact_font": {
+   "files": 45,
+   "levels": {
+    "medium": 45
+   },
+   "detected": 45
+  },
+  "editor_only": {
+   "files": 44,
+   "levels": {
+    "info": 44
+   },
+   "detected": 44
+  }
+ },
+ "cover_original_recovered": {
+  "recovered": 45,
+  "of": 45
+ },
+ "false_alarms": {
+  "synthetic_clean": {
+   "files": 179,
+   "levels": {
+    "clean": 179
+   },
+   "high": 0,
+   "medium": 0,
+   "errors": 0,
+   "high_rate": 0.0,
+   "ms_per_file": 13.6
+  },
+  "kleister_real": {
+   "files": 0,
+   "levels": {},
+   "high": 0,
+   "medium": 0,
+   "errors": 0,
+   "high_rate": 0.0,
+   "ms_per_file": 0.0
+  },
+  "bankstatemently_real": {
+   "files": 5,
+   "levels": {
+    "clean": 5
+   },
+   "high": 0,
+   "medium": 0,
+   "errors": 0,
+   "high_rate": 0.0,
+   "ms_per_file": 85.3
+  },
+  "ro_templates_real": {
+   "files": 2,
+   "levels": {
+    "clean": 2
+   },
+   "high": 0,
+   "medium": 0,
+   "errors": 0,
+   "high_rate": 0.0,
+   "ms_per_file": 45.1
+  }
+ },
+ "examples": {}
+}

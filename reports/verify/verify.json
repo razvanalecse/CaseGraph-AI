@@ -1,0 +1,277 @@
+{
+ "when": "2026-10-28 11:35",
+ "ok": false,
+ "full": false,
+ "rows": [
+  {
+   "area": "Teste",
+   "what": "teste automate trecute",
+   "now": "215 trecute, 0 picate",
+   "recorded": null,
+   "same": true,
+   "source": "tests/",
+   "now_s": "215 trecute, 0 picate",
+   "recorded_s": "—"
+  },
+  {
+   "area": "Verificări încrucișate",
+   "what": "acuratețea stării, held-out (șablon D, nefolosit la dezvoltare)",
+   "now": 0.9955,
+   "recorded": 0.9985,
+   "same": false,
+   "source": "reports/bench_test.json",
+   "now_s": "99.6%",
+   "recorded_s": "99.9%"
+  },
+  {
+   "area": "Verificări încrucișate",
+   "what": "rată de alarme false, held-out (șablon D, nefolosit la dezvoltare)",
+   "now": 0.0047,
+   "recorded": 0.0016,
+   "same": false,
+   "source": "reports/bench_test.json",
+   "now_s": "0.5%",
+   "recorded_s": "0.2%"
+  },
+  {
+   "area": "Verificări încrucișate",
+   "what": "recall pe probleme reale, held-out (șablon D, nefolosit la dezvoltare)",
+   "now": 1.0,
+   "recorded": 1.0,
+   "same": true,
+   "source": "reports/bench_test.json",
+   "now_s": "100.0%",
+   "recorded_s": "100.0%"
+  },
+  {
+   "area": "Verificări încrucișate",
+   "what": "explicații fără dovezi acceptate, held-out (șablon D, nefolosit la dezvoltare)",
+   "now": 0.0,
+   "recorded": 0.0,
+   "same": true,
+   "source": "reports/bench_test.json",
+   "now_s": "0.0%",
+   "recorded_s": "0.0%"
+  },
+  {
+   "area": "Verificări încrucișate",
+   "what": "acuratețea stării, validare",
+   "now": 0.997,
+   "recorded": 1.0,
+   "same": false,
+   "source": "reports/bench_val.json",
+   "now_s": "99.7%",
+   "recorded_s": "100.0%"
+  },
+  {
+   "area": "Verificări încrucișate",
+   "what": "rată de alarme false, validare",
+   "now": 0.0031,
+   "recorded": 0.0,
+   "same": false,
+   "source": "reports/bench_val.json",
+   "now_s": "0.3%",
+   "recorded_s": "0.0%"
+  },
+  {
+   "area": "Verificări încrucișate",
+   "what": "recall pe probleme reale, validare",
+   "now": 1.0,
+   "recorded": 1.0,
+   "same": true,
+   "source": "reports/bench_val.json",
+   "now_s": "100.0%",
+   "recorded_s": "100.0%"
+  },
+  {
+   "area": "Verificări încrucișate",
+   "what": "explicații fără dovezi acceptate, validare",
+   "now": 0.0,
+   "recorded": 0.0,
+   "same": true,
+   "source": "reports/bench_val.json",
+   "now_s": "0.0%",
+   "recorded_s": "0.0%"
+  },
+  {
+   "area": "Citirea documentelor",
+   "what": "valori citite corect (held-out)",
+   "now": "1614/1614",
+   "recorded": "1614/1614",
+   "same": true,
+   "source": "reports/extraction_test.json",
+   "now_s": "1614/1614",
+   "recorded_s": "1614/1614"
+  },
+  {
+   "area": "Citirea documentelor",
+   "what": "tranzacții găsite (held-out)",
+   "now": "660/660",
+   "recorded": "660/660",
+   "same": true,
+   "source": "reports/extraction_test.json",
+   "now_s": "660/660",
+   "recorded_s": "660/660"
+  },
+  {
+   "area": "Citirea documentelor",
+   "what": "documente clasificate corect",
+   "now": "223/223",
+   "recorded": "223/223",
+   "same": true,
+   "source": "reports/extraction_test.json",
+   "now_s": "223/223",
+   "recorded_s": "223/223"
+  },
+  {
+   "area": "Documente falsificate",
+   "what": "falsuri detectate la nivelul așteptat",
+   "now": "179/179",
+   "recorded": "179/179",
+   "same": true,
+   "source": "reports/forensics.json",
+   "now_s": "179/179",
+   "recorded_s": "179/179"
+  },
+  {
+   "area": "Documente falsificate",
+   "what": "suma originală recuperată sub casetă",
+   "now": "45/45",
+   "recorded": "45/45",
+   "same": true,
+   "source": "reports/forensics.json",
+   "now_s": "45/45",
+   "recorded_s": "45/45"
+  },
+  {
+   "area": "Documente falsificate",
+   "what": "alarme mari pe documente curate generate",
+   "now": "0/179",
+   "recorded": "0/179",
+   "same": true,
+   "source": "reports/forensics.json",
+   "now_s": "0/179",
+   "recorded_s": "0/179"
+  },
+  {
+   "area": "Documente falsificate",
+   "what": "alarme mari pe extrase reale publice",
+   "now": "0/5",
+   "recorded": "0/5",
+   "same": true,
+   "source": "reports/forensics.json",
+   "now_s": "0/5",
+   "recorded_s": "0/5"
+  },
+  {
+   "area": "Documente falsificate",
+   "what": "alarme mari pe formulare reale de bancă RO",
+   "now": "0/2",
+   "recorded": "0/2",
+   "same": true,
+   "source": "reports/forensics.json",
+   "now_s": "0/2",
+   "recorded_s": "0/2"
+  },
+  {
+   "area": "Rapoarte reale (Kleister)",
+   "what": "agent AI + reguli, 50 rapoarte noi (270–320)",
+   "now": "226/249 (90.8%)",
+   "recorded": "226/249 (90.8%)",
+   "same": true,
+   "source": "reports/kleister_heldout9_llm.json",
+   "now_s": "226/249 (90.8%)",
+   "recorded_s": "226/249 (90.8%)"
+  },
+  {
+   "area": "Rapoarte reale (Kleister)",
+   "what": "doar reguli, aceleași 50 rapoarte",
+   "now": "203/249 (81.5%)",
+   "recorded": "203/249 (81.5%)",
+   "same": true,
+   "source": "reports/kleister_heldout9_rules.json",
+   "now_s": "203/249 (81.5%)",
+   "recorded_s": "203/249 (81.5%)"
+  },
+  {
+   "area": "Agent coordonator",
+   "what": "traseu pe dosar curat (7 pași)",
+   "now": "clear",
+   "recorded": "clear",
+   "same": true,
+   "source": "tests/test_coordinator.py",
+   "now_s": "clear",
+   "recorded_s": "clear"
+  },
+  {
+   "area": "Agent coordonator",
+   "what": "traseu pe tranzacții lipsă (8 pași)",
+   "now": "request_evidence",
+   "recorded": "request_evidence",
+   "same": true,
+   "source": "tests/test_coordinator.py",
+   "now_s": "request_evidence",
+   "recorded_s": "request_evidence"
+  },
+  {
+   "area": "Agent coordonator",
+   "what": "traseu pe adeverință falsificată (6 pași)",
+   "now": "human_review",
+   "recorded": "human_review",
+   "same": true,
+   "source": "tests/test_coordinator.py",
+   "now_s": "human_review",
+   "recorded_s": "human_review"
+  }
+ ],
+ "steps": [
+  {
+   "step": "tests",
+   "command": "pytest -q",
+   "ok": true,
+   "seconds": 30.7
+  },
+  {
+   "step": "findings held-out (șablon D, nefolosit la dezvoltare)",
+   "command": "python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json",
+   "ok": true,
+   "seconds": 9.6
+  },
+  {
+   "step": "findings validare",
+   "command": "python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json",
+   "ok": true,
+   "seconds": 5.0
+  },
+  {
+   "step": "extraction held-out",
+   "command": "python -m casegraph.bench.extraction data/heldout/test --out reports/verify/extraction_test.json",
+   "ok": true,
+   "seconds": 1.0
+  },
+  {
+   "step": "forensics",
+   "command": "python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real",
+   "ok": true,
+   "seconds": 5.9
+  },
+  {
+   "step": "Kleister agent AI + reguli, 50 rapoarte noi (270–320)",
+   "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json",
+   "ok": true,
+   "seconds": 14.5
+  },
+  {
+   "step": "Kleister doar reguli, aceleași 50 rapoarte",
+   "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json",
+   "ok": true,
+   "seconds": 13.3
+  },
+  {
+   "step": "coordinator, trei dosare",
+   "command": "python -c <script>",
+   "ok": true,
+   "seconds": 5.9
+  }
+ ]
+}

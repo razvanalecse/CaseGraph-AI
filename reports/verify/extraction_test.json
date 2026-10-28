@@ -1,0 +1,9 @@
+{
+ "claims_total": 1614,
+ "claims_correct": 1614,
+ "tx_total": 660,
+ "tx_correct": 660,
+ "tx_extra": 0,
+ "docs_total": 223,
+ "docs_classified": 223
+}
