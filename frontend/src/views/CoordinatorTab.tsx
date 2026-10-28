@@ -19,10 +19,26 @@ export default function CoordinatorTab({ id }: { id: string }) {
   const [rec, setRec] = useState<Recorded | null>(null)
   const [showRec, setShowRec] = useState(false)
   useEffect(() => { setRec(null); setShowRec(false); j<Recorded>(`/api/cases/${id}/coordinate/recorded`).then(setRec).catch(() => null) }, [id])
+  // The run is a background job: the steps arrive as they happen (a local model takes tens of seconds), and a
+  // dropped connection reattaches to the same job, which replays the steps already done.
   const start = () => {
     setBusy(true); setErr(null)
-    post<Run>(`/api/cases/${id}/coordinate`, { policy: engine, use_llm: engine === 'llm', apply })
-      .then(setRun).catch(e => setErr(e.message)).finally(() => setBusy(false))
+    setRun({ steps: [], skipped: [], final: null, duration_ms: 0, policy: engine === 'rules' ? 'rules' : 'llm',
+      engine: engine === 'llm' ? 'claude' : engine === 'local' ? 'local' : null, requests: [] })
+    post<{ job_id: string }>(`/api/cases/${id}/coordinate/jobs`, { policy: engine, use_llm: engine === 'llm', apply })
+      .then(({ job_id }) => {
+        const es = new EventSource(`/api/coordinate/jobs/${job_id}/stream`)
+        es.addEventListener('step', (e: MessageEvent) => {
+          const st = JSON.parse(e.data) as Step
+          setRun(r => r ? { ...r, steps: [...r.steps.filter(x => x.n !== st.n), st] } : r)
+        })
+        es.addEventListener('done', (e: MessageEvent) => { setRun(JSON.parse(e.data)); es.close(); setBusy(false) })
+        es.addEventListener('error', (e: Event) => {
+          const data = (e as MessageEvent).data
+          if (data) { setErr(JSON.parse(data).message); es.close(); setBusy(false) }
+          else if (es.readyState === EventSource.CLOSED) { setErr('Conexiunea cu serverul s-a întrerupt.'); setBusy(false) }
+        })
+      }).catch(e => { setErr(e.message); setBusy(false); setRun(null) })
   }
 
   return (
@@ -86,7 +102,7 @@ export default function CoordinatorTab({ id }: { id: string }) {
         </div>}
 
         <ol className="relative space-y-3 border-l-2 border-slate-200 pl-6">
-          {run.steps.map(s => (
+          {[...run.steps].sort((a, b) => a.n - b.n).map(s => (
             <li key={s.n} className="relative">
               <span className={`absolute -left-[35px] top-3 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-white ${s.status === 'error' ? 'bg-rose-500' : s.tool === 'finish' ? 'bg-emerald-600' : 'bg-slate-700'}`}>{s.n}</span>
               <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -104,6 +120,10 @@ export default function CoordinatorTab({ id }: { id: string }) {
               </div>
             </li>
           ))}
+          {busy && <li className="relative">
+            <span className="absolute -left-[35px] top-3 flex h-6 w-6 animate-pulse items-center justify-center rounded-full bg-slate-300 text-[11px] font-bold text-white">{run.steps.length + 1}</span>
+            <div className="rounded-xl border border-dashed border-slate-300 p-4 text-[13px] text-slate-500">{run.policy === 'llm' ? 'Agentul citește rezultatul și alege pasul următor…' : 'Rulează pasul următor…'}</div>
+          </li>}
         </ol>
 
         <div className="grid gap-4 md:grid-cols-2">

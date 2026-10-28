@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from collections import Counter
 from datetime import date, datetime, timedelta
@@ -275,24 +276,105 @@ def coordinate_recorded(case_id: str):
     return row | {"steps": steps, "model": rec.get("model"), "recorded_on": "2026-10-28", "current": rec.get("format") == "tool_use"}
 
 
-@router.post("/api/cases/{case_id}/coordinate")
-def coordinate_case(case_id: str, req: CoordinateRequest = CoordinateRequest()):
-    """The coordinator agent: the tools it chose, why, what each found, and the tools it skipped."""
-    from casegraph.coordinator import coordinate
+def _coordinate_client(case_id: str, req: CoordinateRequest):
     if req.policy not in ("rules", "llm", "local"):
         raise HTTPException(400, "policy trebuie să fie rules, llm sau local")
-    c = _case(case_id)
     if req.policy == "local":                  # the model runs on this machine: no document leaves it, no cost
         from casegraph.llm import LLMClient
-        client = LLMClient(mode="local")
-    else:
-        client = _client(req.use_llm or req.policy == "llm", case_id)
+        return LLMClient(mode="local")
+    return _client(req.use_llm or req.policy == "llm", case_id)
+
+
+def _coordinate_run(case_id: str, req: CoordinateRequest, client, emit=None) -> dict:
+    from casegraph.coordinator import coordinate
+    c = _case(case_id)
     out = coordinate(case_id, Path(c["docs_dir"]), date.fromisoformat(c["case_date"]), case=c,
                      policy="llm" if client and req.policy != "rules" else "rules", client=client, apply=req.apply,
-                     ai_reader=True, specialists=True)
+                     ai_reader=True, specialists=True, emit=emit)
     out["engine"] = client.model if client and req.policy != "rules" else None
     out.pop("_result", None)
     return json.loads(json.dumps(out, ensure_ascii=False, default=str))
+
+
+@router.post("/api/cases/{case_id}/coordinate")
+def coordinate_case(case_id: str, req: CoordinateRequest = CoordinateRequest()):
+    """The coordinator agent, in one request: the tools it chose, why, what each found, and the tools it skipped.
+    For a model that takes tens of seconds, the UI uses the job below instead."""
+    _case(case_id)
+    return _coordinate_run(case_id, req, _coordinate_client(case_id, req))
+
+
+# Coordinator runs as background jobs: the POST returns at once, the steps stream as they happen (SSE), and a
+# dropped connection can reattach to the same job. Kept in memory: a run is a view, its effects are in the database.
+COORD_JOBS: dict[str, dict] = {}
+COORD_LOCK = threading.Condition()
+MAX_COORD_JOBS = 50
+
+
+@router.post("/api/cases/{case_id}/coordinate/jobs")
+def coordinate_job(case_id: str, req: CoordinateRequest = CoordinateRequest()):
+    import uuid
+    _case(case_id)
+    client = _coordinate_client(case_id, req)                # refusals (privacy, policy) come back now, as HTTP errors
+    job_id = uuid.uuid4().hex[:12]
+    job = {"job_id": job_id, "case_id": case_id, "policy": req.policy, "steps": [], "status": "running",
+           "out": None, "error": None, "started": time.time()}
+    with COORD_LOCK:
+        COORD_JOBS[job_id] = job
+        for old in sorted(COORD_JOBS.values(), key=lambda j: j["started"])[:-MAX_COORD_JOBS]:
+            COORD_JOBS.pop(old["job_id"], None)
+
+    def step(st):
+        with COORD_LOCK:
+            job["steps"].append(json.loads(json.dumps(st, ensure_ascii=False, default=str)))
+            COORD_LOCK.notify_all()
+
+    def work():
+        try:
+            out = _coordinate_run(case_id, req, client, emit=step)
+            with COORD_LOCK:
+                job["out"], job["status"] = out, "done"
+                COORD_LOCK.notify_all()
+        except Exception as e:                                   # surfaced to the client, never swallowed
+            with COORD_LOCK:
+                job["error"], job["status"] = f"{type(e).__name__}: {str(e)[:300]}", "error"
+                COORD_LOCK.notify_all()
+
+    threading.Thread(target=work, daemon=True).start()
+    return {"job_id": job_id, "status": "running"}
+
+
+@router.get("/api/coordinate/jobs/{job_id}/stream")
+def coordinate_job_stream(job_id: str):
+    """step events as they happen (from the first one, so a reconnect replays them), then done or error."""
+    if job_id not in COORD_JOBS:
+        raise HTTPException(404, "job necunoscut sau expirat")
+
+    def gen():
+        sent = 0
+        while True:
+            with COORD_LOCK:
+                job = COORD_JOBS.get(job_id)
+                if job is None:
+                    yield f"event: error\ndata: {json.dumps({'message': 'job expirat'})}\n\n"
+                    return
+                while sent == len(job["steps"]) and job["status"] == "running":
+                    if not COORD_LOCK.wait(timeout=15):
+                        break
+                new, status = job["steps"][sent:], job["status"]
+                sent += len(new)
+            for st in new:
+                yield f"event: step\ndata: {json.dumps(st, ensure_ascii=False)}\n\n"
+            if not new and status == "running":
+                yield ": keep-alive\n\n"                       # proxies drop silent connections
+            if status == "done":
+                yield f"event: done\ndata: {json.dumps(job['out'], ensure_ascii=False)}\n\n"
+                return
+            if status == "error":
+                yield f"event: error\ndata: {json.dumps({'message': job['error']}, ensure_ascii=False)}\n\n"
+                return
+
+    return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 AGENTS = [

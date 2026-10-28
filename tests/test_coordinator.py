@@ -323,3 +323,22 @@ def test_audit_keeps_false_assertions_before_a_purpose_clause():
     s = coordinator.State("purpose", ROOT, date(2026, 10, 28))
     s.forensic_high = ["edited.pdf"]
     assert coordinator.audit_reason(s, "finish", "Documentele sunt autentice; verific din nou pentru a confirma.")
+
+
+def test_coordinator_job_streams_each_step_then_the_result(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    from casegraph import store
+    monkeypatch.setattr(store, "DB_PATH", tmp_path / "c.db")
+    monkeypatch.setenv("CASEGRAPH_LLM_MODE", "off")
+    from casegraph.api import app
+    with TestClient(app) as api:
+        job = api.post("/api/cases/s01-00-m/coordinate/jobs", json={"policy": "rules"}).json()
+        body = api.get(f"/api/coordinate/jobs/{job['job_id']}/stream").text
+        assert api.post("/api/cases/s01-00-m/coordinate/jobs", json={"policy": "approve"}).status_code == 400
+        assert api.get("/api/coordinate/jobs/nope/stream").status_code == 404
+    events = [b.split("\n") for b in body.strip().split("\n\n") if b.startswith("event:")]
+    kinds = [e[0].removeprefix("event: ") for e in events]
+    assert kinds[0] == "step" and kinds[-1] == "done" and kinds.count("step") >= 7
+    steps = [json.loads(e[1].removeprefix("data: ")) for e in events if e[0] == "event: step"]
+    done = json.loads(events[-1][1].removeprefix("data: "))
+    assert [s["tool"] for s in steps] == [s["tool"] for s in done["steps"]] and done["final"]["routing"] == "clear"

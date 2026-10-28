@@ -4042,5 +4042,8 @@
   "Motivele blocate": "Blocked reasons",
   "conțineau o afirmație pe care dovezile o infirmă; unealta nu rulează până când agentul nu își corectează motivul.": "contained a claim the evidence disproves; the tool does not run until the agent corrects its reason.",
   "Ordinea amestecată": "The shuffled order",
-  "arată dacă agentul decide singur sau ia prima unealtă din listă.": "shows whether the agent decides for itself or takes the first tool on the list."
+  "arată dacă agentul decide singur sau ia prima unealtă din listă.": "shows whether the agent decides for itself or takes the first tool on the list.",
+  "Agentul citește rezultatul și alege pasul următor…": "The agent reads the result and chooses the next step…",
+  "Rulează pasul următor…": "Running the next step…",
+  "Conexiunea cu serverul s-a întrerupt.": "The connection to the server was lost."
 }
