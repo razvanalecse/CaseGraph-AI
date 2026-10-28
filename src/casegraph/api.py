@@ -1430,6 +1430,26 @@ def investigate_stream(case_id: str, use_llm: bool = False):
     return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
 
+class CoordinateRequest(BaseModel):
+    policy: str = "rules"          # rules | llm
+    use_llm: bool = False          # the AI reader (and the llm policy) need it
+    apply: bool = False            # send the drafted requests to the client portal
+
+
+@app.post("/api/cases/{case_id}/coordinate")
+def coordinate_case(case_id: str, req: CoordinateRequest = CoordinateRequest()):
+    """The coordinator agent: the tools it chose, why, what each found, and the tools it skipped."""
+    from casegraph.coordinator import coordinate
+    if req.policy not in ("rules", "llm"):
+        raise HTTPException(400, "policy trebuie să fie rules sau llm")
+    c = _case(case_id)
+    client = _client(req.use_llm or req.policy == "llm", case_id)
+    out = coordinate(case_id, Path(c["docs_dir"]), date.fromisoformat(c["case_date"]), case=c,
+                     policy=req.policy if client else "rules", client=client, apply=req.apply)
+    out.pop("_result", None)
+    return json.loads(json.dumps(out, ensure_ascii=False, default=str))
+
+
 AGENTS = [
     {"id": "intake", "name": "Case Dispatcher", "ro": "Dispecer de caz", "kind": "deterministic",
      "role": "Primește dosarul, verifică fișierele, pornește fluxul și decide traseul final.",

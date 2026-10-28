@@ -344,6 +344,8 @@ def llm_policy(s: State) -> tuple[str, str]:
         out = s.client.json_call(LLM_SYSTEM, f"<state>\n{_summary(s)}\n</state>\n\nTools allowed now:\n{catalogue}", schema, agent="coordinator")
     except LLMUnavailable as e:
         raise _Fallback(f"agent AI indisponibil ({str(e)[:60]})")
+    except Exception as e:                                   # malformed answer, SDK error: never abort the run
+        raise _Fallback(f"răspuns AI inutilizabil ({type(e).__name__})")
     if out.get("tool") not in ok:
         raise _Fallback(f"agentul AI a ales o unealtă nepermisă acum ({out.get('tool')})")
     return out["tool"], (out.get("reason") or "").strip()[:300] or "fără motiv dat"
