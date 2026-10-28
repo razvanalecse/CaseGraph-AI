@@ -207,7 +207,12 @@ def read_lines(path: Path) -> tuple[list[Line], int, dict[int, list], list[int]]
         return lines, doc.page_count, words, ocr_pages
 
 
-TITLES = [  # order matters: an addendum mentions the employment contract; a balance certificate is an "adeverinta"
+TITLES = [  # order matters: an addendum mentions the employment contract; a balance certificate is an "adeverinta";
+            # a land register extract is an "extras" that is not a bank statement
+    ("land_register_extract", ["extras de carte funciara", "extras carte funciara", "extras cf"]),
+    ("energy_certificate", ["certificat de performanta energetica", "certificat energetic"]),
+    ("cadastral_plan", ["plan de amplasament", "documentatie cadastrala", "plan cadastral"]),
+    ("purchase_precontract", ["antecontract", "promisiune de vanzare", "promisiune bilaterala"]),
     ("refinancing_letter", ["adresa de refinantare", "adeverinta de sold", "adeverinta privind soldul", "situatia soldului",
                             "confirmare sold", "scrisoare de sold"]),
     ("addendum", ["act aditional"]),
@@ -341,6 +346,39 @@ SPECS: dict[str, dict[str, tuple[str, list[list[str]]]]] = {
         "cnp": CNP,
         "holder_name": ("text", K("imprumutat", "debitor", "titular", "client", "nume")),
     },
+    "purchase_precontract": {                # the property the loan buys
+        "signing_date": ("date", K("data semnarii", "incheiat", "data")),
+        "valid_until": ("date", K("valabil", "termen")),
+        "price": ("money", K("pret", "valoare tranzact")),
+        "cadastral_number": ("ref", K("numar cadastral", "nr cadastral", "cadastral")),
+        "land_book_number": ("ref", K("carte funciar", "cf nr", "nr cf")),
+        "surface": ("area", K("suprafat")),
+        "property_address": ("address", K("adresa imobil", "adresa", "situat")),
+        "seller_name": ("text", K("vanzator", "promitent vanzator")),
+        "buyer_name": ("text", K("cumparator", "promitent cumparator")),
+    },
+    "land_register_extract": {
+        "issue_date": ("date", K("data emiterii", "emis", "eliberat", "data")),
+        "cadastral_number": ("ref", K("numar cadastral", "nr cadastral", "cadastral")),
+        "land_book_number": ("ref", K("carte funciar", "cf nr", "nr cf")),
+        "surface": ("area", K("suprafat")),
+        "property_address": ("address", K("adresa imobil", "adresa")),
+        "encumbrances": ("address", K("sarcini", "ipoteci", "interdicti")),
+        "owner_name": ("text", K("proprietar", "titular drept")),
+    },
+    "energy_certificate": {
+        "issue_date": ("date", K("data emiterii", "emis", "eliberat")),
+        "valid_until": ("date", K("valabil", "data expirarii", "expir")),
+        "energy_class": ("class", K("clasa energetic", "clasa")),
+        "cadastral_number": ("ref", K("numar cadastral", "nr cadastral", "cadastral")),
+        "property_address": ("address", K("adresa imobil", "adresa")),
+    },
+    "cadastral_plan": {
+        "cadastral_number": ("ref", K("numar cadastral", "nr cadastral", "cadastral")),
+        "surface": ("area", K("suprafat")),
+        "property_address": ("address", K("adresa imobil", "adresa")),
+        "owner_name": ("text", K("proprietar")),
+    },
     "addendum": {
         "new_gross": ("money", K("salari nou", "noul salari", "salari modific")),
         "effective_from": ("month", K("aplic", "incepand")),
@@ -470,7 +508,7 @@ def validate(key: str, value: str) -> str | None:
     """Plausibility checks on a parsed value; returns a reason when implausible."""
     if "__" in value or "…" in value or "...." in value:
         return "blank form line captured as value"
-    if key in ("person_name", "holder_name"):
+    if key in ("person_name", "holder_name", "seller_name", "buyer_name", "owner_name"):
         if not NAME_OK.match(value) or not 2 <= len(value.split()) <= 5:
             return "not a person name"
     if key == "employer_name" and not LEGAL_FORM.search(ro.fold(value)):
@@ -546,6 +584,21 @@ def _store(ex: Extraction, key, vtype, raw, line, label) -> bool:
         if not m or not re.search(r"\d", m.group(0)):
             return False
         ex.add(key, m.group(0).rstrip(".-/"), line)
+    elif vtype == "address":                 # addresses and free notes: digits allowed, bounded length
+        value = raw.strip(" ,;")
+        if not 3 <= len(value) <= 160 or "__" in value:
+            return False
+        ex.add(key, value, line)
+    elif vtype == "area":                    # square metres
+        m = re.search(r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:mp|m2|m²|metri)", raw.lower()) or re.search(r"(\d{1,6}(?:[.,]\d{1,2})?)", raw)
+        if not m:
+            return False
+        ex.add(key, f"{Decimal(m.group(1).replace(',', '.')):.2f}", line)
+    elif vtype == "class":                   # energy class A+ .. G
+        m = re.search(r"\b(A\+|[A-G])\b", raw.upper())
+        if not m:
+            return False
+        ex.add(key, m.group(1), line)
     elif vtype == "count":
         if not re.fullmatch(r"\s*\d{1,2}\s*", raw):
             return False

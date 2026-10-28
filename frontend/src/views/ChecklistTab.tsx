@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CheckCircle2, ChevronDown, ChevronRight, CircleDashed, CircleHelp, CircleMinus, CircleX, ClipboardList, Landmark, Plus, Send, Trash2, Users } from 'lucide-react'
+import { CheckCircle2, ChevronDown, ChevronRight, CircleDashed, CircleHelp, CircleMinus, CircleX, ClipboardList, Home, Landmark, Plus, Send, Trash2, Users } from 'lucide-react'
 import { j, post } from '../http'
 import { toast } from '../toast'
 
@@ -10,13 +10,21 @@ type Data = { profile: { product: string; stage: string; participants: Part[]; s
   options: { products: Record<string, string>; stages: Record<string, string>; roles: Record<string, string>; incomes: Record<string, string> }
   items: Item[]; counts: Record<string, number>; complete: boolean; open_required: number; status_ro: Record<string, string>
   documents: { doc_id: string; filename: string; doc_type: string; owner: string | null; how: string }[]; request_text: string | null
-  loans: Loan[]; loan_totals: { loans: number; with_problems: number; balance_total: string | null } }
+  loans: Loan[]; loan_totals: { loans: number; with_problems: number; balance_total: string | null }
+  property: { fields: Record<string, Src & { all: Src[] }>; documents: string[]; conflicts: string[]; problems: { area: string; what: string }[]; ok: boolean } | null }
+const PROP_FIELDS: [string, string][] = [['property_address', 'Adresa'], ['cadastral_number', 'Număr cadastral'], ['land_book_number', 'Carte funciară'],
+  ['surface', 'Suprafață (mp)'], ['owner_name', 'Proprietar (CF)'], ['seller_name', 'Vânzător'], ['buyer_name', 'Cumpărător'], ['price', 'Preț'],
+  ['encumbrances', 'Sarcini'], ['energy_class', 'Clasa energetică']]
 type Src = { value: string; doc: string; page: number | null }
 type Loan = { n: number; title: string; documents: string[]; ok: boolean; balance_age_days: number | null; owner: string | null
   fields: Record<string, Src & { all: Src[] }>; conflicts: { field: string }[]; problems: { kind: string; what: string }[] }
 const LOAN_FIELDS: [string, string][] = [['lender', 'Creditor'], ['contract_number', 'Număr contract'], ['contract_date', 'Data acordării'],
   ['holder_name', 'Titular'], ['principal', 'Suma acordată'], ['purpose', 'Destinație'], ['repayment_iban', 'Cont de rambursare'],
   ['balance', 'Sold la zi'], ['balance_date', 'Data soldului']]
+// a field that differs between documents: each distinct value once, with the documents that give it
+const byValue = (all: Src[]) => Object.entries(all.reduce((m: Record<string, string[]>, a) => ({ ...m, [a.value]: [...(m[a.value] ?? []), `${a.doc}${a.page ? `, p. ${a.page}` : ''}`] }), {}))
+const Conflict = ({ all }: { all: Src[] }) => <div className="space-y-0.5">{byValue(all).map(([v, docs], i) =>
+  <div key={v}>{i > 0 && <span className="mr-1 text-rose-600">≠</span>}<span className="font-semibold">{v}</span> <span className="font-normal text-slate-400">({docs.join(' · ')})</span></div>)}</div>
 const lei = (v?: string | null) => v == null ? '–' : `${Number(v).toLocaleString('ro-RO', { minimumFractionDigits: 2 })} lei`
 
 const STYLE: Record<string, [string, any]> = {
@@ -123,6 +131,30 @@ export default function ChecklistTab({ id }: { id: string }) {
             })}</div>
           </div>)
       })}
+      {d.property && (() => {
+        const pr = d.property, conflict = new Set(pr.conflicts)
+        return (
+          <div className={`rounded-2xl border bg-white p-5 ${pr.ok ? 'border-slate-200' : 'border-amber-300'}`}>
+            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="flex items-center gap-2 text-[15px] font-semibold text-slate-900"><Home size={16} className="text-brand-600" /> Imobilul</h3>
+              <span className="text-[12px] text-slate-400">{pr.documents.join(' · ')}</span>
+            </div>
+            {pr.problems.length > 0 && <ul className="mb-2 space-y-0.5">{pr.problems.map((p, i) =>
+              <li key={i} className="break-words text-[12.5px] font-medium text-amber-800">{p.what}</li>)}</ul>}
+            <div className="overflow-x-auto"><table className="w-full min-w-[560px] text-[12.5px]"><tbody>
+              {PROP_FIELDS.filter(([k]) => pr.fields[k]).map(([k, label]) => {
+                const f = pr.fields[k], many = f.all.length > 1
+                return (
+                  <tr key={k} className={`border-t border-slate-100 align-top ${conflict.has(k) ? 'bg-rose-50' : ''}`}>
+                    <td className="w-40 py-1 pr-2 text-slate-500">{label}</td>
+                    <td className="py-1 pr-2 font-medium text-slate-900" colSpan={conflict.has(k) ? 2 : 1}>{conflict.has(k) ? <Conflict all={f.all} /> : k === 'price' ? lei(f.value) : f.value}</td>
+                    {!conflict.has(k) && <td className="py-1 text-slate-400">{(many ? f.all : [f]).map(a => `${a.doc}${a.page ? `, p. ${a.page}` : ''}`).join(' · ')}</td>}
+                  </tr>)
+              })}</tbody></table></div>
+            <p className="mt-2 text-[11.5px] text-slate-400">Compararea datelor pregătește verificarea; interpretarea juridică rămâne la notar și la specialistul băncii.</p>
+          </div>)
+      })()}
+
       {d.loans.length > 0 && <div className="rounded-2xl border border-slate-200 bg-white p-5">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="flex items-center gap-2 text-[15px] font-semibold text-slate-900"><Landmark size={16} className="text-brand-600" /> Credite de refinanțat</h3>
@@ -145,8 +177,8 @@ export default function ChecklistTab({ id }: { id: string }) {
                   return (
                     <tr key={k} className={`border-t border-slate-100 align-top ${conflict.has(k) ? 'bg-rose-50' : ''}`}>
                       <td className="w-40 py-1 pr-2 text-slate-500">{label}</td>
-                      <td className="py-1 pr-2 font-medium text-slate-900">{conflict.has(k) ? f.all.map(a => a.value).join(' ≠ ') : k === 'principal' || k === 'balance' ? lei(f.value) : f.value}</td>
-                      <td className="py-1 text-slate-400">{(conflict.has(k) ? f.all : [f]).map(a => `${a.doc}${a.page ? `, p. ${a.page}` : ''}`).join(' · ')}</td>
+                      <td className="py-1 pr-2 font-medium text-slate-900" colSpan={conflict.has(k) ? 2 : 1}>{conflict.has(k) ? <Conflict all={f.all} /> : k === 'principal' || k === 'balance' ? lei(f.value) : f.value}</td>
+                      {!conflict.has(k) && <td className="py-1 text-slate-400">{`${f.doc}${f.page ? `, p. ${f.page}` : ''}`}</td>}
                     </tr>)
                 })}</tbody></table></div>
             </div>)

@@ -41,6 +41,15 @@ Fiecare cerință primește, pentru fiecare persoană, una dintre stările *înd
 
 Dosarul demo `r01-00-m` (generat cu `python -m casegen.refinancing`) are trei credite: unul complet, unul cu soldul vechi de 59 de zile și unul la care contractul și adresa dau IBAN-uri diferite. Cererea către client le numește pe fiecare: „Banca Beta Test S.A., contract CC-778201: o adresă de refinanțare nouă, cu soldul la zi…”.
 
+**Imobilul (credit ipotecar).** Antecontractul, extrasul de carte funciară, documentația cadastrală și certificatul energetic sunt recunoscute și citite automat: adresă, număr cadastral, număr de carte funciară, suprafață, proprietar, vânzător, cumpărător, preț, sarcini, clasa energetică și date. O fișă comună „Imobil” arată fiecare câmp cu documentul și pagina de unde vine; când documentele nu se potrivesc, apare fiecare valoare cu documentele care o dau. Semnalează:
+- număr cadastral, număr de carte funciară, adresă sau suprafață diferite între documente;
+- vânzătorul din antecontract nu e proprietarul din cartea funciară, ori cumpărătorul nu e participant în dosar;
+- un extras de carte funciară mai vechi de 30 de zile, ori sarcini înscrise (o ipotecă existentă cere acordul creditorului actual, cum spune lista publică);
+- un certificat energetic expirat (10 ani de la emitere dacă nu are dată de expirare) sau emis pentru altă adresă;
+- un antecontract expirat.
+
+Sistemul doar compară datele și pregătește verificarea. Interpretarea juridică rămâne la notar și la specialistul băncii. Dosarul demo `p01-00-m` (generat cu `python -m casegen.property_case`) are antecontractul cu alt număr cadastral decât cartea funciară, certificatul energetic pe altă adresă (nr. 16 față de nr. 14) și o ipotecă înscrisă în favoarea altei bănci.
+
 **Cererea consolidată.** Tot ce lipsește devine un singur mesaj către client, grupat pe persoană, fără repetiții și fără coduri interne; se trimite în portal cu un click.
 
 ## Cele 15 verificări

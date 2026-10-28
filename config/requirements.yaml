@@ -12,7 +12,8 @@
 # A requirement is met by ANY of its alternatives. An alternative is either a document type the parser
 # recognises (doc), with the fields it must carry and an optional age limit, or a document the system cannot
 # classify yet (manual): the analyst confirms it and the confirmation is recorded; or a check computed over several
-# documents (refinancing_documents, refinancing_balances: one result per existing loan, see refinancing.py).
+# documents (refinancing_documents, refinancing_balances: one result per existing loan, see refinancing.py;
+# property_*: the property sheet, see property.py).
 #
 # when: product / stage / income / role lists restrict where a requirement applies; missing = always.
 # level: required | recommended (recommended items never block "complete").
@@ -146,6 +147,7 @@ requirements:
     when: {product: [ipotecar_achizitie]}
     source: "[L] aprobare finală, 2; [P]"
     alternatives:
+      - {check: property_precontract}
       - {manual: "Antecontract sau declarație privind prețul de achiziție"}
 
   - id: carte_funciara
@@ -154,6 +156,7 @@ requirements:
     when: {product: [ipotecar_achizitie], stage: [aprobare_finala]}
     source: "[L] aprobare finală, 1"
     alternatives:
+      - {check: property_land_register}
       - {manual: "Extras CF de cel mult 30 de zile și documentație cadastrală"}
 
   - id: certificat_energetic
@@ -162,4 +165,13 @@ requirements:
     when: {product: [ipotecar_achizitie], stage: [aprobare_finala]}
     source: "[L] aprobare finală, 4; [P] clasa B emisă după 15.02.2023, A sau RoGBC pentru produsul verde"
     alternatives:
+      - {check: property_energy}
       - {manual: "Certificat de performanță energetică"}
+
+  - id: concordanta_imobil
+    label: "Datele imobilului concordă între documente: număr cadastral, carte funciară, adresă, suprafață, vânzător și proprietar"
+    scope: case
+    when: {product: [ipotecar_achizitie]}
+    source: "[C] comparația documentelor imobilului; interpretarea juridică rămâne la notar și la specialistul băncii"
+    alternatives:
+      - {check: property_consistency}

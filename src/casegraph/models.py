@@ -14,7 +14,8 @@ from pydantic import BaseModel, Field, field_serializer
 
 DocType = Literal[
     "id_record", "employment_contract", "salary_certificate",
-    "payslip", "bank_statement", "addendum", "payment_confirmation", "loan_contract", "refinancing_letter", "unknown",
+    "payslip", "bank_statement", "addendum", "payment_confirmation", "loan_contract", "refinancing_letter",
+    "purchase_precontract", "land_register_extract", "energy_certificate", "cadastral_plan", "unknown",
 ]
 Currency = Literal["RON", "EUR"]
 Basis = Literal["gross", "net", "unknown"]

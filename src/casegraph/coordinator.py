@@ -31,7 +31,9 @@ REQUIRED = ["id_record", "employment_contract", "salary_certificate", "payslip",
 DOC_RO = {"id_record": "fișa de identificare", "employment_contract": "contractul de muncă", "salary_certificate": "adeverința de venit",
           "payslip": "fluturașul de salariu", "bank_statement": "extrasul de cont", "addendum": "actul adițional",
           "payment_confirmation": "dovada de plată", "loan_contract": "contractul de credit",
-          "refinancing_letter": "adresa de refinanțare", "unknown": "document nerecunoscut"}
+          "refinancing_letter": "adresa de refinanțare", "purchase_precontract": "antecontractul",
+          "land_register_extract": "extrasul de carte funciară", "cadastral_plan": "documentația cadastrală",
+          "energy_certificate": "certificatul energetic", "unknown": "document nerecunoscut"}
 ROUTE_RO = {"clear": "fără probleme deschise", "request_evidence": "cere documente", "human_review": "revizuire umană"}
 
 

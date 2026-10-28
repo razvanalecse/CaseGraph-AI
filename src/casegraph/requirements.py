@@ -29,9 +29,13 @@ STATUS_RO = {"indeplinita": "îndeplinită", "lipsa": "lipsă", "incompleta": "i
              "necesita_confirmare": "necesită confirmare", "neaplicabila": "neaplicabilă"}
 DOC_RO = {"id_record": "fișa de identificare", "salary_certificate": "adeverința de venit", "payslip": "fluturașul de salariu",
           "bank_statement": "extrasul de cont", "employment_contract": "contractul de muncă", "addendum": "actul adițional",
-          "loan_contract": "contractul de credit", "refinancing_letter": "adresa de refinanțare"}
+          "loan_contract": "contractul de credit", "refinancing_letter": "adresa de refinanțare",
+          "purchase_precontract": "antecontractul", "land_register_extract": "extrasul de carte funciară",
+          "cadastral_plan": "documentația cadastrală", "energy_certificate": "certificatul energetic"}
 CHECK_RO = {"refinancing_documents": "contract de credit sau adresă de refinanțare, pentru fiecare credit",
-            "refinancing_balances": "sold la zi de cel mult 30 de zile, pentru fiecare credit"}
+            "refinancing_balances": "sold la zi de cel mult 30 de zile, pentru fiecare credit",
+            "property_precontract": "antecontract recunoscut automat", "property_land_register": "extras CF de cel mult 30 de zile, fără sarcini neexplicate",
+            "property_energy": "certificat energetic valabil, pentru adresa imobilului", "property_consistency": "comparația documentelor imobilului"}
 FIELD_RO = {"person_name": "numele", "cnp": "CNP-ul", "id_valid_until": "data expirării", "employer_name": "angajatorul",
             "employer_cui": "CUI-ul angajatorului", "declared_income": "venitul", "issue_date": "data emiterii", "gross": "brutul",
             "net": "netul", "pay_month": "luna de plată", "iban": "IBAN-ul", "period_start": "începutul perioadei", "period_end": "sfârșitul perioadei"}
@@ -120,8 +124,11 @@ def profile(case_id: str, result: dict) -> dict:
     parts += [p for c, p in saved.items() if c not in {d["cnp"] for d in detected}]       # declared, no document yet
     if parts and not any(p["role"] == "titular" for p in parts):
         parts[0]["role"] = "titular"
-    has_loans = any(d["doc_type"] in ("loan_contract", "refinancing_letter") for d in result["documents"])
-    return {"product": stored.get("product", "refinantare" if has_loans else "nevoi_personale"), "stage": stored.get("stage", "preaprobare"), "participants": parts,
+    types = {d["doc_type"] for d in result["documents"]}
+    default = "refinantare" if types & {"loan_contract", "refinancing_letter"} else \
+        "ipotecar_achizitie" if types & {"purchase_precontract", "land_register_extract"} else "nevoi_personale"
+    return {"product": stored.get("product", default),
+            "stage": stored.get("stage", "aprobare_finala" if "land_register_extract" in types else "preaprobare"), "participants": parts,
             "saved": bool(row), "updated_at": row["updated_at"] if row else None, "updated_by": row["updated_by"] if row else None}
 
 
@@ -203,6 +210,8 @@ def evaluate(case_id: str, result: dict, case_date: date) -> dict:
     conf = _confirmations(case_id)
     from casegraph import refinancing
     loans_ = refinancing.loans(result, case_date, parts)
+    from casegraph import property as prop
+    sheet_ = prop.sheet(result, case_date, parts)
     items = []
     targets = lambda req: [None] if req.get("scope") == "case" else parts
     for req in r["requirements"]:
@@ -226,7 +235,8 @@ def evaluate(case_id: str, result: dict, case_date: date) -> dict:
                     outcomes.append(("necesita_confirmare", f"de confirmat de analist: {alt['manual']}", []))
                     continue
                 if alt.get("check"):
-                    st, lines = _loan_check(alt["check"], loans_)
+                    st, lines = (_property_check(alt["check"], sheet_) if alt["check"].startswith("property_")
+                                 else _loan_check(alt["check"], loans_))
                     outcomes.append(st)
                     if lines:
                         item["client_lines"] = lines
@@ -254,7 +264,22 @@ def evaluate(case_id: str, result: dict, case_date: date) -> dict:
     docs = [{"doc_id": d["doc_id"], "filename": d["filename"], "doc_type": d["doc_type"], **owners[d["doc_id"]]} for d in result["documents"]]
     return {"profile": prof, "options": {k: r[k] for k in ("products", "stages", "roles", "incomes")}, "items": items, "counts": counts,
             "complete": not open_required, "open_required": len(open_required), "documents": docs, "status_ro": STATUS_RO,
-            "loans": loans_, "loan_totals": refinancing.totals(loans_)}
+            "loans": loans_, "loan_totals": refinancing.totals(loans_), "property": sheet_}
+
+
+def _property_check(kind: str, sheet_: dict | None) -> tuple[tuple[str, str, list], list[str]]:
+    """One verdict per area of the property sheet; the client lines are what to send."""
+    if not sheet_:
+        return ("lipsa", "lipsesc documentele imobilului", []), []
+    area = kind.removeprefix("property_")
+    bad = [p for p in sheet_["problems"] if p["area"] == area]
+    if not bad:
+        return ("indeplinita", {"precontract": "antecontract citit", "land_register": "extras CF recent, fără sarcini",
+                                "energy": "certificat valabil, pentru adresa imobilului",
+                                "consistency": "număr cadastral, carte funciară, adresă, suprafață și proprietar concordă"}[area],
+                sheet_["documents"]), []
+    status = "lipsa" if all(p["what"].startswith("lipsește") for p in bad) else "incompleta"
+    return (status, "; ".join(p["what"] for p in bad), sheet_["documents"]), [p["ask"] for p in bad if p["ask"]]
 
 
 def _loan_check(kind: str, loans_: list[dict]) -> tuple[tuple[str, str, list], list[str]]:

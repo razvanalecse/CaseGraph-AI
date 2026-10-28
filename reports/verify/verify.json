@@ -1,16 +1,16 @@
 {
- "when": "2026-10-28 13:50",
+ "when": "2026-10-28 14:05",
  "ok": true,
  "full": false,
  "rows": [
   {
    "area": "Teste",
    "what": "teste automate trecute",
-   "now": "271 trecute, 0 picate",
+   "now": "276 trecute, 0 picate",
    "recorded": null,
    "same": true,
    "source": "tests/",
-   "now_s": "271 trecute, 0 picate",
+   "now_s": "276 trecute, 0 picate",
    "recorded_s": "—"
   },
   {
@@ -239,7 +239,7 @@
    "step": "tests",
    "command": "pytest -q",
    "ok": true,
-   "seconds": 47.3
+   "seconds": 48.6
   },
   {
    "step": "lint (pyflakes)",
@@ -251,7 +251,7 @@
    "step": "findings held-out (șablon D, nefolosit la dezvoltare)",
    "command": "python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json",
    "ok": true,
-   "seconds": 9.5
+   "seconds": 9.6
   },
   {
    "step": "findings validare",
@@ -281,13 +281,13 @@
    "step": "Kleister doar reguli, aceleași 50 rapoarte",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json",
    "ok": true,
-   "seconds": 12.8
+   "seconds": 13.4
   },
   {
    "step": "coordinator, trei dosare",
    "command": "python -c <script>",
    "ok": true,
-   "seconds": 5.9
+   "seconds": 6.0
   }
  ]
 }

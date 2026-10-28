@@ -1,0 +1,20 @@
+{
+ "case_id": "p01-00-m",
+ "split": "demo",
+ "family": "p01",
+ "twin": false,
+ "template": "A",
+ "case_date": "2026-08-18",
+ "description": "Credit ipotecar pentru achiziție: antecontractul are alt număr cadastral decât cartea funciară, certificatul energetic altă adresă, iar imobilul are o ipotecă înscrisă.",
+ "documents": [
+  "01_id_record.pdf",
+  "02_employment_contract.pdf",
+  "03_salary_certificate.pdf",
+  "04_payslip.pdf",
+  "05_bank_statement.pdf",
+  "07_antecontract.pdf",
+  "08_extras_carte_funciara.pdf",
+  "09_documentatie_cadastrala.pdf",
+  "10_certificat_energetic.pdf"
+ ]
+}
