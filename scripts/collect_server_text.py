@@ -81,6 +81,7 @@ from casegraph.routes.cases import AGENTS                    # noqa: E402  the a
 for x in AGENTS:
     add(x["ro"], x["role"], *x["guardrails"])
 from casegraph import coordinator as _co                    # noqa: E402  what the agent's trace can add
+add(*(t for _, t in _co.FACTS.values()), *(v.format(fact=_co.FACTS["documents_read"][1]) for v in _co.FACT_TEXT.values()))
 add(*(v.format(n=2) for v in _co.AUDIT_TEXT.values()), "a rulat deja", "unealtă necunoscută",
     "mai întâi: " + ", ".join(_co.MUST_BEFORE_FINISH), *(_co.TOOLS[n].purpose for n in _co.TOOLS))
 from casegen import latent                                   # noqa: E402

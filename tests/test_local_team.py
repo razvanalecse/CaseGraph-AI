@@ -26,9 +26,11 @@ class LocalClient:
         text = messages[-1]["content"]
         text = text if isinstance(text, str) else text[0]["content"]
         name = text.rsplit("can run now: ", 1)[-1].split(",")[0].rstrip(".")
+        known = text.split("Established facts you may cite: ", 1)[-1].split(".", 1)[0]
         self.usage.calls += 1
         return {"content": [{"type": "tool_use", "id": f"turn-{self.usage.calls}", "name": name,
-                             "input": {"reason": "Run the next available check using the observed state."}}]}
+                             "input": {"reason": "Run the next available check using the observed state.",
+                                       "facts": [] if known == "none yet" else [known.split(", ")[0]]}}]}
 
     def json_call(self, system, user, schema, agent="other", **kwargs):
         if self.unavailable:

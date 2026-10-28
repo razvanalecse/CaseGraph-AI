@@ -24,8 +24,10 @@ def _stub(sent):
         sent.append(body)
         last = body["messages"][-1]["content"]
         name = last.rsplit("can run now: ", 1)[1].split(",")[0].rstrip(".")
+        known = last.split("Established facts you may cite: ", 1)[1].split(".", 1)[0]
+        facts = [] if known == "none yet" else [known.split(", ")[0]]
         return {"message": {"role": "assistant", "content": "",
-                            "tool_calls": [{"function": {"name": name, "arguments": {"reason": f"aleg {name}"}}}]}}
+                            "tool_calls": [{"function": {"name": name, "arguments": {"reason": f"aleg {name}", "facts": facts}}}]}}
     return chat
 
 
@@ -42,7 +44,7 @@ def test_local_agent_runs_the_same_loop_and_records_it(tmp_path, monkeypatch):
     msgs = sent[-1]["messages"]
     assert msgs[0]["role"] == "system" and any(m["role"] == "tool" and m["tool_name"] == "read_documents" for m in msgs)
     assert any(m["role"] == "assistant" and m["tool_calls"][0]["function"]["name"] == "read_documents" for m in msgs)
-    assert sent[-1]["tools"][0]["function"]["parameters"]["required"] == ["reason"]
+    assert sent[-1]["tools"][0]["function"]["parameters"]["required"] == ["reason", "facts"]
     # recorded: the same run again needs no model at all
     monkeypatch.setattr(LLMClient, "_ollama", lambda self, body: (_ for _ in ()).throw(AssertionError("called the model")))
     again = _run(LLMClient(mode="local", replay_dir=tmp_path))

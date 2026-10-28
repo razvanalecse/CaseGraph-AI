@@ -75,6 +75,15 @@ def test_a_failing_tool_is_reported_not_fatal(monkeypatch):
     assert out["final"]["routing"] == "clear"
 
 
+def _established(messages) -> list[str]:
+    """What a model does with the brief: cite the first fact the code lists as established (none before step 1)."""
+    last = messages[-1]["content"]
+    text = last if isinstance(last, str) else str(last[0].get("content", ""))
+    m = text.split("Established facts you may cite: ", 1)
+    first = m[1].split(".", 1)[0].split(", ")[0] if len(m) > 1 else "none yet"
+    return [] if first == "none yet" else [first]
+
+
 class _FakeAI:
     mode = "live"
 
@@ -93,7 +102,7 @@ class _FakeAI:
             call = {"tool": name, "reason": "aleg prima unealtă permisă"}
         else:
             call = self.answer
-        return {"content": [{"type": "tool_use", "id": f"t{self.calls}", "name": call["tool"], "input": {"reason": call["reason"]}}],
+        return {"content": [{"type": "tool_use", "id": f"t{self.calls}", "name": call["tool"], "input": {"facts": _established(messages), "reason": call["reason"]}}],
                 "stop_reason": "tool_use"}
 
 
@@ -145,7 +154,7 @@ def test_a_tool_that_cannot_run_goes_back_to_claude_as_an_error():
         def tool_turn(self, system, tools, messages, **kw):
             if self.calls == 1:                                  # second answer: a tool whose precondition fails
                 self.calls += 1
-                return {"content": [{"type": "tool_use", "id": "bad", "name": "check_property", "input": {"reason": "vreau imobilul"}}],
+                return {"content": [{"type": "tool_use", "id": "bad", "name": "check_property", "input": {"facts": _established(messages), "reason": "vreau imobilul"}}],
                         "stop_reason": "tool_use"}
             return super().tool_turn(system, tools, messages, **kw)
     ai = _Stubborn("first_allowed")
@@ -212,7 +221,7 @@ class _Hasty(_FakeAI):
             call = {"tool": "finish", "reason": "închid"}
         else:
             call = {"tool": ok[0], "reason": "continui"}
-        return {"content": [{"type": "tool_use", "id": f"h{self.calls}", "name": call["tool"], "input": {"reason": call["reason"]}}],
+        return {"content": [{"type": "tool_use", "id": f"h{self.calls}", "name": call["tool"], "input": {"facts": _established(messages), "reason": call["reason"]}}],
                 "stop_reason": "tool_use"}
 
 
@@ -275,7 +284,7 @@ class _Correcting(_FakeAI):
             self.sent_bad_reason = True
             self.calls += 1
             return {"content": [{"type": "tool_use", "id": "false-reason", "name": "finish",
-                                 "input": {"reason": "All documents are authentic; no issues."}}]}
+                                 "input": {"facts": _established(messages), "reason": "All documents are authentic; no issues."}}]}
         return super().tool_turn(system, tools, messages, **kw)
 
 
@@ -342,3 +351,40 @@ def test_coordinator_job_streams_each_step_then_the_result(tmp_path, monkeypatch
     steps = [json.loads(e[1].removeprefix("data: ")) for e in events if e[0] == "event: step"]
     done = json.loads(events[-1][1].removeprefix("data: "))
     assert [s["tool"] for s in steps] == [s["tool"] for s in done["steps"]] and done["final"]["routing"] == "clear"
+
+
+class _Asserting(_FakeAI):
+    """Takes the first tool offered and rests every step on the given facts."""
+    def __init__(self, facts):
+        super().__init__("first_allowed")
+        self.facts = facts
+
+    def tool_turn(self, system, tools, messages, **kw):
+        out = super().tool_turn(system, tools, messages, **kw)
+        started = any(isinstance(m["content"], list) and m["content"][0].get("type") == "tool_result" for m in messages)
+        out["content"][0]["input"]["facts"] = list(self.facts) if started else []    # nothing is established before step 1
+        return out
+
+
+def test_the_tool_schema_offers_only_the_closed_list_of_facts():
+    schema = coordinator._tool_defs()[0]["input_schema"]
+    assert schema["required"] == ["reason", "facts"] and schema["properties"]["facts"]["items"]["enum"] == list(coordinator.FACTS)
+
+
+def test_a_true_fact_is_recorded_on_the_step():
+    out = _run("forged", policy="llm", client=_Asserting(["documents_read"]))
+    later = [st for st in out["steps"] if st["n"] > 1 and st["decided_by"] == "llm"]
+    assert later and all(st["facts"] == [{"fact": "documents_read", "text": "documentele au fost citite"}] for st in later)
+    assert out["agent"]["facts_verified"] == len(later) and out["final"]["routing"] == "human_review"
+
+
+def test_a_false_or_unchecked_fact_blocks_the_step():
+    s = coordinator.State("x", ROOT, date(2026, 10, 1))
+    ok, flags = coordinator.check_facts(s, ["no_document_looks_edited", "invented_fact"])
+    assert ok == [] and "nu a fost încă verificat" in flags[0] and "invented_fact" in flags[1]
+    s.forensic_level, s.forensic_high = "high", ["03.pdf"]
+    assert "dovezile arată contrariul" in coordinator.check_facts(s, ["no_document_looks_edited"])[1][0]
+    out = _run("forged", policy="llm", client=_Asserting(["no_document_looks_edited"]))
+    refused = [r for st in out["steps"] for r in st.get("rejected", [])]
+    assert refused and out["agent"]["facts_refused"] >= 1                   # the claim that nothing is edited never passes
+    assert out["final"]["routing"] == "human_review"

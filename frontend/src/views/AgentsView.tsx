@@ -222,7 +222,7 @@ function EngineComparison() {
           <thead><tr className="border-b border-slate-200 text-left text-[10.5px] uppercase tracking-wider text-slate-500">
             <th className="py-2 pr-3">Cine alege pașii</th><th className="px-2">Traseu ca referința</th><th className="px-2">„Fără probleme” greșit</th>
             <th className="px-2">Pași / dosar</th><th className="px-2">Exact ordinea regulilor</th><th className="px-2">Autenticitate întâi</th>
-            <th className="px-2">Cereri refuzate de cod</th><th className="px-2">Motive blocate</th><th className="px-2">Răspunsuri asistenți</th>
+            <th className="px-2">Cereri refuzate de cod</th><th className="px-2">Fapte verificate / refuzate</th><th className="px-2">Motive blocate</th><th className="px-2">Răspunsuri asistenți</th>
             <th className="px-2">Secunde / dosar</th><th className="px-2">Cost</th></tr></thead>
           <tbody>{order.map(k => { const e = r.engines[k]; const rules = e.kind === 'rules'
             return (
@@ -234,6 +234,7 @@ function EngineComparison() {
                 <td className="px-2 tabular">{rules ? '100%' : e.same_order_as_rules == null ? '–' : `${(e.same_order_as_rules * 100).toFixed(0)}%`}</td>
                 <td className="px-2 tabular">{rules ? '100%' : `${(e.auth_first * 100).toFixed(0)}%`}</td>
                 <td className="px-2 tabular">{rules ? '–' : `${e.refused_calls} (${e.cases_with_refusals} dosare)`}</td>
+                <td className="px-2 tabular">{rules || e.facts_verified == null ? '–' : `${e.facts_verified} / ${e.facts_refused ?? 0}`}</td>
                 <td className={`px-2 tabular ${e.blocked_claims ? 'text-amber-700' : ''}`}>{rules ? '–' : e.blocked_claims ?? 0}</td>
                 <td className="px-2 tabular">{rules || !e.assistant_calls ? '–' : `${e.assistant_answers} / ${e.assistant_calls}`}</td>
                 <td className="px-2 tabular">{e.avg_seconds ?? '–'}</td>
