@@ -6,8 +6,11 @@ NODE_PATH_BIN=$(HOME)/.local/node/bin
 data:            ## generate and validate the synthetic dataset
 	$(PY) -m casegen.build --out data && $(PY) -m casegen.validate data
 
-kleister:        ## public Kleister charity dataset (index + checksums); PDFs download on demand, checked by SHA-256
+kleister:        ## public Kleister dataset (PDFs download on demand, checked by SHA-256) + Charity Commission register
 	test -d data/external/kleister || git clone --depth 1 https://github.com/applicaai/kleister-charity data/external/kleister
+	mkdir -p data/external/charity_register
+	test -f data/external/charity_register/publicextract.charity.txt || (curl -fL -o data/external/charity_register/register.zip https://ccewuksprdoneregsadata1.blob.core.windows.net/data/txt/publicextract.charity.zip && unzip -o -d data/external/charity_register data/external/charity_register/register.zip)
+	test -f data/external/charity_register/publicextract.charity_other_names.txt || (curl -fL -o data/external/charity_register/other.zip https://ccewuksprdoneregsadata1.blob.core.windows.net/data/txt/publicextract.charity_other_names.zip && unzip -o -d data/external/charity_register data/external/charity_register/other.zip)
 
 test:
 	.venv/bin/pytest -q

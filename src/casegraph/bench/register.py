@@ -4,7 +4,7 @@ checking a company's CUI against ONRC/ANAF for Romanian documents.
 The register validates a charity number (it must exist) and gives the registered name. Only numbers and
 names are used: the register's financial figures cover the latest year, not the report being read.
 
-    data/external/charity_register/publicextract.charity.txt  (download: see README)
+    data/external/charity_register/publicextract.charity.txt  (download: make kleister)
 """
 from __future__ import annotations
 

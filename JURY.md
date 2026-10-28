@@ -71,7 +71,7 @@ Pe setul held-out (șablon de document nefolosit la scrierea parserului): toate 
 *Dovadă:* `reports/verify/VERIFY.md`, `reports/bench_test.json`, `reports/extraction_test.json`.
 
 **5. Merge și pe documente reale, nu doar pe cele generate?**
-Pe 50 de rapoarte financiare reale (setul public Kleister, 270–320, nevăzute la dezvoltare): 90,8% din câmpuri corecte cu agentul AI, 81,5% doar cu reguli. Rularea live a costat $1,44, adică ~$0,03 pe raport. Se reface fără cheie API, pe orice calculator: `make kleister`, apoi `make verify`. Cele 90 de răspunsuri înregistrate sunt în `replay/`, verificate să nu conțină date personale (`replay/PUBLIC.json`).
+Pe 50 de rapoarte financiare reale (setul public Kleister, 270–320, nevăzute la dezvoltare): 90,8% din câmpuri corecte cu agentul AI, 81,5% doar cu reguli. Rularea live a costat $1,44, adică ~$0,03 pe raport. Se reface fără cheie API, pe orice calculator: `make kleister`, apoi `make verify`; verificat dintr-o clonă curată, cu PDF-urile descărcate din sursa publică: 226/249, exact. Registrul Charity Commission folosit e extrasul din 26.10.2026; un extras mult mai nou poate muta un nume sau un număr. Cele 90 de răspunsuri înregistrate sunt în `replay/`, verificate să nu conțină date personale (`replay/PUBLIC.json`).
 *Dovadă:* `reports/kleister_heldout9_llm.json`, `reports/kleister_heldout9_cost.json`, rândurile „Kleister” din `VERIFY.md`.
 
 **6. Cum prindeți un document falsificat?**
