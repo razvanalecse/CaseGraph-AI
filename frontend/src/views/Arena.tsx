@@ -8,8 +8,19 @@ const W = 1200, H = 560
 const POS: Record<string, [number, number]> = {
   intake: [95, 300], extract: [250, 160], resolve: [410, 330], verify: [575, 160],
   investigate: [740, 330], criticize: [900, 160], plan: [1035, 330], report: [1120, 160],
+  coordinate: [600, 468],                 // the coordinator agent: it hands each task to an agent and reads the result back
 }
 const ORDER = AGENTS.map(a => a.id)
+const NODES = [...AGENTS, AGENT_BY_ID.coordinate].filter(Boolean)
+const at = (agent: string) => POS[agent] ? agent : 'coordinate'   // an agent without a place on the stage speaks through the coordinator
+// The agent each coordinator tool hands the work to: the coordinator's steps light up the agent doing the work.
+const TOOL_AGENT: Record<string, string> = {
+  read_documents: 'extract', read_with_ai: 'extract', check_authenticity: 'verify', cross_check: 'verify',
+  investigate_income: 'investigate', attribute_payers_ai: 'investigate', review_explanations_ai: 'criticize',
+  check_requirements: 'plan', check_loans: 'plan', check_property: 'plan', assess_affordability: 'plan', request_documents: 'plan',
+  check_employer: 'resolve', screen_sanctions: 'resolve', write_summary_ai: 'report', finish: 'intake',
+}
+const place = (e: AgentEvent) => e.agent === 'coordinate' && e.kind === 'tool' ? (TOOL_AGENT[e.data?.tool] ?? 'coordinate') : at(e.agent)
 const curve = (a: string, b: string) => {
   const [x1, y1] = POS[a], [x2, y2] = POS[b]
   const mx = (x1 + x2) / 2
@@ -31,7 +42,9 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
   const [counts, setCounts] = useState<Record<string, number>>({})
   const [mode, setMode] = useState<'idle' | 'live' | 'replay'>('idle')
   const [streamDone, setStreamDone] = useState<{ routing: string; duration_ms: number; llm?: any } | null>(null)
-  const [useLlm, setUseLlm] = useState(false)
+  const [engine, setEngine] = useState<'rules' | 'local' | 'claude'>('local')
+  const useLlm = engine === 'claude'
+  const coordinated = shown.some(e => e.agent === 'coordinate')
   const [err, setErr] = useState<string | null>(null)
   const lastAgent = useRef<string>('intake')
   const tokenId = useRef(0)
@@ -67,13 +80,16 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
       const [e, ...rest] = queue
       setQueue(rest)
       setShown(s => [...s, e])
-      setActive(e.agent)
-      setCounts(c => ({ ...c, [e.agent]: (c[e.agent] ?? 0) + 1 }))
-      if (e.agent !== lastAgent.current) {
-        const tok = { id: tokenId.current++, from: lastAgent.current, to: e.agent, color: AGENT_BY_ID[e.agent]?.color ?? '#fff' }
+      const who = place(e)
+      const handoff = e.agent === 'coordinate' && who !== 'coordinate'      // the coordinator sends the task out
+      setActive(who)
+      setCounts(c => ({ ...c, [who]: (c[who] ?? 0) + 1, ...(handoff ? { coordinate: (c.coordinate ?? 0) + 1 } : {}) }))
+      if (who !== lastAgent.current || handoff) {
+        const from = handoff ? 'coordinate' : lastAgent.current
+        const tok = { id: tokenId.current++, from, to: who, color: AGENT_BY_ID[handoff ? 'coordinate' : who]?.color ?? '#fff' }
         setTokens(ts => [...ts, tok])
         setTimeout(() => setTokens(ts => ts.filter(x => x.id !== tok.id)), 800)
-        lastAgent.current = e.agent
+        lastAgent.current = who
       }
       if (e.kind === 'rule') setMission(m => ({ ...m, [e.data.rule_id]: e.data.outcome === 'pass' ? 'consistent' : m[e.data.rule_id] }))
       if (e.kind === 'status') setMission(m => ({ ...m, [e.data.rule_id]: e.data.status }))
@@ -86,7 +102,7 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
 
   const startLive = () => {
     reset(); setMode('live')
-    const es = new EventSource(`/api/cases/${id}/investigate/stream?use_llm=${useLlm}&engine=${useLlm ? 'claude' : 'local'}`)
+    const es = new EventSource(`/api/cases/${id}/investigate/stream?use_llm=${useLlm}&engine=${engine}`)
     es.addEventListener('event', m => setQueue(q => [...q, JSON.parse((m as MessageEvent).data)]))
     es.addEventListener('done', m => { setStreamDone(JSON.parse((m as MessageEvent).data)); es.close() })
     es.addEventListener('error', m => {
@@ -107,7 +123,7 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
   const closed = missionVals.filter(v => v === 'consistent' || v === 'explained').length
   const latestBy = useMemo(() => {
     const m: Record<string, AgentEvent> = {}
-    shown.forEach(e => { m[e.agent] = e })
+    shown.forEach(e => { m[place(e)] = e })
     return m
   }, [shown])
   const activeEvent = active ? latestBy[active] : null
@@ -120,11 +136,12 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
         <Hud icon={Timer} label="timp real" value={`${realMs < 10 ? realMs.toFixed(1) : realMs.toFixed(0)} ms`} />
         <Hud icon={Zap} label="evenimente" value={String(shown.length)} />
         <Hud icon={Gauge} label="misiune" value={`${closed}/${N_RULES} închise`} />
-        <Hud icon={Coins} label="LLM" value={streamDone?.llm?.calls ? `${streamDone.llm.calls} apeluri` : useLlm ? 'Claude' : 'Local AI'} />
-        <div className="ml-auto flex items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-slate-400">
-            <input type="checkbox" checked={useLlm} onChange={e => setUseLlm(e.target.checked)} className="accent-brand-500" /> Use Claude instead of local AI (paid API)
-          </label>
+        <Hud icon={Coins} label="AI" value={streamDone?.llm?.calls ? `${streamDone.llm.calls} apeluri` : engine === 'claude' ? 'Claude' : engine === 'local' ? 'model local' : 'fără AI'} />
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="flex rounded-lg border border-white/15 p-0.5 text-[11.5px]">
+            {([['rules', 'Reguli · instant'], ['local', 'Coordonator · model local'], ['claude', 'Coordonator · Claude']] as const).map(([k, l]) => (
+              <button key={k} onClick={() => setEngine(k)} className={`rounded-md px-2.5 py-1 ${engine === k ? 'bg-white/15 font-semibold text-white' : 'text-slate-400 hover:text-slate-200'}`}>{l}</button>))}
+          </div>
           <button onClick={startReplay} disabled={!result?.events?.length || queue.length > 0}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/5 disabled:opacity-40">
             <RotateCcw size={14} /> Reluare
@@ -155,6 +172,9 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
                   </g>
                 )
               })}
+              {coordinated && ORDER.map(a => (
+                <path key={`c-${a}`} d={curve('coordinate', a)} stroke="rgba(167,139,250,.28)" strokeWidth={1.5} strokeDasharray="4 6" fill="none"
+                  className={active === a ? 'road-active' : ''} />))}
             </svg>
 
             {tokens.map(t => (
@@ -162,7 +182,7 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
                 style={{ offsetPath: `path('${curve(t.from, t.to)}')`, background: t.color, boxShadow: `0 0 16px 4px ${t.color}` }} />
             ))}
 
-            {AGENTS.map(a => {
+            {NODES.filter(a => a.id !== 'coordinate' || coordinated || engine !== 'rules').map(a => {
               const [x, y] = POS[a.id]
               const Icon = a.icon
               const isActive = active === a.id
@@ -192,7 +212,7 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
             })}
 
             {activeEvent && (() => {
-              const [x, y] = POS[activeEvent.agent]
+              const [x, y] = POS[place(activeEvent)]
               const above = y > 250
               const left = Math.min(Math.max(x - 150, 10), W - 310)
               return (

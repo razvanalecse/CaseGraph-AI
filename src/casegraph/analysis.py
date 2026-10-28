@@ -61,12 +61,21 @@ def run_analysis(case: dict, engine: str | None = None, client=None, emit=None):
         raise ValueError("Local analysis requires a local client; no external fallback is permitted")
     if engine == "local":
         client = _LocalDeadline(client)
-    def forward(step):
+    stream: list[dict] = []                          # the run in the order it happened, also kept for the replay
+
+    def send(event):
+        stream.append(event)
         if emit:
-            for activity in step.get("assistant_activity", []):
-                emit({"t": 0, "agent": {"extraction": "extract", "investigator": "investigate", "critic": "criticize", "reporter": "report"}[activity["assistant"]],
-                      "kind": "assistant_call", "text": assistant_text(activity), "data": activity})
-            emit({"t": 0, "agent": "coordinate", "kind": "tool", "text": step["observation"], "data": step})
+            emit(event)
+
+    def forward(step):
+        step = dict(step)
+        for e in step.pop("_events", []):            # the agents behind the tool, before the tool's own line
+            send(e if isinstance(e, dict) else dict(e))
+        for activity in step.get("assistant_activity", []):
+            send({"t": 0, "agent": {"extraction": "extract", "investigator": "investigate", "critic": "criticize", "reporter": "report"}[activity["assistant"]],
+                  "kind": "assistant_call", "text": assistant_text(activity), "data": activity})
+        send({"t": 0, "agent": "coordinate", "kind": "tool", "text": step["observation"], "data": step})
     out = coordinate(case["case_id"], folder, day, case=case, policy="llm", client=client,
                      ai_reader=True, specialists=True, emit=forward)
     result = out.pop("_result")
@@ -84,11 +93,9 @@ def run_analysis(case: dict, engine: str | None = None, client=None, emit=None):
                   "coordinator_live_calls": client.usage.calls - sum(a["model_calls"] for a in out["assistant_activity"]),
                   "coordinator_replayed_calls": client.usage.replayed - sum(a["replayed_calls"] for a in out["assistant_activity"]),
                   "input_tokens": client.usage.input_tokens, "output_tokens": client.usage.output_tokens}
-    for step in out["steps"]:
-        result.events.append({"t": 0, "agent": "coordinate", "kind": "tool", "text": step["observation"], "data": step})
-    for activity in out["assistant_activity"]:
-        result.events.append({"t": 0, "agent": {"extraction": "extract", "investigator": "investigate", "critic": "criticize", "reporter": "report"}[activity["assistant"]], "kind": "assistant_call",
-                              "text": assistant_text(activity), "data": activity})
+    if stream:                                       # the replay shows the same interleaved story as the live run
+        result.events = stream + [{"t": 0, "agent": "intake", "kind": "done", "text": "Analiza coordonată s-a încheiat",
+                                   "data": {"routing": result.routing}}]
     return result
 
 

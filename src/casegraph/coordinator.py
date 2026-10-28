@@ -846,6 +846,7 @@ def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None 
               anaf_check=anaf_check, ai_reader=ai_reader, read_cache=read_cache, specialists=specialists)
     steps, t_run = [], time.perf_counter()
     agent, agent_off = (ToolUseAgent(s, shuffle=shuffle_tools) if policy == "llm" else None), None
+    relayed = [None, 0]                                          # which result's events were already passed to emit
     for i in range(1, MAX_STEPS + 1):
         decided_by, note = policy, None
         rejected, flags = [], []
@@ -883,7 +884,13 @@ def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None 
             step["facts"] = [{"fact": f, "text": FACTS[f][1]} for f in agent.last_facts]   # checked before the step ran
         steps.append(step)
         if emit:
-            emit(step)
+            # the agents' own events (reading, rules, investigation, critic, planner) that this tool produced, so the
+            # live view shows the work moving from agent to agent and each check closing, not only the tool's line
+            events = list(getattr(s.result, "events", None) or []) if s.result is not None else []
+            if id(s.result) != relayed[0]:
+                relayed[:] = [id(s.result), 0]
+            emit(step | {"_events": events[relayed[1]:]})
+            relayed[1] = len(events)
         if s.done:
             break
     if not s.done:                                               # step cap reached: close with what is known

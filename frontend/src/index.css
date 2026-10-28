@@ -398,7 +398,10 @@ h1 { font-weight: 600; letter-spacing: -0.025em; }
   main .p-6 { padding: 1rem; }
   main .gap-8 { gap: 1rem; }
   main [class*="min-w-["] { min-width: 0 !important; }
-  main .grid > *, main .flex > * { min-width: 0; }                       /* a wide child must not widen its track */
+  main .grid > * { min-width: 0; }                                        /* a wide child must not widen its track */
+  main .flex:not(.flex-col):not([class*="overflow-x"]):not(.flex-nowrap) { flex-wrap: wrap; }   /* rows wrap, never squeeze */
+  main [class*="overflow-x"] > * { flex-shrink: 0; }                      /* tab bars scroll sideways instead */
+  main .flex > .flex-1 { flex-basis: 12rem; }                              /* a text column goes to its own line, not to 30px */
   main [class*=" grid-cols-["], main [class^="grid-cols-["] { grid-template-columns: minmax(0, 1fr) !important; }   /* fixed desktop columns stack */
   main .grid-cols-2:not([class*="sm:"]):not([class*="md:"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   main .grid-cols-3:not([class*="sm:"]):not([class*="md:"]), main .grid-cols-4:not([class*="sm:"]):not([class*="md:"]),
