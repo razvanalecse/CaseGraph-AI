@@ -85,8 +85,15 @@ După fiecare pas se uită la ce a aflat și alege următoarea unealtă dintre c
 Chiar îi alege. Pe 28.10.2026 am rulat coordonatorul cu Claude (claude-opus-5-5) ca decident pe cinci dosare demo: falsificat, refinanțare, ipotecar, tranzacții lipsă, codebitor. Claude a ales 42 din 45 de pași, fiecare cu motivul lui; ultimii 3 pași pe dosarul cu codebitor i-au decis regulile, pentru că s-a atins plafonul de cost. Costul total a fost $0,27, adică ~$0,05 pe dosar. Pe toate cele cinci dosare, traseul final e identic cu cel al politicii deterministe, pentru că îl calculează codul. Răspunsurile sunt înregistrate: în aplicație, butonul *Recorded run with Claude* din tabul **Coordinator agent** arată rularea fără cost, iar `make verify` o reface și verifică aceiași pași.
 *Dovadă:* `reports/coordinator_ai.json`, `scripts/record_coordinator_ai.py`, `tests/test_coordinator_ai.py`.
 
+**1c. Ce fel de agent e, tehnic? Ce bibliotecă?**
+Un agent cu tool use nativ, pe SDK-ul oficial Anthropic, fără framework (LangChain etc.): o singură conversație pe dosar, în care agentul cheamă o unealtă, primește rezultatul ca *tool result* și alege următorul pas cu tot istoricul în față. Aceeași buclă rulează și pe un model open-source local prin Ollama (Qwen), gratuit, fără ca documentele să plece de pe calculator. Lipsa unui framework e voită: într-o bancă, fiecare dependență trebuie auditată, iar bucla noastră face ce un framework nu face din oficiu: înregistrează fiecare tură pentru reluare exactă, verifică precondițiile în cod, interzice închiderea dosarului înainte de verificările obligatorii și marchează afirmațiile false din motivele agentului.
+*Dovadă:* `coordinator.ToolUseAgent`, `llm.tool_turn`, `llm._local_turn`, `tests/test_coordinator.py`, `tests/test_local_llm.py`.
+
+**1d. Agenții sunt determiniști?**
+Nu toți, și nu pretindem asta. Cele 8 unelte cu reguli sunt cod determinist. Cei 5 agenți AI nu sunt: două rulări live pot alege pași diferiți. Reproductibilitatea vine din înregistrare (orice rulare se reia exact din `replay/`) și din faptul că traseul final îl calculează codul. Pagina *AI agents* separă clar cele două grupuri.
+
 **2. Poate AI-ul să ia decizia de credit?**
-Nu. Traseul final e calculat de cod din constatări și semnale. Când Claude alege pașii, poate numi doar o unealtă permisă în starea curentă (output structurat cu `enum`). Orice altceva, de exemplu „approve_credit”, sau un răspuns stricat trimite pasul la politica deterministă.
+Nu. Traseul final e calculat de cod din constatări și semnale. Agentul poate cere doar unelte din catalog; una cerută înainte să fie posibilă se întoarce la el ca eroare, iar `finish` așteaptă verificările obligatorii. Dacă agentul vorbește în motivul lui despre aprobare, auditorul îl marchează. Fără răspuns de la AI, regulile termină rularea.
 *Dovadă:* `test_llm_policy_falls_back_to_rules_and_routing_is_unchanged`, `test_llm_policy_can_only_choose_allowed_tools`.
 
 **3. Ce se întâmplă dacă AI-ul inventează o valoare?**

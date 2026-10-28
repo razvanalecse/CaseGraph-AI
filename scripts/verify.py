@@ -196,6 +196,9 @@ def coordinator_ai() -> None:
     rec = ROOT / "reports" / "coordinator_ai.json"
     if not rec.exists():
         return skip("coordonator cu Claude", "nu există o rulare înregistrată (scripts/record_coordinator_ai.py --mode live)")
+    if json.loads(rec.read_text()).get("format") != "tool_use":
+        return skip("coordonator cu Claude", "înregistrarea e din versiunea anterioară a agentului; se reface cu "
+                    "scripts/record_coordinator_ai.py --mode live")
     ok, out, _ = sh("coordonator cu Claude, din înregistrări", ["scripts/record_coordinator_ai.py", "--mode", "replay"])
     if not ok:
         return

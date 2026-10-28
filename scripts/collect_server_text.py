@@ -4,7 +4,7 @@
 
 Findings, explanations, actions, the coordinator (steps, skipped tools, routing reasons, requests), the document
 checklist (labels, reasons, people, alternatives, the consolidated request), loans, the property sheet, the
-unexpected-situations page and the adoption page. Runs on a temporary database; nothing is written to the app.
+unexpected-situations page, the adoption page and the agents page. Runs on a temporary database; nothing is written to the app.
 """
 from __future__ import annotations
 
@@ -77,6 +77,12 @@ for s in resilience.SCENARIOS:
     r = resilience.run(s.id)
     add(s.title, s.inject, s.expect, *r["observed"], *(c["label"] for c in r["checks"]))
 walk(adoption.build(), {"title", "what", "time", "requirement", "value", "todo", "phase", "do", "measure", "bank_provides", "free_mode"})
+from casegraph.routes.cases import AGENTS                    # noqa: E402  the agents page: AI agents and rule-based tools
+for x in AGENTS:
+    add(x["ro"], x["role"], *x["guardrails"])
+from casegraph import coordinator as _co                    # noqa: E402  what the agent's trace can add
+add(*(v.format(n=2) for v in _co.AUDIT_TEXT.values()), "a rulat deja", "unealtă necunoscută",
+    "mai întâi: " + ", ".join(_co.MUST_BEFORE_FINISH), *(_co.TOOLS[n].purpose for n in _co.TOOLS))
 from casegen import latent                                   # noqa: E402
 names = sorted({w for group in (latent.FIRST_F, latent.FIRST_M, latent.LAST, latent.CITIES, latent.STREETS, latent.EMPLOYER_CORES)
                 for x in group for w in x.replace(".", " ").split() if len(w) > 2})

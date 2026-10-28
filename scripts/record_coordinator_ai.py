@@ -67,6 +67,7 @@ def main() -> None:
         OUT.write_text(json.dumps(old, ensure_ascii=False, indent=1))
     if a.mode == "live":
         old["model"] = LLMClient().model
+        old["format"] = "tool_use"                     # one conversation per case, native tool use (coordinator.ToolUseAgent)
         old["usd_total"] = round(sum(c.get("usd", 0) for c in old["cases"].values()), 4)
         OUT.write_text(json.dumps(old, ensure_ascii=False, indent=1))
 

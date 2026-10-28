@@ -21,6 +21,11 @@ def _offline(tmp_path, monkeypatch):
     monkeypatch.setattr(adjacent, "anaf_check", lambda cui, name, **k: {"status": "ANAF indisponibil", "error": "fără rețea în înregistrare"})
 
 
+CURRENT = REC.get("format") == "tool_use"          # recorded with the tool-use agent, not the earlier per-step chooser
+pytestmark = pytest.mark.skipif(not CURRENT, reason="the Claude run was recorded with the earlier agent; re-record it with "
+                                "scripts/record_coordinator_ai.py --mode live (paid, needs the user's go-ahead)")
+
+
 @pytest.mark.parametrize("case_id", sorted(REC["cases"]))
 def test_recorded_claude_run_replays_exactly(case_id):
     d = ROOT / "data" / "synthetic" / DIRS[case_id] / case_id

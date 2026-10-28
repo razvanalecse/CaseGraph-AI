@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Cpu, Power, ShieldCheck, Sparkles, TrendingUp, Wallet, X } from 'lucide-react'
 import { api } from '../api'
-import { AGENT_BY_ID } from '../agents'
+import { j } from '../http'
+import { AGENT_BY_ID, PIPELINE } from '../agents'
 import { Panel, PageSkeleton } from '../ui'
 
 const pct = (v?: number | null) => v == null ? '–' : `${(v * 100).toFixed(1)}%`
@@ -16,13 +17,16 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
   const t = d.totals
   const spent = d.ledger.usd ?? 0
   const a = d.agents.find((x: any) => x.id === sel)
+  const flow = PIPELINE.map(p => d.agents.find((x: any) => x.id === p.id)).filter(Boolean)
+  const aiAgents = d.agents.filter((x: any) => x.kind === 'agent')
+  const tools = d.agents.filter((x: any) => x.kind === 'tool')
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-8">
       <div className="flex flex-wrap items-end gap-4">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-slate-900">Echipa de agenți</h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-500">Opt roluri, fiecare cu o responsabilitate unică. Agenții AI propun; codul determinist verifică fiecare propunere înainte să ajungă în dosar; omul decide. Clic pe un agent pentru ce a făcut recent.</p>
+          <h1 className="text-[24px] font-semibold tracking-tight text-slate-900">Agenți AI și unelte cu reguli</h1>
+          <p className="mt-1 max-w-3xl text-sm text-slate-500">Agenții AI (Claude) decid sau propun; uneltele cu reguli calculează, fără AI. Agentul coordonator alege uneltele pas cu pas, codul verifică fiecare propunere, omul decide. Clic pe oricare pentru ce a făcut recent.</p>
         </div>
         <div className={`ml-auto flex items-center gap-3 rounded-2xl border px-4 py-3 ${d.llm_blocked ? 'border-slate-200 bg-white' : 'border-emerald-200 bg-emerald-50'}`}>
           <Power size={18} className={d.llm_blocked ? 'text-slate-500' : 'text-emerald-600'} />
@@ -37,16 +41,16 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
         <div className="arena-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative mb-2 text-[11px] font-semibold uppercase tracking-[.2em] text-brand-300">Fluxul de verificare a dosarului</div>
         <div className="relative flex items-center justify-between gap-1 overflow-x-auto pb-2">
-          {d.agents.slice(0, 8).map((x: any, i: number) => {
+          {flow.map((x: any, i: number) => {
             const meta = AGENT_BY_ID[x.id]; const Icon = meta.icon
-            const paused = x.kind === 'hybrid' && d.llm_blocked
+            const paused = x.kind === 'agent' && d.llm_blocked
             return (
               <div key={x.id} className="flex items-center">
                 <button onClick={() => setSel(x.id)} className="group flex w-[118px] flex-col items-center text-center">
                   <div className={`relative flex h-16 w-16 items-center justify-center rounded-2xl border transition ${sel === x.id ? 'scale-110' : 'group-hover:scale-105'}`}
                     style={{ borderColor: `${meta.color}99`, background: `radial-gradient(circle at 30% 25%, ${meta.color}66, #111833 75%)`, boxShadow: pulse === i ? `0 0 34px ${meta.glow}` : `0 0 12px ${meta.glow}` }}>
                     <Icon size={28} color={meta.color} strokeWidth={1.7} />
-                    {x.kind === 'hybrid' && <span className={`absolute -right-1.5 -top-1.5 rounded-full px-1.5 text-[9px] font-bold ${paused ? 'bg-slate-500 text-white' : 'bg-violet-500 text-white'}`}>{paused ? 'gratuit' : 'AI'}</span>}
+                    <span className={`absolute -right-1.5 -top-1.5 rounded-full px-1.5 text-[9px] font-bold ${x.kind === 'tool' ? 'bg-slate-600 text-slate-100' : paused ? 'bg-slate-500 text-white' : 'bg-violet-500 text-white'}`}>{x.kind === 'tool' ? 'reguli' : paused ? 'în pauză' : 'AI'}</span>
                   </div>
                   <div className="mt-2 text-[12px] font-semibold text-white">{meta.ro}</div>
                   <div className="text-[10.5px] tabular text-slate-400">{x.avg_ms != null ? `${x.avg_ms} ms` : '–'}</div>
@@ -55,9 +59,9 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
               </div>)
           })}
         </div>
-        <div className="relative mt-5 mb-2 text-[11px] font-semibold uppercase tracking-[.2em] text-emerald-300">Agenți pentru sarcini adiacente · fără AI plătit</div>
+        <div className="relative mt-5 mb-2 text-[11px] font-semibold uppercase tracking-[.2em] text-emerald-300">Unelte cu reguli pentru sarcini adiacente · fără AI</div>
         <div className="relative grid grid-cols-2 gap-3 md:grid-cols-4">
-          {d.agents.slice(8).map((x: any) => {
+          {tools.filter((x: any) => !PIPELINE.some(p => p.id === x.id)).map((x: any) => {
             const meta = AGENT_BY_ID[x.id]; if (!meta) return null; const Icon = meta.icon
             return (
               <button key={x.id} onClick={() => setSel(x.id)} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.04] p-3 text-left hover:bg-white/[.08]">
@@ -70,7 +74,7 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Tile icon={Cpu} label="Agenți" value={`${d.agents.length}`} sub={`8 în fluxul de verificare (${d.agents.filter((x: any) => x.kind === 'hybrid').length} cu AI) · ${d.agents.length - 8} pentru sarcini adiacente`} />
+        <Tile icon={Cpu} label="Agenți AI și unelte" value={`${aiAgents.length} + ${tools.length}`} sub={`${aiAgents.length} agenți cu Claude · ${tools.length} unelte cu reguli, fără AI`} />
         <Tile icon={Sparkles} label="Ipoteze testate" value={`${(t.hyp_supported ?? 0) + (t.hyp_refuted ?? 0) + (t.hyp_unresolved ?? 0)}`} sub={`${t.hyp_supported ?? 0} susținute · ${t.hyp_refuted ?? 0} infirmate · ${t.hyp_unresolved ?? 0} deschise`} />
         <Tile icon={ShieldCheck} label="Valori nesigure blocate" value={`${t.dropped ?? 0}`} sub="ambigue sau neplauzibile: aruncate, nu ghicite" />
         <Tile icon={Wallet} label="Cost AI cumulat" value={`$${spent.toFixed(2)}`} sub={`${d.ledger.calls ?? 0} apeluri · plafon $${d.budget_usd.toFixed(2)}`} />
@@ -99,8 +103,12 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
         </div>
       </Panel>
 
+      {[['Agenți AI', 'Claude decide sau propune; codul verifică fiecare propunere. Fără AI, fiecare are o variantă cu reguli.', aiAgents],
+        ['Unelte cu reguli', 'Cod determinist: aceleași documente dau mereu același rezultat. Agentul coordonator le folosește ca unelte.', tools]].map(([title, sub, group]: any) => (
+      <div key={title}>
+        <div className="mb-3 flex items-baseline gap-3"><h2 className="text-[16px] font-semibold text-slate-900">{title}</h2><span className="text-[12.5px] text-slate-500">{sub}</span></div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {d.agents.map((x: any, i: number) => {
+        {group.map((x: any, i: number) => {
           const meta = AGENT_BY_ID[x.id]; const Icon = meta.icon
           return (
             <button key={x.id} onClick={() => setSel(x.id)} className={`group relative overflow-hidden rounded-2xl border bg-white text-left shadow-[0_1px_2px_rgba(16,24,40,.04)] transition hover:-translate-y-0.5 hover:shadow-lg ${sel === x.id ? 'border-brand-400' : 'border-slate-200/80'}`}>
@@ -111,25 +119,28 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
                   <Icon size={22} color={meta.color} strokeWidth={1.7} /></div>
                 <div className="absolute right-4 top-3 text-right">
                   <div className="font-mono text-[10px] text-slate-500">#{String(i + 1).padStart(2, '0')}</div>
-                  <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${x.kind === 'hybrid' ? (d.llm_blocked ? 'bg-amber-400/20 text-amber-200' : 'bg-violet-500/20 text-violet-200') : 'bg-white/10 text-slate-300'}`}>
-                    {x.kind === 'hybrid' ? (d.llm_blocked ? 'AI în pauză' : 'AI + verificare') : 'determinist'}</span>
+                  <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${x.kind === 'agent' ? (d.llm_blocked ? 'bg-amber-400/20 text-amber-200' : 'bg-violet-500/20 text-violet-200') : 'bg-white/10 text-slate-300'}`}>
+                    {x.kind === 'agent' ? (d.llm_blocked ? 'AI în pauză' : 'agent AI') : 'reguli, fără AI'}</span>
                 </div>
               </div>
               <div className="p-4">
-                <div className="text-[15px] font-semibold text-slate-900">{x.name}</div>
+                <div className="text-[15px] font-semibold text-slate-900">{x.ro}</div>
                 <p className="mt-1.5 line-clamp-3 text-[12.5px] leading-relaxed text-slate-600">{x.role}</p>
                 <div className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3 text-center">
                   <Mini label="dosare" value={x.stats?.cases ?? 0} /><Mini label="acțiuni" value={x.stats?.events ?? 0} />
-                  <Mini label="apeluri AI" value={x.llm?.calls ?? (x.kind === 'hybrid' ? 0 : '–')} />
+                  <Mini label="apeluri AI" value={x.llm?.calls ?? (x.kind === 'agent' ? 0 : '–')} />
                 </div>
               </div>
             </button>)
         })}
       </div>
+      </div>))}
+
+      <EngineComparison />
 
       <Panel title="Cum colaborează" sub="propunere → verificare → decizie">
         <div className="grid gap-4 text-[12.5px] text-slate-600 md:grid-cols-3">
-          <div><b className="text-slate-900">1. Agenții AI propun.</b> Citesc formate necunoscute, atribuie plătitori prescurtați, caută dovezi omise, scriu rezumatul.</div>
+          <div><b className="text-slate-900">1. Agenții AI aleg și propun.</b> Coordonatorul alege uneltele pas cu pas; ceilalți citesc formate necunoscute, atribuie plătitori prescurtați, caută dovezi omise, scriu rezumatul.</div>
           <div><b className="text-slate-900">2. Codul verifică.</b> Valoarea trebuie să apară pe rândul citat, tranzacția trebuie să existe, suma trebuie să se potrivească la ban. Altfel propunerea e respinsă.</div>
           <div><b className="text-slate-900">3. Omul decide.</b> Fiecare verificare vine cu dovezi citate; operatorul acceptă, contestă sau cere documente. Nicio decizie de credit automată.</div>
         </div>
@@ -145,7 +156,7 @@ export default function AgentsView({ onOpen }: { onOpen?: (id: string) => void }
             <div className="h-full w-full max-w-md overflow-y-auto bg-white p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
               <div className="flex items-start gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: `${meta.color}22`, color: meta.color }}><Icon size={24} /></div>
-                <div className="flex-1"><div className="text-lg font-semibold text-slate-900">{a.name}</div><div className="text-[12.5px] text-slate-500">{a.ro} · {a.kind === 'hybrid' ? 'AI + verificare' : 'determinist'}</div></div>
+                <div className="flex-1"><div className="text-lg font-semibold text-slate-900">{a.ro}</div><div className="text-[12.5px] text-slate-500">{a.kind === 'agent' ? 'agent AI, cu verificare în cod' : 'unealtă cu reguli, fără AI'}</div></div>
                 <button onClick={() => setSel(null)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"><X size={18} /></button>
               </div>
               <p className="mt-4 text-[13px] leading-relaxed text-slate-700">{a.role}</p>
@@ -188,5 +199,49 @@ function Mini({ label, value }: { label: string; value: number | string }) {
       <div className="text-[17px] font-bold tabular text-slate-900">{value}</div>
       <div className="text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
     </div>
+  )
+}
+
+const ENGINE_LABEL: Record<string, string> = { rules: 'Reguli (referință)', 'qwen2.5:7b': 'Qwen 2.5 · 7B local', 'qwen3:14b': 'Qwen3 · 14B local', 'qwen3:32b': 'Qwen3 · 32B local' }
+
+// The coordinator's engines on the same cases: what each agent does with the freedom it has (scripts/eval_agents.py).
+function EngineComparison() {
+  const [r, setR] = useState<any>(null)
+  useEffect(() => { j('/api/agents/eval').then(setR).catch(() => null) }, [])
+  if (!r) return null
+  const order = ['rules', 'qwen2.5:7b', 'qwen3:14b', 'qwen3:32b', ...Object.keys(r.engines).filter(k => !ENGINE_LABEL[k])].filter(k => r.engines[k])
+  const claims = order.flatMap(k => (r.engines[k].per_case ?? []).filter((c: any) => c.claims).map((c: any) => ({ engine: k, ...c }))).slice(0, 4)
+  return (
+    <Panel title="Agentul coordonator: reguli vs. modele locale" sub={`aceleași ${r.cases.length} dosare; modelele rulează gratuit pe acest calculator (Ollama), cu răspunsurile înregistrate`}>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[760px] text-[12.5px]">
+          <thead><tr className="border-b border-slate-200 text-left text-[10.5px] uppercase tracking-wider text-slate-500">
+            <th className="py-2 pr-3">Cine alege pașii</th><th className="px-2">Traseu ca referința</th><th className="px-2">„Fără probleme” greșit</th>
+            <th className="px-2">Pași / dosar</th><th className="px-2">Autenticitate întâi</th><th className="px-2">Cereri refuzate de cod</th>
+            <th className="px-2">Afirmații contrazise</th><th className="px-2">Secunde / dosar</th><th className="px-2">Cost</th></tr></thead>
+          <tbody>{order.map(k => { const e = r.engines[k]; const rules = e.kind === 'rules'
+            return (
+              <tr key={k} className="border-b border-slate-100">
+                <td className="py-2 pr-3 font-semibold text-slate-900">{ENGINE_LABEL[k] ?? k}</td>
+                <td className="px-2 tabular">{rules ? '–' : `${(e.route_agreement * 100).toFixed(0)}%`}</td>
+                <td className={`px-2 tabular ${e.unsafe_misses ? 'font-semibold text-rose-700' : ''}`}>{rules ? '–' : e.unsafe_misses}</td>
+                <td className="px-2 tabular">{e.avg_steps}</td>
+                <td className="px-2 tabular">{rules ? '100%' : `${(e.auth_first * 100).toFixed(0)}%`}</td>
+                <td className="px-2 tabular">{rules ? '–' : `${e.refused_calls} (${e.cases_with_refusals} dosare)`}</td>
+                <td className={`px-2 tabular ${e.unsupported_claims ? 'text-amber-700' : ''}`}>{rules ? '–' : `${e.unsupported_claims} (${e.cases_with_claims} dosare)`}</td>
+                <td className="px-2 tabular">{e.avg_seconds ?? '–'}</td>
+                <td className="px-2 tabular">{rules ? '$0' : `$${(e.usd ?? 0).toFixed(2)}`}</td>
+              </tr>) })}</tbody>
+        </table>
+      </div>
+      <div className="mt-3 grid gap-3 text-[12px] text-slate-600 md:grid-cols-3">
+        <div><b className="text-slate-900">Traseul îl calculează codul.</b> Agentul alege ordinea și uneltele în plus, dar nu poate închide dosarul înainte de autenticitate, verificări încrucișate, documente necesare și cereri.</div>
+        <div><b className="text-slate-900">Cererile refuzate</b> sunt unelte cerute înainte să fie posibile; codul spune de ce, iar agentul alege din nou, în aceeași conversație.</div>
+        <div><b className="text-slate-900">Afirmațiile contrazise</b> sunt fraze din motivele agentului pe care dovezile le infirmă; apar marcate în traseu și nu schimbă traseul.</div>
+      </div>
+      {claims.length > 0 && <div className="mt-3 space-y-1.5">{claims.map((c: any, i: number) => (
+        <div key={i} className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-1.5 text-[12px] text-amber-900"><ShieldCheck size={13} className="mt-0.5 shrink-0" />
+          <span><b>{ENGINE_LABEL[c.engine] ?? c.engine}</b> · <span className="font-mono">{c.case}</span>: agentul {c.claim_examples[0]}.</span></div>))}</div>}
+    </Panel>
   )
 }

@@ -37,17 +37,31 @@ Fluxul de mai sus rulează mereu aceleași etape. `coordinator.py` le folosește
 
 ```mermaid
 flowchart LR
-    S[Starea dosarului] --> POL{Politică}
+    S[Starea dosarului] --> POL{Cine alege}
     POL -- reguli, implicit --> T
-    POL -- Claude, opțional --> E[Alege doar din<br/>uneltele permise acum<br/>enum în schema JSON]
-    E -- răspuns invalid / AI căzut --> T
-    E --> T[Unealta aleasă]
-    T --> O[Observație + motiv<br/>pas înregistrat]
-    O --> S
+    POL -- agent: Claude sau model local --> C[O conversație pe dosar<br/>tool use nativ]
+    C -- cere o unealtă --> G{Codul: precondiție<br/>+ verificări obligatorii<br/>înainte de finish}
+    G -- refuzată, cu motivul --> C
+    G -- permisă --> T[Unealta rulează]
+    C -- AI căzut / fără răspuns --> T
+    T --> O[Observație = tool result<br/>pas înregistrat]
+    O --> C
+    O --> A[Auditorul motivelor:<br/>afirmații contrazise de dovezi]
     O -- finish --> RT[Traseu calculat de cod]
 ```
 
-Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, documente necesare (`requirements.py`), credite de refinanțat (`refinancing.py`, doar dacă dosarul are documente de credit), documentele imobilului (`property.py`, doar dacă are documente de imobil), angajator la ANAF, sancțiuni UE, grad de îndatorare (limite BNR), cereri către client, încheiere. Rularea reală cu Claude ca decident (5 dosare demo, $0,27, `reports/coordinator_ai.json`) e înregistrată și se reface gratuit: `scripts/record_coordinator_ai.py --mode replay`, `tests/test_coordinator_ai.py`. Fiecare unealtă are o precondiție: de exemplu, gradul de îndatorare nu rulează dacă un document pare editat. O unealtă care eșuează devine un pas cu eroare, iar analiza merge mai departe. Limita e de 14 pași.
+**Trei motoare, aceeași buclă.** `ToolUseAgent` ține o singură conversație pe dosar: uneltele sunt definite cu schemă strictă (`reason` obligatoriu), agentul cheamă una, codul îi verifică precondiția și o rulează, iar observația se întoarce ca *tool result*. Agentul alege pasul următor cu tot istoricul în față. Același cod merge cu Claude (SDK-ul oficial Anthropic, `llm.tool_turn`) și cu un model open-source pe calculatorul local prin Ollama (`llm._local_turn`, care traduce conversația în formatul Ollama și înapoi): gratuit, iar documentele nu pleacă de pe mașină. Fiecare tură e înregistrată în `replay/`, deci o rulare se reface identic, fără model.
+
+**Ce controlează codul, nu agentul:**
+- o unealtă cerută înainte să fie posibilă se întoarce la agent ca eroare, cu motivul, și agentul alege din nou (în traseu apare la pasul următor);
+- `finish` nu rulează până nu s-au făcut autenticitatea, verificările încrucișate, documentele necesare și cererile către client (`missing_before_finish`): agentul alege ordinea și uneltele în plus, dar nu poate închide un dosar neverificat;
+- traseul final e calculat de cod din dovezi;
+- `audit_reason` citește motivele scrise de AI și marchează afirmațiile pe care dovezile le contrazic (de exemplu „documentele sunt autentice” când un document pare editat); afirmația rămâne vizibilă în traseu, marcată, și nu schimbă nimic;
+- dacă modelul nu răspunde, regulile termină rularea.
+
+Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, documente necesare (`requirements.py`), credite de refinanțat (`refinancing.py`, doar dacă dosarul are documente de credit), documentele imobilului (`property.py`, doar dacă are documente de imobil), angajator la ANAF, sancțiuni UE, grad de îndatorare (limite BNR), cereri către client, încheiere. Fiecare unealtă are o precondiție: de exemplu, gradul de îndatorare nu rulează dacă un document pare editat. O unealtă care eșuează devine un pas cu eroare, iar analiza merge mai departe. Limita e de 14 pași.
+
+**Comparația motoarelor** (`scripts/eval_agents.py` → `reports/agent_eval.json`, panoul de pe pagina *AI agents*): aceleași 22 de dosare, cu regulile ca referință și agentul pe fiecare model local. Se măsoară traseul față de referință, cazurile „fără probleme” greșite, pașii, ordinea (autenticitate înainte de cifre), cererile refuzate de cod, afirmațiile contrazise, căderile pe reguli și timpul.
 
 ## Unde stau garanțiile
 
@@ -55,6 +69,9 @@ Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, document
 |---|---|---|
 | AI-ul nu poate inventa valori | `extract/llm_extractor.py` | `tests/test_llm_agent.py` |
 | AI-ul nu poate alege o unealtă nepermisă și nu decide traseul | `coordinator.py` (`allowed`, `_finish`) | `tests/test_coordinator.py` |
+| Agentul nu poate închide un dosar înainte de verificările obligatorii | `coordinator.missing_before_finish` | `test_an_agent_cannot_finish_before_the_required_checks` |
+| O afirmație falsă din motivul agentului e marcată, nu crezută | `coordinator.audit_reason` | `test_a_false_claim_in_the_reason_is_flagged_not_believed` |
+| Agentul local (Ollama) rulează aceeași buclă și se reface din înregistrări | `llm._local_turn` | `tests/test_local_llm.py` |
 | Explicațiile au nevoie de dovezi care există | `critic.py`, `investigate.py` | `tests/test_pipeline.py`, `tests/test_edge_cases.py` |
 | Instrucțiunile ascunse în documente nu schimbă nimic | `injection.py`, `llm.fence` | `tests/test_hostile_inputs.py` |
 | Datele originale nu ajung la AI extern | `privacy.py`, `routes/common._client` | `tests/test_privacy_gate.py` |
@@ -70,7 +87,7 @@ Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, document
 | Strat | Module |
 |---|---|
 | **Motor** (determinist) | `extract/pdf_parser.py`, `resolve.py`, `rules.py`, `integrity.py`, `romania.py`, `investigate.py`, `critic.py`, `plan.py`, `pipeline.py`, `forensics.py`, `pdf_authenticity.py` |
-| **Agenți AI** (propun) | `extract/llm_extractor.py` (citire), `agents.py` (investigator, critic, raportor), `services.py` (copilot), `coordinator.py` (politica `llm`) |
+| **Agenți AI** (propun) | `extract/llm_extractor.py` (citire), `agents.py` (investigator, critic, raportor), `services.py` (copilot), `coordinator.py` (`ToolUseAgent`: Claude sau model local prin Ollama) |
 | **Acces AI** | `llm.py`: moduri `live` / `replay` / `off`, buget, înregistrare în `replay/` |
 | **Agenți de rutină** (fără AI plătit) | `adjacent.py` (cash-flow, eligibilitate BNR, sancțiuni UE, ANAF), `automations.py`, `bulk.py`, `intake.py`, `learning.py`, `nlq.py`, `client_assistant.py`, `credit_form.py` |
 | **Flux de lucru** | `workflow.py` (portal, cereri, reanaliză, diferențe), `requirements.py` + `config/requirements.yaml` (documente necesare pe produs, etapă și participant; codebitori), `refinancing.py` (creditele de refinanțat, grupate și comparate), `property.py` (fișa imobilului din documentele lui), `case_network.py`, `counterfactual.py` |

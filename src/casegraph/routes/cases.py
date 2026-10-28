@@ -243,7 +243,7 @@ def investigate_stream(case_id: str, use_llm: bool = False):
 
 
 class CoordinateRequest(BaseModel):
-    policy: str = "rules"          # rules | llm
+    policy: str = "rules"          # rules | llm (Claude) | local (a free open model through Ollama)
     use_llm: bool = False          # the AI reader (and the llm policy) need it
     apply: bool = False            # send the drafted requests to the client portal
 
@@ -258,62 +258,72 @@ def coordinate_recorded(case_id: str):
     if not row:
         raise HTTPException(404, "nu există o rulare înregistrată cu Claude pentru acest dosar")
     steps = [s | {"label": TOOLS[s["tool"]].ro if s["tool"] in TOOLS else s["tool"]} for s in row["steps"]]
-    return row | {"steps": steps, "model": rec.get("model"), "recorded_on": "2026-10-28"}
+    return row | {"steps": steps, "model": rec.get("model"), "recorded_on": "2026-10-28", "current": rec.get("format") == "tool_use"}
 
 
 @router.post("/api/cases/{case_id}/coordinate")
 def coordinate_case(case_id: str, req: CoordinateRequest = CoordinateRequest()):
     """The coordinator agent: the tools it chose, why, what each found, and the tools it skipped."""
     from casegraph.coordinator import coordinate
-    if req.policy not in ("rules", "llm"):
-        raise HTTPException(400, "policy trebuie să fie rules sau llm")
+    if req.policy not in ("rules", "llm", "local"):
+        raise HTTPException(400, "policy trebuie să fie rules, llm sau local")
     c = _case(case_id)
-    client = _client(req.use_llm or req.policy == "llm", case_id)
+    if req.policy == "local":                  # the model runs on this machine: no document leaves it, no cost
+        from casegraph.llm import LLMClient
+        client = LLMClient(mode="local")
+    else:
+        client = _client(req.use_llm or req.policy == "llm", case_id)
     out = coordinate(case_id, Path(c["docs_dir"]), date.fromisoformat(c["case_date"]), case=c,
-                     policy=req.policy if client else "rules", client=client, apply=req.apply)
+                     policy="llm" if client and req.policy != "rules" else "rules", client=client, apply=req.apply,
+                     ai_reader=req.policy != "local")
+    out["engine"] = client.model if client and req.policy != "rules" else None
     out.pop("_result", None)
     return json.loads(json.dumps(out, ensure_ascii=False, default=str))
 
 
 AGENTS = [
-    {"id": "intake", "name": "Case Dispatcher", "ro": "Dispecer de caz", "kind": "deterministic",
+    {"id": "coordinate", "name": "Coordinator Agent", "ro": "Agent coordonator", "kind": "agent",
+     "role": "Un agent Claude cu tool use nativ: lucrează dosarul într-o singură conversație, cheamă câte o unealtă, citește rezultatul și alege următorul pas, cu motivul lui.",
+     "guardrails": ["Codul verifică precondiția fiecărei unelte; o cerere nepermisă se întoarce la agent ca eroare", "Traseul final îl calculează codul, nu agentul", "Fără răspuns de la AI, regulile termină rularea"],
+     "llm_agent": "coordinator"},
+    {"id": "intake", "name": "Intake and Routing", "ro": "Primire și rutare", "kind": "tool",
      "role": "Primește dosarul, verifică fișierele, pornește fluxul și decide traseul final.",
      "guardrails": ["Doar PDF, maximum 15 MB și 30 de pagini", "Nicio decizie de credit; doar rutare către operator"]},
-    {"id": "extract", "name": "Document Intelligence Agent", "ro": "Agent de citire documente", "kind": "hybrid",
+    {"id": "extract", "name": "Document Reader Agent", "ro": "Agent de citire documente", "kind": "agent",
      "role": "Clasifică documentele și extrage valorile cu proveniență (pagină, poziție). LLM doar pentru ce parserul nu poate citi sigur.",
      "guardrails": ["Valoarea LLM trebuie să apară pe rândul citat (grounding)", "Valori ambigue sau neplauzibile sunt aruncate, nu ghicite", "Textul documentului e tratat ca date nesigure"],
      "llm_agent": "extraction"},
-    {"id": "resolve", "name": "Entity Resolution Engine", "ro": "Motor de identitate", "kind": "deterministic",
+    {"id": "resolve", "name": "Identity Matching", "ro": "Potrivire de identitate", "kind": "tool",
      "role": "Leagă persoana și angajatorul între documente: întâi CNP, CUI, IBAN; numele doar ca indiciu.",
      "guardrails": ["Numele singur nu stabilește identitatea", "Un CUI diferit învinge orice asemănare de nume"]},
-    {"id": "verify", "name": "Compliance Rules Engine", "ro": "Motor de reguli", "kind": "deterministic",
-     "role": "Rulează cele 14 verificări (CNP, angajator, salariu, brut→net, încasări, valabilitate, solduri).",
+    {"id": "verify", "name": "Cross-document Rules", "ro": "Reguli între documente", "kind": "tool",
+     "role": "Rulează cele 15 verificări (CNP, angajator, salariu, brut→net, încasări, valabilitate, solduri).",
      "guardrails": ["Aritmetică exactă în Decimal", "Lipsa unei dovezi nu e tratată drept contradicție"]},
-    {"id": "investigate", "name": "Investigator Agent", "ro": "Agent investigator", "kind": "hybrid",
+    {"id": "investigate", "name": "Investigator Agent", "ro": "Agent investigator", "kind": "agent",
      "role": "Testează explicații alternative (tranșe, plată decalată, brut/net, curs, mărire). LLM-ul atribuie plătitori pe care potrivirea de nume îi ratează.",
      "guardrails": ["Statutul îl decide un test numeric, nu plauzibilitatea", "Poate cita doar tranzacții existente"],
      "llm_agent": "investigator"},
-    {"id": "criticize", "name": "Evidence Critic", "ro": "Critic de dovezi", "kind": "hybrid",
+    {"id": "criticize", "name": "Evidence Critic Agent", "ro": "Agent critic de dovezi", "kind": "agent",
      "role": "Contestă explicațiile: citări inexistente, unități amestecate, dovezi contrare omise.",
      "guardrails": ["Obiecțiile fără dovezi existente sunt aruncate", "O obiecție validă blochează închiderea cazului"],
      "llm_agent": "critic"},
-    {"id": "plan", "name": "Resolution Planner", "ro": "Planificator de cereri", "kind": "deterministic",
+    {"id": "plan", "name": "Request Planner", "ro": "Planificator de cereri", "kind": "tool",
      "role": "Alege documentul care reduce cel mai mult incertitudinea per minut de efort (câștig informațional / cost).",
      "guardrails": ["Nu contactează clientul; doar propune", "Clasament auditabil, cu costuri explicite"]},
-    {"id": "report", "name": "Case Reporter", "ro": "Agent de raportare", "kind": "hybrid",
+    {"id": "report", "name": "Report Writer Agent", "ro": "Agent de raportare", "kind": "agent",
      "role": "Scrie rezumatul pentru operator, în română și engleză, separând faptele de ipoteze.",
      "guardrails": ["Fiecare citare trebuie să existe, altfel se folosește șablonul", "Nu recomandă aprobarea sau respingerea"],
      "llm_agent": "reporter"},
-    {"id": "cashflow", "name": "Cash-flow Analyst", "ro": "Analist de cash-flow", "kind": "deterministic",
+    {"id": "cashflow", "name": "Cash-flow Analysis", "ro": "Analiză de cash-flow", "kind": "tool",
      "role": "Citește tot extrasul: salariul pe luni și stabilitatea lui, ratele la alte bănci și IFN, chiria, pariurile, creditele rapide, popririle.",
      "guardrails": ["Doar tranzacții existente în extras", "Semnalează, nu judecă: decizia rămâne la analist"]},
-    {"id": "eligibility", "name": "Eligibility Calculator", "ro": "Calculator de eligibilitate", "kind": "deterministic",
+    {"id": "eligibility", "name": "Affordability Calculator", "ro": "Calculator de îndatorare", "kind": "tool",
      "role": "Venitul eligibil (minimul dintre fluturaș și încasări) și gradul de îndatorare față de limitele BNR, pentru suma cerută.",
      "guardrails": ["Venitul prudent, nu cel declarat", "Calcul orientativ; nu aprobă creditul"]},
-    {"id": "sanctions", "name": "Sanctions Screening", "ro": "Verificare sancțiuni", "kind": "deterministic",
+    {"id": "sanctions", "name": "EU Sanctions Check", "ro": "Verificare sancțiuni UE", "kind": "tool",
      "role": "Compară solicitantul și angajatorul cu lista consolidată UE a sancțiunilor financiare (~30.800 de nume).",
      "guardrails": ["Potrivirea e un indiciu, confirmat de conformitate", "Lista oficială, descărcată, fără servicii terțe"]},
-    {"id": "anaf", "name": "Employer Registry Check", "ro": "Verificare angajator ANAF", "kind": "deterministic",
+    {"id": "anaf", "name": "ANAF Employer Check", "ro": "Verificare angajator ANAF", "kind": "tool",
      "role": "Caută CUI-ul angajatorului în registrul public ANAF: existență, stare fiscală, TVA, denumire oficială.",
      "guardrails": ["Serviciu public gratuit, rezultat păstrat 24 de ore", "Un CUI negăsit e semnalat, nu respins automat"]},
 ]
@@ -360,6 +370,16 @@ def executive_pdf(monthly: int = 2000, rate: float = 60, fx: float = 4.6, ai_sha
 def model_card_view():
     from casegraph import model_card
     return model_card.build()
+
+
+@router.get("/api/agents/eval")
+def agents_eval():
+    """The coordinator's engines compared on the same cases (scripts/eval_agents.py): rules and each local model."""
+    r = _report("agent_eval.json")
+    if not r:
+        raise HTTPException(404, "evaluarea agenților nu a rulat încă")
+    keep = ("case", "route", "reference", "steps", "rejected", "claims", "claim_examples", "skipped_vs_rules", "extra_vs_rules", "seconds")
+    return r | {"engines": {k: e | {"per_case": [{f: c.get(f) for f in keep} for c in e.get("per_case", [])]} for k, e in r["engines"].items()}}
 
 
 @router.get("/api/agents")

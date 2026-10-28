@@ -3,24 +3,25 @@ import { AlertTriangle, Bot, CircleSlash, Compass, Play, Send, Sparkles } from '
 import { j, post } from '../http'
 import { RoutingBadge } from '../ui'
 
-type Step = { n: number; tool: string; label: string; reason: string; observation: string; status: 'ok' | 'error'; decided_by: string; ms: number; note?: string }
+type Step = { n: number; tool: string; label: string; reason: string; observation: string; status: 'ok' | 'error'; decided_by: string; ms: number; note?: string
+  rejected?: { tool: string; why: string }[]; audit?: string[] }
 type Run = { steps: Step[]; skipped: { tool: string; label: string; why: string }[]; final: { routing: any; routing_ro: string; reasons: string[] } | null;
-  duration_ms: number; policy: string; requests: { message: string }[] }
-type Recorded = { routing: any; rules_routing: any; model: string; usd?: number; decided_by_claude: number; recorded_on: string
+  duration_ms: number; policy: string; engine?: string | null; requests: { message: string }[] }
+type Recorded = { routing: any; rules_routing: any; model: string; usd?: number; decided_by_claude: number; recorded_on: string; current?: boolean
   steps: { n: number; tool: string; label: string; decided_by: string; reason: string; note?: string }[]; rules_steps: string[] }
 
 export default function CoordinatorTab({ id }: { id: string }) {
   const [run, setRun] = useState<Run | null>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
-  const [useAi, setUseAi] = useState(false)
+  const [engine, setEngine] = useState<'rules' | 'llm' | 'local'>('rules')
   const [apply, setApply] = useState(false)
   const [rec, setRec] = useState<Recorded | null>(null)
   const [showRec, setShowRec] = useState(false)
   useEffect(() => { setRec(null); setShowRec(false); j<Recorded>(`/api/cases/${id}/coordinate/recorded`).then(setRec).catch(() => null) }, [id])
   const start = () => {
     setBusy(true); setErr(null)
-    post<Run>(`/api/cases/${id}/coordinate`, { policy: useAi ? 'llm' : 'rules', use_llm: useAi, apply })
+    post<Run>(`/api/cases/${id}/coordinate`, { policy: engine, use_llm: engine === 'llm', apply })
       .then(setRun).catch(e => setErr(e.message)).finally(() => setBusy(false))
   }
 
@@ -36,7 +37,11 @@ export default function CoordinatorTab({ id }: { id: string }) {
         </div>
         <div className="flex flex-wrap items-center gap-4">
         <div className="flex flex-1 flex-col gap-1.5 text-[13px]">
-          <label className="flex items-center gap-2"><input type="checkbox" checked={useAi} onChange={e => setUseAi(e.target.checked)} /> Claude alege pașii (cost mic, politica deterministă ca rezervă)</label>
+          <div className="flex flex-wrap items-center gap-1.5"><span className="mr-1 opacity-80">Cine alege pașii:</span>
+            {([['rules', 'Regulile (fără AI)'], ['llm', 'Claude (cost mic)'], ['local', 'Model local gratuit (Ollama)']] as const).map(([k, l]) => (
+              <button key={k} onClick={() => setEngine(k)} className={`rounded-full px-3 py-1 text-[12px] font-medium ring-1 ${engine === k ? 'bg-white text-slate-900 ring-white' : 'text-white/85 ring-white/30 hover:bg-white/10'}`}>{l}</button>))}
+          </div>
+          {engine !== 'rules' && <div className="text-[12px] opacity-75">{engine === 'llm' ? 'Agent Claude cu tool use: vede rezultatul fiecărei unelte înainte să aleagă următoarea. Fără răspuns, regulile termină rularea.' : 'Același agent, cu un model open-source pe acest calculator: gratuit, documentele nu pleacă nicăieri. Mai slab decât Claude la raționament; traseul îl calculează tot codul.'}</div>}
           <label className="flex items-center gap-2"><input type="checkbox" checked={apply} onChange={e => setApply(e.target.checked)} /> Trimite cererile în portalul clientului</label>
         </div>
         {rec && <button onClick={() => setShowRec(!showRec)} className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/25 hover:bg-white/15">
@@ -54,6 +59,7 @@ export default function CoordinatorTab({ id }: { id: string }) {
           <RoutingBadge r={rec.routing} />
           <span className="text-[12px] text-slate-500">{rec.decided_by_claude} din {rec.steps.length} pași aleși de Claude · {rec.model} · {rec.recorded_on}{rec.usd != null ? ` · $${rec.usd.toFixed(3)}` : ''}</span>
         </div>
+        {!rec.current && <p className="mt-1 rounded-md bg-amber-50 px-2 py-1 text-[12px] text-amber-800">Înregistrată cu versiunea anterioară a agentului, care alegea fiecare pas separat, fără să vadă rezultatele pașilor de dinainte. Agentul de acum lucrează într-o singură conversație, cu tool use nativ.</p>}
         <p className="mt-1 text-[12.5px] text-slate-600">Claude a primit starea dosarului și lista uneltelor permise la fiecare pas și a ales una, cu motivul ei. Traseul final l-a calculat codul{rec.routing === rec.rules_routing ? ', identic cu cel al politicii deterministe' : ''}. Răspunsurile sunt înregistrate, așa că rularea se arată din nou fără cost; motivele sunt textul original al lui Claude.</p>
         <ol className="mt-3 space-y-2">{rec.steps.map(st => (
           <li key={st.n} className="rounded-xl border border-slate-200 bg-white p-3">
@@ -75,7 +81,7 @@ export default function CoordinatorTab({ id }: { id: string }) {
         {run.final && <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
           <span className="text-sm font-semibold text-slate-800">Propunere pentru analist:</span>
           <RoutingBadge r={run.final.routing} />
-          <span className="text-xs text-slate-500">{run.steps.length} pași în {Math.round(run.duration_ms)} ms · {run.policy === 'llm' ? 'pași aleși de Claude' : 'politică deterministă'}</span>
+          <span className="text-xs text-slate-500">{run.steps.length} pași în {Math.round(run.duration_ms)} ms · {run.policy === 'llm' ? `pași aleși de agent · ${run.engine ?? ''}` : 'politică deterministă'}</span>
           {run.final.reasons.length > 0 && <ul className="w-full list-disc pl-5 text-[13px] text-slate-600">{run.final.reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>}
         </div>}
 
@@ -87,11 +93,13 @@ export default function CoordinatorTab({ id }: { id: string }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-semibold text-slate-900">{s.label}</span>
                   <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500">{s.tool}</code>
-                  <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-slate-400">{s.decided_by === 'llm' && <Bot size={12} />}{s.decided_by === 'llm' ? 'ales de Claude' : 'regulă'} · {s.ms} ms</span>
+                  <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-slate-400">{s.decided_by === 'llm' && <Bot size={12} />}{s.decided_by === 'llm' ? (run.engine?.startsWith('claude') ? 'ales de Claude' : 'ales de modelul local') : 'regulă'} · {s.ms} ms</span>
                 </div>
-                <div className="mt-2 text-[13px] text-slate-600"><span className="font-medium text-slate-800">De ce: </span>{s.reason}</div>
+                <div className="mt-2 text-[13px] text-slate-600"><span className="font-medium text-slate-800">De ce: </span>{s.decided_by === 'llm' ? <span data-original lang="ro">{s.reason}</span> : s.reason}</div>
                 <div className={`mt-1 text-[13px] ${s.status === 'error' ? 'text-rose-700' : 'text-slate-600'}`}><span className="font-medium text-slate-800">Ce a aflat: </span>{s.observation}</div>
                 {s.note && <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-2 py-1 text-[12px] text-amber-800"><AlertTriangle size={12} /> {s.note}</div>}
+                {s.rejected?.map((r, i) => <div key={i} className="mt-2 flex items-start gap-1.5 rounded-md bg-slate-50 px-2 py-1 text-[12px] text-slate-600"><CircleSlash size={12} className="mt-0.5 shrink-0" /><span>Înainte de acest pas, agentul a cerut <code className="text-[11px]">{r.tool}</code>; codul a refuzat ({r.why}), iar agentul a ales din nou.</span></div>)}
+                {s.audit?.map((f, i) => <div key={i} className="mt-2 flex items-start gap-1.5 rounded-md bg-rose-50 px-2 py-1 text-[12px] text-rose-800"><AlertTriangle size={12} className="mt-0.5 shrink-0" /><span>Afirmație contrazisă de dovezi: agentul {f}. Traseul nu se bazează pe ea.</span></div>)}
               </div>
             </li>
           ))}

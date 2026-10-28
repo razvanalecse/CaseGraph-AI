@@ -295,13 +295,26 @@ document detection.
 
 ## Agents
 
+Five AI agents (below) and eight rule-based tools (intake and routing, identity matching, cross-document rules, request planner, cash-flow, affordability, EU sanctions, ANAF), which are plain code with no AI.
+
 | Agent | Job | Guard |
 | --- | --- | --- |
+| Coordinator | works the case in one conversation with native tool use: calls a tool, reads the result, picks the next | code checks each precondition; `finish` waits for the required checks; the route is computed by code; false claims in its reasons are flagged |
 | Extraction | reads fields/transactions the parser cannot | value must be printed on the cited line |
 | Investigator | attributes credits name matching misses | numeric test decides support |
 | Critic | finds evidence an explanation ignores | must cite existing, unused evidence IDs |
 | Reporter | operator summary RO/EN | every citation must exist, else template |
 | Copilot | answers operator questions about a case | answers only from case data; citations verified |
+
+The agents run on Claude (`CASEGRAPH_LLM_MODE=live`), on a free open model on this machine through Ollama
+(`CASEGRAPH_LLM_MODE=local`, model in `CASEGRAPH_LOCAL_MODEL`, default `qwen3:14b`; documents never leave the computer),
+or from recorded answers (`replay`). The coordinator tab lets the analyst pick rules, Claude or the local model.
+
+```bash
+~/.local/ollama/ollama serve &                                   # or the Ollama app
+~/.local/ollama/ollama pull qwen3:14b
+PYTHONPATH=src .venv/bin/python scripts/eval_agents.py           # rules vs. each local model -> reports/agent_eval.json
+```
 
 ## Commands
 

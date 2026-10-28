@@ -179,7 +179,7 @@ export default function Arena({ id, result, onDone }: { id: string; result: Case
                     {n > 0 && (
                       <div className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full border border-white/20 bg-ink-800 px-1.5 text-[11px] font-bold tabular" style={{ color: a.color }}>{n}</div>
                     )}
-                    {a.kind === 'hybrid' && (
+                    {a.kind === 'agent' && (
                       <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-violet-400/40 bg-violet-500/20 px-1.5 text-[9px] font-semibold uppercase tracking-wider text-violet-200">AI</div>
                     )}
                   </div>
