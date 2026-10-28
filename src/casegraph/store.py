@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS results (
   run_id TEXT PRIMARY KEY, case_id TEXT, system TEXT, routing TEXT, result_json TEXT,
   created_at TEXT, duration_ms REAL
 );
+CREATE INDEX IF NOT EXISTS idx_results_case ON results(case_id, created_at);   -- "latest run of each case", used everywhere
 CREATE TABLE IF NOT EXISTS reviews (
   review_id TEXT PRIMARY KEY, case_id TEXT, finding_id TEXT, decision TEXT, note TEXT,
   operator TEXT, created_at TEXT

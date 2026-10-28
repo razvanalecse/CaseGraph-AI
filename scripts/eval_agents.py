@@ -15,6 +15,7 @@ Written to reports/agent_eval.json.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import time
@@ -24,7 +25,7 @@ from pathlib import Path
 from casegraph import adjacent, store
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports" / "agent_eval.json"
+OUT = Path(os.environ.get("AGENT_EVAL_OUT", ROOT / "reports" / "agent_eval.json"))   # a second run in parallel writes elsewhere
 REPLAY = ROOT / "replay" / "agent_eval"
 MODELS = ["qwen2.5:7b", "qwen3:14b", "qwen3:32b"]
 # engine key -> (model, options). "shuffled" lists the tools in a random order per case (does the agent decide, or take
