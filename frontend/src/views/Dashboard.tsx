@@ -273,7 +273,7 @@ function Today({ onOpen }: { onOpen: (id: string) => void }) {
     { label: 'Neasignate', v: c.unassigned, href: '#/queue', num: 'text-slate-900' },
     { label: 'Așteaptă clientul', v: c.waiting_client, href: '#/queue', num: 'text-slate-900' },
   ]
-  const today = ((t: string) => t.charAt(0).toUpperCase() + t.slice(1))(new Date().toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))
+  const today = ((t: string) => t.charAt(0).toUpperCase() + t.slice(1))(new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))
   return (
     <div className="space-y-4">
       <div className="hero-banner relative overflow-hidden rounded-2xl px-7 py-6 text-white">

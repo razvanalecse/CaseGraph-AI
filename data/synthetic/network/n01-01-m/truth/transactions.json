@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-06",
+    "booked_on": "2026-08-06",
     "amount": "-371.07",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -9,15 +9,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-10",
+    "booked_on": "2026-08-10",
     "amount": "12244.00",
     "currency": "RON",
     "counterparty": "DELTA LOGISTIC SA",
-    "description": "TRANSFER SALARIU IAN"
+    "description": "TRANSFER SALARIU IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-18",
+    "booked_on": "2026-08-18",
     "amount": "-682.28",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-19",
+    "booked_on": "2026-08-19",
     "amount": "-528.75",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-23",
+    "booked_on": "2026-08-23",
     "amount": "-775.41",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-07",
+    "booked_on": "2026-09-04",
     "amount": "-587.87",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-08",
+    "booked_on": "2026-09-05",
     "amount": "-665.55",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -57,15 +57,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-09",
+    "booked_on": "2026-09-09",
     "amount": "12244.00",
     "currency": "RON",
     "counterparty": "DELTA LOGISTIC SA",
-    "description": "PLATA DREPTURI SALARIALE FEB"
+    "description": "PLATA DREPTURI SALARIALE AUG"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-13",
+    "booked_on": "2026-09-10",
     "amount": "-687.59",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-16",
+    "booked_on": "2026-09-13",
     "amount": "-706.94",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-16",
+    "booked_on": "2026-09-13",
     "amount": "-77.09",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-17",
+    "booked_on": "2026-09-14",
     "amount": "-816.34",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -97,15 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-18",
-    "amount": "-488.59",
-    "currency": "RON",
-    "counterparty": "BENZINARIA NR 4",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-21",
+    "booked_on": "2026-09-18",
     "amount": "-739.98",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -113,7 +105,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-24",
+    "booked_on": "2026-09-21",
     "amount": "-883.41",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -121,7 +113,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-26",
+    "booked_on": "2026-09-23",
     "amount": "-846.17",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -129,10 +121,18 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-27",
+    "booked_on": "2026-09-24",
     "amount": "-66.49",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-29",
+    "amount": "-488.59",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
     "description": "PLATA CARD POS"
   }
 ]

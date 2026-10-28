@@ -169,7 +169,7 @@ export default function Pitch({ onExit, onDemo }: { onExit: () => void; onDemo: 
       const minsPerCase = eff?.cases ? eff.tasks.reduce((s_: number, t: any) => s_ + t.auto * t.minutes, 0) / eff.cases : 0
       const monthly = 2000, rate = 60, fx = 4.6, usd = card?.cost?.usd_per_report_live ?? 0.03
       const hours = minsPerCase * monthly / 60, value = hours * rate, ai = monthly * 0.5 * usd * fx
-      const lei = (v: number) => `${Math.round(v).toLocaleString('ro-RO')} lei`
+      const lei = (v: number) => `${Math.round(v).toLocaleString('en-GB')} lei`
       return (
         <div className="grid h-full grid-cols-2 items-center gap-12">
           <div>
@@ -177,8 +177,8 @@ export default function Pitch({ onExit, onDemo }: { onExit: () => void; onDemo: 
             <div className="mt-4 text-7xl font-bold tabular text-emerald-300">{lei(value - ai)}</div>
             <div className="mt-2 text-xl text-slate-300">câștig net pe lună, în timp de analist eliberat</div>
             <div className="mt-8 grid grid-cols-3 gap-4">
-              <Big value={Math.round(hours).toLocaleString('ro-RO')} label="ore de muncă manuală preluate / lună" />
-              <Big value={(hours / 160).toLocaleString('ro-RO', { maximumFractionDigits: 1 })} label="norme întregi eliberate" />
+              <Big value={Math.round(hours).toLocaleString('en-GB')} label="ore de muncă manuală preluate / lună" />
+              <Big value={(hours / 160).toLocaleString('en-GB', { maximumFractionDigits: 1 })} label="norme întregi eliberate" />
               <Big value={lei(ai)} label="cost AI / lună (AI pe jumătate din dosare)" />
             </div>
           </div>

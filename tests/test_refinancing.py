@@ -1,7 +1,7 @@
 """Refinancing: loan contracts and balance letters are read, grouped per loan, compared, and what is still needed is
 asked per loan (demo case r01-00-m: one loan complete, one with a stale balance, one with two different IBANs)."""
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -32,7 +32,9 @@ def test_loan_documents_are_classified_and_read():
     assert contract.document.doc_type == "loan_contract" and letter.document.doc_type == "refinancing_letter"
     c, l = {x.key: x.value for x in contract.claims}, {x.key: x.value for x in letter.claims}
     assert c["contract_number"] == l["contract_number"] == "CR-2021/04512" and c["principal"] == "60000.00"
-    assert l["balance"] == "31240.55" and l["balance_date"] == "2026-08-10" and c["repayment_iban"] == l["repayment_iban"]
+    case_date = date.fromisoformat(json.loads((CASE / "case.json").read_text())["case_date"])
+    assert l["balance"] == "31240.55" and l["balance_date"] == (case_date - timedelta(days=8)).isoformat()
+    assert c["repayment_iban"] == l["repayment_iban"]
 
 
 def test_three_loans_one_complete_one_stale_one_conflicting(result):

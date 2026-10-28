@@ -42,11 +42,11 @@ export default function EfficiencyView() {
 
       <div className="grid gap-3 md:grid-cols-4">
         <Big icon={Clock} label={`Potențial estimat (${d.cases} dosare)`} value={`${hours.toFixed(0)} h`} sub={`${(perCase * 60).toFixed(0)} minute pe dosar`} />
-        <Big icon={Users} label={`Echivalent echipă la ${monthly.toLocaleString('ro-RO')} dosare/lună`} value={`${fte.toLocaleString('ro-RO', { maximumFractionDigits: 1 })} norme`} sub="normă = 160 de ore pe lună" />
-        <Big icon={Wallet} label="Valoarea timpului economisit / lună" value={`${Math.round(monthHours * rate).toLocaleString('ro-RO')} lei`} sub={`la ${rate} lei pe oră`} />
+        <Big icon={Users} label={`Echivalent echipă la ${monthly.toLocaleString('en-GB')} dosare/lună`} value={`${fte.toLocaleString('en-GB', { maximumFractionDigits: 1 })} norme`} sub="normă = 160 de ore pe lună" />
+        <Big icon={Wallet} label="Valoarea timpului economisit / lună" value={`${Math.round(monthHours * rate).toLocaleString('en-GB')} lei`} sub={`la ${rate} lei pe oră`} />
         <Big icon={Sparkles} label="Cost AI pe dosar" value={`$${(card?.cost?.usd_per_report_live ?? aiPerCase).toFixed(3)}`} sub={(() => {
           const rr = card?.evaluation?.real_reports, same = rr?.free_same_reports, ai = rr?.ai
-          const p = (x: number) => `${(x * 100).toFixed(1).replace('.', ',')}%`
+          const p = (x: number) => `${(x * 100).toFixed(1)}%`
           return same && ai ? `corect pe ${ai.reports} rapoarte reale noi: ${p(same.accuracy)} fără AI (gratuit), ${p(ai.accuracy)} cu AI`
             : 'fără AI, modul de bază rămâne funcțional'
         })()} />
@@ -66,7 +66,7 @@ export default function EfficiencyView() {
             {rows.map((r: any) => (
               <tr key={r.id}>
                 <td className="py-2.5 pr-3 font-medium text-slate-800">{r.task}</td>
-                <td className="whitespace-nowrap px-3 text-right tabular text-slate-600">{r.volume.toLocaleString('ro-RO')} <span className="text-[11px] text-slate-400">{r.unit}</span></td>
+                <td className="whitespace-nowrap px-3 text-right tabular text-slate-600">{r.volume.toLocaleString('en-GB')} <span className="text-[11px] text-slate-400">{r.unit}</span></td>
                 <td className="px-3"><div className="flex items-center gap-2"><div className="h-2 w-24 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-emerald-500" style={{ width: `${r.share * 100}%` }} /></div><span className="text-[12px] tabular text-slate-500">{Math.round(r.share * 100)}%</span></div></td>
                 <td className="px-3 text-right"><input type="number" step="0.1" min={0} value={r.m} onChange={e => setMins({ ...mins, [r.id]: Number(e.target.value) })} className="w-16 rounded-lg border border-slate-200 px-2 py-1 text-right text-[12.5px] tabular" /></td>
                 <td className="whitespace-nowrap px-3 text-right font-semibold tabular text-emerald-700">{r.hours.toFixed(1)} h</td>
@@ -121,7 +121,7 @@ function Small({ icon: Icon, label, value, sub }: { icon: any; label: string; va
 
 function RoiPanel(p: { monthly: number; setMonthly: (v: number) => void; rate: number; setRate: (v: number) => void; aiShare: number; setAiShare: (v: number) => void
   fx: number; setFx: (v: number) => void; hoursPerCase: number; usdPerCase: number; measured: boolean }) {
-  const lei = (v: number) => `${Math.round(v).toLocaleString('ro-RO')} lei`
+  const lei = (v: number) => `${Math.round(v).toLocaleString('en-GB')} lei`
   const hours = p.hoursPerCase * p.monthly
   const value = hours * p.rate
   const aiCost = p.monthly * (p.aiShare / 100) * p.usdPerCase * p.fx
@@ -144,15 +144,15 @@ function RoiPanel(p: { monthly: number; setMonthly: (v: number) => void; rate: n
             Restul verificărilor (reguli, criminalistică, rețea, cash-flow) nu costă nimic.</div>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          {[['Ore economisite pe lună', `${Math.round(hours).toLocaleString('ro-RO')} h`, `≈ ${(hours / 160).toFixed(1)} normă întreagă`],
+          {[['Ore economisite pe lună', `${Math.round(hours).toLocaleString('en-GB')} h`, `≈ ${(hours / 160).toFixed(1)} normă întreagă`],
             ['Valoarea timpului economisit', lei(value), 'pe lună'],
-            ['Cost AI', lei(aiCost), `pe lună · ${(p.monthly ? aiCost / p.monthly : 0).toLocaleString('ro-RO', { maximumFractionDigits: 2 })} lei / dosar în medie`],
+            ['Cost AI', lei(aiCost), `pe lună · ${(p.monthly ? aiCost / p.monthly : 0).toLocaleString('en-GB', { maximumFractionDigits: 2 })} lei / dosar în medie`],
             ['Câștig net', lei(net), `pe lună · ${lei(net * 12)} pe an`]].map(([l, v, sub], k) => (
             <div key={l} className={`rounded-xl p-4 ${k === 3 ? 'bg-emerald-600 text-white' : 'bg-slate-50'}`}>
               <div className={`text-[11px] font-semibold uppercase tracking-wider ${k === 3 ? 'text-emerald-100' : 'text-slate-500'}`}>{l}</div>
               <div className={`mt-1 text-2xl font-bold tabular ${k === 3 ? 'text-white' : 'text-slate-900'}`}>{v}</div>
               <div className={`text-[12px] ${k === 3 ? 'text-emerald-100' : 'text-slate-500'}`}>{sub}</div></div>))}
-          {ratio != null && <div className="col-span-2 text-[12.5px] text-slate-600">Fiecare leu cheltuit pe AI aduce aproximativ <b className="text-slate-900">{Math.round(ratio).toLocaleString('ro-RO')} lei</b> în timp economisit.</div>}
+          {ratio != null && <div className="col-span-2 text-[12.5px] text-slate-600">Fiecare leu cheltuit pe AI aduce aproximativ <b className="text-slate-900">{Math.round(ratio).toLocaleString('en-GB')} lei</b> în timp economisit.</div>}
         </div>
       </div>
     </Panel>

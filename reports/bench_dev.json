@@ -5,25 +5,25 @@
     "B0": {
       "metrics": {
         "findings": 990,
-        "status_accuracy": 0.8838383838383839,
+        "status_accuracy": 0.8848484848484849,
         "flag_precision": 0.19148936170212766,
-        "flag_recall": 0.4,
-        "flag_f1": 0.2589928057553956,
-        "false_positive_rate": 0.08042328042328042,
+        "flag_recall": 0.4090909090909091,
+        "flag_f1": 0.2608695652173913,
+        "false_positive_rate": 0.080338266384778,
         "correct_reconciliation": 0.0,
-        "unsupported_resolution_rate": 0.030133928571428572,
-        "required_evidence_cited": 0.4380165289256198,
+        "unsupported_resolution_rate": 0.029017857142857144,
+        "required_evidence_cited": 0.44537815126050423,
         "cases_cleared": 0,
-        "ms_per_case": 0.34450183562567516
+        "ms_per_case": 0.5312683016668553
       },
       "ci95": {
         "status_accuracy": [
-          0.8707070707070707,
-          0.895959595959596
+          0.8717171717171717,
+          0.897979797979798
         ],
         "unsupported_resolution_rate": [
-          0.0200445434298441,
-          0.041294642857142856
+          0.01893095768374165,
+          0.040586245772266064
         ]
       },
       "per_family": {
@@ -83,7 +83,7 @@
           "cases": 3
         },
         "s12": {
-          "accuracy": 0.7555555555555555,
+          "accuracy": 0.7777777777777778,
           "findings": 45,
           "cases": 3
         },
@@ -140,7 +140,7 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 865,
+          "consistent": 866,
           "contradicted": 64
         },
         "contradicted": {
@@ -152,7 +152,7 @@
           "consistent": 4
         },
         "insufficient_evidence": {
-          "consistent": 16,
+          "consistent": 15,
           "contradicted": 8
         }
       },
@@ -333,8 +333,8 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-26.2345.00",
-            "bank_statement.tx.2026-08-09.3475.00"
+            "bank_statement.tx.2026-08-26.2345.00",
+            "bank_statement.tx.2026-09-09.3475.00"
           ],
           "routing": "human_review"
         },
@@ -370,7 +370,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-06-08.5184.00"
+            "bank_statement.tx.2026-09-08.5184.00"
           ],
           "routing": "human_review"
         },
@@ -422,8 +422,8 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-06-24.5283.00",
-            "bank_statement.tx.2026-07-09.7078.00"
+            "bank_statement.tx.2026-08-24.5283.00",
+            "bank_statement.tx.2026-09-09.7078.00"
           ],
           "routing": "human_review"
         },
@@ -550,11 +550,11 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-02-10.10278.00"
+            "bank_statement.tx.2026-08-10.10278.00"
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-03-17.10278.00"
+            "bank_statement.tx.2026-09-17.10278.00"
           ],
           "routing": "human_review"
         },
@@ -587,7 +587,7 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-01-11.11911.00"
+            "bank_statement.tx.2026-08-11.11911.00"
           ],
           "required": [
             "payslip.net"
@@ -623,11 +623,11 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-05-08.9407.00"
+            "bank_statement.tx.2026-08-08.9407.00"
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-06-23.9407.00"
+            "bank_statement.tx.2026-09-23.9407.00"
           ],
           "routing": "human_review"
         },
@@ -1413,22 +1413,6 @@
         },
         {
           "system": "B0",
-          "case": "s12-02-m",
-          "family": "s12",
-          "twin": false,
-          "rule": "R13",
-          "pred": "consistent",
-          "true": "insufficient_evidence",
-          "hyp_ok": false,
-          "cited": [],
-          "required": [
-            "salary_certificate.reference_month",
-            "payslip.pay_month"
-          ],
-          "routing": "human_review"
-        },
-        {
-          "system": "B0",
           "case": "s13-00-m",
           "family": "s13",
           "twin": false,
@@ -1456,11 +1440,11 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-06-12.10659.00"
+            "bank_statement.tx.2026-08-12.10659.00"
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-09.10659.00"
+            "bank_statement.tx.2026-09-09.10659.00"
           ],
           "routing": "human_review"
         },
@@ -1529,11 +1513,11 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-06-12.12185.00"
+            "bank_statement.tx.2026-08-12.12185.00"
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-10.12185.00"
+            "bank_statement.tx.2026-09-10.12185.00"
           ],
           "routing": "human_review"
         },
@@ -2091,7 +2075,7 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-05-12.7336.00"
+            "bank_statement.tx.2026-08-12.7336.00"
           ],
           "required": [
             "payslip.net"
@@ -2145,7 +2129,7 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-01-10.12168.00"
+            "bank_statement.tx.2026-08-10.12168.00"
           ],
           "required": [
             "payslip.net"
@@ -2212,15 +2196,15 @@
       "metrics": {
         "findings": 990,
         "status_accuracy": 0.9727272727272728,
-        "flag_precision": 0.7377049180327869,
+        "flag_precision": 0.7333333333333333,
         "flag_recall": 1.0,
-        "flag_f1": 0.8490566037735848,
-        "false_positive_rate": 0.016931216931216932,
+        "flag_f1": 0.846153846153846,
+        "false_positive_rate": 0.016913319238900635,
         "correct_reconciliation": 0.0,
         "unsupported_resolution_rate": 0.0,
-        "required_evidence_cited": 0.8760330578512396,
+        "required_evidence_cited": 0.8739495798319328,
         "cases_cleared": 17,
-        "ms_per_case": 0.31642121470984863
+        "ms_per_case": 0.5116590905483022
       },
       "ci95": {
         "status_accuracy": [
@@ -2346,7 +2330,7 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 929
+          "consistent": 930
         },
         "contradicted": {
           "contradicted": 21
@@ -2356,7 +2340,7 @@
           "insufficient_evidence": 1
         },
         "insufficient_evidence": {
-          "insufficient_evidence": 13,
+          "insufficient_evidence": 12,
           "contradicted": 11
         }
       },
@@ -2392,13 +2376,13 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-07-26.2345.00",
-            "bank_statement.tx.2026-08-09.3475.00"
+            "bank_statement.tx.2026-08-26.2345.00",
+            "bank_statement.tx.2026-09-09.3475.00"
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-26.2345.00",
-            "bank_statement.tx.2026-08-09.3475.00"
+            "bank_statement.tx.2026-08-26.2345.00",
+            "bank_statement.tx.2026-09-09.3475.00"
           ],
           "routing": "human_review"
         },
@@ -2413,13 +2397,13 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-06-24.5283.00",
-            "bank_statement.tx.2026-07-09.7078.00"
+            "bank_statement.tx.2026-08-24.5283.00",
+            "bank_statement.tx.2026-09-09.7078.00"
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-06-24.5283.00",
-            "bank_statement.tx.2026-07-09.7078.00"
+            "bank_statement.tx.2026-08-24.5283.00",
+            "bank_statement.tx.2026-09-09.7078.00"
           ],
           "routing": "human_review"
         },
@@ -2477,7 +2461,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-03-17.10278.00"
+            "bank_statement.tx.2026-09-17.10278.00"
           ],
           "routing": "human_review"
         },
@@ -2512,7 +2496,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-06-23.9407.00"
+            "bank_statement.tx.2026-09-23.9407.00"
           ],
           "routing": "human_review"
         },
@@ -2703,7 +2687,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-09.10659.00"
+            "bank_statement.tx.2026-09-09.10659.00"
           ],
           "routing": "human_review"
         },
@@ -2738,7 +2722,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-10.12185.00"
+            "bank_statement.tx.2026-09-10.12185.00"
           ],
           "routing": "human_review"
         },
@@ -2873,15 +2857,15 @@
       "metrics": {
         "findings": 990,
         "status_accuracy": 0.997979797979798,
-        "flag_precision": 0.9574468085106383,
+        "flag_precision": 0.9565217391304348,
         "flag_recall": 1.0,
-        "flag_f1": 0.9782608695652174,
-        "false_positive_rate": 0.0021164021164021165,
+        "flag_f1": 0.9777777777777777,
+        "false_positive_rate": 0.0021141649048625794,
         "correct_reconciliation": 0.875,
         "unsupported_resolution_rate": 0.0,
-        "required_evidence_cited": 0.9669421487603306,
+        "required_evidence_cited": 0.9663865546218487,
         "cases_cleared": 28,
-        "ms_per_case": 0.3455340752914322
+        "ms_per_case": 0.404805624963377
       },
       "ci95": {
         "status_accuracy": [
@@ -3007,7 +2991,7 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 929
+          "consistent": 930
         },
         "contradicted": {
           "contradicted": 21
@@ -3017,7 +3001,7 @@
           "insufficient_evidence": 2
         },
         "insufficient_evidence": {
-          "insufficient_evidence": 24
+          "insufficient_evidence": 23
         }
       },
       "errors": [
@@ -3035,7 +3019,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-09.10659.00"
+            "bank_statement.tx.2026-09-09.10659.00"
           ],
           "routing": "request_evidence"
         },
@@ -3053,7 +3037,197 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-10.12185.00"
+            "bank_statement.tx.2026-09-10.12185.00"
+          ],
+          "routing": "request_evidence"
+        }
+      ]
+    },
+    "A1a_no_verifier": {
+      "metrics": {
+        "findings": 990,
+        "status_accuracy": 0.997979797979798,
+        "flag_precision": 0.9565217391304348,
+        "flag_recall": 1.0,
+        "flag_f1": 0.9777777777777777,
+        "false_positive_rate": 0.0021141649048625794,
+        "correct_reconciliation": 0.875,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.9663865546218487,
+        "cases_cleared": 28,
+        "ms_per_case": 0.37146207460230496
+      },
+      "ci95": {
+        "status_accuracy": [
+          0.9949494949494949,
+          1.0
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_family": {
+        "s01": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s02": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s03": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s04": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s05": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s06": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s07": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s08": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s09": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s10": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s11": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s12": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s13": {
+          "accuracy": 0.9555555555555556,
+          "findings": 45,
+          "cases": 3
+        },
+        "s14": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s15": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s16": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s17": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s18": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s19": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s20": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s21": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        },
+        "s22": {
+          "accuracy": 1.0,
+          "findings": 45,
+          "cases": 3
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 930
+        },
+        "contradicted": {
+          "contradicted": 21
+        },
+        "explained": {
+          "explained": 14,
+          "insufficient_evidence": 2
+        },
+        "insufficient_evidence": {
+          "insufficient_evidence": 23
+        }
+      },
+      "errors": [
+        {
+          "system": "A1a_no_verifier",
+          "case": "s13-00-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R07",
+          "pred": "insufficient_evidence",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-09-09.10659.00"
+          ],
+          "routing": "request_evidence"
+        },
+        {
+          "system": "A1a_no_verifier",
+          "case": "s13-02-m",
+          "family": "s13",
+          "twin": false,
+          "rule": "R07",
+          "pred": "insufficient_evidence",
+          "true": "explained",
+          "hyp_ok": false,
+          "cited": [
+            "payslip.net"
+          ],
+          "required": [
+            "payslip.net",
+            "bank_statement.tx.2026-09-10.12185.00"
           ],
           "routing": "request_evidence"
         }
@@ -3063,20 +3237,20 @@
       "metrics": {
         "findings": 990,
         "status_accuracy": 0.9282828282828283,
-        "flag_precision": 0.39473684210526316,
+        "flag_precision": 0.3893805309734513,
         "flag_recall": 1.0,
-        "flag_f1": 0.5660377358490566,
-        "false_positive_rate": 0.07301587301587302,
+        "flag_f1": 0.5605095541401274,
+        "false_positive_rate": 0.07293868921775898,
         "correct_reconciliation": 0.8125,
         "unsupported_resolution_rate": 0.0,
-        "required_evidence_cited": 0.9504132231404959,
+        "required_evidence_cited": 0.9495798319327731,
         "cases_cleared": 0,
-        "ms_per_case": 0.35489775826025644
+        "ms_per_case": 0.48282447052329325
       },
       "ci95": {
         "status_accuracy": [
           0.9191919191919192,
-          0.9353535353535354
+          0.9363636363636364
         ],
         "unsupported_resolution_rate": [
           0.0,
@@ -3197,7 +3371,7 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 863,
+          "consistent": 864,
           "contradicted": 64,
           "insufficient_evidence": 2
         },
@@ -3209,7 +3383,7 @@
           "insufficient_evidence": 3
         },
         "insufficient_evidence": {
-          "insufficient_evidence": 22,
+          "insufficient_evidence": 21,
           "contradicted": 2
         }
       },
@@ -4120,7 +4294,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-09.10659.00"
+            "bank_statement.tx.2026-09-09.10659.00"
           ],
           "routing": "human_review"
         },
@@ -4180,7 +4354,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-10.12185.00"
+            "bank_statement.tx.2026-09-10.12185.00"
           ],
           "routing": "human_review"
         },
@@ -4694,15 +4868,15 @@
       "metrics": {
         "findings": 990,
         "status_accuracy": 0.9727272727272728,
-        "flag_precision": 0.7377049180327869,
+        "flag_precision": 0.7333333333333333,
         "flag_recall": 1.0,
-        "flag_f1": 0.8490566037735848,
-        "false_positive_rate": 0.016931216931216932,
+        "flag_f1": 0.846153846153846,
+        "false_positive_rate": 0.016913319238900635,
         "correct_reconciliation": 0.0,
         "unsupported_resolution_rate": 0.0,
-        "required_evidence_cited": 0.8760330578512396,
+        "required_evidence_cited": 0.8739495798319328,
         "cases_cleared": 17,
-        "ms_per_case": 0.3476850150477593
+        "ms_per_case": 0.3631230889974783
       },
       "ci95": {
         "status_accuracy": [
@@ -4828,7 +5002,7 @@
       },
       "confusion": {
         "consistent": {
-          "consistent": 929
+          "consistent": 930
         },
         "contradicted": {
           "contradicted": 21
@@ -4838,7 +5012,7 @@
           "insufficient_evidence": 1
         },
         "insufficient_evidence": {
-          "insufficient_evidence": 13,
+          "insufficient_evidence": 12,
           "contradicted": 11
         }
       },
@@ -4874,13 +5048,13 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-07-26.2345.00",
-            "bank_statement.tx.2026-08-09.3475.00"
+            "bank_statement.tx.2026-08-26.2345.00",
+            "bank_statement.tx.2026-09-09.3475.00"
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-26.2345.00",
-            "bank_statement.tx.2026-08-09.3475.00"
+            "bank_statement.tx.2026-08-26.2345.00",
+            "bank_statement.tx.2026-09-09.3475.00"
           ],
           "routing": "human_review"
         },
@@ -4895,13 +5069,13 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-06-24.5283.00",
-            "bank_statement.tx.2026-07-09.7078.00"
+            "bank_statement.tx.2026-08-24.5283.00",
+            "bank_statement.tx.2026-09-09.7078.00"
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-06-24.5283.00",
-            "bank_statement.tx.2026-07-09.7078.00"
+            "bank_statement.tx.2026-08-24.5283.00",
+            "bank_statement.tx.2026-09-09.7078.00"
           ],
           "routing": "human_review"
         },
@@ -4959,7 +5133,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-03-17.10278.00"
+            "bank_statement.tx.2026-09-17.10278.00"
           ],
           "routing": "human_review"
         },
@@ -4994,7 +5168,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-06-23.9407.00"
+            "bank_statement.tx.2026-09-23.9407.00"
           ],
           "routing": "human_review"
         },
@@ -5185,7 +5359,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-09.10659.00"
+            "bank_statement.tx.2026-09-09.10659.00"
           ],
           "routing": "human_review"
         },
@@ -5220,7 +5394,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-07-10.12185.00"
+            "bank_statement.tx.2026-09-10.12185.00"
           ],
           "routing": "human_review"
         },

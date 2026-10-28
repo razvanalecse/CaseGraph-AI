@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-05",
+    "booked_on": "2026-08-05",
     "amount": "-727.20",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -9,15 +9,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-08",
+    "booked_on": "2026-08-08",
     "amount": "5154.00",
     "currency": "RON",
     "counterparty": "PRISMA DISTRIBUȚIE SRL",
-    "description": "PLATA DREPTURI SALARIALE IAN"
+    "description": "PLATA DREPTURI SALARIALE IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-12",
+    "booked_on": "2026-08-12",
     "amount": "-650.97",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-16",
+    "booked_on": "2026-08-16",
     "amount": "-631.22",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-16",
+    "booked_on": "2026-08-16",
     "amount": "-363.75",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-18",
+    "booked_on": "2026-08-18",
     "amount": "-79.55",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-19",
+    "booked_on": "2026-08-19",
     "amount": "-863.32",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-23",
+    "booked_on": "2026-08-23",
     "amount": "-758.58",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-01",
+    "booked_on": "2026-08-29",
     "amount": "-804.47",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -73,15 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-10",
-    "amount": "5154.00",
-    "currency": "RON",
-    "counterparty": "PRISMA DISTRIBUȚIE SRL",
-    "description": "SALARIU FEB 2026"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-11",
+    "booked_on": "2026-09-08",
     "amount": "-563.72",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -89,7 +81,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-18",
+    "booked_on": "2026-09-10",
+    "amount": "5154.00",
+    "currency": "RON",
+    "counterparty": "PRISMA DISTRIBUȚIE SRL",
+    "description": "SALARIU AUG 2026"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-15",
     "amount": "-317.14",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -97,7 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-21",
+    "booked_on": "2026-09-18",
     "amount": "-833.59",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -105,7 +105,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-22",
+    "booked_on": "2026-09-19",
     "amount": "-700.54",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -113,7 +113,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-29",
+    "booked_on": "2026-09-26",
     "amount": "-291.40",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -121,7 +121,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-31",
+    "booked_on": "2026-09-28",
     "amount": "-623.42",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",

@@ -81,7 +81,7 @@ export default function NetworkView({ onOpen }: { onOpen: (id: string) => void }
               </div>
               <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
                 <div className="text-[12px] font-semibold uppercase tracking-wider text-slate-500">Decizia analistului</div>
-                {g.review ? <div className="mt-2 text-[13px]"><span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${REV[g.review.status][1]}`}>{REV[g.review.status][0]}</span> de {g.review.reviewed_by} · {g.review.reviewed_at.slice(0, 16).replace('T', ' ')}
+                {g.review ? <div className="mt-2 text-[13px]"><span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${REV[g.review.status][1]}`}>{REV[g.review.status][0]}</span> by {g.review.reviewed_by} · {g.review.reviewed_at.slice(0, 16).replace('T', ' ')}
                   {g.review.note && <div className="mt-1 text-slate-600">„{g.review.note}”</div>}
                   <button onClick={() => review('open')} className="mt-2 inline-flex items-center gap-1 text-[12px] text-slate-500 hover:underline"><RotateCcw size={12} /> Redeschide</button></div> : <>
                   <textarea value={note} onChange={e => setNote(e.target.value)} rows={2} placeholder="ex.: soți, cont comun declarat în cerere" className="mt-2 w-full rounded-lg border border-slate-200 p-2 text-[12.5px]" />

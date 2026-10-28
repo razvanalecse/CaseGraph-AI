@@ -43,20 +43,20 @@
    "medium": 0,
    "errors": 0,
    "high_rate": 0.0,
-   "ms_per_file": 2.1
+   "ms_per_file": 13.6
   },
   "kleister_real": {
    "files": 240,
    "levels": {
-    "clean": 198,
-    "info": 33,
+    "clean": 196,
+    "info": 35,
     "high": 9
    },
    "high": 9,
    "medium": 0,
    "errors": 0,
    "high_rate": 0.0375,
-   "ms_per_file": 93.5
+   "ms_per_file": 831.7
   },
   "kleister_real_heldout": {
    "files": 200,
@@ -69,7 +69,7 @@
    "medium": 0,
    "errors": 0,
    "high_rate": 0.035,
-   "ms_per_file": 97.4
+   "ms_per_file": 779.8
   },
   "bankstatemently_real": {
    "files": 5,
@@ -80,7 +80,7 @@
    "medium": 0,
    "errors": 0,
    "high_rate": 0.0,
-   "ms_per_file": 31.1
+   "ms_per_file": 83.6
   },
   "ro_templates_real": {
    "files": 2,
@@ -91,11 +91,16 @@
    "medium": 0,
    "errors": 0,
    "high_rate": 0.0,
-   "ms_per_file": 8.3
+   "ms_per_file": 44.3
   }
  },
  "examples": {
   "kleister_real": [
+   {
+    "file": "2b23b5028695b459ca6d91f48b39fef6.pdf",
+    "kind": "overlapping_text",
+    "detail": "„STATEMENT OF FINANCIAL ACTIVITIES INCLUD” și „(INCLUDING INCOME AND EXPENDITURE ACCOUN” sunt tipărite unul peste altul (31 caractere suprapuse)."
+   },
    {
     "file": "75d9b74e96e66ae4f4dd4e4579a85ba7.pdf",
     "kind": "covered_text",
@@ -112,29 +117,24 @@
     "detail": "„opportunities” și „Playscheme” sunt tipărite unul peste altul (11 caractere suprapuse)."
    },
    {
-    "file": "2b23b5028695b459ca6d91f48b39fef6.pdf",
+    "file": "b861bd97bf7adc29d24e914b86d4af7a.pdf",
     "kind": "overlapping_text",
-    "detail": "„STATEMENT OF FINANCIAL ACTIVITIES INCLUD” și „(INCLUDING INCOME AND EXPENDITURE ACCOUN” sunt tipărite unul peste altul (31 caractere suprapuse)."
+    "detail": "„assets” și „Investments” sunt tipărite unul peste altul (3 caractere suprapuse)."
    },
    {
-    "file": "d43758f62c6f5b529a528744e6f99ef7.pdf",
-    "kind": "covered_text",
-    "detail": "Sub casetă se află „£15.1m (24%)”, peste ea scrie „£11.4m (18%) Donations £62.6m Leg £1 (2”."
-   },
-   {
-    "file": "a5d29db25976b85b6145c3bb4946cd04.pdf",
-    "kind": "covered_text",
-    "detail": "Sub casetă se află „Ba pla Ce”."
-   },
-   {
-    "file": "a5d29db25976b85b6145c3bb4946cd04.pdf",
+    "file": "0225e7c3004e26bb3c6bf23ed47c8ed2.pdf",
     "kind": "overlapping_text",
-    "detail": "„bartscharity.org.uk” și „www.bartscharity.org.uk” sunt tipărite unul peste altul (18 caractere suprapuse)."
+    "detail": "„t over its expected useful life” și „ed useful life” sunt tipărite unul peste altul (11 caractere suprapuse)."
    },
    {
-    "file": "a5d29db25976b85b6145c3bb4946cd04.pdf",
+    "file": "871b94cb6b28fb7fd1f7447306f38717.pdf",
     "kind": "covered_text",
-    "detail": "Sub casetă se află „es ich e the gnosis. fi ciency”."
+    "detail": "Sub casetă se află „don, m aim t to help”, peste ea scrie „Co l l l l l l”."
+   },
+   {
+    "file": "871b94cb6b28fb7fd1f7447306f38717.pdf",
+    "kind": "covered_text",
+    "detail": "Sub casetă se află „don, m aim t to help”, peste ea scrie „Co l l l l l l”."
    }
   ],
   "kleister_real_heldout": [

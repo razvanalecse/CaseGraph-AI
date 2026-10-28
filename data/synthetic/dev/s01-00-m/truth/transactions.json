@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-02",
+    "booked_on": "2026-08-02",
     "amount": "-590.82",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-03",
+    "booked_on": "2026-08-03",
     "amount": "-297.48",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-08",
+    "booked_on": "2026-08-08",
     "amount": "-858.35",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -25,15 +25,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-10",
+    "booked_on": "2026-08-10",
     "amount": "8792.00",
     "currency": "RON",
     "counterparty": "NOVA AGRO SERV SRL",
-    "description": "PLATA DREPTURI SALARIALE MAI"
+    "description": "PLATA DREPTURI SALARIALE IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-11",
+    "booked_on": "2026-08-11",
     "amount": "-35.56",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-24",
+    "booked_on": "2026-08-24",
     "amount": "-266.57",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-03",
+    "booked_on": "2026-09-02",
     "amount": "-100.10",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-05",
+    "booked_on": "2026-09-04",
     "amount": "-485.95",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -65,15 +65,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-10",
+    "booked_on": "2026-09-10",
     "amount": "8792.00",
     "currency": "RON",
     "counterparty": "NOVA AGRO SERV SRL",
-    "description": "TRANSFER SALARIU IUN"
+    "description": "TRANSFER SALARIU AUG"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-12",
+    "booked_on": "2026-09-11",
     "amount": "-432.72",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-18",
+    "booked_on": "2026-09-17",
     "amount": "-250.27",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-19",
+    "booked_on": "2026-09-18",
     "amount": "-772.65",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -97,7 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-22",
+    "booked_on": "2026-09-21",
     "amount": "-472.81",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -105,7 +105,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-26",
+    "booked_on": "2026-09-25",
     "amount": "-395.84",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -113,7 +113,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-30",
+    "booked_on": "2026-09-29",
     "amount": "-833.65",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",

@@ -1,15 +1,15 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-10",
+    "booked_on": "2026-08-10",
     "amount": "7961.00",
     "currency": "RON",
     "counterparty": "CARPATICA CONSTRUCT SRL",
-    "description": "SALARIU MAI 2026"
+    "description": "SALARIU IUL 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-14",
+    "booked_on": "2026-08-14",
     "amount": "-775.31",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-17",
+    "booked_on": "2026-08-17",
     "amount": "-340.97",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-24",
+    "booked_on": "2026-08-24",
     "amount": "-681.09",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-27",
+    "booked_on": "2026-08-27",
     "amount": "-234.09",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-28",
+    "booked_on": "2026-08-28",
     "amount": "-628.53",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-29",
+    "booked_on": "2026-08-29",
     "amount": "-790.16",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-29",
+    "booked_on": "2026-08-29",
     "amount": "-342.98",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-05",
+    "booked_on": "2026-09-04",
     "amount": "-300.36",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -73,15 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-09",
-    "amount": "7961.00",
-    "currency": "RON",
-    "counterparty": "CARPATICA CONSTRUCT SRL",
-    "description": "PLATA DREPTURI SALARIALE IUN"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-10",
+    "booked_on": "2026-09-09",
     "amount": "-169.68",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -89,7 +81,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-18",
+    "booked_on": "2026-09-09",
+    "amount": "7961.00",
+    "currency": "RON",
+    "counterparty": "CARPATICA CONSTRUCT SRL",
+    "description": "PLATA DREPTURI SALARIALE AUG"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-17",
     "amount": "-34.42",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -97,7 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-20",
+    "booked_on": "2026-09-19",
     "amount": "-811.94",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -105,7 +105,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-21",
+    "booked_on": "2026-09-20",
     "amount": "-211.58",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -113,7 +113,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-24",
+    "booked_on": "2026-09-23",
     "amount": "-152.38",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -121,7 +121,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-31",
+    "booked_on": "2026-09-30",
     "amount": "-84.69",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+from datetime import date, timedelta
 from pathlib import Path
 
 from casegen.refinancing import _page
@@ -27,15 +28,17 @@ def build(out: Path) -> Path:
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(src / "docs", dst / "docs")
     docs = dst / "docs"
+    case_date = date.fromisoformat(meta["case_date"])
+    d = lambda days: (case_date + timedelta(days=days)).strftime("%d.%m.%Y")      # dates relative to the case
     _page(docs / "07_antecontract.pdf", "Antecontract de vânzare-cumpărare", [
         ("Promitent vânzător", "Popa Mihai"), ("Promitent cumpărător", "Stoica Ana"), ("Adresa imobilului", ADDRESS),
         ("Număr cadastral", "312904-C1-U9"), ("Carte funciară nr", "312904-C1-U7"), ("Suprafață utilă", "64,30 mp"),
-        ("Preț", "420.000,00 lei"), ("Data semnării", "05.08.2026"), ("Valabil până la", "30.10.2026")],
+        ("Preț", "420.000,00 lei"), ("Data semnării", d(-13)), ("Valabil până la", d(73))],
         "Părțile se obligă să încheie contractul de vânzare-cumpărare în formă autentică până la data de mai sus.")
     _page(docs / "08_extras_carte_funciara.pdf", "Extras de carte funciară pentru informare", [
         ("Carte funciară nr", "312904-C1-U7"), ("Număr cadastral", "312904-C1-U7"), ("Adresa imobilului", ADDRESS),
         ("Suprafață utilă", "64,30 mp"), ("Proprietar", "Popa Mihai"), ("Sarcini", "Ipotecă în favoarea Banca Delta Test S.A."),
-        ("Data emiterii", "06.08.2026")],
+        ("Data emiterii", d(-12))],
         "Extras eliberat pentru informare, fără valoare de act autentic.")
     _page(docs / "09_documentatie_cadastrala.pdf", "Documentație cadastrală - plan de amplasament", [
         ("Număr cadastral", "312904-C1-U7"), ("Suprafață utilă", "64,30 mp"), ("Adresa imobilului", ADDRESS), ("Proprietar", "Popa Mihai")],

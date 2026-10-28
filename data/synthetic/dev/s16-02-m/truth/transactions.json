@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-03",
+    "booked_on": "2026-08-03",
     "amount": "-790.73",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-03",
+    "booked_on": "2026-08-03",
     "amount": "-774.06",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-07",
+    "booked_on": "2026-08-07",
     "amount": "-208.15",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-08",
+    "booked_on": "2026-08-08",
     "amount": "-430.22",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-08",
+    "booked_on": "2026-08-08",
     "amount": "-413.44",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-08",
+    "booked_on": "2026-08-08",
     "amount": "-204.48",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-08",
+    "booked_on": "2026-08-08",
     "amount": "-150.41",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -57,15 +57,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-08",
+    "booked_on": "2026-08-08",
     "amount": "8014.00",
     "currency": "RON",
     "counterparty": "PRISMA DISTRIBUȚIE SRL",
-    "description": "TRANSFER SALARIU MAR"
+    "description": "TRANSFER SALARIU IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-18",
+    "booked_on": "2026-08-18",
     "amount": "-505.53",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-18",
+    "booked_on": "2026-08-18",
     "amount": "-17.34",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -81,15 +81,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-08",
+    "booked_on": "2026-09-08",
     "amount": "8014.00",
     "currency": "RON",
     "counterparty": "PRISMA DISTRIBUȚIE SRL",
-    "description": "SALARIU APR 2026"
+    "description": "SALARIU AUG 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-11",
+    "booked_on": "2026-09-10",
     "amount": "-84.39",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -97,7 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-18",
+    "booked_on": "2026-09-17",
     "amount": "-696.29",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -105,7 +105,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-20",
+    "booked_on": "2026-09-19",
     "amount": "-710.91",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -113,7 +113,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-25",
+    "booked_on": "2026-09-24",
     "amount": "-741.36",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",

@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-02",
+    "booked_on": "2026-08-02",
     "amount": "-644.36",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-06",
+    "booked_on": "2026-08-06",
     "amount": "-577.36",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -17,15 +17,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-08",
+    "booked_on": "2026-08-08",
     "amount": "9407.00",
     "currency": "RON",
     "counterparty": "DELTA LOGISTIC SRL",
-    "description": "SALARIU APR 2026"
+    "description": "SALARIU IUL 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-17",
+    "booked_on": "2026-08-17",
     "amount": "-112.53",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-30",
+    "booked_on": "2026-08-30",
     "amount": "-439.95",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-06",
+    "booked_on": "2026-09-06",
     "amount": "-62.28",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-15",
+    "booked_on": "2026-09-15",
     "amount": "-33.92",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-17",
+    "booked_on": "2026-09-17",
     "amount": "-598.21",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-18",
+    "booked_on": "2026-09-18",
     "amount": "-409.59",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-19",
+    "booked_on": "2026-09-19",
     "amount": "-395.91",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-22",
+    "booked_on": "2026-09-22",
     "amount": "-478.39",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -89,10 +89,10 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-23",
+    "booked_on": "2026-09-23",
     "amount": "9407.00",
     "currency": "RON",
     "counterparty": "DELTA LOGISTIC SRL",
-    "description": "TRANSFER SALARIU MAI"
+    "description": "TRANSFER SALARIU AUG"
   }
 ]

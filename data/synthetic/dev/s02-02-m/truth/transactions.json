@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-03",
+    "booked_on": "2026-08-03",
     "amount": "-755.78",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-04",
+    "booked_on": "2026-08-04",
     "amount": "-289.25",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-04",
+    "booked_on": "2026-08-04",
     "amount": "-227.50",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-04",
+    "booked_on": "2026-08-04",
     "amount": "-124.87",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-05",
+    "booked_on": "2026-08-05",
     "amount": "-345.30",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-06",
+    "booked_on": "2026-08-06",
     "amount": "-732.23",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-09",
+    "booked_on": "2026-08-09",
     "amount": "-207.83",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -57,71 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-11",
-    "amount": "10249.00",
-    "currency": "RON",
-    "counterparty": "NOVA AGRO SERV SA",
-    "description": "PLATA DREPTURI SALARIALE IUN"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-15",
-    "amount": "-124.82",
-    "currency": "RON",
-    "counterparty": "FARMACIA CENTRAL",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-20",
-    "amount": "-864.48",
-    "currency": "RON",
-    "counterparty": "MAGAZIN ALIMENTAR NR 12",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-24",
-    "amount": "-344.86",
-    "currency": "RON",
-    "counterparty": "CONT ECONOMII PROPRIU",
-    "description": "TRANSFER"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-27",
-    "amount": "-855.55",
-    "currency": "RON",
-    "counterparty": "ATM BANCA EXEMPLU",
-    "description": "RETRAGERE NUMERAR ATM"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-27",
-    "amount": "-323.06",
-    "currency": "RON",
-    "counterparty": "OPERATOR TELECOM TEST",
-    "description": "FACTURA TELEFONIE"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-06",
-    "amount": "-172.31",
-    "currency": "RON",
-    "counterparty": "OPERATOR TELECOM TEST",
-    "description": "FACTURA TELEFONIE"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-07",
-    "amount": "-79.95",
-    "currency": "RON",
-    "counterparty": "MAGAZIN ALIMENTAR NR 12",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-08",
+    "booked_on": "2026-08-11",
     "amount": "10249.00",
     "currency": "RON",
     "counterparty": "NOVA AGRO SERV SA",
@@ -129,7 +65,71 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-23",
+    "booked_on": "2026-08-15",
+    "amount": "-124.82",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-20",
+    "amount": "-864.48",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-24",
+    "amount": "-344.86",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-27",
+    "amount": "-855.55",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-27",
+    "amount": "-323.06",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-06",
+    "amount": "-172.31",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-07",
+    "amount": "-79.95",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-08",
+    "amount": "10249.00",
+    "currency": "RON",
+    "counterparty": "NOVA AGRO SERV SA",
+    "description": "PLATA DREPTURI SALARIALE AUG"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-23",
     "amount": "-751.07",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",

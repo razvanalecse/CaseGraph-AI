@@ -1,3 +1,4 @@
+import { clientQuestion, englishText } from '../i18n/translate'
 import { useEffect, useRef, useState } from 'react'
 import { Bot, Headset, Loader2, MessageCircle, Paperclip, Send, UserRound, X } from 'lucide-react'
 import { j, post } from '../http'
@@ -28,14 +29,14 @@ export default function ClientChat({ caseId, onUploaded, initialTab = 'bot', aut
   const sendHuman = async (t: string) => {
     if (!t.trim()) return
     setText('')
-    try { setThread(await post(`/api/portal/cases/${caseId}/messages`, { text: t })) } catch (e: any) { alert(e.message) }
+    try { setThread(await post(`/api/portal/cases/${caseId}/messages`, { text: t })) } catch (e: any) { alert(englishText(e.message)) }
   }
   const unreadHuman = thread.filter(m => m.role === 'operator').length
 
   const send = async (t: string) => {
     if (!t.trim() || busy) return
-    setMsgs(m => [...m, { role: 'client', text: t }]); setText(''); setBusy(true)
-    try { const r = await post(`/api/portal/cases/${caseId}/chat`, { text: t }); setMsgs(m => [...m, { role: 'assistant', text: r.text, actions: r.actions }]) }
+    setMsgs(m => [...m, { role: 'client', text: englishText(t) }]); setText(''); setBusy(true)
+    try { const r = await post(`/api/portal/cases/${caseId}/chat`, { text: clientQuestion(t) }); setMsgs(m => [...m, { role: 'assistant', text: r.text, actions: r.actions }]) }
     catch (e: any) { setMsgs(m => [...m, { role: 'assistant', text: 'Nu am putut răspunde acum: ' + e.message }]) }
     finally { setBusy(false) }
   }

@@ -92,7 +92,7 @@ export default function BatchView({ onOpen }: { onOpen: (id: string) => void }) 
           <Big icon={Gauge} label="Procesate" value={`${tiles.length}${n ? ` / ${n}` : ''}`} />
           <Big icon={Timer} label="Timp real" value={wall ? `${(wall / 1000).toFixed(2)} s` : '–'} sub={tiles.length ? `${workers} fire · motor ${(engineMs / 1000).toFixed(2)} s` : ''} />
           <Big icon={Zap} label="Accelerare" value={wall && engineMs ? `×${(engineMs / wall).toFixed(1)}` : '–'} sub="față de un singur fir" />
-          <Big icon={Zap} label="Capacitate" value={perHour ? perHour.toLocaleString('ro-RO') : '–'} sub="dosare / oră" />
+          <Big icon={Zap} label="Capacitate" value={perHour ? perHour.toLocaleString('en-GB') : '–'} sub="dosare / oră" />
           <Big icon={Timer} label="Echivalent manual" value={tiles.length ? `${(tiles.length * manual / 60).toFixed(1)} h` : '–'} sub={<span>la <input type="number" value={manual} min={1} onChange={e => setManual(Number(e.target.value) || 1)} className="w-10 rounded bg-slate-100 px-1 text-center text-slate-900" /> min / dosar</span>} />
           <Big icon={ShieldAlert} label="Verdicte schimbate" value={`${changed.length}`} tone={changed.length ? 'text-amber-600' : 'text-slate-900'} sub="față de ultima analiză salvată" />
         </div>

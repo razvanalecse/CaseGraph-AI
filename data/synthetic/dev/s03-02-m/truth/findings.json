@@ -50,8 +50,8 @@
     ],
     "required_evidence": [
       "payslip.net",
-      "bank_statement.tx.2026-06-24.5283.00",
-      "bank_statement.tx.2026-07-09.7078.00"
+      "bank_statement.tx.2026-08-24.5283.00",
+      "bank_statement.tx.2026-09-09.7078.00"
     ],
     "note": ""
   },

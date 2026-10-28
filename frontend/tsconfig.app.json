@@ -15,6 +15,9 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
+    "jsxImportSource": "@casegraph/english",
+    "resolveJsonModule": true,
+    "paths": { "@casegraph/english/*": ["./src/i18n/*"] },
 
     /* Linting */
     "noUnusedLocals": true,

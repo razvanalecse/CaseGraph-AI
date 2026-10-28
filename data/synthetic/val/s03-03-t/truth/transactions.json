@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-04",
+    "booked_on": "2026-09-04",
     "amount": "-504.12",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-05",
+    "booked_on": "2026-09-05",
     "amount": "-499.15",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -17,15 +17,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-08",
+    "booked_on": "2026-09-08",
     "amount": "5184.00",
     "currency": "RON",
     "counterparty": "DELTA LOGISTIC SA",
-    "description": "LICHIDARE SAL MAR 2026"
+    "description": "LICHIDARE SAL AUG 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-17",
+    "booked_on": "2026-09-17",
     "amount": "-345.25",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-21",
+    "booked_on": "2026-09-21",
     "amount": "-702.71",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",

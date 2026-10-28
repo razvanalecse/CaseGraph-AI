@@ -9,6 +9,7 @@ from casegraph import learning, store
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "data" / "synthetic" / "dev" / "s01-00-m" / "docs"
+S01_DATE = __import__("json").loads((DOCS.parent / "case.json").read_text())["case_date"]
 
 
 @pytest.fixture()
@@ -30,7 +31,7 @@ def _pdfs():
 def test_intake_preview_then_create(client):
     pre = client.post("/api/intake/preview", files=_pdfs())
     assert pre.status_code == 200 and len(pre.json()["documents"]) == 5
-    made = client.post("/api/cases", files=_pdfs(), data={"case_date": "2026-08-18"}).json()
+    made = client.post("/api/cases", files=_pdfs(), data={"case_date": S01_DATE}).json()
     cid = made["case_id"]
     assert made["anonymization"]["anonymized"] and client.get(f"/api/cases/{cid}").json()["data_status"] == "anonimizat"
     r = client.post(f"/api/cases/{cid}/investigate", json={"use_llm": False}).json()["result"]
@@ -38,7 +39,7 @@ def test_intake_preview_then_create(client):
 
 
 def test_original_upload_is_refused_by_external_ai(client):
-    cid = client.post("/api/cases", files=_pdfs(), data={"case_date": "2026-08-18", "anonymize": "false"}).json()["case_id"]
+    cid = client.post("/api/cases", files=_pdfs(), data={"case_date": S01_DATE, "anonymize": "false"}).json()["case_id"]
     assert client.get(f"/api/cases/{cid}").json()["data_status"] == "original"
     r = client.post(f"/api/cases/{cid}/investigate", json={"use_llm": True})
     assert r.status_code == 403 and "neanonimizate" in r.json()["detail"]

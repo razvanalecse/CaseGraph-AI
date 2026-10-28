@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-02",
+    "booked_on": "2026-08-02",
     "amount": "-759.34",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-05",
+    "booked_on": "2026-08-05",
     "amount": "-365.06",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -17,15 +17,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-10",
+    "booked_on": "2026-08-10",
     "amount": "5300.00",
     "currency": "RON",
     "counterparty": "ORIZONT MEDIA SA",
-    "description": "TRANSFER SALARIU IAN"
+    "description": "TRANSFER SALARIU IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-12",
+    "booked_on": "2026-08-12",
     "amount": "-465.90",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-12",
+    "booked_on": "2026-08-12",
     "amount": "-253.27",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-14",
+    "booked_on": "2026-08-14",
     "amount": "-638.04",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-25",
+    "booked_on": "2026-08-25",
     "amount": "-655.01",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-26",
+    "booked_on": "2026-08-26",
     "amount": "-812.73",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-02",
+    "booked_on": "2026-08-30",
     "amount": "-854.20",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-04",
+    "booked_on": "2026-09-01",
     "amount": "-191.90",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-08",
+    "booked_on": "2026-09-05",
     "amount": "-456.83",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -89,15 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-09",
-    "amount": "5300.00",
-    "currency": "RON",
-    "counterparty": "ORIZONT MEDIA SA",
-    "description": "SALARIU FEB 2026"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-11",
+    "booked_on": "2026-09-08",
     "amount": "-181.48",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -105,7 +97,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-14",
+    "booked_on": "2026-09-09",
+    "amount": "5300.00",
+    "currency": "RON",
+    "counterparty": "ORIZONT MEDIA SA",
+    "description": "SALARIU AUG 2026"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-11",
     "amount": "-887.86",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -113,7 +113,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-18",
+    "booked_on": "2026-09-15",
     "amount": "-250.39",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -121,7 +121,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-27",
+    "booked_on": "2026-09-24",
     "amount": "-514.03",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -129,7 +129,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-28",
+    "booked_on": "2026-09-25",
     "amount": "-705.44",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -137,7 +137,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-29",
+    "booked_on": "2026-09-26",
     "amount": "-599.60",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",

@@ -1,3 +1,4 @@
+import { englishText } from './i18n/translate'
 import { PageSkeleton } from './ui'
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { LayoutDashboard, FolderKanban, ChevronRight, FileArchive, Timer, MessageSquareText, Bot, PlayCircle, FileBadge, BarChart3, ShieldCheck, Database, Presentation, Search, ListChecks, ScrollText, Settings, LogOut, Network, Zap, Scale, FilePlus2, Plug, Activity, Gauge, Workflow, FlaskConical, Building2 } from 'lucide-react'
@@ -120,7 +121,7 @@ function Shell({ user, onLogout }: { user: any; onLogout: () => void }) {
       intake: 'Dosar nou', audit: 'Jurnal de audit', monitoring: 'Monitorizare', compliance: 'Conformitate AI Act', integrations: 'Integrări',
       settings: 'Setări', model: 'Fișa modelului', pitch: 'Prezentare', pile: 'Teanc de documente', race: 'Manual vs. agenți', ask: 'Întreabă portofoliul', resilience: 'Situații neprevăzute', adoption: 'Adoptare în bancă' }
     const t = view.name === 'case' ? `Dosar ${view.id}` : view.name === 'live' ? `Live · ${view.id}` : T[view.name] ?? ''
-    document.title = t ? `${t} · CaseGraph AI` : 'CaseGraph AI'
+    document.title = t ? `${englishText(t)} · CaseGraph AI` : 'CaseGraph AI'
   }, [view])
   const goHash = (h: string) => { window.history.pushState(null, '', h); setViewState(fromHash()) }
 

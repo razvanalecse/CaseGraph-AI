@@ -1,15 +1,15 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-12",
+    "booked_on": "2026-08-12",
     "amount": "10091.00",
     "currency": "RON",
     "counterparty": "DELTA LOGISTIC SA",
-    "description": "PLATA DREPTURI SALARIALE DEC"
+    "description": "PLATA DREPTURI SALARIALE IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-15",
+    "booked_on": "2026-08-15",
     "amount": "-403.53",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-21",
+    "booked_on": "2026-08-21",
     "amount": "-247.08",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-27",
+    "booked_on": "2026-08-27",
     "amount": "-37.39",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-31",
+    "booked_on": "2026-08-31",
     "amount": "-865.63",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-01",
+    "booked_on": "2026-09-01",
     "amount": "-806.89",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-01",
+    "booked_on": "2026-09-01",
     "amount": "-514.97",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-10",
+    "booked_on": "2026-09-10",
     "amount": "-532.54",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-11",
+    "booked_on": "2026-09-11",
     "amount": "-503.79",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-11",
+    "booked_on": "2026-09-11",
     "amount": "-237.14",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-16",
+    "booked_on": "2026-09-16",
     "amount": "-597.83",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",

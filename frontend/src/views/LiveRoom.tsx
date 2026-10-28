@@ -8,7 +8,7 @@ const STAGES = ['Dosar incomplet', 'Cerere precisă', 'Document primit', 'Reanal
 const OPEN = ['insufficient_evidence', 'contradicted']
 const PAUSE = 1400                                     // presentation pause between steps; real timings are shown separately
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
-const fmt = (v: number) => v.toLocaleString('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const fmt = (v: number) => v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export default function LiveRoom({ id, onBack }: { id: string; onBack: () => void }) {
   const [d, setD] = useState<any>(null)

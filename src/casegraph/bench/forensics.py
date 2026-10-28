@@ -35,9 +35,12 @@ def run(forged_root: Path, kleister_n: int, seed: int, heldout_real: bool = True
     sets = {"synthetic_clean": sorted((forged_root / "clean").glob("*.pdf"))}
     held = Path("reports/forensics_heldout_files.json")
     held_names = set(json.loads(held.read_text())) if held.exists() else set()
-    k = sorted(p for p in Path("data/external/kleister/pdf").glob("*.pdf") if p.exists() and p.name not in held_names)
+    # the reports seen while setting the thresholds: dev-0 0-240, a fixed list (not whatever else is on disk)
+    from casegraph.bench.kleister import K, items
+    k = [K / "pdf" / name for name, _ in items(0, min(kleister_n, 240))]
+    k = sorted(p for p in k if p.exists() and p.name not in held_names)
     random.Random(seed).shuffle(k)
-    sets["kleister_real"] = k[:kleister_n]           # the 240 reports seen while setting the thresholds
+    sets["kleister_real"] = k[:kleister_n]
     if held_names and heldout_real:                   # 200 reports downloaded after the thresholds were fixed
         sets["kleister_real_heldout"] = [Path("data/external/kleister/pdf") / n for n in sorted(held_names)]
     sets["bankstatemently_real"] = sorted(Path("data/external/bankstatemently").rglob("*.pdf"))

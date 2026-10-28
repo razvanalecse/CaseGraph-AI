@@ -1,3 +1,4 @@
+import { englishText } from '../i18n/translate'
 import { toast } from '../toast'
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, Loader2, PlayCircle, RotateCcw, X } from 'lucide-react'
@@ -37,7 +38,7 @@ export default function DemoGuide({ go, canReset }: { go: (hash: string) => void
   const step = STEPS[i]
   const to = (n: number) => { setI(n); go(STEPS[n].hash); setMsg(null) }
   const reset = async () => {
-    if (!window.confirm('Readuci datele demo la starea de început? Termenele, repartizările și dosarul clientului demo se resetează, iar dosarele din scenariu se analizează din nou.')) return
+    if (!window.confirm(englishText('Readuci datele demo la starea de început? Termenele, repartizările și dosarul clientului demo se resetează, iar dosarele din scenariu se analizează din nou.'))) return
     setBusy(true)
     try { const r = await post('/api/demo/reset'); setMsg(`Gata: ${r.cases} dosare cu termene noi, ${r.assigned} repartizate.`); toast('Demo-ul a fost resetat'); to(0) }
     catch (e: any) { setMsg(e.message) } finally { setBusy(false) }

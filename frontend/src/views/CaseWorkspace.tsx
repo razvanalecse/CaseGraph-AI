@@ -1,3 +1,4 @@
+import { englishText } from '../i18n/translate'
 import { toast } from '../toast'
 import CaseBrief from './CaseBrief'
 import CreditForm from './CreditForm'
@@ -60,7 +61,7 @@ export default function CaseWorkspace({ id, onBack, initialTab, role }: { id: st
     try { await api.addExtra(id, name); await api.investigate(id, false); await load() } catch (e) { setErr(String(e)) } finally { setBusy(false) }
   }
   const reset = async () => {
-    if (!window.confirm(`Resetezi dosarul ${id}? Analizele, cererile către client și notițele lui se șterg; documentele rămân.`)) return
+    if (!window.confirm(englishText(`Resetezi dosarul ${id}? Analizele, cererile către client și notițele lui se șterg; documentele rămân.`))) return
     await api.reset(id); setCompare(null); await load(); toast(`Dosarul ${id} a fost resetat`, 'info')
   }
 

@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-01",
+    "booked_on": "2026-08-01",
     "amount": "-316.68",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-05",
+    "booked_on": "2026-08-05",
     "amount": "-82.67",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-08",
+    "booked_on": "2026-08-08",
     "amount": "-776.21",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-09",
+    "booked_on": "2026-08-09",
     "amount": "-830.67",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-10",
+    "booked_on": "2026-08-10",
     "amount": "-412.81",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-11",
+    "booked_on": "2026-08-11",
     "amount": "-367.22",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -49,15 +49,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-12",
+    "booked_on": "2026-08-12",
     "amount": "7184.00",
     "currency": "RON",
     "counterparty": "NOVA AGRO SERV SRL",
-    "description": "PLATA DREPTURI SALARIALE FEB"
+    "description": "PLATA DREPTURI SALARIALE IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-18",
+    "booked_on": "2026-08-18",
     "amount": "-414.43",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-22",
+    "booked_on": "2026-08-22",
     "amount": "-201.10",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-25",
+    "booked_on": "2026-08-25",
     "amount": "-805.57",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-27",
+    "booked_on": "2026-08-27",
     "amount": "-486.23",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-31",
+    "booked_on": "2026-08-31",
     "amount": "-468.74",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -97,7 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-08",
+    "booked_on": "2026-09-08",
     "amount": "-526.92",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -105,15 +105,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-09",
+    "booked_on": "2026-09-09",
     "amount": "7184.00",
     "currency": "RON",
     "counterparty": "NOVA AGRO SERV SRL",
-    "description": "TRANSFER SALARIU MAR"
+    "description": "TRANSFER SALARIU AUG"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-14",
+    "booked_on": "2026-09-14",
     "amount": "-102.36",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -121,7 +121,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-16",
+    "booked_on": "2026-09-16",
     "amount": "-376.90",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -129,7 +129,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-22",
+    "booked_on": "2026-09-22",
     "amount": "-195.88",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -137,7 +137,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-29",
+    "booked_on": "2026-09-29",
     "amount": "-564.88",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",

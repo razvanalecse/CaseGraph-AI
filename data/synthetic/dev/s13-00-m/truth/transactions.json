@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-04",
+    "booked_on": "2026-08-04",
     "amount": "-278.02",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-12",
+    "booked_on": "2026-08-12",
     "amount": "-505.30",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -17,15 +17,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-12",
+    "booked_on": "2026-08-12",
     "amount": "10659.00",
     "currency": "RON",
     "counterparty": "TEHNOPLUS SISTEME SRL",
-    "description": "SALARIU MAI 2026"
+    "description": "SALARIU IUL 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-13",
+    "booked_on": "2026-08-13",
     "amount": "-32.46",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-14",
+    "booked_on": "2026-08-14",
     "amount": "-529.38",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-19",
+    "booked_on": "2026-08-19",
     "amount": "-717.59",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-24",
+    "booked_on": "2026-08-24",
     "amount": "-144.49",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-25",
+    "booked_on": "2026-08-25",
     "amount": "-418.85",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-29",
+    "booked_on": "2026-08-29",
     "amount": "-457.67",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-02",
+    "booked_on": "2026-09-01",
     "amount": "-165.23",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-08",
+    "booked_on": "2026-09-07",
     "amount": "-736.74",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-09",
+    "booked_on": "2026-09-08",
     "amount": "-300.31",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -97,15 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-09",
-    "amount": "10659.00",
-    "currency": "RON",
-    "counterparty": "T.S. SRL",
-    "description": "PLATA SAL IUN"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-10",
+    "booked_on": "2026-09-09",
     "amount": "-553.04",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -113,7 +105,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-13",
+    "booked_on": "2026-09-09",
+    "amount": "10659.00",
+    "currency": "RON",
+    "counterparty": "T.S. SRL",
+    "description": "PLATA SAL AUG"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-12",
     "amount": "-197.39",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -121,7 +121,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-15",
+    "booked_on": "2026-09-14",
     "amount": "-335.43",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -129,7 +129,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-21",
+    "booked_on": "2026-09-20",
     "amount": "-645.54",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -137,7 +137,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-25",
+    "booked_on": "2026-09-24",
     "amount": "-55.66",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",

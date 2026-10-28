@@ -4,9 +4,9 @@ import { api } from '../api'
 import { Card, Stat, PageSkeleton } from '../ui'
 
 const SYS_LABEL: Record<string, string> = {
-  B0: 'B0 · comparare naivă', B2: 'B2 · reguli', B3: 'B3 · CaseGraph (fără LLM)', B3_llm: 'B3 + agenți LLM',
-  A1a_no_verifier: 'A1a · fără verificator', A1b_llm_no_critic: 'A1b · agenți fără critic', A2_name_only: 'A2 · doar nume',
-  A3_no_investigation: 'A3 · fără investigație', A5_llm_no_investigator: 'A5 · fără investigator', B1: 'B1 · un singur LLM',
+  B0: 'B0 · basic comparison', B2: 'B2 · rules', B3: 'B3 · CaseGraph (without LLM)', B3_llm: 'B3 + LLM agents',
+  A1a_no_verifier: 'A1a · without verifier', A1b_llm_no_critic: 'A1b · agents without critic', A2_name_only: 'A2 · names only',
+  A3_no_investigation: 'A3 · without investigation', A5_llm_no_investigator: 'A5 · without investigator', B1: 'B1 · single LLM',
 }
 const SPLIT_LABEL: Record<string, string> = {
   bench_test_scan_light: 'Scanări · calitate bună', bench_test_scan_medium: 'Scanări · calitate medie',
@@ -25,8 +25,8 @@ export default function Benchmark() {
   const rep = b[split]
   const systems = rep ? Object.entries(rep.systems as Record<string, any>) : []
   const chart = systems.map(([k, v]) => ({
-    name: (SYS_LABEL[k] ?? k).split(' · ').slice(-1)[0], 'Statut corect': +(v.metrics.status_accuracy * 100).toFixed(1),
-    'Alarme false': +(v.metrics.false_positive_rate * 100).toFixed(1),
+    name: (SYS_LABEL[k] ?? k).split(' · ').slice(-1)[0], 'Correct status': +(v.metrics.status_accuracy * 100).toFixed(1),
+    'False alarms': +(v.metrics.false_positive_rate * 100).toFixed(1),
   }))
   const ext = b.external_bankstatemently_agent as any[] | undefined
   const act = b.actions_test?.summary
@@ -55,8 +55,8 @@ export default function Benchmark() {
               <YAxis unit="%" tick={{ fontSize: 11 }} />
               <Tooltip />
               <Legend />
-              <Bar isAnimationActive={false} dataKey="Statut corect" fill="#2556e0" radius={[4, 4, 0, 0]} maxBarSize={56} />
-              <Bar isAnimationActive={false} dataKey="Alarme false" fill="#f59e0b" radius={[4, 4, 0, 0]} maxBarSize={56} />
+              <Bar isAnimationActive={false} dataKey="Correct status" fill="#2556e0" radius={[4, 4, 0, 0]} maxBarSize={56} />
+              <Bar isAnimationActive={false} dataKey="False alarms" fill="#f59e0b" radius={[4, 4, 0, 0]} maxBarSize={56} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -141,7 +141,7 @@ function Roi({ rep }: { rep: any }) {
       <div className="mt-4 grid gap-3 md:grid-cols-3">
         <Stat label="Alarme false / dosar, B0" value={flags0.toFixed(2)} hint="măsurat pe setul de test" />
         <Stat label="Alarme false / dosar, CaseGraph" value={flags3.toFixed(2)} hint="măsurat pe setul de test" />
-        <Stat label="Economie estimată / lună" value={`${Math.round(saved).toLocaleString('ro-RO')} lei`} hint="presupune că 30% din alarme duc la contactarea clientului" />
+        <Stat label="Economie estimată / lună" value={`${Math.round(saved).toLocaleString('en-GB')} lei`} hint="presupune că 30% din alarme duc la contactarea clientului" />
       </div>
       <p className="mt-2 text-xs text-slate-500">Rata de alarme false vine din benchmark-ul sintetic; pe documente reale va fi alta. Toate celelalte valori sunt ipoteze pe care le poți schimba.</p>
     </Card>
@@ -183,8 +183,8 @@ function Analysis({ systems }: { systems: Record<string, any> }) {
         </div>
       </Card>
       {conf && (
-        <Card title={`Matricea de confuzie · ${SYS_LABEL[confSys] ?? confSys}`}>
-          <p className="mb-3 text-[12px] text-slate-500">Rânduri = răspunsul corect, coloane = ce a spus sistemul. Diagonala = corect.</p>
+        <Card title={`Confusion matrix · ${SYS_LABEL[confSys] ?? confSys}`}>
+          <p className="mb-3 text-[12px] text-slate-500">Rows = expected status; columns = predicted status. Diagonal entries are correct predictions.</p>
           <table className="w-full text-[12px]">
             <thead><tr><th />{ST.map(c => <th key={c} className="pb-2 text-center text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">{ST_RO[c]}</th>)}</tr></thead>
             <tbody>

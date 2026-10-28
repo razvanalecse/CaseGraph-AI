@@ -1,9 +1,10 @@
+import { englishText, portfolioQuery } from '../i18n/translate'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, CornerDownLeft, Loader2, MessageSquareText, Search, Sparkles, TriangleAlert } from 'lucide-react'
 import { j } from '../http'
 import { RoutingBadge } from '../ui'
 
-const money = (v: number | null) => v == null ? '–' : `${v.toLocaleString('ro-RO', { maximumFractionDigits: 0 })} lei`
+const money = (v: number | null) => v == null ? '–' : `${v.toLocaleString('en-GB', { maximumFractionDigits: 0 })} lei`
 
 // Questions about the portfolio in plain Romanian, answered from the extracted data, with the reading shown.
 export default function AskView({ onOpen }: { onOpen: (id: string) => void }) {
@@ -15,8 +16,8 @@ export default function AskView({ onOpen }: { onOpen: (id: string) => void }) {
   const box = useRef<HTMLInputElement>(null)
   const run = async (text: string) => {
     if (!text.trim()) return
-    setQ(text); setBusy(true)
-    try { setA(await j(`/api/ask?q=${encodeURIComponent(text)}`)) } finally { setBusy(false) }
+    setQ(englishText(text)); setBusy(true)
+    try { setA(await j(`/api/ask?q=${encodeURIComponent(portfolioQuery(text))}`)) } finally { setBusy(false) }
     window.history.replaceState(null, '', `#/ask?q=${encodeURIComponent(text)}`)
   }
   useEffect(() => { j('/api/ask').then((d: any) => setExamples(d.examples)); if (initial) run(initial); box.current?.focus() }, [])
@@ -58,7 +59,7 @@ export default function AskView({ onOpen }: { onOpen: (id: string) => void }) {
                     {a.unknown.length > 0 && <><span className="ml-2 text-slate-500">N-am folosit:</span>{a.unknown.map((u: string) => <span key={u} className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-500 line-through decoration-slate-300">{u}</span>)}</>}
                   </div>)}
               </div>
-              {a.ms != null && <span className="shrink-0 text-[11.5px] text-slate-400">{a.ms.toLocaleString('ro-RO')} ms</span>}
+              {a.ms != null && <span className="shrink-0 text-[11.5px] text-slate-400">{a.ms.toLocaleString('en-GB')} ms</span>}
             </div>
           </div>
 

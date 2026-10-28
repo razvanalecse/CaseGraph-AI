@@ -126,6 +126,13 @@ def test_llm_policy_can_only_choose_allowed_tools():
 SYN = ROOT / "data/synthetic/checklist"
 
 
+def _coborrower_name() -> str:
+    """The co-borrower of c01-00-m, as printed on their identity record (the generator picks them)."""
+    from casegraph.extract.pdf_parser import extract_document
+    e = extract_document("c", ROOT / "data/synthetic/checklist/c01-00-m/docs/06_id_record_codebitor.pdf")
+    return next(c.value for c in e.claims if c.key == "person_name").title()
+
+
 def _run_dir(d, **kw):
     meta = json.loads((d / "case.json").read_text())
     return coordinator.coordinate(d.name, d / "docs", date.fromisoformat(meta["case_date"]), **kw)
@@ -147,9 +154,10 @@ def test_mortgage_case_compares_the_property_and_goes_to_a_human():
 def test_coborrower_case_asks_only_the_coborrower():
     out = _run_dir(SYN / "c01-00-m")
     step = next(s for s in out["steps"] if s["tool"] == "check_requirements")
-    assert "codebitor Ionescu Florin" in step["observation"] and "ținute separat" in step["observation"]
+    co = _coborrower_name()
+    assert f"codebitor {co}" in step["observation"] and "ținute separat" in step["observation"]
     msg = out["requests"][0]["message"]
-    assert "Codebitor Ionescu Florin" in msg and "Titular" not in msg
+    assert f"Codebitor {co}" in msg and "Titular" not in msg
 
 
 def test_cross_check_request_covered_by_the_checklist_is_not_repeated():

@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-07",
+    "booked_on": "2026-08-07",
     "amount": "-180.94",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-08",
+    "booked_on": "2026-08-08",
     "amount": "-440.05",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -17,15 +17,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-12",
+    "booked_on": "2026-08-12",
     "amount": "8471.00",
     "currency": "RON",
     "counterparty": "CARPATICA CONSTRUCT SRL",
-    "description": "SALARIU APR 2026"
+    "description": "SALARIU IUL 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-16",
+    "booked_on": "2026-08-16",
     "amount": "-400.06",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-02",
+    "booked_on": "2026-09-02",
     "amount": "-836.30",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-03",
+    "booked_on": "2026-09-03",
     "amount": "-117.52",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -49,15 +49,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-08",
+    "booked_on": "2026-09-08",
     "amount": "8471.00",
     "currency": "RON",
     "counterparty": "CARPATICA CONSTRUCT SRL",
-    "description": "TRANSFER SALARIU MAI"
+    "description": "TRANSFER SALARIU AUG"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-11",
+    "booked_on": "2026-09-11",
     "amount": "-248.52",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-12",
+    "booked_on": "2026-09-12",
     "amount": "-542.53",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-23",
+    "booked_on": "2026-09-23",
     "amount": "-876.33",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-25",
+    "booked_on": "2026-09-25",
     "amount": "-762.46",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-30",
+    "booked_on": "2026-09-30",
     "amount": "-744.32",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",

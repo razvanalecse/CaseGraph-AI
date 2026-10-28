@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-05",
+    "booked_on": "2026-08-05",
     "amount": "-400.89",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-06",
+    "booked_on": "2026-08-06",
     "amount": "-795.19",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-08",
+    "booked_on": "2026-08-08",
     "amount": "-625.40",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -25,15 +25,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-08",
+    "booked_on": "2026-08-08",
     "amount": "12390.00",
     "currency": "RON",
     "counterparty": "PRISMA DISTRIBUȚIE SA",
-    "description": "SALARIU MAI 2026"
+    "description": "SALARIU IUL 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-12",
+    "booked_on": "2026-08-12",
     "amount": "-532.09",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-14",
+    "booked_on": "2026-08-14",
     "amount": "-687.14",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-01",
+    "booked_on": "2026-08-31",
     "amount": "-457.75",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-06",
+    "booked_on": "2026-09-05",
     "amount": "-570.20",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -65,15 +65,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-08",
+    "booked_on": "2026-09-08",
     "amount": "15584.00",
     "currency": "RON",
     "counterparty": "PRISMA DISTRIBUȚIE SA",
-    "description": "SALARIU IUN 2026"
+    "description": "SALARIU AUG 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-10",
+    "booked_on": "2026-09-09",
     "amount": "-204.95",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-11",
+    "booked_on": "2026-09-10",
     "amount": "-70.96",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-15",
+    "booked_on": "2026-09-14",
     "amount": "-233.64",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -97,7 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-29",
+    "booked_on": "2026-09-28",
     "amount": "-730.97",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",

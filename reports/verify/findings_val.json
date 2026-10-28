@@ -14,7 +14,7 @@
         "unsupported_resolution_rate": 0.020066889632107024,
         "required_evidence_cited": 0.47058823529411764,
         "cases_cleared": 0,
-        "ms_per_case": 0.600227271206677
+        "ms_per_case": 0.48375191346911545
       },
       "ci95": {
         "status_accuracy": [
@@ -260,7 +260,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-04-08.5184.00"
+            "bank_statement.tx.2026-09-08.5184.00"
           ],
           "routing": "human_review"
         },
@@ -327,7 +327,7 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-01-12.10091.00"
+            "bank_statement.tx.2026-08-12.10091.00"
           ],
           "required": [
             "payslip.net"
@@ -564,7 +564,7 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-05-10.9342.00"
+            "bank_statement.tx.2026-08-10.9342.00"
           ],
           "required": [
             "payslip.net"
@@ -762,7 +762,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.8235294117647058,
         "cases_cleared": 9,
-        "ms_per_case": 0.6984979078300636
+        "ms_per_case": 0.39076317493295804
       },
       "ci95": {
         "status_accuracy": [
@@ -1048,7 +1048,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.9411764705882353,
         "cases_cleared": 11,
-        "ms_per_case": 0.4089431392706253
+        "ms_per_case": 0.3827197202058001
       },
       "ci95": {
         "status_accuracy": [
@@ -1200,7 +1200,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.9411764705882353,
         "cases_cleared": 11,
-        "ms_per_case": 0.37417232736267825
+        "ms_per_case": 0.3498597282238982
       },
       "ci95": {
         "status_accuracy": [
@@ -1352,7 +1352,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.9411764705882353,
         "cases_cleared": 0,
-        "ms_per_case": 0.44813436530107126
+        "ms_per_case": 0.44382567549209023
       },
       "ci95": {
         "status_accuracy": [
@@ -1949,7 +1949,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.8235294117647058,
         "cases_cleared": 9,
-        "ms_per_case": 0.35942232088101184
+        "ms_per_case": 0.6190512292298742
       },
       "ci95": {
         "status_accuracy": [

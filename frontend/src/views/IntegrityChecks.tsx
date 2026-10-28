@@ -12,7 +12,7 @@ function Badge({ value }: { value: string }) {
   const [label, tone] = STATUS[value] ?? [value, 'bg-slate-100 text-slate-600']
   return <span className={`inline-block rounded-full px-2.5 py-1 text-[11px] font-semibold ${tone}`}>{label}</span>
 }
-const money = (value: any) => value == null ? '—' : Number(value).toLocaleString('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const money = (value: any) => value == null ? '—' : Number(value).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export function DocumentAuthenticity({ doc }: { doc: any }) {
   const signatures = doc.signature_check
@@ -20,7 +20,7 @@ export function DocumentAuthenticity({ doc }: { doc: any }) {
   return <div className="space-y-3">
     <div className="rounded-2xl border border-slate-200 bg-white p-4">
       <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900"><FileKey2 size={17} /> Semnături electronice</div>
-      {doc.checked_at && <p className="mb-2 text-[10px] text-slate-400">Verificare {doc.judged_on === 'original' ? 'la primire' : 'locală'}: {new Date(doc.checked_at).toLocaleString('ro-RO')}</p>}
+      {doc.checked_at && <p className="mb-2 text-[10px] text-slate-400">Verificare {doc.judged_on === 'original' ? 'la primire' : 'locală'}: {new Date(doc.checked_at).toLocaleString('en-GB')}</p>}
       {!signatures ? <p className="text-xs text-slate-500">Fișierul original nu a fost verificat cu această versiune. Reîncarcă originalul pentru validarea semnăturii.</p> : <>
         <p className="text-xs leading-relaxed text-slate-500">{signatures.status === 'unsigned' ? 'Nicio semnătură electronică încorporată. Acest lucru nu indică un fals.' : signatures.detail}</p>
         {signatures.signatures.map((s: any, i: number) => <div key={i} className="mt-3 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">

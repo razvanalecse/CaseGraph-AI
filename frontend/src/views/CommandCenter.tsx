@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { englishText } from '../i18n/translate'
 import { ArrowDownUp, Download, FilePlus2, Hand, Link2, Loader2, RefreshCw, Search, ShieldAlert, UserRound, X } from 'lucide-react'
 import { RoutingBadge } from '../ui'
 import { j, post } from '../http'
@@ -41,7 +42,7 @@ export default function CommandCenter({ onOpen, user }: { status?: any; onOpen: 
     const f = TABS.find(t => t[0] === tab)?.[2] ?? (() => true)
     const needle = q.trim().toLowerCase()
     const list = rows.filter(r => f(r) && (!needle || [r.case_id, r.description, FAMILY[r.family] ?? '', r.assignee ?? '', r.client ?? '', r.linked.map((l: string) => LINK[l]).join(' ')]
-      .join(' ').toLowerCase().includes(needle)))
+      .flatMap(text => [text, englishText(text)]).join(' ').toLowerCase().includes(needle)))
     const key = (r: Row): any => sort.k === 'priority' ? prio(r) * 1e6 + (r.due_at ? new Date(r.due_at).getTime() / 1e6 : 9e6)
       : sort.k === 'open' ? (r.open ?? -1) : sort.k === 'due' ? (r.due_at ?? 'z') : sort.k === 'last' ? (r.last_run ?? '') : r.case_id
     return [...list].sort((a, b) => (key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0) * sort.dir)

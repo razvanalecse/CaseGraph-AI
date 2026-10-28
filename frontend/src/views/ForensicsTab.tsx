@@ -73,7 +73,7 @@ export default function ForensicsTab({ id }: { id: string }) {
               </div>
               {s.statement_match ? (
                 <div className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 p-2.5 text-[12.5px] text-emerald-800"><Fingerprint size={15} />
-                  Suma de dedesubt apare în extras: {Number(s.statement_match.amount).toLocaleString('ro-RO', { minimumFractionDigits: 2 })} lei pe {s.statement_match.date} ({s.statement_match.counterparty}).</div>
+                  Suma de dedesubt apare în extras: {Number(s.statement_match.amount).toLocaleString('en-GB', { minimumFractionDigits: 2 })} lei pe {s.statement_match.date} ({s.statement_match.counterparty}).</div>
               ) : <div className="mt-3 text-[12px] text-slate-500">Suma de dedesubt nu apare între tranzacțiile din extras.</div>}
             </div>))}
         </div>)}

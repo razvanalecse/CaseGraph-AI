@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-03",
+    "booked_on": "2026-08-03",
     "amount": "-98.88",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-04",
+    "booked_on": "2026-08-04",
     "amount": "-693.95",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-04",
+    "booked_on": "2026-08-04",
     "amount": "-287.94",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-09",
+    "booked_on": "2026-08-09",
     "amount": "-267.79",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -33,15 +33,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-12",
+    "booked_on": "2026-08-12",
     "amount": "10243.00",
     "currency": "RON",
     "counterparty": "DELTA LOGISTIC SRL",
-    "description": "SALARIU FEB 2026"
+    "description": "SALARIU IUL 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-15",
+    "booked_on": "2026-08-15",
     "amount": "-653.15",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-16",
+    "booked_on": "2026-08-16",
     "amount": "-442.86",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-20",
+    "booked_on": "2026-08-20",
     "amount": "-838.10",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-20",
+    "booked_on": "2026-08-20",
     "amount": "-609.74",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-23",
+    "booked_on": "2026-08-23",
     "amount": "-763.41",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-28",
+    "booked_on": "2026-08-28",
     "amount": "-762.42",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-29",
+    "booked_on": "2026-08-29",
     "amount": "-294.83",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -97,7 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-06",
+    "booked_on": "2026-09-06",
     "amount": "-101.80",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -105,15 +105,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-11",
+    "booked_on": "2026-09-11",
     "amount": "10243.00",
     "currency": "RON",
     "counterparty": "DELTA LOGISTIC SRL",
-    "description": "PLATA DREPTURI SALARIALE MAR"
+    "description": "PLATA DREPTURI SALARIALE AUG"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-13",
+    "booked_on": "2026-09-13",
     "amount": "-206.69",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -121,7 +121,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-18",
+    "booked_on": "2026-09-18",
     "amount": "-473.26",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",

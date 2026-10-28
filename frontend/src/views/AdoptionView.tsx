@@ -12,8 +12,8 @@ type Data = {
   bank_provides: string[]
 }
 
-const fmt = (n: number) => Math.round(n).toLocaleString('ro-RO')
-const pct = (x: number | null) => x == null ? '–' : `${(x * 100).toFixed(1).replace('.', ',')}%`
+const fmt = (n: number) => Math.round(n).toLocaleString('en-GB')
+const pct = (x: number | null) => x == null ? '–' : `${(x * 100).toFixed(1)}%`
 
 export default function AdoptionView() {
   const [d, setD] = useState<Data | null>(null)
@@ -92,7 +92,7 @@ export default function AdoptionView() {
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div><div className="text-[12px] text-slate-500">Cost AI pe lună</div><div className="text-xl font-semibold text-slate-900">{fmt(aiMonth)} lei</div></div>
-              <div><div className="text-[12px] text-slate-500">Timp de calcul pe lună</div><div className="text-xl font-semibold text-slate-900">{engineMin != null ? `${engineMin.toFixed(1).replace('.', ',')} min` : '–'}</div></div>
+              <div><div className="text-[12px] text-slate-500">Timp de calcul pe lună</div><div className="text-xl font-semibold text-slate-900">{engineMin != null ? `${engineMin.toFixed(1)} min` : '–'}</div></div>
             </div>
             <div className="mt-2 text-[11.5px] text-slate-400">Volumul, procentul și cursul sunt ipotezele tale; costul pe dosar și timpul sunt măsurate. Economia de timp a analiștilor e pe pagina Eficiență și economii.</div>
           </div>

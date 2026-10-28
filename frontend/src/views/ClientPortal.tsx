@@ -119,7 +119,7 @@ export default function ClientPortal({ user, onLogout }: { user: any; onLogout: 
                     <li key={i} className="relative">
                       <span className={`absolute -left-[27px] top-1 h-3 w-3 rounded-full ${i === c.timeline.length - 1 ? 'bg-brand-500 ring-4 ring-brand-100' : 'bg-emerald-400'}`} />
                       <div className="text-[13.5px] text-slate-800">{t.text}</div>
-                      <div className="text-[11.5px] text-slate-400">{new Date(t.at).toLocaleString('ro-RO', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</div>
+                      <div className="text-[11.5px] text-slate-400">{new Date(t.at).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</div>
                     </li>))}
                 </ol>
               </div>
@@ -180,7 +180,7 @@ function RequestCard({ n, caseId, req, onDone }: { n: number; caseId: string; re
     <div className="overflow-hidden rounded-3xl border-2 border-amber-200 bg-white shadow-sm">
       <div className="flex items-center gap-3 bg-amber-50 px-5 py-3">
         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500 text-sm font-bold text-white">{n}</div>
-        <div className="flex-1"><div className="font-semibold text-slate-900">Trimite {req.doc_name ?? 'documentul cerut'}</div><div className="text-[11.5px] text-amber-700">cerut pe {new Date(req.created_at).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long' })}</div></div>
+        <div className="flex-1"><div className="font-semibold text-slate-900">Trimite {req.doc_name ?? 'documentul cerut'}</div><div className="text-[11.5px] text-amber-700">cerut pe {new Date(req.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</div></div>
       </div>
       <div className="p-5">
         <p className="text-[14px] text-slate-700">{req.message}</p>
@@ -214,13 +214,13 @@ function LoanSimulator() {
     <div className="rounded-2xl border border-slate-200 bg-white p-5">
       <div className="flex items-center gap-2 font-semibold text-slate-900"><Calculator size={16} className="text-brand-500" /> Calculează-ți rata</div>
       <div className="mt-4 space-y-4">
-        <Slider label="Suma" value={amount} min={5000} max={300000} step={1000} fmt={v => `${v.toLocaleString('ro-RO')} lei`} onChange={setAmount} />
+        <Slider label="Suma" value={amount} min={5000} max={300000} step={1000} fmt={v => `${v.toLocaleString('en-GB')} lei`} onChange={setAmount} />
         <Slider label="Perioada" value={years} min={1} max={30} step={1} fmt={v => `${v} ${v === 1 ? 'an' : 'ani'}`} onChange={setYears} />
         <Slider label="Dobânda anuală" value={rate} min={3} max={20} step={0.1} fmt={v => `${v.toFixed(1)}%`} onChange={setRate} />
       </div>
       <div className="mt-4 flex items-end justify-between rounded-2xl bg-gradient-to-r from-brand-50 to-violet-50 p-4">
-        <div><div className="text-[12px] text-slate-500">Rata lunară estimată</div><div className="text-3xl font-bold tabular text-brand-700">{Math.round(rata).toLocaleString('ro-RO')} lei</div></div>
-        <div className="text-right text-[12px] text-slate-500">total de rambursat<br /><b className="text-slate-700">{Math.round(rata * n).toLocaleString('ro-RO')} lei</b></div>
+        <div><div className="text-[12px] text-slate-500">Rata lunară estimată</div><div className="text-3xl font-bold tabular text-brand-700">{Math.round(rata).toLocaleString('en-GB')} lei</div></div>
+        <div className="text-right text-[12px] text-slate-500">total de rambursat<br /><b className="text-slate-700">{Math.round(rata * n).toLocaleString('en-GB')} lei</b></div>
       </div>
       <p className="mt-2 text-[11px] text-slate-400">Calcul orientativ, cu dobândă fixă și fără comisioane. Nu reprezintă o ofertă.</p>
     </div>

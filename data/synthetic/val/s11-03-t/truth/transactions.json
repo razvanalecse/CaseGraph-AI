@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-04",
+    "booked_on": "2026-08-04",
     "amount": "-165.01",
     "currency": "EUR",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-04",
+    "booked_on": "2026-08-04",
     "amount": "-158.64",
     "currency": "EUR",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -17,15 +17,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-09",
+    "booked_on": "2026-08-09",
     "amount": "1983.00",
     "currency": "EUR",
     "counterparty": "ALFA SOFT SRL",
-    "description": "SALARIU DEC 2025"
+    "description": "SALARIU IUL 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-16",
+    "booked_on": "2026-08-16",
     "amount": "-44.26",
     "currency": "EUR",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-17",
+    "booked_on": "2026-08-17",
     "amount": "-112.51",
     "currency": "EUR",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-18",
+    "booked_on": "2026-08-18",
     "amount": "-15.84",
     "currency": "EUR",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-25",
+    "booked_on": "2026-08-25",
     "amount": "-175.71",
     "currency": "EUR",
     "counterparty": "BENZINARIA NR 4",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-07",
+    "booked_on": "2026-09-07",
     "amount": "-55.81",
     "currency": "EUR",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -65,15 +65,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-09",
+    "booked_on": "2026-09-09",
     "amount": "1983.00",
     "currency": "EUR",
     "counterparty": "ALFA SOFT SRL",
-    "description": "TRANSFER SALARIU IAN"
+    "description": "TRANSFER SALARIU AUG"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-13",
+    "booked_on": "2026-09-13",
     "amount": "-97.40",
     "currency": "EUR",
     "counterparty": "FARMACIA CENTRAL",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-23",
+    "booked_on": "2026-09-23",
     "amount": "-12.18",
     "currency": "EUR",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-25",
+    "booked_on": "2026-09-25",
     "amount": "-160.08",
     "currency": "EUR",
     "counterparty": "FURNIZOR ENERGIE TEST",

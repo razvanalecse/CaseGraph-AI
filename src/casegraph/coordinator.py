@@ -20,7 +20,6 @@ rejects credit. Tool failures (network down, damaged file, AI unavailable) are r
 from __future__ import annotations
 
 import json
-import textwrap
 import time
 from dataclasses import dataclass, field
 from datetime import date
@@ -198,7 +197,7 @@ def _cross_check(s: State) -> str:
     obs = (f"{len(res.findings)} verificări: {by.get('consistent', 0)} în regulă, {by.get('explained', 0)} explicate, "
            f"{by.get('contradicted', 0)} contrazise, {by.get('insufficient_evidence', 0)} fără dovezi suficiente.")
     if open_:
-        obs += " Deschise: " + "; ".join(f"{f.rule_id} {f.summary[:70]}" for f in open_[:3]) + "."
+        obs += " Deschise: " + "; ".join(f"{f.rule_id} {f.summary.rstrip('.')}" for f in open_[:3]) + "."
     return obs
 
 
@@ -246,7 +245,7 @@ def _requirements(s: State) -> str:
     obs = f"{r['products'][prof['product']]}, {r['stages'][prof['stage']].split(' (')[0].lower()}; {who}. "
     obs += ("Documentele obligatorii sunt complete." if not open_ else
             f"{len(open_)} cerințe obligatorii deschise: " + "; ".join(
-                f"{i['who'].replace('Pentru dosar', 'dosar')}: {textwrap.shorten(i['label'].split(':')[0], 60, placeholder='…')}" for i in open_[:3]) + ".")
+                f"{i['who'].replace('Pentru dosar', 'dosar')}: {i['label'].split(':')[0]}" for i in open_[:3]) + ".")
     co = (s.result_dict or {}).get("report", {}).get("coborrowers") or []
     if co:
         obs += " Documentele codebitorului " + ", ".join(p["name"] for p in co) + " sunt ținute separat de verificările titularului."
@@ -259,11 +258,10 @@ def _loans(s: State) -> str:
     t = refinancing.totals(s.loans)
     bad = [x for x in s.loans if not x["ok"]]
     from decimal import Decimal
-    from casegraph.romania import fmt_money
-    total = fmt_money(Decimal(t["balance_total"]), "ro") if t["balance_total"] else "necunoscut"
+    total = f"{Decimal(t['balance_total']):,.2f}" if t["balance_total"] else "necunoscut"
     obs = f"{t['loans']} credite de refinanțat, sold total {total} lei."
     if bad:
-        obs += " " + "; ".join(f"creditul {x['n']} ({x['title']}): {x['problems'][0]['what'][:80]}" for x in bad[:3]) + "."
+        obs += " " + "; ".join(f"creditul {x['n']} ({x['title']}): {x['problems'][0]['what']}" for x in bad[:3]) + "."
     return obs
 
 
@@ -273,7 +271,7 @@ def _property(s: State) -> str:
     f = s.property["fields"]
     obs = f"Imobil: {(f.get('property_address') or {}).get('value', 'adresă necitită')}, nr. cadastral {(f.get('cadastral_number') or {}).get('value', '?')}."
     if s.property["problems"]:
-        obs += " " + "; ".join(p["what"][:90] for p in s.property["problems"][:3]) + "."
+        obs += " " + "; ".join(p["what"] for p in s.property["problems"][:3]) + "."
     else:
         obs += " Documentele imobilului concordă."
     return obs
@@ -304,7 +302,8 @@ def _request(s: State) -> str:
     if s.apply:
         for a in s.requests:
             workflow.create_request(s.case_id, a["kind"], a["message"], a["rules"], "agent-coordonator")
-    shown = [" ".join(a["message"].split("\n", 1)[-1].split())[:110] for a in s.requests[:3]]
+    shown = ["; ".join(" ".join(l.split()).lstrip("• ").rstrip(":") for l in a["message"].split("\n")[1:] or [a["message"]]
+                       if l.strip()) for a in s.requests[:3]]
     return (f"{len(s.requests)} cereri către client {'trimise în portal' if s.apply else 'pregătite (simulare)'}: "
             + "; ".join(shown) + ".")
 
@@ -314,7 +313,7 @@ def _finish(s: State) -> str:
     base = s.result.routing if s.result else "request_evidence"
     reasons = []
     if s.result:
-        reasons += [f"{f.rule_id}: {f.summary[:90]}" for f in s.open_findings()[:4]]
+        reasons += [f"{f.rule_id}: {f.summary.rstrip('.')}" for f in s.open_findings()[:4]]
     route = base
     if s.forensic_high:
         route = "human_review"; reasons.insert(0, "document care pare editat: " + s.forensic_high[0])
@@ -326,11 +325,11 @@ def _finish(s: State) -> str:
         route = "request_evidence"; reasons.append("fișiere care nu pot fi citite")
     prop_conflict = [p for p in (s.property or {}).get("problems", []) if p["area"] == "consistency"]
     if prop_conflict:
-        route = "human_review"; reasons.append("datele imobilului diferă între documente: " + prop_conflict[0]["what"][:80])
+        route = "human_review"; reasons.append("datele imobilului diferă între documente: " + prop_conflict[0]["what"])
     other = [p for p in (s.property or {}).get("problems", []) if p["area"] != "consistency"]
     other += [p for x in s.loans or [] for p in x["problems"]]
     if other and route == "clear":
-        route = "request_evidence"; reasons.append(other[0]["what"][:90])
+        route = "request_evidence"; reasons.append(other[0]["what"])
     if s.open_required() and route == "clear":
         route = "request_evidence"; reasons.append(f"{len(s.open_required())} documente obligatorii lipsă sau incomplete")
     s.final = {"routing": route, "routing_ro": ROUTE_RO[route], "reasons": reasons}

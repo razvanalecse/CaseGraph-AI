@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { englishText } from '../i18n/translate'
 import { ArrowRight, CheckCircle2, CircleDot, Download, FileCheck2, FileWarning, Flag, Loader2, Send, ShieldCheck, StickyNote, UserRound, XCircle } from 'lucide-react'
 import type { CaseResult } from '../api'
 import { RoutingBadge } from '../ui'
@@ -144,9 +145,9 @@ function ClientLink({ id, client, onLinked }: { id: string; client: string | nul
 function RequestsPanel({ id, result, reqs, client, onChange }: { id: string; result: CaseResult; reqs: any[]; client: string | null; onChange: () => void }) {
   const suggestions = result.actions.filter(a => a.customer_contact)
   const [pick, setPick] = useState(0)
-  const [text, setText] = useState(suggestions[0]?.question_ro ?? '')
+  const [text, setText] = useState(suggestions[0]?.question_en || englishText(suggestions[0]?.question_ro ?? ''))
   const [err, setErr] = useState<string | null>(null)
-  useEffect(() => { setText(suggestions[pick]?.question_ro ?? '') }, [pick, result])
+  useEffect(() => { setText(suggestions[pick]?.question_en || englishText(suggestions[pick]?.question_ro ?? '')) }, [pick, result])
   const send = async () => {
     setErr(null)
     const a = suggestions[pick]

@@ -38,7 +38,7 @@ export default function Login({ onLogin }: { onLogin: (u: any) => void }) {
           <h1>Din documente,<br /><em>dovezi.</em><br />Din dovezi, decizii.</h1>
           <p>Un spațiu în care documentele se leagă,<br className="hidden xl:block" /> diferențele se explică și fiecare concluzie are o sursă.</p>
           <div className="access-evidence" aria-hidden="true">
-            <div className="access-paper access-paper-back"><FileCheck2 size={20} /><span>EXTRAS DE CONT</span><div className="access-paper-line" /><div className="access-paper-line short" /><div className="access-amount">4.250,00 <small>RON</small></div></div>
+            <div className="access-paper access-paper-back"><FileCheck2 size={20} /><span>EXTRAS DE CONT</span><div className="access-paper-line" /><div className="access-paper-line short" /><div className="access-amount">4,250.00 <small>RON</small></div></div>
             <div className="access-paper access-paper-front"><div className="access-paper-head"><span className="access-paper-icon"><Fingerprint size={18} /></span><span>Conexiuni verificate<small>Document → valoare → sursă</small></span><span className="access-paper-check"><Check size={14} /></span></div><div className="access-proof-row"><span>Identitate</span><span><Check size={12} /> Concordantă</span></div><div className="access-proof-row"><span>Venit declarat</span><span><Check size={12} /> Sursă identificată</span></div><div className="access-proof-note"><span /> Ilustrație a fluxului de verificare</div></div>
           </div>
           <div className="access-principle"><ShieldCheck size={16} /><span>Tehnologia verifică. <b>Tu iei decizia.</b></span></div>

@@ -42,7 +42,7 @@ def cover(path: Path, v_old: int, v_new: int) -> int:
             n += 1
           if n:
             break
-    doc.set_metadata(doc.metadata | {"modDate": "D:20260410093000+00'00'", "producer": "PDF-XChange Editor 10.2"})
+    doc.set_metadata(doc.metadata | {"modDate": "D:20261027093000+00'00'", "producer": "PDF-XChange Editor 10.2"})
     doc.saveIncr()
     doc.close()
     return n

@@ -57,7 +57,7 @@ export default function PileView({ onOpen }: { onOpen: (id: string) => void }) {
       setCases(d.cases); setStage('done'); toast(`${d.cases.length} dosare create și analizate`)
     } catch (e: any) { setErr(e.message); setStage('sorted') }
   }
-  const secs = rep ? (rep.read_ms / 1000).toLocaleString('ro-RO', { maximumFractionDigits: 1 }) : ''
+  const secs = rep ? (rep.read_ms / 1000).toLocaleString('en-GB', { maximumFractionDigits: 1 }) : ''
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-8">
@@ -146,7 +146,7 @@ export default function PileView({ onOpen }: { onOpen: (id: string) => void }) {
 
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5">
           {stage === 'done'
-            ? <><CheckCircle2 size={22} className="text-emerald-600" /><div><div className="text-[14px] font-semibold text-slate-900">{cases?.length} dosare create, anonimizate, analizate și puse în coadă în {((performance.now() - t0) / 1000).toLocaleString('ro-RO', { maximumFractionDigits: 1 })} s</div>
+            ? <><CheckCircle2 size={22} className="text-emerald-600" /><div><div className="text-[14px] font-semibold text-slate-900">{cases?.length} dosare create, anonimizate, analizate și puse în coadă în {((performance.now() - t0) / 1000).toLocaleString('en-GB', { maximumFractionDigits: 1 })} s</div>
                 <div className="text-[12.5px] text-slate-500">Cererile către clienți sunt scrise, documentele editate sunt semnalate, iar analistul primește doar ce cere judecată.</div></div>
                 <a href="#/queue" className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-ink-900 px-4 py-2 text-sm font-semibold text-white">Vezi coada de lucru <ArrowRight size={15} /></a></>
             : <><div className="text-[13.5px] text-slate-700"><b className="text-slate-900">{rep.groups.length} dosare</b> pregătite din {rep.files} fișiere. La creare, documentele se anonimizează, se analizează și se repartizează.</div>

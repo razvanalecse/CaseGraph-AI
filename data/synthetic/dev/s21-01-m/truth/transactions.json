@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-04",
+    "booked_on": "2026-08-04",
     "amount": "-365.85",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -9,15 +9,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-10",
+    "booked_on": "2026-08-10",
     "amount": "9681.00",
     "currency": "RON",
     "counterparty": "ORIZONT MEDIA SRL",
-    "description": "PLATA DREPTURI SALARIALE IAN"
+    "description": "PLATA DREPTURI SALARIALE IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-17",
+    "booked_on": "2026-08-17",
     "amount": "-841.53",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-22",
+    "booked_on": "2026-08-22",
     "amount": "-271.69",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-28",
+    "booked_on": "2026-08-28",
     "amount": "-706.69",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-03",
+    "booked_on": "2026-08-31",
     "amount": "-376.92",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-03",
+    "booked_on": "2026-08-31",
     "amount": "-120.65",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -57,15 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-10",
-    "amount": "9681.00",
-    "currency": "RON",
-    "counterparty": "ORIZONT MEDIA SRL",
-    "description": "PLATA DREPTURI SALARIALE FEB"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-11",
+    "booked_on": "2026-09-08",
     "amount": "-830.57",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -73,7 +65,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-16",
+    "booked_on": "2026-09-10",
+    "amount": "9681.00",
+    "currency": "RON",
+    "counterparty": "ORIZONT MEDIA SRL",
+    "description": "PLATA DREPTURI SALARIALE AUG"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-13",
     "amount": "-601.23",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-17",
+    "booked_on": "2026-09-14",
     "amount": "-820.17",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-03-25",
+    "booked_on": "2026-09-22",
     "amount": "-448.47",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",

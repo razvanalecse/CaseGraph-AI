@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Search, CornerDownLeft } from 'lucide-react'
 import { api, type CaseRow } from '../api'
+import { englishText } from '../i18n/translate'
 
 type Item = { label: string; hint: string; go: () => void }
 
@@ -34,7 +35,7 @@ export default function CommandPalette({ go }: { go: (hash: string) => void }) {
     const cs: Item[] = cases.map(c => ({ label: c.case_id, hint: c.description, go: () => go(`#/case/${c.case_id}`) }))
     const all = [...pages, ...cs]
     const f = q.toLowerCase()
-    const found = (f ? all.filter(i => i.label.toLowerCase().includes(f) || i.hint.toLowerCase().includes(f)) : all).slice(0, 9)
+    const found = (f ? all.filter(i => [i.label, i.hint, englishText(i.label), englishText(i.hint)].some(text => text.toLowerCase().includes(f))) : all).slice(0, 9)
     // a question (several words, or digits and words) goes first to the portfolio search
     const question = q.trim().split(/\s+/).length >= 2 || /\?$/.test(q.trim())
     return question ? [{ label: `Întreabă: „${q.trim()}”`, hint: 'răspuns din datele tuturor dosarelor', go: () => go(`#/ask?q=${encodeURIComponent(q.trim())}`) }, ...found].slice(0, 9) : found

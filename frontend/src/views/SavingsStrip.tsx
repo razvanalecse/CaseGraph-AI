@@ -38,10 +38,10 @@ export default function SavingsStrip({ go }: { go: () => void }) {
         Muncă preluată de sistem · {d.cases} dosare <span className="ml-auto inline-flex items-center gap-1 normal-case tracking-normal text-brand-600 group-hover:underline">calculatorul de economii <ArrowRight size={13} /></span>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        {item(Clock, `${Math.round(h).toLocaleString('ro-RO')} h`, 'de muncă manuală evitate')}
-        {item(Wallet, `${Math.round(lei).toLocaleString('ro-RO')} lei`, `valoarea timpului, la ${rate} lei/oră`)}
-        {item(FileCheck2, Math.round(fields).toLocaleString('ro-RO'), 'câmpuri copiate din PDF fără tastare')}
-        {item(MailCheck, Math.round(req).toLocaleString('ro-RO'), 'cereri către clienți scrise automat')}
+        {item(Clock, `${Math.round(h).toLocaleString('en-GB')} h`, 'de muncă manuală evitate')}
+        {item(Wallet, `${Math.round(lei).toLocaleString('en-GB')} lei`, `valoarea timpului, la ${rate} lei/oră`)}
+        {item(FileCheck2, Math.round(fields).toLocaleString('en-GB'), 'câmpuri copiate din PDF fără tastare')}
+        {item(MailCheck, Math.round(req).toLocaleString('en-GB'), 'cereri către clienți scrise automat')}
       </div>
     </button>
   )

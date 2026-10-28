@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-07",
+    "booked_on": "2026-08-07",
     "amount": "-879.87",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-08",
+    "booked_on": "2026-08-08",
     "amount": "-489.15",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-09",
+    "booked_on": "2026-08-09",
     "amount": "-785.22",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -25,47 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-12",
-    "amount": "11881.00",
-    "currency": "RON",
-    "counterparty": "DELTA LOGISTIC SRL",
-    "description": "PLATA DREPTURI SALARIALE IUN"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-27",
-    "amount": "-276.73",
-    "currency": "RON",
-    "counterparty": "FARMACIA CENTRAL",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-30",
-    "amount": "-75.30",
-    "currency": "RON",
-    "counterparty": "MAGAZIN ALIMENTAR NR 12",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-02",
-    "amount": "-426.81",
-    "currency": "RON",
-    "counterparty": "CONT ECONOMII PROPRIU",
-    "description": "TRANSFER"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-03",
-    "amount": "-552.11",
-    "currency": "RON",
-    "counterparty": "BENZINARIA NR 4",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-09",
+    "booked_on": "2026-08-12",
     "amount": "11881.00",
     "currency": "RON",
     "counterparty": "DELTA LOGISTIC SRL",
@@ -73,7 +33,47 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-11",
+    "booked_on": "2026-08-27",
+    "amount": "-276.73",
+    "currency": "RON",
+    "counterparty": "FARMACIA CENTRAL",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-30",
+    "amount": "-75.30",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-02",
+    "amount": "-426.81",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-03",
+    "amount": "-552.11",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-09",
+    "amount": "11881.00",
+    "currency": "RON",
+    "counterparty": "DELTA LOGISTIC SRL",
+    "description": "PLATA DREPTURI SALARIALE AUG"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-11",
     "amount": "-67.48",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-19",
+    "booked_on": "2026-09-19",
     "amount": "-833.19",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-29",
+    "booked_on": "2026-09-29",
     "amount": "-738.50",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",

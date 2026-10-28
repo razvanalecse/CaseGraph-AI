@@ -1,3 +1,4 @@
+import { englishText } from '../i18n/translate'
 import { useEffect, useMemo, useState } from 'react'
 import { Background, Controls, MarkerType, ReactFlow, type Edge, type Node } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
@@ -39,7 +40,7 @@ export default function GraphTab({ id }: { id: string }) {
       if (n.type === 'document') label = DOC_LABEL[n.label] ?? n.label
       if (n.type === 'finding') label = `${RULE_LABEL[n.id.split(':').at(-1)] ?? ''} · ${n.label.split(': ')[1]}`
       return {
-        id: n.id, position: { x: col, y }, data: { label, raw: n },
+        id: n.id, position: { x: col, y }, data: { label: englishText(label), raw: n },
         style: { border: `2px solid ${color}`, borderRadius: 10, fontSize: 11, padding: 6, width: 230,
           background: n.state === 'hypothetical' ? '#fffbeb' : '#fff' },
       }

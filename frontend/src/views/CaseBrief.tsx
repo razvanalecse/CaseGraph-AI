@@ -65,7 +65,7 @@ export default function CaseBrief({ r, onTab }: { r: any; onTab: (t: any) => voi
             {inj.length > 0 && (
               <div className="mt-3 flex items-start gap-2 rounded-lg bg-violet-50 px-3 py-2 text-[12.5px] text-violet-900 ring-1 ring-inset ring-violet-200">
                 <Bot size={15} className="mt-[1px] shrink-0 text-violet-600" />
-                <span><b className="font-semibold">Paza AI:</b> {inj[0].file} conține text care dă instrucțiuni unui AI („{inj[0].text.slice(0, 80)}…”).
+                <span><b className="font-semibold">Paza AI:</b> {inj[0].file} conține text care dă instrucțiuni unui AI („<span data-original>{inj[0].text.slice(0, 80)}</span>…”).
                   Textul a fost ignorat și nu ajunge la AI; verdictul vine din verificările de conținut.</span>
               </div>)}
           </div>
@@ -79,7 +79,7 @@ export default function CaseBrief({ r, onTab }: { r: any; onTab: (t: any) => voi
             <span><b className="text-amber-700">{open.length}</b> deschise</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-slate-500">
-            <span className="inline-flex items-center gap-1 whitespace-nowrap"><Sparkles size={12} /> verificat în {ms < 1000 ? `${ms.toLocaleString('ro-RO', { maximumFractionDigits: 1 })} ms` : `${(ms / 1000).toFixed(1)} s`}</span>
+            <span className="inline-flex items-center gap-1 whitespace-nowrap"><Sparkles size={12} /> verificat în {ms < 1000 ? `${ms.toLocaleString('en-GB', { maximumFractionDigits: 1 })} ms` : `${(ms / 1000).toFixed(1)} s`}</span>
             {mins != null && <span className="inline-flex items-center gap-1 whitespace-nowrap"><Clock size={12} /> ~{Math.round(mins)} min potențial preluate (estimare)</span>}
           </div>
         </div>

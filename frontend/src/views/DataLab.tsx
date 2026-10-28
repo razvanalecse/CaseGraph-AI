@@ -51,9 +51,9 @@ export default function DataLab() {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Kpi icon={Database} label="Seturi de date" value={`${live.length}`} sub={`${ds.length - live.length} în așteptare (date reale)`} accent="#2556e0" />
-        <Kpi icon={Layers} label="Dosare" value={totals.cases.toLocaleString('ro-RO')} sub="cu ground truth complet" accent="#0ea5e9" />
-        <Kpi icon={Files} label="Documente PDF" value={totals.docs.toLocaleString('ro-RO')} sub="text, scanate și formulare reale" accent="#10b981" />
-        <Kpi icon={FileStack} label="Pagini" value={totals.pages.toLocaleString('ro-RO')} sub="citite automat, cu proveniență" accent="#f59e0b" />
+        <Kpi icon={Layers} label="Dosare" value={totals.cases.toLocaleString('en-GB')} sub="cu ground truth complet" accent="#0ea5e9" />
+        <Kpi icon={Files} label="Documente PDF" value={totals.docs.toLocaleString('en-GB')} sub="text, scanate și formulare reale" accent="#10b981" />
+        <Kpi icon={FileStack} label="Pagini" value={totals.pages.toLocaleString('en-GB')} sub="citite automat, cu proveniență" accent="#f59e0b" />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

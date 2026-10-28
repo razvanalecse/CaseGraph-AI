@@ -1,3 +1,4 @@
+import { englishText } from '../i18n/translate'
 import { useEffect, useState } from 'react'
 import { GraduationCap, Trash2 } from 'lucide-react'
 import { j } from '../http'
@@ -12,7 +13,7 @@ export default function LearningCard({ canEdit }: { canEdit: boolean }) {
   useEffect(() => { load() }, [])
   if (!d) return null
   const forget = async (id: number) => {
-    if (!window.confirm('Ștergi această regulă învățată? Documentele de acest tip se vor citi din nou fără ea.')) return
+    if (!window.confirm(englishText('Ștergi această regulă învățată? Documentele de acest tip se vor citi din nou fără ea.'))) return
     await fetch(`/api/learning/${id}`, { method: 'DELETE', headers: { 'X-CSRF-Token': decodeURIComponent(document.cookie.split('; ').find(c => c.startsWith('cg_csrf='))?.slice(8) ?? '') } })
     toast('Regula a fost ștearsă', 'info'); load()
   }
@@ -21,7 +22,7 @@ export default function LearningCard({ canEdit }: { canEdit: boolean }) {
       right={<GraduationCap size={16} className="text-slate-400" />}>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[['Corecturi ale analiștilor', d.corrections], ['Reguli învățate', d.rules.length], ['Valori citite apoi automat', d.auto_applied],
-          ['Retastare evitată', `${d.minutes_saved.toLocaleString('ro-RO')} min`]].map(([l, v]: any) => (
+          ['Retastare evitată', `${d.minutes_saved.toLocaleString('en-GB')} min`]].map(([l, v]: any) => (
           <div key={l} className="rounded-xl bg-slate-50 p-3"><div className="text-[11.5px] text-slate-500">{l}</div><div className="mt-1 text-[22px] font-semibold tabular text-slate-900">{v}</div></div>))}
       </div>
       {d.rules.length === 0

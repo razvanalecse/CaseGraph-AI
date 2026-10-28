@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:english": "node scripts/check-english.cjs",
+    "check:server-english": "node scripts/check-server-text.cjs"
   },
   "dependencies": {
     "@types/qrcode": "^1.5.6",

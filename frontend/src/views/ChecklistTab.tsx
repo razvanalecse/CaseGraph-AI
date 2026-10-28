@@ -1,3 +1,4 @@
+import { englishText } from '../i18n/translate'
 import { useEffect, useState } from 'react'
 import { CheckCircle2, ChevronDown, ChevronRight, CircleDashed, CircleHelp, CircleMinus, CircleX, ClipboardList, Home, Landmark, Plus, Send, Trash2, Users } from 'lucide-react'
 import { j, post } from '../http'
@@ -25,7 +26,7 @@ const LOAN_FIELDS: [string, string][] = [['lender', 'Creditor'], ['contract_numb
 const byValue = (all: Src[]) => Object.entries(all.reduce((m: Record<string, string[]>, a) => ({ ...m, [a.value]: [...(m[a.value] ?? []), `${a.doc}${a.page ? `, p. ${a.page}` : ''}`] }), {}))
 const Conflict = ({ all }: { all: Src[] }) => <div className="space-y-0.5">{byValue(all).map(([v, docs], i) =>
   <div key={v}>{i > 0 && <span className="mr-1 text-rose-600">≠</span>}<span className="font-semibold">{v}</span> <span className="font-normal text-slate-400">({docs.join(' · ')})</span></div>)}</div>
-const lei = (v?: string | null) => v == null ? '–' : `${Number(v).toLocaleString('ro-RO', { minimumFractionDigits: 2 })} lei`
+const lei = (v?: string | null) => v == null ? '–' : `${Number(v).toLocaleString('en-GB', { minimumFractionDigits: 2 })} lei`
 
 const STYLE: Record<string, [string, any]> = {
   indeplinita: ['bg-emerald-50 text-emerald-700 ring-emerald-200', CheckCircle2], lipsa: ['bg-rose-50 text-rose-700 ring-rose-200', CircleX],
@@ -51,7 +52,7 @@ export default function ChecklistTab({ id }: { id: string }) {
   }
   const saveProfile = () => act(() => j<Data>(`/api/cases/${id}/checklist/profile`, { method: 'PUT', body: JSON.stringify(draft) }), 'Profilul dosarului a fost salvat')
   const confirm = (it: Item, undo = false) => {
-    const note = undo ? '' : (window.prompt(`Confirmi „${it.label}” pentru ${it.who}? Notă (opțional):`, '') ?? null)
+    const note = undo ? '' : (window.prompt(englishText(`Confirmi „${it.label}” pentru ${it.who}? Notă (opțional):`), '') ?? null)
     if (note === null) return
     act(() => post<Data>(`/api/cases/${id}/checklist/confirm`, { req_id: it.req_id, participant: it.participant, note, undo }))
   }

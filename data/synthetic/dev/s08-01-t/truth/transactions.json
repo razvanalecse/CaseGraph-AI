@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-10",
+    "booked_on": "2026-08-10",
     "amount": "-743.95",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -9,15 +9,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-12",
+    "booked_on": "2026-08-12",
     "amount": "7821.00",
     "currency": "RON",
     "counterparty": "ORIZONT MEDIA SRL",
-    "description": "PLATA DREPTURI SALARIALE MAR"
+    "description": "PLATA DREPTURI SALARIALE IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-18",
+    "booked_on": "2026-08-18",
     "amount": "-350.92",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-04-19",
+    "booked_on": "2026-08-19",
     "amount": "-597.51",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -33,10 +33,10 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-09",
+    "booked_on": "2026-09-09",
     "amount": "7821.00",
     "currency": "RON",
     "counterparty": "ORIZONT MEDIA SRL",
-    "description": "PLATA DREPTURI SALARIALE APR"
+    "description": "PLATA DREPTURI SALARIALE AUG"
   }
 ]

@@ -14,16 +14,16 @@
         "unsupported_resolution_rate": 0.020066889632107024,
         "required_evidence_cited": 0.47058823529411764,
         "cases_cleared": 0,
-        "ms_per_case": 0.3750171321867542
+        "ms_per_case": 0.6283164124893532
       },
       "ci95": {
         "status_accuracy": [
-          0.8787878787878788,
+          0.8757575757575757,
           0.9212121212121213
         ],
         "unsupported_resolution_rate": [
-          0.006711409395973154,
-          0.033003300330033
+          0.006688963210702341,
+          0.03389830508474576
         ]
       },
       "per_family": {
@@ -260,7 +260,7 @@
           ],
           "required": [
             "payslip.net",
-            "bank_statement.tx.2026-04-08.5184.00"
+            "bank_statement.tx.2026-09-08.5184.00"
           ],
           "routing": "human_review"
         },
@@ -327,7 +327,7 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-01-12.10091.00"
+            "bank_statement.tx.2026-08-12.10091.00"
           ],
           "required": [
             "payslip.net"
@@ -564,7 +564,7 @@
           "hyp_ok": false,
           "cited": [
             "payslip.net",
-            "bank_statement.tx.2026-05-10.9342.00"
+            "bank_statement.tx.2026-08-10.9342.00"
           ],
           "required": [
             "payslip.net"
@@ -762,7 +762,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.8235294117647058,
         "cases_cleared": 9,
-        "ms_per_case": 0.3424335445743054
+        "ms_per_case": 0.7798050038135526
       },
       "ci95": {
         "status_accuracy": [
@@ -1048,7 +1048,159 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.9411764705882353,
         "cases_cleared": 11,
-        "ms_per_case": 0.3479980805423111
+        "ms_per_case": 0.4261988717850975
+      },
+      "ci95": {
+        "status_accuracy": [
+          1.0,
+          1.0
+        ],
+        "unsupported_resolution_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_family": {
+        "s01": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s02": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s03": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s04": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s05": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s06": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s07": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s08": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s09": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s10": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s11": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s12": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s13": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s14": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s15": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s16": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s17": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s18": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s19": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s20": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s21": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        },
+        "s22": {
+          "accuracy": 1.0,
+          "findings": 15,
+          "cases": 1
+        }
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 314
+        },
+        "explained": {
+          "explained": 4
+        },
+        "insufficient_evidence": {
+          "insufficient_evidence": 6
+        },
+        "contradicted": {
+          "contradicted": 6
+        }
+      },
+      "errors": []
+    },
+    "A1a_no_verifier": {
+      "metrics": {
+        "findings": 330,
+        "status_accuracy": 1.0,
+        "flag_precision": 1.0,
+        "flag_recall": 1.0,
+        "flag_f1": 1.0,
+        "false_positive_rate": 0.0,
+        "correct_reconciliation": 1.0,
+        "unsupported_resolution_rate": 0.0,
+        "required_evidence_cited": 0.9411764705882353,
+        "cases_cleared": 11,
+        "ms_per_case": 0.38394136407243257
       },
       "ci95": {
         "status_accuracy": [
@@ -1200,7 +1352,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.9411764705882353,
         "cases_cleared": 0,
-        "ms_per_case": 0.346329587046057
+        "ms_per_case": 0.48321768091144884
       },
       "ci95": {
         "status_accuracy": [
@@ -1797,7 +1949,7 @@
         "unsupported_resolution_rate": 0.0,
         "required_evidence_cited": 0.8235294117647058,
         "cases_cleared": 9,
-        "ms_per_case": 0.3563656275880269
+        "ms_per_case": 0.38675386035306886
       },
       "ci95": {
         "status_accuracy": [

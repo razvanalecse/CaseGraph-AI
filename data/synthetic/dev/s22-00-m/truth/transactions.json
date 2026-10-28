@@ -1,31 +1,23 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-03",
-    "amount": "-464.50",
+    "booked_on": "2026-08-02",
+    "amount": "-506.24",
     "currency": "RON",
-    "counterparty": "CONT ECONOMII PROPRIU",
-    "description": "TRANSFER"
+    "counterparty": "LEASING TEST IFN",
+    "description": "PLATA RATA"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-03",
-    "amount": "-174.95",
+    "booked_on": "2026-08-05",
+    "amount": "-714.44",
     "currency": "RON",
-    "counterparty": "CONT ECONOMII PROPRIU",
-    "description": "TRANSFER"
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-05",
-    "amount": "-165.08",
-    "currency": "RON",
-    "counterparty": "FARMACIA CENTRAL",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-07",
+    "booked_on": "2026-08-07",
     "amount": "-242.37",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -33,23 +25,23 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-08",
+    "booked_on": "2026-08-08",
     "amount": "4720.00",
     "currency": "RON",
     "counterparty": "ARCADIA MED SA",
-    "description": "TRANSFER SALARIU DEC"
+    "description": "TRANSFER SALARIU IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-10",
-    "amount": "-800.19",
+    "booked_on": "2026-08-10",
+    "amount": "-132.18",
     "currency": "RON",
-    "counterparty": "BENZINARIA NR 4",
+    "counterparty": "FARMACIA CENTRAL",
     "description": "PLATA CARD POS"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-11",
+    "booked_on": "2026-08-11",
     "amount": "-153.19",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -57,15 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-12",
-    "amount": "-413.12",
-    "currency": "RON",
-    "counterparty": "ATM BANCA EXEMPLU",
-    "description": "RETRAGERE NUMERAR ATM"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-17",
+    "booked_on": "2026-08-17",
     "amount": "-90.86",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -73,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-21",
+    "booked_on": "2026-08-21",
     "amount": "-565.76",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -81,31 +65,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-30",
-    "amount": "-865.57",
+    "booked_on": "2026-08-25",
+    "amount": "-52.54",
     "currency": "RON",
-    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "counterparty": "FARMACIA CENTRAL",
     "description": "PLATA CARD POS"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-01-31",
-    "amount": "-558.80",
-    "currency": "RON",
-    "counterparty": "OPERATOR TELECOM TEST",
-    "description": "FACTURA TELEFONIE"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-08",
-    "amount": "-763.80",
-    "currency": "RON",
-    "counterparty": "BENZINARIA NR 4",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-09",
+    "booked_on": "2026-09-03",
     "amount": "-720.03",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -113,7 +81,23 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-11",
+    "booked_on": "2026-09-05",
+    "amount": "-482.65",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-08",
+    "amount": "-763.80",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-11",
     "amount": "-815.84",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -121,31 +105,23 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-12",
-    "amount": "-880.33",
-    "currency": "RON",
-    "counterparty": "FURNIZOR ENERGIE TEST",
-    "description": "FACTURA UTILITATI"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-12",
+    "booked_on": "2026-09-12",
     "amount": "4720.00",
     "currency": "RON",
     "counterparty": "ARCADIA MED SA",
-    "description": "SALARIU IAN 2026"
+    "description": "SALARIU AUG 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-15",
-    "amount": "-575.05",
+    "booked_on": "2026-09-20",
+    "amount": "-203.38",
     "currency": "RON",
-    "counterparty": "FARMACIA CENTRAL",
-    "description": "PLATA CARD POS"
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-23",
+    "booked_on": "2026-09-23",
     "amount": "-166.92",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -153,10 +129,34 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-02-27",
+    "booked_on": "2026-09-24",
+    "amount": "-745.08",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-27",
+    "amount": "-701.20",
+    "currency": "RON",
+    "counterparty": "FURNIZOR ENERGIE TEST",
+    "description": "FACTURA UTILITATI"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-27",
     "amount": "-143.63",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
     "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-29",
+    "amount": "-442.56",
+    "currency": "RON",
+    "counterparty": "MAGAZIN ALIMENTAR NR 12",
+    "description": "PLATA CARD POS"
   }
 ]

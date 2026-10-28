@@ -95,15 +95,10 @@
   },
   {
     "rule_id": "R13",
-    "status": "insufficient_evidence",
-    "acceptable_hypotheses": [
-      "missing_document"
-    ],
-    "required_evidence": [
-      "salary_certificate.reference_month",
-      "payslip.pay_month"
-    ],
-    "note": "Certificate and payslip refer to different months."
+    "status": "consistent",
+    "acceptable_hypotheses": [],
+    "required_evidence": [],
+    "note": ""
   },
   {
     "rule_id": "R14",

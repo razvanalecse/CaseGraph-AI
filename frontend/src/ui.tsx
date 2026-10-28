@@ -57,7 +57,7 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 export const fmtMoney = (v: string | number) =>
-  Number(v).toLocaleString('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  Number(v).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export function Panel({ title, sub, right, children, className = '' }: { title: string; sub?: string; right?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
@@ -90,7 +90,7 @@ export function PageSkeleton({ error }: { error?: string | null }) {
 export function CountUp({ value, ms = 900 }: { value: string | number; ms?: number }) {
   const str = String(value)
   const m = str.match(/^(\D*)([\d.,]+)(.*)$/)
-  const target = m ? Number(m[2].replace(/\./g, '').replace(',', '.')) : NaN
+  const target = m ? Number(m[2].replace(/,/g, '')) : NaN
   const [v, setV] = useState(0)
   useEffect(() => {
     if (!Number.isFinite(target) || document.documentElement.dataset.motion === 'reduced') { setV(target); return }
@@ -100,8 +100,8 @@ export function CountUp({ value, ms = 900 }: { value: string | number; ms?: numb
     return () => cancelAnimationFrame(raf)
   }, [target, ms])
   if (!m || !Number.isFinite(target)) return <>{str}</>
-  const dec = (m[2].split(/[,]/)[1] ?? '').length
-  return <>{m[1]}{v.toLocaleString('ro-RO', { minimumFractionDigits: dec, maximumFractionDigits: dec })}{m[3]}</>
+  const dec = (m[2].split('.')[1] ?? '').length
+  return <>{m[1]}{v.toLocaleString('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec })}{m[3]}</>
 }
 
 // Tiny trend line for KPI cards.

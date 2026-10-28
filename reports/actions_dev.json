@@ -1,13 +1,13 @@
 {
  "summary": {
-  "cases_with_open_findings": 19,
+  "cases_with_open_findings": 18,
   "unaddressed_by_any_ranked_action": [],
   "mean_requests_voi": 1.11,
   "mean_requests_fixed_order": 1,
-  "mean_requests_random": 1.05,
+  "mean_requests_random": 1.06,
   "voi_better": 0,
   "voi_worse": 2,
-  "ties": 17
+  "ties": 16
  },
  "cases": [
   {
@@ -151,18 +151,6 @@
   },
   {
    "case": "s12-00-m",
-   "open_findings": [
-    "R13"
-   ],
-   "voi": 1,
-   "fixed": 1,
-   "random_mean": 1,
-   "ranked": [
-    "request_payslip"
-   ]
-  },
-  {
-   "case": "s12-02-m",
    "open_findings": [
     "R13"
    ],

@@ -45,12 +45,12 @@ export default function EvidenceStrip({ id, result, finding }: { id: string; res
             className={`group w-56 shrink-0 overflow-hidden rounded-xl border bg-white text-left transition hover:shadow-md ${it.role === 'support' ? 'border-emerald-300' : 'border-slate-200'}`}>
             <div className="relative h-24 overflow-hidden bg-slate-50">
               <img src={cropUrl(id, it)} className="h-full w-full bg-white object-contain object-center" alt="Dovada nu poate fi afișată: documentul lipsește sau a fost modificat după analiză" loading="lazy"
-                onError={e => { const t = e.currentTarget; t.style.display = 'none'; t.parentElement?.insertAdjacentHTML('beforeend', '<div class="flex h-full items-center justify-center p-2 text-center text-[11px] text-rose-600">Document modificat după analiză. Reanalizează.</div>') }} />
+                onError={e => { const t = e.currentTarget; t.style.display = 'none'; t.parentElement?.insertAdjacentHTML('beforeend', '<div class="flex h-full items-center justify-center p-2 text-center text-[11px] text-rose-600">Document changed after analysis. Reanalyse.</div>') }} />
               <Maximize2 size={13} className="absolute right-1.5 top-1.5 text-slate-400 opacity-0 group-hover:opacity-100" />
             </div>
             <div className="border-t border-slate-100 px-2.5 py-1.5">
               <div className="truncate text-[10.5px] text-slate-500">{it.label}</div>
-              <div className="truncate text-[13px] font-semibold tabular text-slate-900">{it.value}</div>
+              <div className="truncate text-[13px] font-semibold tabular text-slate-900" data-original>{it.value}</div>
               {it.role === 'support' && <div className="text-[10px] font-medium text-emerald-600">susține explicația</div>}
             </div>
           </button>
@@ -60,7 +60,7 @@ export default function EvidenceStrip({ id, result, finding }: { id: string; res
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/70 p-8 backdrop-blur-sm" onClick={() => setZoom(null)}>
           <div className="pop-in max-w-4xl rounded-2xl bg-white p-4 shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="mb-2 flex items-center justify-between">
-              <div><div className="text-[12px] text-slate-500">{zoom.label} · pagina {zoom.page}</div><div className="text-lg font-bold tabular">{zoom.value}</div></div>
+              <div><div className="text-[12px] text-slate-500">{zoom.label} · pagina {zoom.page}</div><div className="text-lg font-bold tabular" data-original>{zoom.value}</div></div>
               <button onClick={() => setZoom(null)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"><X size={18} /></button>
             </div>
             <img src={cropUrl(id, zoom).replace('pad=28', '') + '&pad=60'} className="max-h-[70vh] rounded-lg border border-slate-200" alt="" />

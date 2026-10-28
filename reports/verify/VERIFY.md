@@ -1,4 +1,4 @@
-# Verificare CaseGraph AI · 2026-10-28 14:19
+# Verificare CaseGraph AI · 2026-10-28 17:09
 
 Rezultat: **totul se reproduce**. Fără cheie API, fără rețea, fără cost. Cifrele cu agentul AI vin din răspunsurile înregistrate (`replay/`).
 
@@ -35,12 +35,12 @@ Rezultat: **totul se reproduce**. Fără cheie API, fără rețea, fără cost. 
 
 | Pas | Comandă | Timp |
 |---|---|---|
-| tests | `pytest -q` | 49.4 s |
+| tests | `pytest -q` | 49.7 s |
 | lint (pyflakes) | `python -m pyflakes src tests scripts` | 0.4 s |
-| findings held-out (șablon D, nefolosit la dezvoltare) | `python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json` | 10.0 s |
-| findings validare | `python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json` | 5.1 s |
-| extraction held-out | `python -m casegraph.bench.extraction data/heldout/test --out reports/verify/extraction_test.json` | 1.2 s |
-| forensics | `python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real` | 6.0 s |
-| Kleister agent AI + reguli, 50 rapoarte noi (270–320) | `python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json` | 14.5 s |
-| Kleister doar reguli, aceleași 50 rapoarte | `python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json` | 13.7 s |
+| findings held-out (șablon D, nefolosit la dezvoltare) | `python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json` | 9.7 s |
+| findings validare | `python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json` | 5.0 s |
+| extraction held-out | `python -m casegraph.bench.extraction data/heldout/test --out reports/verify/extraction_test.json` | 1.0 s |
+| forensics | `python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real` | 6.1 s |
+| Kleister agent AI + reguli, 50 rapoarte noi (270–320) | `python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json` | 14.1 s |
+| Kleister doar reguli, aceleași 50 rapoarte | `python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json` | 13.2 s |
 | coordinator, șase dosare | `python -c <script>` | 12.6 s |

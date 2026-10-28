@@ -4,7 +4,7 @@ import { AlertTriangle, BadgeCheck, Building2, Calculator, CheckCircle2, Landmar
 import { Panel } from '../ui'
 import { j } from '../http'
 
-const lei = (v: any) => v == null ? '–' : `${Number(v).toLocaleString('ro-RO', { maximumFractionDigits: 2 })} lei`
+const lei = (v: any) => v == null ? '–' : `${Number(v).toLocaleString('en-GB', { maximumFractionDigits: 2 })} lei`
 
 export default function AdjacentTab({ id }: { id: string }) {
   const [p, setP] = useState({ amount: 50000, months: 60, rate: 9.5, currency: 'RON', first_home: false })
@@ -87,7 +87,7 @@ export default function AdjacentTab({ id }: { id: string }) {
           <p className="mt-3 text-[11px] text-slate-400">Calcul orientativ (anuitate, dobândă fixă). Limitele DSTI: 40% în lei, 20% în valută, +5 puncte pentru prima locuință.</p>
         </Panel>
 
-        <Panel title="Sancțiuni internaționale" sub={`${s.source} · ${s.list_entries.toLocaleString('ro-RO')} nume`} right={<ShieldCheck size={16} className="text-slate-400" />}>
+        <Panel title="Sancțiuni internaționale" sub={`${s.source} · ${s.list_entries.toLocaleString('en-GB')} nume`} right={<ShieldCheck size={16} className="text-slate-400" />}>
           {s.hits.length === 0
             ? <div className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-[13px] text-emerald-800"><ShieldCheck size={16} /> Nicio potrivire pentru: {s.screened.join(', ')}</div>
             : s.hits.map((h: any, i: number) => <div key={i} className="mb-1 flex items-center gap-2 rounded-xl bg-rose-50 p-3 text-[13px] text-rose-800"><ShieldX size={16} /><b>{h.query}</b> ≈ {h.match} <span className="ml-auto text-[11px]">{h.ref} · {h.programme} · {Math.round(h.score * 100)}%</span></div>)}

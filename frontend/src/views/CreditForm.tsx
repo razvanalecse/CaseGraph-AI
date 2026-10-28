@@ -8,7 +8,7 @@ const STATUS: Record<string, string> = {
   verificat: 'bg-emerald-50 text-emerald-700 ring-emerald-200', 'de confirmat': 'bg-amber-50 text-amber-800 ring-amber-200',
   calculat: 'bg-brand-50 text-brand-700 ring-brand-200', lipsă: 'bg-slate-100 text-slate-500 ring-slate-200',
 }
-const money = (v: string, cur?: string) => `${Number(v).toLocaleString('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur ?? 'RON'}`
+const money = (v: string, cur?: string) => `${Number(v).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur ?? 'RON'}`
 const show = (f: any) => f.value == null ? '—' : f.kind === 'money' ? money(f.value, f.currency) : f.kind === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(f.value) ? f.value.split('-').reverse().join('.') : String(f.value)
 
 // The bank's credit application, filled from the verified case: what used to be retyped by hand.

@@ -16,9 +16,9 @@ function left(due: string | null, now: number) {
   if (!due) return { text: '–', tone: 'text-slate-400', pct: 0 }
   const ms = new Date(due).getTime() - now
   const h = Math.floor(Math.abs(ms) / 3.6e6), m = Math.floor((Math.abs(ms) % 3.6e6) / 6e4)
-  const text = ms < 0 ? `depășit cu ${h} h ${m} min` : h >= 24 ? `${Math.floor(h / 24)} z ${h % 24} h` : `${h} h ${String(m).padStart(2, '0')} min`
+  const text = ms < 0 ? `overdue by ${h} h ${m} min` : h >= 24 ? `${Math.floor(h / 24)} d ${h % 24} h` : `${h} h ${String(m).padStart(2, '0')} min`
   const tone = ms < 0 ? 'text-rose-600' : ms < 4 * 3.6e6 ? 'text-amber-600' : 'text-emerald-700'
-  return { text: ms < 0 ? text : `rămas ${text}`, tone, pct: Math.max(0, Math.min(1, ms / (24 * 3.6e6))) }
+  return { text: ms < 0 ? text : `${text} remaining`, tone, pct: Math.max(0, Math.min(1, ms / (24 * 3.6e6))) }
 }
 
 export default function QueueBoard({ user, onOpen }: { user: any; onOpen: (id: string) => void }) {

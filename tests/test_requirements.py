@@ -13,6 +13,13 @@ from casegraph.pipeline import run_case
 SYN = Path(__file__).resolve().parents[1] / "data" / "synthetic"
 
 
+def _coborrower_name() -> str:
+    """The co-borrower of c01-00-m, as printed on their identity record (the generator picks them)."""
+    from casegraph.extract.pdf_parser import extract_document
+    e = extract_document("c", Path(__file__).resolve().parents[1] / "data/synthetic/checklist/c01-00-m/docs/06_id_record_codebitor.pdf")
+    return next(c.value for c in e.claims if c.key == "person_name").title()
+
+
 @pytest.fixture(autouse=True)
 def _db(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "DB_PATH", tmp_path / "r.db")
@@ -53,7 +60,8 @@ def test_statement_present_but_failing_the_cross_checks_is_incomplete_without_ja
 def test_coborrower_documents_are_attributed_and_kept_out_of_the_holder_checks():
     res, r, d = _run(SYN / "checklist" / "c01-00-m")
     assert res.routing == "clear" and all(f.status.value == "consistent" for f in res.findings if f.rule_id == "R02")
-    assert [p["name"] for p in res.report["coborrowers"]] == ["Ionescu Florin"]
+    co = _coborrower_name()
+    assert [p["name"] for p in res.report["coborrowers"]] == [co]
     ev = rq.evaluate("c01-00-m", r, d)
     roles = {p["role"] for p in ev["profile"]["participants"]}
     assert roles == {"titular", "codebitor"}
@@ -61,7 +69,7 @@ def test_coborrower_documents_are_attributed_and_kept_out_of_the_holder_checks()
     assert owners["06_id_record_codebitor.pdf"] == "CNP" and owners["05_bank_statement.pdf"] == "nume"
     assert _item(ev, "extras_cont", "Codebitor")["status"] == "lipsa" and _item(ev, "extras_cont")["status"] == "indeplinita"
     text = rq.consolidated_request(ev)
-    assert "Codebitor Ionescu Florin" in text and "Titular" not in text and text.count("Extras de cont") == 1
+    assert f"Codebitor {co}" in text and "Titular" not in text and text.count("Extras de cont") == 1
 
 
 def test_refinancing_profile_adds_manual_items_until_the_analyst_confirms_them():
@@ -94,7 +102,7 @@ def test_api_flow(monkeypatch):
         ev = api.get("/api/cases/c01-00-m/checklist").json()
         assert len(ev["profile"]["participants"]) == 2 and ev["request_text"]
         r = api.post("/api/cases/c01-00-m/checklist/request").json()
-        assert r["request"]["kind"] == "checklist" and "Ionescu Florin" in r["request"]["message"]
+        assert r["request"]["kind"] == "checklist" and _coborrower_name() in r["request"]["message"]
         parts = ev["profile"]["participants"]
         assert api.put("/api/cases/c01-00-m/checklist/profile", json={"product": "refinantare", "stage": "preaprobare",
                                                                         "participants": parts}).status_code == 200

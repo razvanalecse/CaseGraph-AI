@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AlertTriangle, CheckCircle2, FileBadge, Lock, Printer, ShieldCheck, Users, XCircle } from 'lucide-react'
 import { j } from '../http'
 
-const pct = (v: number | null | undefined, d = 1) => v == null ? '–' : `${(v * 100).toLocaleString('ro-RO', { minimumFractionDigits: d, maximumFractionDigits: d })}%`
+const pct = (v: number | null | undefined, d = 1) => v == null ? '–' : `${(v * 100).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d })}%`
 const tone = (v: number) => v >= 0.95 ? 'text-emerald-700' : v >= 0.85 ? 'text-slate-900' : 'text-amber-700'
 
 function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
@@ -48,7 +48,7 @@ export default function ModelCard() {
       <div className="flex flex-wrap items-end gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-[24px] font-semibold tracking-tight text-slate-900"><FileBadge size={22} className="text-brand-600 print:hidden" />Fișa modelului</h1>
-          <p className="mt-1 text-sm text-slate-500">{c.name} · versiunea {c.version} · generată la {new Date(c.date).toLocaleDateString('ro-RO')} din rapoartele de evaluare</p>
+          <p className="mt-1 text-sm text-slate-500">Capabilities, performance and human oversight.</p>
         </div>
         <div className="ml-auto flex gap-2 print:hidden">
           <a href="/api/executive.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"><FileBadge size={15} /> Raport pentru conducere</a>
@@ -96,7 +96,7 @@ export default function ModelCard() {
             <div className="text-[13px] font-semibold text-slate-800">{ev.synthetic.title}</div>
             <div className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-4 print:grid-cols-4">
               {[['Verdict corect pe verificare', pct(ev.synthetic.status_accuracy, 2)], ['Alarme false', pct(ev.synthetic.false_positive_rate, 2)],
-                ['Probleme reale găsite', pct(ev.synthetic.flag_recall)], ['Timp pe dosar', `${ev.synthetic.ms_per_case.toLocaleString('ro-RO')} ms`]].map(([l, v]) => (
+                ['Probleme reale găsite', pct(ev.synthetic.flag_recall)], ['Timp pe dosar', `${ev.synthetic.ms_per_case.toLocaleString('en-GB')} ms`]].map(([l, v]) => (
                 <div key={l} className="rounded-xl bg-slate-50 p-3 print:bg-white"><div className="text-[11px] text-slate-500">{l}</div><div className="text-lg font-bold tabular text-slate-900">{v}</div></div>))}
             </div>
             <div className="mt-1 text-[11.5px] text-slate-400">{ev.synthetic.cases} dosare, {ev.synthetic.findings} verificări. Alarme false: cu cât mai mic, cu atât mai bine.</div>
@@ -105,7 +105,7 @@ export default function ModelCard() {
             <div className="text-[13px] font-semibold text-slate-800">Documente scanate (aceleași dosare, citite cu OCR local)</div>
             <div className="mt-2 grid gap-2 md:grid-cols-3 print:grid-cols-3">{ev.scans.map((s: any) => (
               <div key={s.quality} className="rounded-xl bg-slate-50 p-3 print:bg-white"><div className="text-[11px] text-slate-500">{s.quality}</div>
-                <div className={`text-lg font-bold tabular ${tone(s.accuracy)}`}>{pct(s.accuracy)}</div><div className="text-[11.5px] text-slate-500">{s.wrong} valori greșite din {s.total.toLocaleString('ro-RO')}</div></div>))}</div>
+                <div className={`text-lg font-bold tabular ${tone(s.accuracy)}`}>{pct(s.accuracy)}</div><div className="text-[11.5px] text-slate-500">{s.wrong} valori greșite din {s.total.toLocaleString('en-GB')}</div></div>))}</div>
           </div>}
           {ev.forensics && <div>
             <div className="text-[13px] font-semibold text-slate-800">Documente editate</div>

@@ -306,7 +306,14 @@ document detection.
 ## Commands
 
 ```bash
-.venv/bin/python -m casegen.build --out data           # 78 synthetic cases (dev 39, val 13, held-out 26)
+.venv/bin/python -m casegen.build --out data           # 132 synthetic cases (dev 66, val 22, held-out 44), dated up to 28.10.2026
+.venv/bin/python -m casegen.forged_case --out data     # f01-00-m, edited certificate and payslip
+.venv/bin/python -m casegen.network --out data         # cross-case network scenario
+.venv/bin/python -m casegen.refinancing --out data     # r01-00-m, three loans to refinance
+.venv/bin/python -m casegen.property_case --out data   # p01-00-m, mortgage with property documents
+.venv/bin/python -m casegen.coborrower_case --out data # c01-00-m, holder and co-borrower
+.venv/bin/python -m casegen.tamper --out data/forensics  # forged copies of the held-out documents
+.venv/bin/python scripts/refresh_demo_db.py            # align the app database with regenerated documents
 .venv/bin/python -m casegen.validate data              # dataset checks
 .venv/bin/python -m casegraph.bench.extraction data/synthetic/val data/heldout/test
 .venv/bin/python -m casegraph.bench.findings data/synthetic/val --out reports/bench_val.json

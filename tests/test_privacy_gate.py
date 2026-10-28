@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1] / "data" / "synthetic" / "dev" / "s01
 def _upload(tmp_path, monkeypatch, anonymize, fictitious=False):
     monkeypatch.setattr(store, "DB_PATH", tmp_path / "g.db")
     files = [(p.name, p.read_bytes()) for p in sorted(ROOT.glob("*.pdf"))]
-    cid, _ = store.create_upload_case(files, date(2026, 8, 18), anonymize, [], "test", fictitious=fictitious)
+    cid, _ = store.create_upload_case(files, date.fromisoformat(__import__('json').loads((ROOT.parent / 'case.json').read_text())['case_date']), anonymize, [], "test", fictitious=fictitious)
     return cid
 
 

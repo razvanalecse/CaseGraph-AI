@@ -103,6 +103,8 @@ class LatentCase:
         )
 
 
+GENERATED = date(2026, 10, 28)              # dataset generation date: no case is dated after it
+
 def add_months(d: date, n: int) -> date:
     m = d.month - 1 + n
     return date(d.year + m // 12, m % 12 + 1, 1)
@@ -122,7 +124,10 @@ def sample_latent(case_id: str, seed: int, family: str, twin: bool, split: str, 
     first = rng.choice(FIRST_F if female else FIRST_M)
     last = rng.choice(LAST)
     birth = date(rng.randint(1970, 2000), rng.randint(1, 12), rng.randint(1, 28))
-    case_date = date(2026, rng.randint(3, 10), rng.randint(5, 20))
+    # The same two draws as before (names, amounts and scenarios stay identical); the case date falls in the
+    # three weeks up to the generation date, so no case looks older than the project.
+    month, day = rng.randint(3, 10), rng.randint(5, 20)
+    case_date = GENERATED - timedelta(days=(month * 31 + day) % 21)
     pay_month = add_months(date(case_date.year, case_date.month, 1), -2)
     start = date(rng.randint(2015, 2024), rng.randint(1, 12), 1) + timedelta(days=rng.randint(0, 20))
     signing = start - timedelta(days=rng.randint(7, 20))

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Bot, Copy, FileDown, FileSearch, Mail, Send, Sparkles, X } from 'lucide-react'
 import { api } from '../api'
+import { englishText } from '../i18n/translate'
 
 type Msg = { role: 'user' | 'ai'; text: string; meta?: string; warn?: string | null; cites?: string[] }
 const SUGGEST = ['De ce nu e închis dosarul?', 'Ce document trebuie cerut și de ce?', 'Explică diferența de salariu', 'Ce dovezi susțin explicația pentru R07?']
@@ -88,7 +89,7 @@ export function LetterModal({ id, open, onClose }: { id: string; open: boolean; 
               <div className="mb-2 text-[12px] text-slate-500">Subiect: <b className="text-slate-800">{l.subject}</b></div>
               <pre className="max-h-96 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-[13px] leading-relaxed text-slate-700">{l.body}</pre>
               <div className="mt-4 flex justify-end gap-2">
-                <button onClick={() => { navigator.clipboard.writeText(`${l.subject}\n\n${l.body}`); setCopied(true) }}
+                <button onClick={() => { navigator.clipboard.writeText(englishText(`${l.subject}\n\n${l.body}`)); setCopied(true) }}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-ink-900 px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-ink-800">
                   <Copy size={14} /> {copied ? 'Copiat' : 'Copiază textul'}
                 </button>

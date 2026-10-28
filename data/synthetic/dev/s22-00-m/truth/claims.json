@@ -30,8 +30,8 @@
     "doc_file": "01_id_record.pdf",
     "doc_type": "id_record",
     "key": "id_valid_until",
-    "value": "2030-06-06",
-    "printed": "6 iunie 2030",
+    "value": "2031-01-22",
+    "printed": "22 ianuarie 2031",
     "currency": null,
     "basis": null
   },
@@ -156,8 +156,8 @@
     "doc_file": "03_salary_certificate.pdf",
     "doc_type": "salary_certificate",
     "key": "reference_month",
-    "value": "2026-01",
-    "printed": "ianuarie 2026",
+    "value": "2026-08",
+    "printed": "august 2026",
     "currency": null,
     "basis": null
   },
@@ -174,8 +174,8 @@
     "doc_file": "03_salary_certificate.pdf",
     "doc_type": "salary_certificate",
     "key": "issue_date",
-    "value": "2026-02-20",
-    "printed": "20 februarie 2026",
+    "value": "2026-10-08",
+    "printed": "8 octombrie 2026",
     "currency": null,
     "basis": null
   },
@@ -219,8 +219,8 @@
     "doc_file": "04_payslip.pdf",
     "doc_type": "payslip",
     "key": "pay_month",
-    "value": "2026-01",
-    "printed": "ianuarie 2026",
+    "value": "2026-08",
+    "printed": "august 2026",
     "currency": null,
     "basis": null
   },
@@ -291,8 +291,8 @@
     "doc_file": "05_bank_statement.pdf",
     "doc_type": "bank_statement",
     "key": "period_start",
-    "value": "2026-01-01",
-    "printed": "1 ianuarie 2026",
+    "value": "2026-08-01",
+    "printed": "1 august 2026",
     "currency": null,
     "basis": null
   },
@@ -300,8 +300,8 @@
     "doc_file": "05_bank_statement.pdf",
     "doc_type": "bank_statement",
     "key": "period_end",
-    "value": "2026-02-28",
-    "printed": "28 februarie 2026",
+    "value": "2026-09-30",
+    "printed": "30 septembrie 2026",
     "currency": null,
     "basis": null
   },
@@ -318,8 +318,8 @@
     "doc_file": "05_bank_statement.pdf",
     "doc_type": "bank_statement",
     "key": "closing_balance",
-    "value": "2928.26",
-    "printed": "2928.26",
+    "value": "3845.58",
+    "printed": "3845.58",
     "currency": "RON",
     "basis": null
   }

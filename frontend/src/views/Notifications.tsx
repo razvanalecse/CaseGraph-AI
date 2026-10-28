@@ -10,7 +10,7 @@ const KIND: Record<string, [any, string]> = {
 }
 const ago = (t: string) => {
   const m = Math.round((Date.now() - new Date(t).getTime()) / 60000)
-  return m < 1 ? 'acum' : m < 60 ? `acum ${m} min` : m < 1440 ? `acum ${Math.round(m / 60)} h` : new Date(t).toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' })
+  return m < 1 ? 'acum' : m < 60 ? `acum ${m} min` : m < 1440 ? `acum ${Math.round(m / 60)} h` : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 }
 import { j, post } from '../http'
 

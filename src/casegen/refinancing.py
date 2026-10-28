@@ -12,7 +12,7 @@ import argparse
 import json
 import random
 import shutil
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -26,11 +26,11 @@ BASE = "s01-00-m"
 CASE_ID = "r01-00-m"
 LOANS = [
     {"lender": "Banca Alfa Test S.A.", "number": "CR-2021/04512", "date": date(2021, 3, 15), "principal": Decimal("60000"),
-     "purpose": "nevoi personale", "balance": Decimal("31240.55"), "letter": date(2026, 8, 10)},
+     "purpose": "nevoi personale", "balance": Decimal("31240.55"), "letter_age": 8},
     {"lender": "Banca Beta Test S.A.", "number": "CC-778201", "date": date(2023, 9, 1), "principal": Decimal("12000"),
-     "purpose": "card de credit", "balance": Decimal("8730.10"), "letter": date(2026, 6, 20)},
+     "purpose": "card de credit", "balance": Decimal("8730.10"), "letter_age": 59},
     {"lender": "IFN Gama Credit Test S.A.", "number": "IMP-2024/0889", "date": date(2024, 2, 12), "principal": Decimal("15000"),
-     "purpose": "nevoi personale", "balance": Decimal("11402.00"), "letter": date(2026, 8, 12), "letter_iban_differs": True},
+     "purpose": "nevoi personale", "balance": Decimal("11402.00"), "letter_age": 6, "letter_iban_differs": True},
 ]
 
 
@@ -61,7 +61,9 @@ def build(out: Path) -> Path:
     holder = {"name": "Stoica Ana", "cnp": "2900528284736"}
     rng = random.Random(20261028)
     files = []
+    case_date = date.fromisoformat(meta["case_date"])
     for i, ln in enumerate(LOANS, start=1):
+        ln = ln | {"letter": case_date - timedelta(days=ln["letter_age"])}       # balance letters dated relative to the case
         iban = ro.make_iban(rng)
         common = [("Împrumutat", holder["name"]), ("CNP", holder["cnp"]), ("Creditor", ln["lender"]),
                   ("Contract nr", ln["number"]), ("Data acordării", ro.fmt_date(ln["date"], "dot"))]

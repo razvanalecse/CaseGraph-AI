@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-05",
+    "booked_on": "2026-08-05",
     "amount": "-240.03",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -9,15 +9,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-12",
+    "booked_on": "2026-08-12",
     "amount": "12185.00",
     "currency": "RON",
     "counterparty": "TEHNOPLUS SISTEME SRL",
-    "description": "PLATA DREPTURI SALARIALE MAI"
+    "description": "PLATA DREPTURI SALARIALE IUL"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-13",
+    "booked_on": "2026-08-13",
     "amount": "-311.39",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-21",
+    "booked_on": "2026-08-21",
     "amount": "-285.07",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-04",
+    "booked_on": "2026-09-03",
     "amount": "-469.16",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -41,7 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-10",
+    "booked_on": "2026-09-09",
     "amount": "-304.23",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -49,15 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-10",
-    "amount": "12185.00",
-    "currency": "RON",
-    "counterparty": "T.S. SRL",
-    "description": "PLATA SAL IUN"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-11",
+    "booked_on": "2026-09-10",
     "amount": "-733.41",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -65,7 +57,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-13",
+    "booked_on": "2026-09-10",
+    "amount": "12185.00",
+    "currency": "RON",
+    "counterparty": "T.S. SRL",
+    "description": "PLATA SAL AUG"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-12",
     "amount": "-34.25",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-16",
+    "booked_on": "2026-09-15",
     "amount": "-558.07",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-16",
+    "booked_on": "2026-09-15",
     "amount": "-348.30",
     "currency": "RON",
     "counterparty": "OPERATOR TELECOM TEST",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-20",
+    "booked_on": "2026-09-19",
     "amount": "-491.83",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -97,7 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-21",
+    "booked_on": "2026-09-20",
     "amount": "-19.28",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -105,7 +105,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-28",
+    "booked_on": "2026-09-27",
     "amount": "-289.54",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -113,7 +113,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-31",
+    "booked_on": "2026-09-30",
     "amount": "-538.20",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",

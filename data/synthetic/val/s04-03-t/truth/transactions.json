@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-01",
+    "booked_on": "2026-08-01",
     "amount": "-610.13",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-03",
+    "booked_on": "2026-08-03",
     "amount": "-189.29",
     "currency": "RON",
     "counterparty": "ATM BANCA EXEMPLU",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-07",
+    "booked_on": "2026-08-07",
     "amount": "-123.65",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-08",
+    "booked_on": "2026-08-08",
     "amount": "-268.85",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -33,15 +33,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-09",
+    "booked_on": "2026-08-09",
     "amount": "9664.00",
     "currency": "RON",
     "counterparty": "LUMEN CONSULT SA",
-    "description": "SALARIU APR 2026"
+    "description": "SALARIU IUL 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-11",
+    "booked_on": "2026-08-11",
     "amount": "-435.24",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -49,7 +49,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-23",
+    "booked_on": "2026-08-23",
     "amount": "-533.66",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -57,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-25",
+    "booked_on": "2026-08-25",
     "amount": "-526.01",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -65,7 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-05-26",
+    "booked_on": "2026-08-26",
     "amount": "-371.78",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-01",
+    "booked_on": "2026-09-01",
     "amount": "-232.49",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-02",
+    "booked_on": "2026-09-02",
     "amount": "-322.36",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-09",
+    "booked_on": "2026-09-09",
     "amount": "-267.35",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -97,15 +97,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-11",
+    "booked_on": "2026-09-11",
     "amount": "9664.00",
     "currency": "RON",
     "counterparty": "LUMEN CONSULT SA",
-    "description": "SALARIU MAI 2026"
+    "description": "SALARIU AUG 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-13",
+    "booked_on": "2026-09-13",
     "amount": "-833.34",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -113,7 +113,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-15",
+    "booked_on": "2026-09-15",
     "amount": "-76.65",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -121,7 +121,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-20",
+    "booked_on": "2026-09-20",
     "amount": "-632.62",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -129,7 +129,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-27",
+    "booked_on": "2026-09-27",
     "amount": "-733.94",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -137,7 +137,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-06-28",
+    "booked_on": "2026-09-28",
     "amount": "-708.52",
     "currency": "RON",
     "counterparty": "CONT ECONOMII PROPRIU",

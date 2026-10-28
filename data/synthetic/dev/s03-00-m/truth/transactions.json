@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-01",
+    "booked_on": "2026-08-01",
     "amount": "-66.99",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-03",
+    "booked_on": "2026-08-03",
     "amount": "-523.13",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-08",
+    "booked_on": "2026-08-08",
     "amount": "-233.00",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-12",
+    "booked_on": "2026-08-12",
     "amount": "-744.49",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -33,15 +33,23 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-12",
-    "amount": "3491.00",
+    "booked_on": "2026-08-12",
+    "amount": "-573.35",
     "currency": "RON",
-    "counterparty": "LUMEN CONSULT SRL",
-    "description": "REST PLATA SALARIU IUN"
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-14",
+    "booked_on": "2026-08-12",
+    "amount": "3491.00",
+    "currency": "RON",
+    "counterparty": "LUMEN CONSULT SRL",
+    "description": "REST PLATA SALARIU IUL"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-14",
     "amount": "-52.75",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -49,7 +57,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-16",
+    "booked_on": "2026-08-16",
     "amount": "-886.74",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -57,15 +65,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-18",
-    "amount": "-521.68",
-    "currency": "RON",
-    "counterparty": "OPERATOR TELECOM TEST",
-    "description": "FACTURA TELEFONIE"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-19",
+    "booked_on": "2026-08-19",
     "amount": "-579.91",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
@@ -73,7 +73,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-26",
+    "booked_on": "2026-08-26",
     "amount": "-318.22",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -81,7 +81,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-26",
+    "booked_on": "2026-08-26",
     "amount": "2345.00",
     "currency": "RON",
     "counterparty": "LUMEN CONSULT SRL",
@@ -89,7 +89,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-29",
+    "booked_on": "2026-08-29",
     "amount": "-718.24",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -97,7 +97,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-30",
+    "booked_on": "2026-08-30",
     "amount": "-429.11",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -105,7 +105,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-31",
+    "booked_on": "2026-08-31",
     "amount": "-360.69",
     "currency": "RON",
     "counterparty": "FURNIZOR ENERGIE TEST",
@@ -113,15 +113,15 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-09",
+    "booked_on": "2026-09-09",
     "amount": "3475.00",
     "currency": "RON",
     "counterparty": "LUMEN CONSULT SRL",
-    "description": "LICHIDARE SAL IUL 2026"
+    "description": "LICHIDARE SAL AUG 2026"
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-13",
+    "booked_on": "2026-09-13",
     "amount": "-454.07",
     "currency": "RON",
     "counterparty": "MAGAZIN ALIMENTAR NR 12",
@@ -129,18 +129,18 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-17",
+    "booked_on": "2026-09-15",
+    "amount": "-521.68",
+    "currency": "RON",
+    "counterparty": "OPERATOR TELECOM TEST",
+    "description": "FACTURA TELEFONIE"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-17",
     "amount": "-744.69",
     "currency": "RON",
     "counterparty": "BENZINARIA NR 4",
     "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-31",
-    "amount": "-367.69",
-    "currency": "RON",
-    "counterparty": "FURNIZOR ENERGIE TEST",
-    "description": "FACTURA UTILITATI"
   }
 ]

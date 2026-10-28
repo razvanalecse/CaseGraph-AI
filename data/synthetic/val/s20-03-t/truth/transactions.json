@@ -1,7 +1,7 @@
 [
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-01",
+    "booked_on": "2026-08-01",
     "amount": "-356.69",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -9,7 +9,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-01",
+    "booked_on": "2026-08-01",
     "amount": "-181.08",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -17,7 +17,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-01",
+    "booked_on": "2026-08-01",
     "amount": "-123.91",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
@@ -25,7 +25,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-05",
+    "booked_on": "2026-08-05",
     "amount": "-796.05",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -33,7 +33,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-11",
+    "booked_on": "2026-08-11",
     "amount": "-881.63",
     "currency": "RON",
     "counterparty": "FARMACIA CENTRAL",
@@ -41,55 +41,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-12",
-    "amount": "11244.00",
-    "currency": "RON",
-    "counterparty": "VECTRA INDUSTRIAL SRL",
-    "description": "PLATA DREPTURI SALARIALE IUN"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-16",
-    "amount": "-750.60",
-    "currency": "RON",
-    "counterparty": "CONT ECONOMII PROPRIU",
-    "description": "TRANSFER"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-30",
-    "amount": "-575.44",
-    "currency": "RON",
-    "counterparty": "BENZINARIA NR 4",
-    "description": "PLATA CARD POS"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-30",
-    "amount": "-364.59",
-    "currency": "RON",
-    "counterparty": "ATM BANCA EXEMPLU",
-    "description": "RETRAGERE NUMERAR ATM"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-07-31",
-    "amount": "-736.95",
-    "currency": "RON",
-    "counterparty": "ATM BANCA EXEMPLU",
-    "description": "RETRAGERE NUMERAR ATM"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-05",
-    "amount": "-616.47",
-    "currency": "RON",
-    "counterparty": "CONT ECONOMII PROPRIU",
-    "description": "TRANSFER"
-  },
-  {
-    "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-08",
+    "booked_on": "2026-08-12",
     "amount": "11244.00",
     "currency": "RON",
     "counterparty": "VECTRA INDUSTRIAL SRL",
@@ -97,7 +49,55 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-10",
+    "booked_on": "2026-08-16",
+    "amount": "-750.60",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-30",
+    "amount": "-575.44",
+    "currency": "RON",
+    "counterparty": "BENZINARIA NR 4",
+    "description": "PLATA CARD POS"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-30",
+    "amount": "-364.59",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-08-31",
+    "amount": "-736.95",
+    "currency": "RON",
+    "counterparty": "ATM BANCA EXEMPLU",
+    "description": "RETRAGERE NUMERAR ATM"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-05",
+    "amount": "-616.47",
+    "currency": "RON",
+    "counterparty": "CONT ECONOMII PROPRIU",
+    "description": "TRANSFER"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-08",
+    "amount": "11244.00",
+    "currency": "RON",
+    "counterparty": "VECTRA INDUSTRIAL SRL",
+    "description": "PLATA DREPTURI SALARIALE AUG"
+  },
+  {
+    "doc_file": "05_bank_statement.pdf",
+    "booked_on": "2026-09-10",
     "amount": "-11244.00",
     "currency": "RON",
     "counterparty": "VECTRA INDUSTRIAL SRL",
@@ -105,7 +105,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-12",
+    "booked_on": "2026-09-12",
     "amount": "11244.00",
     "currency": "RON",
     "counterparty": "VECTRA INDUSTRIAL SRL",
@@ -113,7 +113,7 @@
   },
   {
     "doc_file": "05_bank_statement.pdf",
-    "booked_on": "2026-08-30",
+    "booked_on": "2026-09-30",
     "amount": "-257.47",
     "currency": "RON",
     "counterparty": "LEASING TEST IFN",
