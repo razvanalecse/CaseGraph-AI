@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgQ7vHN6yNYqhbrBPpM2w",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Barnabas Fund",
+    "line": 1
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "14585140.00",
+    "line": 91
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "14585140.00",
+    "line": 230
+   },
+   {
+    "key": "net_result",
+    "value": "0.00",
+    "line": 47
+   }
+  ]
+ }
+}

@@ -1,0 +1,357 @@
+{
+ "what": "AI responses recorded during live runs on PUBLIC data (Kleister charity reports, dev-0 split, reports 240-320). They let anyone reproduce the agent numbers without an API key: make verify, or python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto",
+ "selected": "Only the files read by the current code when replaying the public and synthetic AI benchmarks. Every other file in replay/ stays out of git (older prompt versions, and anything from uploaded documents).",
+ "checked": {
+  "date": "2026-10-28",
+  "files": 90,
+  "personal_data_scan": "no CNP, Romanian IBAN, e-mail, phone, Romanian diacritics; no value found in data/real or data/uploads",
+  "content": "fields only: charity_name, charity_number, report_date, income, spending, net_result"
+ },
+ "files": {
+  "0b3079d5bc0f13a3f3abc342c41daaf2.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "13eeaedc130087d713a8a02a0c8a76ee.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "15b656ec30f7e960f2a9b7d6128656ee.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "184a55478518ee5824b8dab956d6d40d.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "18f3bbd26f3c66eb3074ea351ec691fc.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "1c7e9099f71abf954fa7077262405aa7.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "20d4f882dc4dd36be784b4d0a761573e.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "24ed7d6a517fed90a8ae6b88477796cd.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "2622cbe9cf0a6f8c01151a3351fee5b6.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "2f59e9d27dc20d7ebd5058f6b00c5964.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "307db376f51c8014d83336b9ffcb5f7d.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "35aba932f3b4a1eb590ca28c26ec711b.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "35d26e42ededf9d4afc8bf5e33b74c9a.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "370b6ebe6ccb62d87da385567ca18e30.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "3715ba607b4daef966e0dfcf42a5b85e.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "3a74b41a5f58c3f1ee3bd9116ad24a44.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "3c0d5af1c517a4d5e213a6bd3e6cbd57.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "411d4f03219122f0fc1f556e223d1363.json": [
+   "kleister 240-270 vision=auto"
+  ],
+  "44015740ed1ab4918157f03d5607ce27.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "492148a3364a2772c30059f58397fb4d.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "495417e5895836f9e6f39abc34f5c3e7.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "498b07b8e6391a6b4143ac1113e93432.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "4cf1444e4b4e777298da18d9aa557ff2.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "531490f1c0afc2493697995d262adedd.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "59467cdfbf8c3071057a65d48401b08e.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "59a008598fd5fd9ca66791e29394646a.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "5ab07fb9622a670b869ec2908775a7e0.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "5b07f6d7ec809b571d983b981060ca2e.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "5b4f98222f4241fed4677ca29924a37c.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "664b09f610568b6489f9ff16b1a28cae.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "675fe0bfa036ca8de28fff60a55f02c9.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "678a111e477c30bcefa374557f5c7863.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "67e5a635f4ff900b142746bb2a314e3c.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "6ba8392fc6fd2fd3efa08cb0cf13517b.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "6cecf3870e0a98aae23e41d441614966.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "775189ac710869f18cc743e474bd1d5d.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "7a043d5f171b2e9662097ce54c0c8d15.json": [
+   "kleister 240-270 vision=auto"
+  ],
+  "805e805f7e34068c66a1b28f82468520.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "832cb5afb998ff609d9b00876f9ab58a.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "8362c13b7f6ed52fb4a336c534af4e6c.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "8bb893abf3a6ac23c57c98b8541fa1f9.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "8ee0f76cc3036785a923f0eade120856.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "8f2d0f32945e576d304a5efb7b48da06.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "8fa6dde75df8c8460e7999f745b618d5.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "9028f865b6a232f756700dfc884bdcf3.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "91ab00a82dcbe88aa3b2dfb26acb0951.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "93a5989d0bc46821ecee1407652e5597.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "99a7c5c1e9932f47399793790a819d51.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "99f0a5b393eb5ce9aa4bb11bfc68db3c.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "a0f698e354673aa9e6d207f70460c983.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "a3719e1d588bf5a66772b19002fbb5fc.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "a6706d84a06dff5b96670c72a55f9ca4.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "ab9ea4937a7a61f16f7e3caa2c5dd03c.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "ad2af28a5d027eb1844b2b96f80b5879.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "ae2c99d2c4945d09fd50f0e6089f048c.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "af034255dd938db995627e08474bcfd0.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "aff77a2ffec34cc25489f9f23fe65348.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "b1636d78b07614e179a93908ee01752b.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "b488c682b934cdd6a83ef3d704aa6dd2.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "bde70ef7e2552fb69723301e60695e02.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "bf29a7de1874898603351f44a1ee9c3b.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "c10f92f45c9f5d9e51ff273ee90d3af5.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "c2497956f1e079a35c8e04b884afaf64.json": [
+   "kleister 240-270 vision=auto"
+  ],
+  "c57ef07c0e157511cee842ba769f0865.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "c5bb99a15f15ab634aec39c4bc9d0d0a.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "d2126df8a5aceb2506881493b0cd8d00.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "d51724f68dfb50edf577303f8a436122.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "da744a5ce6aacb5a9d35566dbb1bf0c7.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "dbe3a514a5fe478d780b62b69d5e8dc4.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "dbf2b59c44023b54033d339998ed860f.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "dc895c624251ce80dd6bc7d4d99b8a77.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "de2e29cbafe84dc30c15b4cba69bc4b5.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "de5bfa2ad299b34064469a195e32a64f.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "de82294bc6d7c9215bbed1c8c3342f78.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "e0b7819e778a30e5b80c9f920c02f9f6.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "e1c440be29a277536c16b059c44c44a0.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "e2add95ecb15a68f3920226d8b72d0e2.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "e37fc75bcc92b98d122e789ae4337b15.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "e52506e657e4f6b4a20a38d4133e41fb.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "e65d223476ab0532704222e4baee5d61.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "e702885e437feac395b1481e7faf14a5.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "ea5751e7c37c884d121c43293310fe63.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "ea67b06a46ecb57e08d384360f3ecf85.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "eba3ad57d2e4f2f8b710b756e6bb359c.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "ed879a4172efe4bcbe7b3d7ac181d4ac.json": [
+   "kleister 270-320 vision=auto"
+  ],
+  "f144814c3d5327ef1c8bcf08e04d0251.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "f79fa0ba66f7f18d76a84b13f09a7293.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ],
+  "f88057a7e2e2dbc491a8ee99dbb40edc.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "f8a21db8cb0b68928fe4d2fce0413cd4.json": [
+   "kleister 240-270 vision=auto",
+   "kleister 240-270 vision=off"
+  ],
+  "fbca210db1d5936295b42a5dd27b39fa.json": [
+   "kleister 270-320 vision=auto",
+   "kleister 270-320 vision=off"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgQ7riysNAEt3XxJuhgiV",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Unicorn Equestrian Centre",
+    "line": 39
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "150464.00",
+    "line": 90
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "161887.00",
+    "line": 106
+   },
+   {
+    "key": "net_result",
+    "value": "-11423.00",
+    "line": 122
+   }
+  ]
+ }
+}

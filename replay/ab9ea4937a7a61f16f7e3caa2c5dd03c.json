@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgRhzADpTcFA7Uat6GXFL",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "HOPE COMMUNITY CHURCH (WYMONDHAM)",
+    "line": 14
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "391596.00",
+    "line": 143
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "236159.00",
+    "line": 246
+   },
+   {
+    "key": "net_result",
+    "value": "155437.00",
+    "line": 247
+   }
+  ]
+ }
+}

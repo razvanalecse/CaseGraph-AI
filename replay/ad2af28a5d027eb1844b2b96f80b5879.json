@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgQ7uuB7vHx2Tjtkro3ds",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Selsdon Churches Neighbourhood Care",
+    "line": 3
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "42538.00",
+    "line": 109
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "50934.00",
+    "line": 146
+   },
+   {
+    "key": "net_result",
+    "value": "-8396.00",
+    "line": 149
+   }
+  ]
+ }
+}

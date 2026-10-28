@@ -1,0 +1,33 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgQ7ppYfsRdXxsyFsdB1j",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Christchurch Redbourn",
+    "line": 17
+   },
+   {
+    "key": "charity_number",
+    "value": "1153148",
+    "line": 20
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "127557.60",
+    "line": 91
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "123089.62",
+    "line": 107
+   },
+   {
+    "key": "net_result",
+    "value": "4467.98",
+    "line": 108
+   }
+  ]
+ }
+}

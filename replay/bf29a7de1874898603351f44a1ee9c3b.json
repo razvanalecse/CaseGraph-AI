@@ -1,0 +1,33 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgRhiBHND8XJcYTzti6rD",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Heartstart Malvern",
+    "line": 2
+   },
+   {
+    "key": "charity_number",
+    "value": "1170697",
+    "line": 2
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "11084.00",
+    "line": 17
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "10170.00",
+    "line": 31
+   },
+   {
+    "key": "net_result",
+    "value": "914.00",
+    "line": 32
+   }
+  ]
+ }
+}

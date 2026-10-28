@@ -1,0 +1,33 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgRhoyEyqfyz3xTNetZnv",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_number",
+    "value": "295296",
+    "line": 45
+   },
+   {
+    "key": "charity_name",
+    "value": "Acorn Under Fives",
+    "line": 41
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "140075.00",
+    "line": 22
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "138587.00",
+    "line": 70
+   },
+   {
+    "key": "net_result",
+    "value": "1488.00",
+    "line": 73
+   }
+  ]
+ }
+}

@@ -1,10 +1,13 @@
 PY=.venv/bin/python
 NODE_PATH_BIN=$(HOME)/.local/node/bin
 
-.PHONY: data test lint bench app dev ui verify verify-full
+.PHONY: data kleister test lint bench app dev ui verify verify-full
 
 data:            ## generate and validate the synthetic dataset
 	$(PY) -m casegen.build --out data && $(PY) -m casegen.validate data
+
+kleister:        ## public Kleister charity dataset (index + checksums); PDFs download on demand, checked by SHA-256
+	test -d data/external/kleister || git clone --depth 1 https://github.com/applicaai/kleister-charity data/external/kleister
 
 test:
 	.venv/bin/pytest -q

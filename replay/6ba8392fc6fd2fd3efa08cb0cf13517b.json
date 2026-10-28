@@ -1,0 +1,28 @@
+{
+ "model": "claude-opus-5-5",
+ "request_id": "req_011CgRhuhYqsL8vxAqTtC1hV",
+ "output": {
+  "fields": [
+   {
+    "key": "charity_name",
+    "value": "Cheltenham Ladies' College",
+    "line": 4
+   },
+   {
+    "key": "income_annually_in_british_pounds",
+    "value": "33107000.00",
+    "line": 84
+   },
+   {
+    "key": "spending_annually_in_british_pounds",
+    "value": "30287000.00",
+    "line": 108
+   },
+   {
+    "key": "net_result",
+    "value": "2820000.00",
+    "line": 114
+   }
+  ]
+ }
+}
