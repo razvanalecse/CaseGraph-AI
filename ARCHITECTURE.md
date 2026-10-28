@@ -73,7 +73,7 @@ Unelte: citire, citire cu AI, autenticitate, verificări încrucișate, angajato
 | **Agenți AI** (propun) | `extract/llm_extractor.py` (citire), `agents.py` (investigator, critic, raportor), `services.py` (copilot), `coordinator.py` (politica `llm`) |
 | **Acces AI** | `llm.py`: moduri `live` / `replay` / `off`, buget, înregistrare în `replay/` |
 | **Agenți de rutină** (fără AI plătit) | `adjacent.py` (cash-flow, eligibilitate BNR, sancțiuni UE, ANAF), `automations.py`, `bulk.py`, `intake.py`, `learning.py`, `nlq.py`, `client_assistant.py`, `credit_form.py` |
-| **Flux de lucru** | `workflow.py` (portal, cereri, reanaliză, diferențe), `requirements.py` + `config/requirements.yaml` (documente necesare pe produs, etapă și participant; codebitori), `case_network.py`, `counterfactual.py` |
+| **Flux de lucru** | `workflow.py` (portal, cereri, reanaliză, diferențe), `requirements.py` + `config/requirements.yaml` (documente necesare pe produs, etapă și participant; codebitori), `refinancing.py` (creditele de refinanțat, grupate și comparate), `case_network.py`, `counterfactual.py` |
 | **Guvernanță** | `security.py`, `privacy.py`, `anonymize.py`, `injection.py`, `integrations.py`, `monitoring.py`, `compliance.py`, `model_card.py`, `executive.py` |
 | **Stocare** | `store.py` (SQLite), `models.py` (model tipizat, sume ca `Decimal`) |
 | **Web** | `api.py` (aplicația, middleware de autentificare, CSRF și audit, pornire) + `routes/` |
@@ -99,7 +99,7 @@ Autentificarea, rolurile, CSRF-ul și auditul sunt aplicate o singură dată, î
 
 ## Reproductibilitate
 
-- **Fără AI:** totul e determinist. `make test` rulează 260 de teste în ~45 s.
+- **Fără AI:** totul e determinist. `make test` rulează 271 de teste în ~45 s.
 - **Situații neprevăzute:** `resilience.py` strică live, pe copii temporare, câte un lucru (fișier, ANAF, AI, text ascuns, document editat, date originale) și își verifică singur rezultatul; pagina `#/resilience`.
 - **Cu AI:** fiecare răspuns e salvat sub `replay/` după hash-ul cererii. În modul `replay`, aceleași cifre se refac fără rețea și fără cost.
 - **`make verify`:** reface testele și benchmark-urile, compară fiecare cifră cu raportul înregistrat și scrie `reports/verify/VERIFY.md`.

@@ -33,6 +33,14 @@ Fiecare cerință primește, pentru fiecare persoană, una dintre stările *înd
 
 **Titular și codebitori.** Fiecare act de identitate cu alt CNP aduce o persoană. Documentele sunt atribuite după CNP, apoi după nume, în orice ordine a cuvintelor. Un document care nu poate fi atribuit sigur nu e dat nimănui automat. Documentele codebitorului sunt scoase din verificările titularului, ca veniturile unor persoane diferite să nu fie combinate. Dosarul demo `c01-00-m` arată un titular complet și un codebitor căruia îi lipsesc fluturașul și extrasul.
 
+**Refinanțare.** Contractele de credit și adresele de refinanțare (adeverințele de sold) sunt recunoscute și citite automat: creditor, număr și dată contract, sumă, destinație, titular, CNP, cont de rambursare, sold și data soldului. Documentele aceluiași credit sunt grupate după numărul contractului. Pentru fiecare credit, un tabel centralizator arată fiecare câmp cu documentul și pagina de unde vine și semnalează:
+- documente care se contrazic: număr de contract, creditor, titular, sumă, IBAN de rambursare;
+- un sold mai vechi de 30 de zile la data dosarului;
+- lipsa soldului, a IBAN-ului sau a numărului de contract;
+- un credit pe numele cuiva care nu e participant în dosar.
+
+Dosarul demo `r01-00-m` (generat cu `python -m casegen.refinancing`) are trei credite: unul complet, unul cu soldul vechi de 59 de zile și unul la care contractul și adresa dau IBAN-uri diferite. Cererea către client le numește pe fiecare: „Banca Beta Test S.A., contract CC-778201: o adresă de refinanțare nouă, cu soldul la zi…”.
+
 **Cererea consolidată.** Tot ce lipsește devine un singur mesaj către client, grupat pe persoană, fără repetiții și fără coduri interne; se trimite în portal cu un click.
 
 ## Cele 15 verificări

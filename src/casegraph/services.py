@@ -143,7 +143,8 @@ def _font(bold: bool = False) -> str:
 
 DOC_TYPE_RO = {"id_record": "Fișă de identificare", "employment_contract": "Contract de muncă", "salary_certificate": "Adeverință de venit",
                "payslip": "Fluturaș de salariu", "bank_statement": "Extras de cont", "addendum": "Act adițional",
-               "payment_confirmation": "Dovadă de plată", "unknown": "Necunoscut"}
+               "payment_confirmation": "Dovadă de plată", "loan_contract": "Contract de credit",
+               "refinancing_letter": "Adresă de refinanțare", "unknown": "Necunoscut"}
 STATUS_COLOR = {"consistent": "#047857", "explained": "#1d4ed8", "contradicted": "#be123c", "insufficient_evidence": "#b45309"}
 ROUTE_COLOR = {"clear": "#047857", "request_evidence": "#b45309", "human_review": "#be123c"}
 

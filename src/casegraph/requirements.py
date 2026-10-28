@@ -28,7 +28,10 @@ RULES = ROOT / "config" / "requirements.yaml"
 STATUS_RO = {"indeplinita": "îndeplinită", "lipsa": "lipsă", "incompleta": "incompletă",
              "necesita_confirmare": "necesită confirmare", "neaplicabila": "neaplicabilă"}
 DOC_RO = {"id_record": "fișa de identificare", "salary_certificate": "adeverința de venit", "payslip": "fluturașul de salariu",
-          "bank_statement": "extrasul de cont", "employment_contract": "contractul de muncă", "addendum": "actul adițional"}
+          "bank_statement": "extrasul de cont", "employment_contract": "contractul de muncă", "addendum": "actul adițional",
+          "loan_contract": "contractul de credit", "refinancing_letter": "adresa de refinanțare"}
+CHECK_RO = {"refinancing_documents": "contract de credit sau adresă de refinanțare, pentru fiecare credit",
+            "refinancing_balances": "sold la zi de cel mult 30 de zile, pentru fiecare credit"}
 FIELD_RO = {"person_name": "numele", "cnp": "CNP-ul", "id_valid_until": "data expirării", "employer_name": "angajatorul",
             "employer_cui": "CUI-ul angajatorului", "declared_income": "venitul", "issue_date": "data emiterii", "gross": "brutul",
             "net": "netul", "pay_month": "luna de plată", "iban": "IBAN-ul", "period_start": "începutul perioadei", "period_end": "sfârșitul perioadei"}
@@ -117,7 +120,8 @@ def profile(case_id: str, result: dict) -> dict:
     parts += [p for c, p in saved.items() if c not in {d["cnp"] for d in detected}]       # declared, no document yet
     if parts and not any(p["role"] == "titular" for p in parts):
         parts[0]["role"] = "titular"
-    return {"product": stored.get("product", "nevoi_personale"), "stage": stored.get("stage", "preaprobare"), "participants": parts,
+    has_loans = any(d["doc_type"] in ("loan_contract", "refinancing_letter") for d in result["documents"])
+    return {"product": stored.get("product", "refinantare" if has_loans else "nevoi_personale"), "stage": stored.get("stage", "preaprobare"), "participants": parts,
             "saved": bool(row), "updated_at": row["updated_at"] if row else None, "updated_by": row["updated_by"] if row else None}
 
 
@@ -197,14 +201,17 @@ def evaluate(case_id: str, result: dict, case_date: date) -> dict:
     owners = attribute(result, parts)
     claims = _claims_by_doc(result)
     conf = _confirmations(case_id)
+    from casegraph import refinancing
+    loans_ = refinancing.loans(result, case_date, parts)
     items = []
     targets = lambda req: [None] if req.get("scope") == "case" else parts
     for req in r["requirements"]:
         for part in targets(req):
             key = part["cnp"] if part else "dosar"
             item = {"req_id": req["id"], "label": req["label"], "level": req.get("level", "required"), "source": req.get("source", ""),
-                    "participant": key, "who": (f"{r['roles'][part['role']]} {part['name']}".strip() if part else "Dosar"),
-                    "alternatives": [a.get("manual") or DOC_RO.get(a["doc"], a["doc"]) for a in req["alternatives"]], "evidence": []}
+                    "participant": key, "who": (f"{r['roles'][part['role']]} {part['name']}".strip() if part else "Pentru dosar"),
+                    "alternatives": [a.get("manual") or CHECK_RO.get(a.get("check")) or DOC_RO.get(a["doc"], a["doc"]) for a in req["alternatives"]],
+                    "evidence": []}
             if not _applies(req, prof, part):
                 items.append(item | {"status": "neaplicabila", "reason": "nu se aplică acestui profil"})
                 continue
@@ -217,6 +224,12 @@ def evaluate(case_id: str, result: dict, case_date: date) -> dict:
             for alt in req["alternatives"]:
                 if alt.get("manual"):
                     outcomes.append(("necesita_confirmare", f"de confirmat de analist: {alt['manual']}", []))
+                    continue
+                if alt.get("check"):
+                    st, lines = _loan_check(alt["check"], loans_)
+                    outcomes.append(st)
+                    if lines:
+                        item["client_lines"] = lines
                     continue
                 typed = [d for d in result["documents"] if d["doc_type"] == alt["doc"]]
                 mine = [d for d in typed if part is None or owners[d["doc_id"]]["owner"] == key]
@@ -240,7 +253,24 @@ def evaluate(case_id: str, result: dict, case_date: date) -> dict:
     counts = {s: sum(i["status"] == s for i in items) for s in STATUS_RO}
     docs = [{"doc_id": d["doc_id"], "filename": d["filename"], "doc_type": d["doc_type"], **owners[d["doc_id"]]} for d in result["documents"]]
     return {"profile": prof, "options": {k: r[k] for k in ("products", "stages", "roles", "incomes")}, "items": items, "counts": counts,
-            "complete": not open_required, "open_required": len(open_required), "documents": docs, "status_ro": STATUS_RO}
+            "complete": not open_required, "open_required": len(open_required), "documents": docs, "status_ro": STATUS_RO,
+            "loans": loans_, "loan_totals": refinancing.totals(loans_)}
+
+
+def _loan_check(kind: str, loans_: list[dict]) -> tuple[tuple[str, str, list], list[str]]:
+    """One verdict over all existing loans; the client lines name each loan that still needs something."""
+    if not loans_:
+        return ("lipsa", "lipsește contractul de credit sau adresa de refinanțare", []), []
+    area = "balance" if kind == "refinancing_balances" else "documents"
+    bad = [(x, [p for p in x["problems"] if p["area"] == area]) for x in loans_]
+    bad = [(x, ps) for x, ps in bad if ps]
+    docs = [d for x in loans_ for d in x["documents"]]
+    if not bad:
+        return ("indeplinita", f"{len(loans_)} credite, toate cu " + ("documente complete și concordante" if kind == "refinancing_documents"
+                                                                        else "sold la zi de cel mult 30 de zile"), docs), []
+    reason = "; ".join(f"creditul {x['n']} ({x['title']}): " + ", ".join(p["what"] for p in ps) for x, ps in bad)
+    lines = [f"{x['title']}: {p['ask']}" for x, ps in bad for p in ps if p["ask"]]
+    return ("incompleta", reason, docs), lines
 
 
 def consolidated_request(ev: dict) -> str | None:
@@ -250,9 +280,11 @@ def consolidated_request(ev: dict) -> str | None:
         manual_required = i["status"] == "necesita_confirmare" and not i["evidence"] and i["level"] == "required"
         if i["status"] in ("lipsa", "incompleta") or manual_required:
             note = i.get("client_note") or i["reason"].split("; sau ")[0].split(": ", 1)[-1]
-            line = i["label"] + (f" ({note})" if i["status"] == "incompleta" else "")
-            if line not in groups.setdefault(i["who"], []):
-                groups[i["who"]].append(line)
+            lines = i.get("client_lines") if i["status"] == "incompleta" and i.get("client_lines") else \
+                [i["label"] + (f" ({note})" if i["status"] == "incompleta" else "")]
+            for line in lines:
+                if line not in groups.setdefault(i["who"], []):
+                    groups[i["who"]].append(line)
     if not groups:
         return None
     body = "\n".join(f"{who}:\n" + "\n".join(f"  • {x}" for x in lines) for who, lines in groups.items())

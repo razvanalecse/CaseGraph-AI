@@ -11,7 +11,8 @@
 #
 # A requirement is met by ANY of its alternatives. An alternative is either a document type the parser
 # recognises (doc), with the fields it must carry and an optional age limit, or a document the system cannot
-# classify yet (manual): the analyst confirms it and the confirmation is recorded.
+# classify yet (manual): the analyst confirms it and the confirmation is recorded; or a check computed over several
+# documents (refinancing_documents, refinancing_balances: one result per existing loan, see refinancing.py).
 #
 # when: product / stage / income / role lists restrict where a requirement applies; missing = always.
 # level: required | recommended (recommended items never block "complete").
@@ -127,6 +128,7 @@ requirements:
     when: {product: [refinantare]}
     source: "[L] III.1"
     alternatives:
+      - {check: refinancing_documents}
       - {manual: "Contract de credit cu actele adiționale sau adresă de refinanțare"}
 
   - id: sold_la_zi
@@ -135,6 +137,7 @@ requirements:
     when: {product: [refinantare]}
     source: "[L] III.1"
     alternatives:
+      - {check: refinancing_balances}
       - {manual: "Document cu soldul la zi, emis în ultimele 30 de zile"}
 
   - id: antecontract

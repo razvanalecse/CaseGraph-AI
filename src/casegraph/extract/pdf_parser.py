@@ -207,8 +207,11 @@ def read_lines(path: Path) -> tuple[list[Line], int, dict[int, list], list[int]]
         return lines, doc.page_count, words, ocr_pages
 
 
-TITLES = [  # order matters: an addendum mentions the employment contract
+TITLES = [  # order matters: an addendum mentions the employment contract; a balance certificate is an "adeverinta"
+    ("refinancing_letter", ["adresa de refinantare", "adeverinta de sold", "adeverinta privind soldul", "situatia soldului",
+                            "confirmare sold", "scrisoare de sold"]),
     ("addendum", ["act aditional"]),
+    ("loan_contract", ["contract de credit", "contract de imprumut", "contract de facilitate"]),
     ("employment_contract", ["contract individual de munca"]),
     ("salary_certificate", ["adeverinta"]),
     ("payslip", ["fluturas", "stat de plata", "stat de salarii"]),
@@ -315,6 +318,28 @@ SPECS: dict[str, dict[str, tuple[str, list[list[str]]]]] = {
         "currency": ("text", K("moneda")),
         "payee_tag": ("text", K("revtag")),
         "payee_iban": ("iban", K("iban beneficiar", "cont beneficiar")),
+    },
+    "loan_contract": {                       # an existing loan the case wants to refinance
+        "contract_number": ("ref", K("contract nr", "numar contract", "nr contract", "contractul nr")),
+        "contract_date": ("date", K("data contract", "data acordarii", "incheiat", "data semnarii")),
+        "principal": ("money", K("suma credit", "suma acordat", "valoare credit", "suma imprumut", "plafon")),
+        "repayment_iban": ("iban", K("cont de rambursare", "cont rambursare", "iban rambursare", "cont curent")),
+        "purpose": ("text", K("destinati", "scop")),
+        "lender": ("text", K("creditor", "imprumutator", "finantator", "banca")),
+        "cnp": CNP,
+        "holder_name": ("text", K("imprumutat", "debitor", "titular", "client", "nume")),
+    },
+    "refinancing_letter": {                  # the lender's statement of the outstanding balance
+        "balance_date": ("date", K("sold la data", "la data de", "data soldului")),
+        "issue_date": ("date", K("data emiterii", "emis", "eliberat")),
+        "contract_number": ("ref", K("contract nr", "numar contract", "nr contract", "contractul nr")),
+        "contract_date": ("date", K("data contract", "data acordarii", "incheiat")),
+        "balance": ("money", K("sold", "datorie", "rest de plata")),
+        "principal": ("money", K("suma credit", "suma acordat", "valoare credit")),
+        "repayment_iban": ("iban", K("cont de rambursare", "cont rambursare", "iban rambursare", "iban")),
+        "lender": ("text", K("creditor", "emitent", "banca")),
+        "cnp": CNP,
+        "holder_name": ("text", K("imprumutat", "debitor", "titular", "client", "nume")),
     },
     "addendum": {
         "new_gross": ("money", K("salari nou", "noul salari", "salari modific")),
@@ -453,7 +478,7 @@ def validate(key: str, value: str) -> str | None:
     # identifiers carry check digits: a misread digit (typical with OCR) is caught here
     if key == "cnp" and not ro.cnp_is_valid(value):
         return "CNP check digit invalid (misread?)"
-    if key == "iban" and not ro.iban_is_valid(value):
+    if key in ("iban", "repayment_iban") and not ro.iban_is_valid(value):
         return "IBAN check digits invalid (misread?)"
     if key == "employer_cui" and not ro.cui_is_valid(value):
         return "CUI check digit invalid (misread?)"
@@ -516,6 +541,11 @@ def _store(ex: Extraction, key, vtype, raw, line, label) -> bool:
         if re.search(r"\d{5,}", value) or len(value) > 80 or validate(key, value):
             return False                     # implausible candidates never compete
         ex.add(key, value, line)
+    elif vtype == "ref":                     # contract numbers: letters, digits and separators
+        m = re.search(r"[A-Z0-9][A-Z0-9/.\-]{2,29}", raw.upper())
+        if not m or not re.search(r"\d", m.group(0)):
+            return False
+        ex.add(key, m.group(0).rstrip(".-/"), line)
     elif vtype == "count":
         if not re.fullmatch(r"\s*\d{1,2}\s*", raw):
             return False

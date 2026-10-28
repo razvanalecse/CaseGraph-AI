@@ -132,7 +132,7 @@ export const RULE_LABEL: Record<string, string> = {
 }
 export const DOC_LABEL: Record<string, string> = {
   id_record: 'Fișă KYC', employment_contract: 'Contract de muncă', salary_certificate: 'Adeverință de venit',
-  payslip: 'Fluturaș', bank_statement: 'Extras de cont', addendum: 'Act adițional', payment_confirmation: 'Dovadă de plată', unknown: 'Necunoscut',
+  payslip: 'Fluturaș', bank_statement: 'Extras de cont', addendum: 'Act adițional', payment_confirmation: 'Dovadă de plată', loan_contract: 'Contract de credit', refinancing_letter: 'Adresă de refinanțare', unknown: 'Necunoscut',
 }
 export const HYP_LABEL: Record<string, string> = {
   multiple_payments: 'Plăți multiple', partial_payment: 'Plată parțială', gross_net: 'Brut vs net',

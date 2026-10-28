@@ -30,7 +30,8 @@ MAX_STEPS = 14
 REQUIRED = ["id_record", "employment_contract", "salary_certificate", "payslip", "bank_statement"]
 DOC_RO = {"id_record": "fișa de identificare", "employment_contract": "contractul de muncă", "salary_certificate": "adeverința de venit",
           "payslip": "fluturașul de salariu", "bank_statement": "extrasul de cont", "addendum": "actul adițional",
-          "payment_confirmation": "dovada de plată", "unknown": "document nerecunoscut"}
+          "payment_confirmation": "dovada de plată", "loan_contract": "contractul de credit",
+          "refinancing_letter": "adresa de refinanțare", "unknown": "document nerecunoscut"}
 ROUTE_RO = {"clear": "fără probleme deschise", "request_evidence": "cere documente", "human_review": "revizuire umană"}
 
 

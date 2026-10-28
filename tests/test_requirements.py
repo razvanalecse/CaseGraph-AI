@@ -32,7 +32,7 @@ def test_clean_case_is_complete_and_asks_nothing():
     _, r, d = _run(SYN / "dev" / "s01-00-m")
     ev = rq.evaluate("s01-00-m", r, d)
     assert ev["complete"] and rq.consolidated_request(ev) is None
-    assert _item(ev, "venit_salariu")["status"] == "indeplinita" and _item(ev, "credit_refinantat", "Dosar")["status"] == "neaplicabila"
+    assert _item(ev, "venit_salariu")["status"] == "indeplinita" and _item(ev, "credit_refinantat", "Pentru dosar")["status"] == "neaplicabila"
 
 
 def test_expired_identity_card_is_incomplete_and_requested():
@@ -69,12 +69,12 @@ def test_refinancing_profile_adds_manual_items_until_the_analyst_confirms_them()
     parts = rq.profile("s01-00-m", r)["participants"]
     rq.save_profile("s01-00-m", {"product": "refinantare", "stage": "preaprobare", "participants": parts}, "ana")
     ev = rq.evaluate("s01-00-m", r, d)
-    assert _item(ev, "credit_refinantat", "Dosar")["status"] == "necesita_confirmare" and not ev["complete"]
+    assert _item(ev, "credit_refinantat", "Pentru dosar")["status"] == "necesita_confirmare" and not ev["complete"]
     assert "adresa de refinanțare" in rq.consolidated_request(ev)
     for req in ("credit_refinantat", "sold_la_zi"):
         rq.confirm("s01-00-m", req, "dosar", "ana", "primit pe e-mail")
     ev = rq.evaluate("s01-00-m", r, d)
-    assert ev["complete"] and "confirmat de ana" in _item(ev, "sold_la_zi", "Dosar")["reason"]
+    assert ev["complete"] and "confirmat de ana" in _item(ev, "sold_la_zi", "Pentru dosar")["reason"]
 
 
 def test_profile_is_validated():

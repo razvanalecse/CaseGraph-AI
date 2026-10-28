@@ -123,8 +123,8 @@ Butonul **Dosar cu dovezi** din orice dosar investigat generează un PDF. Fiecar
 *Dovadă:* `src/casegraph/evidence_pack.py`, `tests/test_evidence_pack.py`.
 
 **17. Cum știe sistemul ce documente să ceară?**
-Din profilul dosarului: produs (nevoi personale, ipotecar, refinanțare), etapă, titular și codebitori, tipul venitului fiecăruia. Regulile stau în `config/requirements.yaml`, fiecare cu sursa ei publică. Pentru fiecare persoană, fiecare cerință e *îndeplinită, lipsă, incompletă, necesită confirmare* sau *neaplicabilă*, iar tot ce lipsește devine o singură cerere către client. Documentele codebitorului sunt atribuite după CNP și nu intră în verificările titularului. Demo: dosarul `c01-00-m` → tab **Documente necesare**.
-*Dovadă:* `src/casegraph/requirements.py`, `tests/test_requirements.py`, [DOMAIN.md](DOMAIN.md).
+Din profilul dosarului: produs (nevoi personale, ipotecar, refinanțare), etapă, titular și codebitori, tipul venitului fiecăruia. Regulile stau în `config/requirements.yaml`, fiecare cu sursa ei publică. Pentru fiecare persoană, fiecare cerință e *îndeplinită, lipsă, incompletă, necesită confirmare* sau *neaplicabilă*, iar tot ce lipsește devine o singură cerere către client. Documentele codebitorului sunt atribuite după CNP și nu intră în verificările titularului. Demo: dosarul `c01-00-m` → tab **Documente necesare** (titular și codebitor); dosarul `r01-00-m` → același tab (refinanțarea a trei credite: tabel centralizator cu sursa fiecărui câmp, sold vechi, IBAN-uri diferite).
+*Dovadă:* `src/casegraph/requirements.py`, `src/casegraph/refinancing.py`, `tests/test_requirements.py`, `tests/test_refinancing.py`, [DOMAIN.md](DOMAIN.md).
 
 ---
 

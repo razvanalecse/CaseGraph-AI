@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CheckCircle2, ChevronDown, ChevronRight, CircleDashed, CircleHelp, CircleMinus, CircleX, ClipboardList, Plus, Send, Trash2, Users } from 'lucide-react'
+import { CheckCircle2, ChevronDown, ChevronRight, CircleDashed, CircleHelp, CircleMinus, CircleX, ClipboardList, Landmark, Plus, Send, Trash2, Users } from 'lucide-react'
 import { j, post } from '../http'
 import { toast } from '../toast'
 
@@ -9,7 +9,15 @@ type Item = { req_id: string; label: string; level: string; source: string; part
 type Data = { profile: { product: string; stage: string; participants: Part[]; saved: boolean; updated_by: string | null }
   options: { products: Record<string, string>; stages: Record<string, string>; roles: Record<string, string>; incomes: Record<string, string> }
   items: Item[]; counts: Record<string, number>; complete: boolean; open_required: number; status_ro: Record<string, string>
-  documents: { doc_id: string; filename: string; doc_type: string; owner: string | null; how: string }[]; request_text: string | null }
+  documents: { doc_id: string; filename: string; doc_type: string; owner: string | null; how: string }[]; request_text: string | null
+  loans: Loan[]; loan_totals: { loans: number; with_problems: number; balance_total: string | null } }
+type Src = { value: string; doc: string; page: number | null }
+type Loan = { n: number; title: string; documents: string[]; ok: boolean; balance_age_days: number | null; owner: string | null
+  fields: Record<string, Src & { all: Src[] }>; conflicts: { field: string }[]; problems: { kind: string; what: string }[] }
+const LOAN_FIELDS: [string, string][] = [['lender', 'Creditor'], ['contract_number', 'Număr contract'], ['contract_date', 'Data acordării'],
+  ['holder_name', 'Titular'], ['principal', 'Suma acordată'], ['purpose', 'Destinație'], ['repayment_iban', 'Cont de rambursare'],
+  ['balance', 'Sold la zi'], ['balance_date', 'Data soldului']]
+const lei = (v?: string | null) => v == null ? '–' : `${Number(v).toLocaleString('ro-RO', { minimumFractionDigits: 2 })} lei`
 
 const STYLE: Record<string, [string, any]> = {
   indeplinita: ['bg-emerald-50 text-emerald-700 ring-emerald-200', CheckCircle2], lipsa: ['bg-rose-50 text-rose-700 ring-rose-200', CircleX],
@@ -115,6 +123,36 @@ export default function ChecklistTab({ id }: { id: string }) {
             })}</div>
           </div>)
       })}
+      {d.loans.length > 0 && <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="flex items-center gap-2 text-[15px] font-semibold text-slate-900"><Landmark size={16} className="text-brand-600" /> Credite de refinanțat</h3>
+          <span className="text-[12.5px] text-slate-500">{d.loan_totals.loans} credite · sold total {lei(d.loan_totals.balance_total)} · {d.loan_totals.with_problems} cu probleme</span>
+        </div>
+        <div className="space-y-3">{d.loans.map(l => {
+          const conflict = new Set(l.conflicts.map(c => c.field))
+          return (
+            <div key={l.n} className={`rounded-xl border p-4 ${l.ok ? 'border-emerald-200' : 'border-amber-300'}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                {l.ok ? <CheckCircle2 size={16} className="text-emerald-600" /> : <CircleDashed size={16} className="text-amber-600" />}
+                <span className="text-[14px] font-semibold text-slate-900">{l.n}. {l.title}</span>
+                <span className="text-[12px] text-slate-400">{l.documents.join(' · ')}</span>
+              </div>
+              {l.problems.length > 0 && <ul className="mt-2 space-y-0.5">{l.problems.map((p, i) =>
+                <li key={i} className="break-words text-[12.5px] font-medium text-amber-800">{p.what}</li>)}</ul>}
+              <div className="mt-2 overflow-x-auto"><table className="w-full min-w-[560px] text-[12.5px]"><tbody>
+                {LOAN_FIELDS.filter(([k]) => l.fields[k]).map(([k, label]) => {
+                  const f = l.fields[k]
+                  return (
+                    <tr key={k} className={`border-t border-slate-100 align-top ${conflict.has(k) ? 'bg-rose-50' : ''}`}>
+                      <td className="w-40 py-1 pr-2 text-slate-500">{label}</td>
+                      <td className="py-1 pr-2 font-medium text-slate-900">{conflict.has(k) ? f.all.map(a => a.value).join(' ≠ ') : k === 'principal' || k === 'balance' ? lei(f.value) : f.value}</td>
+                      <td className="py-1 text-slate-400">{(conflict.has(k) ? f.all : [f]).map(a => `${a.doc}${a.page ? `, p. ${a.page}` : ''}`).join(' · ')}</td>
+                    </tr>)
+                })}</tbody></table></div>
+            </div>)
+        })}</div>
+      </div>}
+
       <button onClick={() => setShowNa(!showNa)} className="inline-flex items-center gap-1 text-[12.5px] font-medium text-slate-500 hover:text-slate-800">
         {showNa ? <ChevronDown size={14} /> : <ChevronRight size={14} />} {showNa ? 'Ascunde' : 'Arată'} cerințele neaplicabile ({d.counts.neaplicabila})</button>
 

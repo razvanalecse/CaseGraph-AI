@@ -1,0 +1,22 @@
+{
+ "case_id": "r01-00-m",
+ "split": "demo",
+ "family": "r01",
+ "twin": false,
+ "template": "A",
+ "case_date": "2026-08-18",
+ "description": "Refinanțare a trei credite: unul complet, unul cu sold vechi de peste 30 de zile, unul cu IBAN diferit între contract și adresă.",
+ "documents": [
+  "01_id_record.pdf",
+  "02_employment_contract.pdf",
+  "03_salary_certificate.pdf",
+  "04_payslip.pdf",
+  "05_bank_statement.pdf",
+  "07_contract_credit_1.pdf",
+  "08_adresa_refinantare_1.pdf",
+  "09_contract_credit_2.pdf",
+  "10_adresa_refinantare_2.pdf",
+  "11_contract_credit_3.pdf",
+  "12_adresa_refinantare_3.pdf"
+ ]
+}
