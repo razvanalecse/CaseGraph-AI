@@ -147,7 +147,7 @@ export default function LiveRoom({ id, onBack }: { id: string; onBack: () => voi
           </div>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
           <div className="rounded-3xl border border-slate-200 bg-white p-6">
             <div className="flex items-center">
               <div><div className="text-[12px] font-semibold uppercase tracking-wider text-slate-500">Dovezi, nu presupuneri</div>

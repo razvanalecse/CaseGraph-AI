@@ -20,8 +20,8 @@ import { AuditButton, CopilotDrawer, EvidenceButton, LetterModal } from './Copil
 import { EraseButton } from './AccountSecurity'
 
 const TABS = [
-  ['investigation', 'Constatări', ListChecks], ['documents', 'Documente', ScanText], ['finance', 'Financiar', LineChart], ['adjacent', 'Credit', Calculator],
-  ['forensics', 'Criminalistică', FileSearch], ['history', 'Istoric și cereri', History], ['arena', 'Analiză pas cu pas', Workflow], ['coordinator', 'Agent coordonator', Compass],
+  ['investigation', 'Constatări', ListChecks], ['coordinator', 'Agent coordonator', Compass], ['documents', 'Documente', ScanText], ['finance', 'Financiar', LineChart],
+  ['adjacent', 'Credit', Calculator], ['forensics', 'Criminalistică', FileSearch], ['history', 'Istoric și cereri', History], ['arena', 'Analiză pas cu pas', Workflow],
   ['graph', 'Graf', GitFork], ['counterfactual', 'Scenarii', FlaskConical], ['annotate', 'Adnotare', PenLine],
 ] as const
 type Tab = typeof TABS[number][0]
@@ -123,7 +123,7 @@ export default function CaseWorkspace({ id, onBack, initialTab, role }: { id: st
 
       <div className="flex gap-1 overflow-x-auto border-b border-slate-200">
         {TABS.map(([k, label, Icon]) => (
-          <button key={k} onClick={() => setTab(k)}
+          <button key={k} onClick={() => setTab(k)} ref={tab === k ? (el => el?.scrollIntoView({ block: 'nearest', inline: 'nearest' })) : undefined}
             className={`-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] font-medium transition ${tab === k ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800'}`}>
             <Icon size={15} />{label}
           </button>

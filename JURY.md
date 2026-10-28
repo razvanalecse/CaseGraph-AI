@@ -33,6 +33,8 @@ make app             # http://localhost:8000
 
 Conturi demo locale, toate cu parola `demo`: `operator`, `supervizor`, `admin`, `client`.
 
+Scenariul de mai jos a fost repetat cap-coadă cu autentificarea pornită, ca `operator`, și la 1440×900 și la 1024×768 (rezoluție frecventă la proiectoare).
+
 ---
 
 ## Scenariul de 5 minute
