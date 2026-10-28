@@ -15,6 +15,7 @@ from pathlib import Path
 from casegraph import store
 from casegraph.config import ROOT
 from casegraph.coordinator import coordinate
+from casegraph.extract.incremental import DocumentReadCache
 from casegraph.llm import LLMClient
 
 
@@ -49,12 +50,14 @@ def evaluate(mode="rules", model="qwen2.5:7b"):
                     removed = next(p for p in folder.glob("*.pdf") if extract_document(name, p).document.doc_type == "payslip")
                     payload = removed.read_bytes()
                     removed.unlink()
-                def run():
+                cache = DocumentReadCache()
+                def run(read_cache=cache):
                     client = LLMClient(mode=mode, model=model, replay_dir=ROOT / "replay/adaptive") if mode != "rules" else None
                     out = coordinate(name, folder, day, case={"source": "synthetic", "docs_dir": str(folder)},
-                                     policy="rules" if mode == "rules" else "llm", client=client, ai_reader=False,
+                                     policy="rules" if mode == "rules" else "llm", client=client, ai_reader=False, read_cache=read_cache,
                                      anaf_check=lambda *a, **k: {"status": "ANAF indisponibil", "error": "offline scenario"})
-                    out.pop("_result", None)
+                    result = out.pop("_result", None)
+                    out["finding_statuses"] = {f.rule_id: f.status.value for f in result.findings} if result else {}
                     out["model_calls"] = client.usage.calls if client else 0
                     out["execution_engine"] = "rules_fallback" if out.get("agent", {}).get("fallback") else ("rules" if mode == "rules" else "native_tool_use")
                     return out
@@ -63,7 +66,20 @@ def evaluate(mode="rules", model="qwen2.5:7b"):
                 if removed:
                     removed.write_bytes(payload)
                     row["after"] = run()
-                    row["resumption"] = "New analysis after receiving the missing payslip; all mandatory checks run again."
+                    row["resumption"] = "Unchanged PDF extractions reused by SHA-256; mandatory checks run again."
+                    if mode == "rules":
+                        full = run(read_cache=None)
+                        row["full_reanalysis"] = full
+                        row["resumption_comparison"] = {
+                            "same_routing": row["after"]["final"] == full["final"],
+                            "same_finding_statuses": row["after"]["finding_statuses"] == full["finding_statuses"],
+                            "full_parsed": full["reading"]["parsed"],
+                            "incremental_parsed": row["after"]["reading"]["parsed"],
+                            "reused_documents": row["after"]["reading"]["reused"],
+                            "full_duration_ms": full["duration_ms"],
+                            "incremental_duration_ms": row["after"]["duration_ms"],
+                            "note": "One offline sample; parser work avoided is measured, latency is not a population estimate."}
+
                 # Baseline counts only document-applicable tools, never irrelevant mortgage/refinancing checks.
                 applicable = {"read_documents", "check_authenticity", "cross_check", "check_requirements",
                               "check_employer", "screen_sanctions", "assess_affordability", "finish"}
@@ -87,10 +103,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["rules", "local", "replay"], default="rules")
     parser.add_argument("--model", default="qwen2.5:7b")
+    parser.add_argument("--incremental-only", action="store_true", help="Keep existing model evidence and update only the rules resumption measurement")
     args = parser.parse_args()
-    report = evaluate(args.mode, args.model)
+    report = evaluate("rules" if args.incremental_only else args.mode, args.model)
     path = ROOT / "reports/adaptive_scenarios.json"
-    path.write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    if args.incremental_only:
+        existing = json.loads(path.read_text()) if path.exists() else report.copy()
+        existing["incremental_evaluation"] = report
+        saved = existing
+    else:
+        saved = report
+    path.write_text(json.dumps(saved, indent=2, ensure_ascii=False))
     print(path)
     for r in report["scenarios"]:
         print(r["scenario"], r["before"]["final"]["routing"], r["measurement"])

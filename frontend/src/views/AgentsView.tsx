@@ -252,8 +252,15 @@ function AdaptiveScenarios() {
   const [report, setReport] = useState<any>(null)
   useEffect(() => { j('/api/agents/scenarios').then(setReport).catch(() => {}) }, [])
   if (!report) return null
+  const resumed = report.incremental_evaluation?.scenarios?.find((row: any) => row.scenario === 'missing_document')?.resumption_comparison
   return <Panel title="Adaptive case scenarios" sub={`Recorded engine: ${report.engine}${report.model ? ` · ${report.model}` : ''}. Synthetic documents; registry calls are offline.`}>
     <p className="mb-4 text-xs text-slate-500">Review counts indicate required handoffs, not measured human actions. Savings compare against an eager set of applicable tools, not manual work.</p>
+    {resumed && <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
+      <h3 className="font-semibold">Document delivery: incremental reading vs full reanalysis</h3>
+      <p className="mt-1">Full: {resumed.full_parsed} PDFs parsed. Incremental: {resumed.incremental_parsed} parsed, {resumed.reused_documents} unchanged extractions reused by SHA-256.</p>
+      <p className="mt-1">Same routing: {resumed.same_routing ? 'yes' : 'no'} · Same finding statuses: {resumed.same_finding_statuses ? 'yes' : 'no'}. Authenticity, cross-document checks and document requirements run again.</p>
+      <p className="mt-2 text-xs">Measured with the rules coordinator on one synthetic case. This measures avoided PDF parsing, not fewer verification steps or proven LLM speed gains. Analyst corrections are reapplied on every read.</p>
+    </div>}
     <div className="grid gap-4 lg:grid-cols-3">{report.scenarios.map((row: any) => <div key={row.scenario} className="rounded-xl border border-slate-200 p-4">
       <h3 className="font-semibold">{({complete: 'Complete case', income_conflict: 'Conflicting income', missing_document: 'Missing document'} as Record<string, string>)[row.scenario]}</h3>
       <p className="mt-2 text-xs text-slate-500">Execution: {row.before.execution_engine || report.engine}{row.before.agent?.fallback && ` · ${row.before.agent.fallback}`}</p>

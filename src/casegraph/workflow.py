@@ -251,13 +251,15 @@ def fulfil(case_id: str, req_id: str | None, filename: str) -> list[str]:
 # ------------------------------------------------------------------ re-analysis jobs
 
 def _investigate(case_id: str) -> tuple[str, dict, float]:
-    from casegraph.extract.pdf_parser import extract_case
+    from casegraph.extract.incremental import extract_cached_case
     from casegraph.pipeline import Options, run_case
     c = store.get_case(case_id)
     docs = Path(c["docs_dir"])
     t0 = time.perf_counter()
+    reading = {}
     res = run_case(case_id, docs, date.fromisoformat(c["case_date"]), Options(system="B3"),
-                   extractions=extract_case(case_id, docs))
+                   extractions=extract_cached_case(case_id, docs, stats=reading))
+    res.report["reading"] = reading
     from casegraph import forensics
     forensics.apply_to_result(res, docs)
     ms = (time.perf_counter() - t0) * 1000

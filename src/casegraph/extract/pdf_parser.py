@@ -458,7 +458,7 @@ def split_prefix(text: str, groups: list[list[str]]) -> tuple[str, str] | None:
     return None
 
 
-def extract_document(case_id: str, path: Path) -> Extraction:
+def extract_document(case_id: str, path: Path, *, apply_learning: bool = True) -> Extraction:
     ex = Extraction(case_id, path)
     spec = SPECS.get(ex.doc_type, {})
     for line in ex.lines:
@@ -496,7 +496,8 @@ def extract_document(case_id: str, path: Path) -> Extraction:
     if ex.doc_type == "bank_statement":
         _parse_transactions(ex)
     from casegraph import learning                    # analyst corrections and learned reading rules (app only)
-    learning.apply(ex)
+    if apply_learning:
+        learning.apply(ex)
     return ex
 
 

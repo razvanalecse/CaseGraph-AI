@@ -27,6 +27,8 @@ from datetime import date
 from pathlib import Path
 from typing import Callable
 
+from casegraph.extract.incremental import DOCUMENT_READ_CACHE, DocumentReadCache
+
 MAX_STEPS = 14
 REQUIRED = ["id_record", "employment_contract", "salary_certificate", "payslip", "bank_statement"]
 DOC_RO = {"id_record": "fișa de identificare", "employment_contract": "contractul de muncă", "salary_certificate": "adeverința de venit",
@@ -58,6 +60,8 @@ class State:
     apply: bool = False                       # write requests and the result to the case
     anaf_check: Callable | None = None        # another ANAF client (the unexpected-situations page points it at a dead address)
     ai_reader: bool = True                    # False: the AI only chooses the steps, it does not read documents
+    read_cache: DocumentReadCache | None = None
+    reading: dict = field(default_factory=lambda: {"parsed": 0, "reused": 0})
     extractions: list = field(default_factory=list)
     unreadable: list = field(default_factory=list)
     result: object | None = None
@@ -131,7 +135,12 @@ def _read(s: State) -> str:
             bad.append({"file": p.name, "error": problem})
             continue
         try:
-            out.append(extract_document(s.case_id, p))
+            if s.read_cache is None:
+                ex, reused = extract_document(s.case_id, p), False
+            else:
+                ex, reused = s.read_cache.read(s.case_id, p)
+            out.append(ex)
+            s.reading["reused" if reused else "parsed"] += 1
         except Exception as e:                                 # a damaged file must not stop the case
             bad.append({"file": p.name, "error": str(e)[:120]})
     s.extractions, s.unreadable = out, bad
@@ -586,9 +595,10 @@ class _Fallback(Exception):
 # ------------------------------------------------------------------ the loop
 
 def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None = None, policy: str = "rules",
-               client=None, apply: bool = False, emit=None, anaf_check: Callable | None = None, ai_reader: bool = True) -> dict:
+               client=None, apply: bool = False, emit=None, anaf_check: Callable | None = None, ai_reader: bool = True,
+               read_cache: DocumentReadCache | None = DOCUMENT_READ_CACHE) -> dict:
     s = State(case_id=case_id, docs_dir=Path(docs_dir), case_date=case_date, case=case or {}, client=client, apply=apply,
-              anaf_check=anaf_check, ai_reader=ai_reader)
+              anaf_check=anaf_check, ai_reader=ai_reader, read_cache=read_cache)
     steps, t_run = [], time.perf_counter()
     agent, agent_off = (ToolUseAgent(s) if policy == "llm" else None), None
     for i in range(1, MAX_STEPS + 1):
@@ -638,6 +648,7 @@ def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None 
            "loans": s.loans, "property": s.property,
            "duration_ms": round((time.perf_counter() - t_run) * 1000, 1),
            "income_investigation": s.income_investigation,
+           "reading": s.reading,
            "metrics": {"tool_calls": len(steps),
                        "human_review_required": bool(s.final and s.final["routing"] == "human_review"),
                        "customer_requests": len(s.requests),

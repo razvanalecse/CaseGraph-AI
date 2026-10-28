@@ -21,7 +21,8 @@ from casegraph.llm import LLMClient
 from casegraph.models import CaseResult
 from casegraph.pipeline import Options, run_case
 from casegraph.routes.back_office import efficiency
-from casegraph.routes.common import _case, _client, _extraction_cache, _extractions, _require_anonymization
+from casegraph.extract.incremental import DOCUMENT_READ_CACHE
+from casegraph.routes.common import _case, _client, _extractions, _require_anonymization
 
 router = APIRouter()
 
@@ -598,7 +599,7 @@ def reset(case_id: str):
     _case(case_id)
     store.reset_case(case_id)
     workflow.reset(case_id)
-    _extraction_cache.pop(case_id, None)
+    DOCUMENT_READ_CACHE.discard_case(case_id)
     return {"ok": True}
 
 

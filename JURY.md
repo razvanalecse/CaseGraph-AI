@@ -190,7 +190,7 @@ PYTHONPATH=src CASEGRAPH_LEARNING=0 .venv/bin/python scripts/eval_adaptive_scena
 
 The three workflows are a complete file, an independently detected unresolved
 income conflict, and a missing payslip followed by document delivery. Resumption
-currently performs a full new analysis, including mandatory checks. Source files
+reuses raw extractions of unchanged PDFs by SHA-256 and reruns mandatory checks. Source files
 and active case records are not changed. The income tool exposes B3's existing
 verified investigation and citations; it does not manufacture a second verdict.
 
@@ -199,3 +199,24 @@ with measured manual work or a proven LLM speedup. Review requirements and clien
 requests are counted; actual human interventions are not observed. Registry calls
 are unavailable in this isolated evaluation. Re-run after changing the coordinator;
 old model replay recordings are keyed by the full prompt and tool definitions.
+
+
+### Incremental reading evidence
+
+```sh
+PYTHONPATH=src CASEGRAPH_LEARNING=0 .venv/bin/python scripts/eval_adaptive_scenarios.py --incremental-only
+```
+
+This preserves the existing recorded model scenarios and appends a separate rules
+comparison. After delivering the missing payslip, the coordinator parses 1 PDF and
+reuses 4 raw extractions instead of parsing all 5. Routing and all 15 finding
+statuses are checked against a fresh full analysis. All authenticity, cross-document
+and checklist checks run again; there is no cache of decisions or registry responses.
+
+The same process-local bounded cache is used by background document-delivery jobs
+and coordinator runs. Cache keys contain case ID, resolved path and current SHA-256;
+changed content invalidates it even with unchanged size and modification time.
+Copies prevent AI/analyst edits leaking into cached data. Current learned rules and
+analyst corrections apply on every read. Restarting the process clears the cache;
+there is no guarantee of reuse after restart or cache eviction. Timing is one sample,
+not a claim about production speed or LLM superiority.

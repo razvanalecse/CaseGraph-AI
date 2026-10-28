@@ -9,7 +9,8 @@ from fastapi.responses import Response
 from pydantic import BaseModel
 
 from casegraph import forensics, integrations, security, store, workflow
-from casegraph.routes.common import _case, _extraction_cache, _own_case, _receive_document
+from casegraph.extract.incremental import DOCUMENT_READ_CACHE
+from casegraph.routes.common import _case, _own_case, _receive_document
 
 router = APIRouter()
 
@@ -260,7 +261,7 @@ def live_restart(case_id: str, request: Request):
         raise HTTPException(403, "doar dosarele demo pot fi repornite")
     store.reset_case(case_id)
     workflow.reset(case_id)
-    _extraction_cache.pop(case_id, None)
+    DOCUMENT_READ_CACHE.discard_case(case_id)
     if os.environ.get("CASEGRAPH_DEMO_USERS", "1") == "1" and not workflow.client_of(case_id):
         try:
             workflow.link_client(case_id, "client", request.state.user["username"])

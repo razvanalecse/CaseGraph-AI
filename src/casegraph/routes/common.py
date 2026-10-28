@@ -8,14 +8,13 @@ from pathlib import Path
 from fastapi import HTTPException, Request
 
 from casegraph import integrations, security, store, workflow
-from casegraph.extract.pdf_parser import extract_case
+from casegraph.extract.incremental import extract_cached_case
 from casegraph.llm import LLMClient
 
 AUTH_ON = os.environ.get("CASEGRAPH_AUTH", "1") == "1"      # casegraph.api refreshes it on (re)load
 
 
 MAX_UPLOAD = 15 * 1024 * 1024
-_extraction_cache: dict[str, tuple[tuple, list]] = {}
 DEMO_CLIENT_CASE = os.environ.get("CASEGRAPH_DEMO_CLIENT_CASE", "s03-01-t")
 
 
@@ -45,7 +44,6 @@ def _receive_document(case_id: str, name: str, data: bytes, req_id: str | None, 
     c = _case(case_id)
     _check_pdf(data, Path(c["docs_dir"]))
     doc_id = store.add_document(case_id, name, data)
-    _extraction_cache.pop(case_id, None)
     stored = next((p.name for p in Path(_case(case_id)["docs_dir"]).glob("*.pdf") if p.stem == doc_id), name)
     reqs = workflow.fulfil(case_id, req_id, stored)
     security.audit(by, "document_received", case_id, {"file": stored, "requests": reqs, "via": reason})
@@ -63,13 +61,7 @@ def _case(case_id: str) -> dict:
 
 
 def _extractions(case_id: str, docs_dir: Path):
-    key = tuple(sorted((p.name, p.stat().st_mtime) for p in docs_dir.glob("*.pdf")))
-    hit = _extraction_cache.get(case_id)
-    if hit and hit[0] == key:
-        return hit[1]
-    exs = extract_case(case_id, docs_dir)
-    _extraction_cache[case_id] = (key, exs)
-    return exs
+    return extract_cached_case(case_id, docs_dir)
 
 
 def _require_anonymization(request: Request, anonymize: bool) -> None:

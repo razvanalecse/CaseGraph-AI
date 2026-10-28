@@ -13,7 +13,8 @@ from pydantic import BaseModel
 from casegraph import security, store, workflow
 from casegraph.config import ROOT
 from casegraph.llm import LLMClient
-from casegraph.routes.common import _case, _extraction_cache
+from casegraph.extract.incremental import DOCUMENT_READ_CACHE
+from casegraph.routes.common import _case
 
 router = APIRouter()
 
@@ -57,7 +58,7 @@ def case_erase(case_id: str, req: EraseRequest, request: Request):
         cert = privacy.erase_case(case_id, request.state.user["username"], req.reason)
     except ValueError as e:
         raise HTTPException(400, str(e))
-    _extraction_cache.pop(case_id, None)
+    DOCUMENT_READ_CACHE.discard_case(case_id)
     return cert
 
 
@@ -137,7 +138,7 @@ def case_correction(case_id: str, req: CorrectionRequest, request: Request):
         raise HTTPException(404, "document not found")
     user = (getattr(request.state, "user", None) or {}).get("username", "operator")
     out = learning.correct(case_id, path, req.doc_id, req.key, req.value[:200], user)
-    _extraction_cache.pop(case_id, None)
+    DOCUMENT_READ_CACHE.discard_case(case_id)
     return out
 
 
@@ -151,8 +152,7 @@ def learning_view():
 def learning_forget(rule_id: int, request: Request):
     from casegraph import learning
     learning.forget(rule_id, (getattr(request.state, "user", None) or {}).get("username", "admin"))
-    for k in list(_extraction_cache):
-        _extraction_cache.pop(k, None)
+    DOCUMENT_READ_CACHE.clear()
     return {"ok": True}
 
 

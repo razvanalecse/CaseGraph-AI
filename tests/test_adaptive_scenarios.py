@@ -56,3 +56,12 @@ def test_income_investigation_cannot_be_bypassed():
     s.used = {"check_authenticity": 1, "cross_check": 1, "check_requirements": 1}
     assert "investigate_income" in coordinator.missing_before_finish(s)
     assert "finish" not in coordinator.allowed(s)
+
+
+def test_incremental_resumption_matches_full_verification(report):
+    row = report["missing_document"]
+    comparison = row["resumption_comparison"]
+    assert comparison["same_routing"] and comparison["same_finding_statuses"]
+    assert comparison["incremental_parsed"] == 1
+    assert comparison["reused_documents"] == comparison["full_parsed"] - 1
+    assert all(s["status"] == "ok" for s in row["after"]["steps"])
