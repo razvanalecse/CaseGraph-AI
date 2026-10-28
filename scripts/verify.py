@@ -173,18 +173,22 @@ store.DB_PATH = Path(tempfile.mkdtemp()) / "c.db"
 adjacent.anaf_check = lambda cui, name: {"status": "ANAF indisponibil", "error": "offline"}
 from casegraph.coordinator import coordinate
 res = {}
-for cid, d in [("s01-00-m", "data/synthetic/dev/s01-00-m"), ("s08-00-m", "data/synthetic/dev/s08-00-m"), ("f01-00-m", "data/synthetic/forensics/f01-00-m")]:
+for cid, d in [("s01-00-m", "data/synthetic/dev/s01-00-m"), ("s08-00-m", "data/synthetic/dev/s08-00-m"), ("f01-00-m", "data/synthetic/forensics/f01-00-m"),
+                ("c01-00-m", "data/synthetic/checklist/c01-00-m"), ("r01-00-m", "data/synthetic/checklist/r01-00-m"),
+                ("p01-00-m", "data/synthetic/checklist/p01-00-m")]:
     meta = json.loads(Path(d, "case.json").read_text())
     out = coordinate(cid, Path(d) / "docs", date.fromisoformat(meta["case_date"]))
     res[cid] = {"routing": out["final"]["routing"], "steps": [s["tool"] for s in out["steps"]]}
 print("RESULT" + json.dumps(res))
 """
-    ok, out, _ = sh("coordinator, trei dosare", ["-c", code])
+    ok, out, _ = sh("coordinator, șase dosare", ["-c", code])
     if not ok:
         return
     res = json.loads(out.split("RESULT", 1)[1])
     for cid, label, want in [("s01-00-m", "dosar curat", "clear"), ("s08-00-m", "tranzacții lipsă", "request_evidence"),
-                             ("f01-00-m", "adeverință falsificată", "human_review")]:
+                             ("f01-00-m", "adeverință falsificată", "human_review"), ("c01-00-m", "titular și codebitor", "clear"),
+                             ("r01-00-m", "refinanțarea a trei credite", "request_evidence"),
+                             ("p01-00-m", "imobil cu date diferite între documente", "human_review")]:
         row("Agent coordonator", f"traseu pe {label} ({len(res[cid]['steps'])} pași)", res[cid]["routing"], want, "tests/test_coordinator.py")
 
 

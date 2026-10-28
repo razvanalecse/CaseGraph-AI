@@ -78,7 +78,7 @@ export default function CoordinatorTab({ id }: { id: string }) {
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-800"><Send size={15} /> Cereri către client</h3>
             {run.requests.length === 0 ? <p className="mt-2 text-[13px] text-slate-500">Nu e nimic de cerut.</p>
-              : <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] text-slate-600">{run.requests.map((r, i) => <li key={i}>{r.message}</li>)}</ul>}
+              : <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] text-slate-600">{run.requests.map((r, i) => <li key={i} className="whitespace-pre-line">{r.message}</li>)}</ul>}
             {run.requests.length > 0 && <p className="mt-2 text-[11px] text-slate-400">{apply ? 'Trimise în portal.' : 'Simulare: nu au fost trimise.'}</p>}
           </div>
         </div>

@@ -20,6 +20,7 @@ rejects credit. Tool failures (network down, damaged file, AI unavailable) are r
 from __future__ import annotations
 
 import json
+import textwrap
 import time
 from dataclasses import dataclass, field
 from datetime import date
@@ -66,6 +67,9 @@ class State:
     anaf: dict | None = None
     sanctions: dict | None = None
     affordability: dict | None = None
+    checklist: dict | None = None             # documents required by product, stage and participant
+    loans: list | None = None                 # existing loans to refinance
+    property: dict | None = None              # the property sheet of a mortgage
     requests: list = field(default_factory=list)
     notes: list = field(default_factory=list)
     used: dict = field(default_factory=dict)
@@ -80,6 +84,13 @@ class State:
 
     def missing_types(self) -> list[str]:
         return [t for t in REQUIRED if t not in self.types()]
+
+    def has(self, kinds) -> bool:
+        return bool(self.types() & set(kinds))
+
+    def open_required(self) -> list:
+        return [i for i in (self.checklist or {}).get("items", [])
+                if i["level"] == "required" and i["status"] in ("lipsa", "incompleta", "necesita_confirmare")]
 
     def needing_ai(self) -> list:
         from casegraph.extract.llm_extractor import needs_agent
@@ -225,23 +236,77 @@ def _affordability(s: State) -> str:
             f"rată nouă maximă {el['max_new_instalment']} lei la limita BNR de {int(el['dsti_limit'] * 100)}%.")
 
 
+def _requirements(s: State) -> str:
+    from casegraph import requirements
+    s.checklist = requirements.evaluate(s.case_id, s.result_dict, s.case_date)
+    s.checklist["request_text"] = requirements.consolidated_request(s.checklist)
+    prof, r = s.checklist["profile"], requirements.rules()
+    who = ", ".join(f"{r['roles'][p['role']].lower()} {p['name']}" for p in prof["participants"]) or "niciun participant identificat"
+    open_ = s.open_required()
+    obs = f"{r['products'][prof['product']]}, {r['stages'][prof['stage']].split(' (')[0].lower()}; {who}. "
+    obs += ("Documentele obligatorii sunt complete." if not open_ else
+            f"{len(open_)} cerințe obligatorii deschise: " + "; ".join(
+                f"{i['who'].replace('Pentru dosar', 'dosar')}: {textwrap.shorten(i['label'].split(':')[0], 60, placeholder='…')}" for i in open_[:3]) + ".")
+    co = (s.result_dict or {}).get("report", {}).get("coborrowers") or []
+    if co:
+        obs += " Documentele codebitorului " + ", ".join(p["name"] for p in co) + " sunt ținute separat de verificările titularului."
+    return obs
+
+
+def _loans(s: State) -> str:
+    from casegraph import refinancing
+    s.loans = refinancing.loans(s.result_dict, s.case_date, (s.checklist or {}).get("profile", {}).get("participants"))
+    t = refinancing.totals(s.loans)
+    bad = [x for x in s.loans if not x["ok"]]
+    from decimal import Decimal
+    from casegraph.romania import fmt_money
+    total = fmt_money(Decimal(t["balance_total"]), "ro") if t["balance_total"] else "necunoscut"
+    obs = f"{t['loans']} credite de refinanțat, sold total {total} lei."
+    if bad:
+        obs += " " + "; ".join(f"creditul {x['n']} ({x['title']}): {x['problems'][0]['what'][:80]}" for x in bad[:3]) + "."
+    return obs
+
+
+def _property(s: State) -> str:
+    from casegraph import property as prop
+    s.property = prop.sheet(s.result_dict, s.case_date, (s.checklist or {}).get("profile", {}).get("participants"))
+    f = s.property["fields"]
+    obs = f"Imobil: {(f.get('property_address') or {}).get('value', 'adresă necitită')}, nr. cadastral {(f.get('cadastral_number') or {}).get('value', '?')}."
+    if s.property["problems"]:
+        obs += " " + "; ".join(p["what"][:90] for p in s.property["problems"][:3]) + "."
+    else:
+        obs += " Documentele imobilului concordă."
+    return obs
+
+
+# the cross-check action already covered by an open checklist requirement (the consolidated request asks for it)
+ACTION_REQ = {"request_full_statement": "extras_cont", "request_payslip": "fluturas", "request_certificate_reissue": "venit_salariu"}
+
+
 def _request(s: State) -> str:
     from casegraph import workflow
     asks = []
-    for t in s.missing_types():
-        asks.append({"kind": "missing_document", "message": f"Vă rugăm să trimiteți {DOC_RO[t]}.", "rules": []})
+    from casegraph import requirements
+    text = requirements.consolidated_request(s.checklist) if s.checklist else None
+    covered = {i["req_id"] for i in (s.checklist or {}).get("items", []) if i["status"] in ("lipsa", "incompleta")}
+    if text:
+        asks.append({"kind": "checklist", "message": text, "rules": []})
+    elif not s.checklist:
+        for t in s.missing_types():
+            asks.append({"kind": "missing_document", "message": f"Vă rugăm să trimiteți {DOC_RO[t]}.", "rules": []})
     for b in s.unreadable:
         asks.append({"kind": "unreadable", "message": f"Fișierul {b['file']} nu poate fi deschis; vă rugăm să îl retrimiteți.", "rules": []})
     if s.result:
         for a in s.result.actions:
-            if a.customer_contact and a.question_ro not in {x["message"] for x in asks}:
+            if a.customer_contact and ACTION_REQ.get(a.kind) not in covered and a.question_ro not in {x["message"] for x in asks}:
                 asks.append({"kind": a.kind, "message": a.question_ro, "rules": [a.rule_id] if a.rule_id else []})
     s.requests = asks[:6]
     if s.apply:
         for a in s.requests:
             workflow.create_request(s.case_id, a["kind"], a["message"], a["rules"], "agent-coordonator")
+    shown = [" ".join(a["message"].split("\n", 1)[-1].split())[:110] for a in s.requests[:3]]
     return (f"{len(s.requests)} cereri către client {'trimise în portal' if s.apply else 'pregătite (simulare)'}: "
-            + "; ".join(a["message"][:60] for a in s.requests[:3]) + ".")
+            + "; ".join(shown) + ".")
 
 
 def _finish(s: State) -> str:
@@ -259,6 +324,15 @@ def _finish(s: State) -> str:
         route = "human_review"; reasons.append("angajator " + ", ".join(s.anaf.get("flags") or ["inactiv"]))
     if s.unreadable and route == "clear":
         route = "request_evidence"; reasons.append("fișiere care nu pot fi citite")
+    prop_conflict = [p for p in (s.property or {}).get("problems", []) if p["area"] == "consistency"]
+    if prop_conflict:
+        route = "human_review"; reasons.append("datele imobilului diferă între documente: " + prop_conflict[0]["what"][:80])
+    other = [p for p in (s.property or {}).get("problems", []) if p["area"] != "consistency"]
+    other += [p for x in s.loans or [] for p in x["problems"]]
+    if other and route == "clear":
+        route = "request_evidence"; reasons.append(other[0]["what"][:90])
+    if s.open_required() and route == "clear":
+        route = "request_evidence"; reasons.append(f"{len(s.open_required())} documente obligatorii lipsă sau incomplete")
     s.final = {"routing": route, "routing_ro": ROUTE_RO[route], "reasons": reasons}
     s.done = True
     return f"Propunere pentru analist: {ROUTE_RO[route]}" + (f" ({'; '.join(reasons[:2])})." if reasons else ".")
@@ -279,8 +353,16 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
          _sanctions, lambda s: s.result is not None),
     Tool("assess_affordability", "Grad de îndatorare", "Calculează venitul eligibil și rata maximă după limitele BNR.",
          _affordability, lambda s: s.result is not None and {"payslip", "bank_statement"} <= s.types() and not s.forensic_high),
+    Tool("check_requirements", "Documente necesare", "Alege lista de documente după produs, etapă, titular și codebitori și verifică ce lipsește pentru fiecare.",
+         _requirements, lambda s: s.result is not None and not s.stale),
+    Tool("check_loans", "Credite de refinanțat", "Grupează contractele și adresele de refinanțare pe credit, compară datele și verifică vechimea soldului.",
+         _loans, lambda s: s.result is not None and s.has(("loan_contract", "refinancing_letter"))),
+    Tool("check_property", "Documentele imobilului", "Compară antecontractul, cartea funciară, cadastrul și certificatul energetic: număr cadastral, adresă, proprietar, sarcini.",
+         _property, lambda s: s.result is not None and s.has(("purchase_precontract", "land_register_extract", "cadastral_plan", "energy_certificate"))),
     Tool("request_documents", "Cere documente", "Pregătește cererile către client pentru ce lipsește sau nu se poate dovedi.",
-         _request, lambda s: s.result is not None and bool(s.missing_types() or s.unreadable or any(a.customer_contact for a in s.result.actions))),
+         _request, lambda s: s.result is not None and bool(
+             (s.checklist and s.checklist.get("request_text")) or (s.checklist is None and s.missing_types()) or s.unreadable
+             or any(a.customer_contact for a in s.result.actions))),
     Tool("finish", "Încheie", "Închide analiza și propune traseul pentru analist (calculat din dovezi).",
          _finish, lambda s: s.result is not None and not s.stale),
 ]}
@@ -303,6 +385,9 @@ def rules_policy(s: State) -> tuple[str, str]:
                                           "le trimit la agentul AI, care trebuie să citeze rândul fiecărei valori."),
         lambda: pick("cross_check", "Am valori noi de la agentul AI; refac verificările încrucișate." if s.result is not None
                      else "Compar documentele între ele: identitate, angajator, salariu declarat, încasat și calculat."),
+        lambda: pick("check_requirements", "Stabilesc ce documente cere produsul pentru fiecare participant și verific ce lipsește."),
+        lambda: pick("check_loans", "Dosarul are documente de credit: le grupez pe credite și verific soldul și contul de rambursare."),
+        lambda: pick("check_property", "Dosarul are documentele unui imobil: le compar între ele înainte de evaluarea juridică."),
         lambda: pick("check_employer", "Dosarul are CUI-ul angajatorului; verific firma în registrul ANAF."),
         lambda: pick("screen_sanctions", "Verific numele solicitantului și al angajatorului în lista de sancțiuni UE."),
         lambda: pick("assess_affordability", "Am fluturaș și extras, fără semne de editare: calculez venitul eligibil și gradul de îndatorare."),
@@ -339,6 +424,10 @@ def _summary(s: State) -> str:
              f"Employer CUI present: {bool(s.claim('employer_cui'))}; ANAF: {(s.anaf or {}).get('status', 'not checked')}",
              f"Sanctions: {'not screened' if s.sanctions is None else len(s.sanctions.get('hits') or [])}",
              f"Affordability: {'done' if s.affordability else 'not done'}",
+             f"Required documents: {'not checked' if s.checklist is None else f'{len(s.open_required())} required items open'}",
+             f"Loan documents present: {s.has(('loan_contract', 'refinancing_letter'))}; loans checked: {s.loans is not None}",
+             f"Property documents present: {s.has(('purchase_precontract', 'land_register_extract', 'cadastral_plan', 'energy_certificate'))}; "
+             f"property checked: {s.property is not None}",
              f"Requests drafted: {len(s.requests)}"]
     return fence("\n".join(lines))
 
@@ -402,6 +491,8 @@ def coordinate(case_id: str, docs_dir: Path, case_date: date, case: dict | None 
                           "observation": f"Propunere: {s.final['routing_ro']}.", "status": "ok", "decided_by": "rules", "ms": 0})
     skipped = [{"tool": n, "label": t.ro, "why": _why_skipped(s, n)} for n, t in TOOLS.items() if n not in s.used]
     out = {"case_id": case_id, "policy": policy, "steps": steps, "skipped": skipped, "final": s.final,
+           "checklist": {k: (s.checklist or {}).get(k) for k in ("complete", "open_required", "counts")} if s.checklist else None,
+           "loans": s.loans, "property": s.property,
            "duration_ms": round((time.perf_counter() - t_run) * 1000, 1),
            "requests": s.requests, "anaf": s.anaf, "sanctions": s.sanctions, "affordability": s.affordability,
            "ai_instructions": s.ai_instructions, "unreadable": s.unreadable, "ai_fields": s.ai_read_fields}
@@ -419,4 +510,8 @@ def _why_skipped(s: State, name: str) -> str:
                 else "lipsește fluturașul sau extrasul")
     if name == "request_documents":
         return "nu lipsește nimic de cerut"
+    if name == "check_loans":
+        return "dosarul nu are contracte de credit sau adrese de refinanțare"
+    if name == "check_property":
+        return "dosarul nu are documente de imobil"
     return "nu a fost nevoie"

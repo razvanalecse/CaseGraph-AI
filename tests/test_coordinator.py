@@ -37,7 +37,7 @@ def _skipped(out):
 
 def test_clean_case_runs_the_full_route_and_clears():
     out = _run("clean")
-    assert _tools(out) == ["read_documents", "check_authenticity", "cross_check", "check_employer",
+    assert _tools(out) == ["read_documents", "check_authenticity", "cross_check", "check_requirements", "check_employer",
                            "screen_sanctions", "assess_affordability", "finish"]
     assert out["final"]["routing"] == "clear"
     assert all(s["reason"] and s["observation"] and s["status"] == "ok" for s in out["steps"])
@@ -121,3 +121,37 @@ def test_llm_policy_can_only_choose_allowed_tools():
     assert out["steps"][0]["tool"] == "read_documents" and out["steps"][0]["decided_by"] == "llm"
     assert out["final"]["routing"] == "clear"                # the route is computed by code, not chosen by the AI
     assert len(out["steps"]) <= coordinator.MAX_STEPS + 1
+
+
+SYN = ROOT / "data/synthetic/checklist"
+
+
+def _run_dir(d, **kw):
+    meta = json.loads((d / "case.json").read_text())
+    return coordinator.coordinate(d.name, d / "docs", date.fromisoformat(meta["case_date"]), **kw)
+
+
+def test_refinancing_case_checks_the_loans_and_asks_per_loan():
+    out = _run_dir(SYN / "r01-00-m")
+    assert "check_loans" in _tools(out) and "check_property" in _skipped(out)
+    assert out["final"]["routing"] == "request_evidence" and len(out["loans"]) == 3
+    assert "contract CC-778201" in out["requests"][0]["message"] and out["requests"][0]["kind"] == "checklist"
+
+
+def test_mortgage_case_compares_the_property_and_goes_to_a_human():
+    out = _run_dir(SYN / "p01-00-m")
+    assert "check_property" in _tools(out) and "check_loans" in _skipped(out)
+    assert out["final"]["routing"] == "human_review" and "imobilului" in out["final"]["reasons"][-1]
+
+
+def test_coborrower_case_asks_only_the_coborrower():
+    out = _run_dir(SYN / "c01-00-m")
+    step = next(s for s in out["steps"] if s["tool"] == "check_requirements")
+    assert "codebitor Ionescu Florin" in step["observation"] and "ținute separat" in step["observation"]
+    msg = out["requests"][0]["message"]
+    assert "Codebitor Ionescu Florin" in msg and "Titular" not in msg
+
+
+def test_cross_check_request_covered_by_the_checklist_is_not_repeated():
+    out = _run("missing_tx")
+    assert [r["kind"] for r in out["requests"]] == ["checklist"]

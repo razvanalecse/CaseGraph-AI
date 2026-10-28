@@ -42,9 +42,9 @@ Scenariul de mai jos a fost repetat cap-coadă cu autentificarea pornită, ca `o
 | Min. | Unde | Ce arăți | Ce spui |
 |---|---|---|---|
 | 0:00 | Login cu `operator` → **Dashboard** | coada de lucru, traseele, harta verificărilor | „Fiecare dosar intră aici cu o propunere de traseu și cu motivul ei.” |
-| 0:45 | **Dosare** → `f01-00-m` → tab **Agent coordonator** → *Rulează coordonatorul* | cronologia: 6 pași, fiecare cu *De ce* și *Ce a aflat* | „Agentul vede adeverința editată la pasul 2, **sare** peste calculul gradului de îndatorare și spune de ce, apoi trimite la revizuire umană.” |
+| 0:45 | **Dosare** → `f01-00-m` → tab **Agent coordonator** → *Rulează coordonatorul* | cronologia: 7 pași, fiecare cu *De ce* și *Ce a aflat* | „Agentul vede adeverința editată la pasul 2, **sare** peste calculul gradului de îndatorare și spune de ce, apoi trimite la revizuire umană.” |
 | 1:45 | Același dosar → tab **Criminalistică**, apoi butonul **Dosar cu dovezi** | caseta albă peste sumă; în PDF, fiecare cifră are un link (E1, E2… F1) spre decupajul din documentul original | „Sub casetă era 9.126, deasupra scrie 11.407. Și orice cifră din raport se poate urmări, cu un click, până la locul de unde a fost citită.” |
-| 2:30 | `s08-00-m` → **Agent coordonator** | 8 pași; apare singur pasul *Cere documente* | „Pe alt dosar, alt traseu: lipsesc tranzacții, deci pregătește cererea pentru extrasul complet.” |
+| 2:30 | `s08-00-m` → **Agent coordonator** | 9 pași; apare singur pasul *Cere documente* | „Pe alt dosar, alt traseu: lipsesc tranzacții, deci pregătește cererea pentru extrasul complet.” |
 | 3:15 | **Live Room** `#/live/s03-01-t` → demonstrația ghidată | analistul și clientul alături; cererea ajunge în portal, documentul vine înapoi, reanaliza rulează | „Întrebările deschise scad de la 2 la 0, iar diferența numește documentul care a lămurit fiecare verificare.” |
 | 4:15 | `reports/verify/VERIFY.md` | tabelul cu dovezi | „Orice cifră din prezentare are aici sursa și se poate reface pe loc.” |
 
@@ -57,7 +57,7 @@ Dacă rămâne timp: **Dosar nou** (încărcare cu anonimizare), **Conformitate*
 ## Întrebări probabile
 
 **1. Ce face concret agentul coordonator, față de un pipeline fix?**
-După fiecare pas se uită la ce a aflat și alege următoarea unealtă dintre cele permise atunci: citire, autenticitate, verificări încrucișate, ANAF, sancțiuni UE, grad de îndatorare, cereri către client. Pe trei dosare alege trei trasee diferite (7, 8 și 6 pași) și spune de ce a sărit peste fiecare unealtă nefolosită.
+După fiecare pas se uită la ce a aflat și alege următoarea unealtă dintre cele permise atunci: citire, autenticitate, verificări încrucișate, documentele necesare (produs, etapă, titular și codebitori), creditele de refinanțat, documentele imobilului, ANAF, sancțiuni UE, grad de îndatorare, cereri către client. Pe șase dosare demo alege șase trasee diferite: pe un dosar de refinanțare verifică creditele și sare peste imobil, pe un credit ipotecar compară documentele imobilului și sare peste credite. Spune de ce a sărit peste fiecare unealtă nefolosită.
 *Dovadă:* `src/casegraph/coordinator.py`, `tests/test_coordinator.py`, rândurile „Agent coordonator” din `VERIFY.md`.
 
 **2. Poate AI-ul să ia decizia de credit?**

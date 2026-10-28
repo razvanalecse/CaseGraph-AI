@@ -1,16 +1,16 @@
 {
- "when": "2026-10-28 14:05",
+ "when": "2026-10-28 14:19",
  "ok": true,
  "full": false,
  "rows": [
   {
    "area": "Teste",
    "what": "teste automate trecute",
-   "now": "276 trecute, 0 picate",
+   "now": "280 trecute, 0 picate",
    "recorded": null,
    "same": true,
    "source": "tests/",
-   "now_s": "276 trecute, 0 picate",
+   "now_s": "280 trecute, 0 picate",
    "recorded_s": "—"
   },
   {
@@ -205,7 +205,7 @@
   },
   {
    "area": "Agent coordonator",
-   "what": "traseu pe dosar curat (7 pași)",
+   "what": "traseu pe dosar curat (8 pași)",
    "now": "clear",
    "recorded": "clear",
    "same": true,
@@ -215,7 +215,7 @@
   },
   {
    "area": "Agent coordonator",
-   "what": "traseu pe tranzacții lipsă (8 pași)",
+   "what": "traseu pe tranzacții lipsă (9 pași)",
    "now": "request_evidence",
    "recorded": "request_evidence",
    "same": true,
@@ -225,7 +225,37 @@
   },
   {
    "area": "Agent coordonator",
-   "what": "traseu pe adeverință falsificată (6 pași)",
+   "what": "traseu pe adeverință falsificată (7 pași)",
+   "now": "human_review",
+   "recorded": "human_review",
+   "same": true,
+   "source": "tests/test_coordinator.py",
+   "now_s": "human_review",
+   "recorded_s": "human_review"
+  },
+  {
+   "area": "Agent coordonator",
+   "what": "traseu pe titular și codebitor (9 pași)",
+   "now": "clear",
+   "recorded": "clear",
+   "same": true,
+   "source": "tests/test_coordinator.py",
+   "now_s": "clear",
+   "recorded_s": "clear"
+  },
+  {
+   "area": "Agent coordonator",
+   "what": "traseu pe refinanțarea a trei credite (10 pași)",
+   "now": "request_evidence",
+   "recorded": "request_evidence",
+   "same": true,
+   "source": "tests/test_coordinator.py",
+   "now_s": "request_evidence",
+   "recorded_s": "request_evidence"
+  },
+  {
+   "area": "Agent coordonator",
+   "what": "traseu pe imobil cu date diferite între documente (10 pași)",
    "now": "human_review",
    "recorded": "human_review",
    "same": true,
@@ -239,55 +269,55 @@
    "step": "tests",
    "command": "pytest -q",
    "ok": true,
-   "seconds": 48.6
+   "seconds": 49.4
   },
   {
    "step": "lint (pyflakes)",
    "command": "python -m pyflakes src tests scripts",
    "ok": true,
-   "seconds": 0.3
+   "seconds": 0.4
   },
   {
    "step": "findings held-out (șablon D, nefolosit la dezvoltare)",
    "command": "python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json",
    "ok": true,
-   "seconds": 9.6
+   "seconds": 10.0
   },
   {
    "step": "findings validare",
    "command": "python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json",
    "ok": true,
-   "seconds": 4.8
+   "seconds": 5.1
   },
   {
    "step": "extraction held-out",
    "command": "python -m casegraph.bench.extraction data/heldout/test --out reports/verify/extraction_test.json",
    "ok": true,
-   "seconds": 1.0
+   "seconds": 1.2
   },
   {
    "step": "forensics",
    "command": "python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real",
    "ok": true,
-   "seconds": 5.8
+   "seconds": 6.0
   },
   {
    "step": "Kleister agent AI + reguli, 50 rapoarte noi (270–320)",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json",
    "ok": true,
-   "seconds": 14.1
+   "seconds": 14.5
   },
   {
    "step": "Kleister doar reguli, aceleași 50 rapoarte",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json",
    "ok": true,
-   "seconds": 13.4
+   "seconds": 13.7
   },
   {
-   "step": "coordinator, trei dosare",
+   "step": "coordinator, șase dosare",
    "command": "python -c <script>",
    "ok": true,
-   "seconds": 6.0
+   "seconds": 12.6
   }
  ]
 }
