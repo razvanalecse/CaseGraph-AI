@@ -1,0 +1,67 @@
+name: CI
+
+# Every push and pull request: the backend (tests, lint, the free benchmarks re-run against the recorded reports)
+# and the frontend (types, English coverage, build). No API key and no network calls to an AI: the AI agents' numbers
+# come from the recorded answers in replay/.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    # macOS: the synthetic data generators use the macOS system fonts, and OCR uses Apple Vision, as on the
+    # machine that produced the recorded reports.
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests, lint, data rebuild and make verify
+        run: bash scripts/ci/backend.sh
+      - name: Verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-report
+          path: reports/verify/
+
+  docker:
+    # The deployable image on Linux: builds (with the QR reader compiled where no wheel exists) and answers /api/health.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t casegraph .
+      - run: |
+          docker run -d --name cg -p 8000:8000 casegraph
+          for i in $(seq 30); do curl -fsS localhost:8000/api/health && exit 0; sleep 2; done
+          docker logs cg; exit 1
+      - run: docker compose config -q && docker compose --profile local-ai config -q
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit -p .
+      - run: npm run check:english
+      - run: npm run check:server-english
+      - run: npm run build
