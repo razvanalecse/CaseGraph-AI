@@ -6,6 +6,7 @@ import pytest
 from fastapi import HTTPException
 
 from casegraph import api, privacy, store
+from casegraph.routes import common
 
 ROOT = Path(__file__).resolve().parents[1] / "data" / "synthetic" / "dev" / "s01-00-m" / "docs"
 
@@ -34,7 +35,7 @@ def test_anonymised_and_fictitious_uploads_may_use_it(tmp_path, monkeypatch):
 
 
 def test_only_admin_may_skip_anonymisation(monkeypatch):
-    monkeypatch.setattr(api, "AUTH_ON", True)
+    monkeypatch.setattr(common, "AUTH_ON", True)
     req = type("R", (), {"state": type("S", (), {"user": {"role": "operator"}})()})()
     with pytest.raises(HTTPException) as e:
         api._require_anonymization(req, False)
