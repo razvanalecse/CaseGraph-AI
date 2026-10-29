@@ -1,5 +1,6 @@
 # Pitch
 
+- `CaseGraph_AI_pitch.pptx`: the same deck as PowerPoint, one full-HD image per slide, with the speaker notes.
 - `CaseGraph_AI_pitch.pdf`: the pitch deck, 22 slides (16:9), with screenshots of every role: sign-in, client,
   operator, supervisor and admin.
 - `SPEAKER_NOTES.md`: what to say on each slide, in Romanian.
