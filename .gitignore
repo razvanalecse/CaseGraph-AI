@@ -25,3 +25,5 @@ frontend/dist/
 .pytest_cache/
 # server logs change with every request
 reports/*.log
+video/raw/
+video/*.webm

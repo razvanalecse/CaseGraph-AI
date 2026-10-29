@@ -1,7 +1,7 @@
 """Record the backup video of the 5-minute jury scenario (JURY.md), in English, with on-screen captions.
 
     PYTHONPATH=src .venv/bin/python scripts/record_jury_demo.py [--base http://127.0.0.1:8001]
-Output: demo/casegraph_jury_demo.mp4, exactly 3:00
+Output: video/CaseGraph_AI_demo_3min.mp4, exactly 3:00
 
 Run it against a server on a copy of the database: the demo reset and the Live Room change demo data. Only
 fictitious demo cases are shown; the paid AI is not called. The coordinator scene uses the free local model (Ollama):
@@ -21,7 +21,7 @@ import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "demo"
+OUT = ROOT / "video"
 W, H = 1440, 900
 SECONDS = 180                         # the jury's limit: the video is exactly 3:00, the closing slide held to fill it
 PASSWORD = "demo"                     # local demo accounts (README); never a real credential
@@ -177,9 +177,9 @@ def main() -> None:
         ctx.close()
         browser.close()
 
-    webm = OUT / "casegraph_jury_demo.webm"
+    webm = OUT / "CaseGraph_AI_demo_3min.webm"
     shutil.move(video, webm)
-    mp4 = OUT / "casegraph_jury_demo.mp4"
+    mp4 = OUT / "CaseGraph_AI_demo_3min.mp4"
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
 
     def encode(src: Path, dst: Path, before: list[str], after: list[str]) -> float:
