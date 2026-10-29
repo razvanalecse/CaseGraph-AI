@@ -1,16 +1,16 @@
 {
- "when": "2026-10-28 17:41",
+ "when": "2026-10-29 02:13",
  "ok": true,
  "full": false,
  "rows": [
   {
    "area": "Teste",
    "what": "teste automate trecute",
-   "now": "286 trecute, 0 picate",
+   "now": "342 trecute, 0 picate",
    "recorded": null,
    "same": true,
    "source": "tests/",
-   "now_s": "286 trecute, 0 picate",
+   "now_s": "342 trecute, 0 picate",
    "recorded_s": "—"
   },
   {
@@ -215,7 +215,7 @@
   },
   {
    "area": "Agent coordonator",
-   "what": "traseu pe tranzacții lipsă (9 pași)",
+   "what": "traseu pe tranzacții lipsă (10 pași)",
    "now": "request_evidence",
    "recorded": "request_evidence",
    "same": true,
@@ -289,7 +289,7 @@
    "step": "tests",
    "command": "pytest -q",
    "ok": true,
-   "seconds": 60.0
+   "seconds": 77.4
   },
   {
    "step": "lint (pyflakes)",
@@ -301,7 +301,7 @@
    "step": "findings held-out (șablon D, nefolosit la dezvoltare)",
    "command": "python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json",
    "ok": true,
-   "seconds": 9.8
+   "seconds": 9.9
   },
   {
    "step": "findings validare",
@@ -319,19 +319,19 @@
    "step": "forensics",
    "command": "python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real",
    "ok": true,
-   "seconds": 6.1
+   "seconds": 5.6
   },
   {
    "step": "Kleister agent AI + reguli, 50 rapoarte noi (270–320)",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json",
    "ok": true,
-   "seconds": 14.1
+   "seconds": 13.8
   },
   {
    "step": "Kleister doar reguli, aceleași 50 rapoarte",
    "command": "python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json",
    "ok": true,
-   "seconds": 13.0
+   "seconds": 12.7
   },
   {
    "step": "coordinator, șase dosare",
@@ -343,7 +343,7 @@
    "step": "coordonator cu Claude, din înregistrări",
    "command": "python scripts/record_coordinator_ai.py --mode replay",
    "ok": true,
-   "seconds": 20.8
+   "seconds": 20.2
   }
  ]
 }

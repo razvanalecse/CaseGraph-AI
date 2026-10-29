@@ -4,7 +4,8 @@
 Output: demo/casegraph_jury_demo.mp4
 
 Run it against a server on a copy of the database: the demo reset and the Live Room change demo data. Only
-fictitious demo cases are shown; the paid AI is not called (the Claude run is the recorded one).
+fictitious demo cases are shown; the paid AI is not called. The coordinator scene uses the free local model (Ollama):
+the run is made once before recording, so the recorded answers replay instantly on screen.
 """
 from __future__ import annotations
 
@@ -44,14 +45,18 @@ def main() -> None:
     base = ap.parse_args().base
     OUT.mkdir(exist_ok=True)
 
-    def api(path: str, user: str) -> bytes:
+    def api_json(path: str, user: str, body: dict) -> bytes:
         tok = json.loads(urllib.request.urlopen(urllib.request.Request(base + "/api/auth/login", method="POST",
               data=json.dumps({"username": user, "password": PASSWORD}).encode(), headers={"Content-Type": "application/json"})).read())["token"]
-        return urllib.request.urlopen(urllib.request.Request(base + path, data=b"{}", method="POST", headers={
-            "Content-Type": "application/json", "Authorization": f"Bearer {tok}"}), timeout=120).read()
+        return urllib.request.urlopen(urllib.request.Request(base + path, data=json.dumps(body).encode(), method="POST", headers={
+            "Content-Type": "application/json", "Authorization": f"Bearer {tok}"}), timeout=600).read()
+
+    def api(path: str, user: str) -> bytes:
+        return api_json(path, user, {})
 
     api("/api/demo/reset", "admin")                     # the scenario cases analysed, the client case back to its start
     api("/api/live/s03-01-t/restart", "operator")
+    api_json("/api/cases/f01-00-m/coordinate", "operator", {"policy": "local"})   # warm-up: answers recorded for the replay
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -89,17 +94,29 @@ def main() -> None:
         go("#/", 2)
         cap("Every case arrives with a proposed route and the reason for it. The analyst decides.", 4.5)
 
-        # 3. the coordinator on an edited document
+        # 3. the coordinator agent on an edited document, on a free local model
         go("#/case/f01-00-m/coordinator", 2.5)
-        cap("The coordinator agent picks the next tool after every step, and says why", 3.5)
-        click("Run coordinator", 3)
+        cap("The coordinator is a tool-use agent: one conversation per case, it reads each tool's result, then picks the next", 4.5)
+        click("Free local model (Ollama)", 0.6)
+        cap("Here on a free open model running on this laptop (Qwen3 14B): no document leaves the machine", 3.5)
+        click("Run coordinator", 0.5)
+        page.get_by_role("button", name="Run again").first.wait_for(timeout=300000); time.sleep(1)
         page.mouse.wheel(0, 500); time.sleep(0.6)
-        cap("Step 2: a document looks edited. It skips the affordability calculation and sends the case to a human.", 6)
-        page.mouse.wheel(0, -500); time.sleep(0.5)
-        click("Recorded run with Claude", 1.5)
+        cap("It checks authenticity before using any number, finds the edited document and sends the case to a human", 6)
+        cap("Every step names the facts it rests on; code checks each fact before the tool runs", 5)
+        page.mouse.wheel(0, -500); time.sleep(0.4)
+        click("Recorded run with Claude", 1.2)
         page.mouse.wheel(0, 450); time.sleep(0.6)
-        cap("A real run with Claude choosing the steps: same route, because the code computes it. Replayed at no cost.", 6.5)
+        cap("The same agent with Claude, recorded: 46 of 46 steps chosen by Claude, 77 facts checked, none false, $0.53 for five cases", 6.5)
         page.mouse.wheel(0, -450)
+
+        # 3b. the agents at work: the work moves from agent to agent, the checklist ticks on the side
+        go("#/case/f01-00-m/arena", 2.5)
+        click("Rules · instant", 0.4)
+        click("Start investigation", 0.5)
+        page.locator(".arena-bg").first.scroll_into_view_if_needed(); time.sleep(0.5)
+        cap("Step by step: each agent takes the case in turn, and the 15 checks tick on the side as they close", 9)
+        cap("This case stops at the evidence: a document looks edited", 4)
 
         # 4. forensics and the evidence dossier
         go("#/case/f01-00-m/forensics", 2.5)
@@ -109,6 +126,7 @@ def main() -> None:
 
         # 5. refinancing: a different route
         go("#/case/r01-00-m/coordinator", 2)
+        click("Rules (no AI)", 0.4)
         click("Run coordinator", 0.5)
         page.get_by_role("button", name="Run again").first.wait_for(timeout=60000); time.sleep(0.8)
         page.mouse.wheel(0, 350); time.sleep(0.6)
@@ -136,6 +154,12 @@ def main() -> None:
         cap("The request reaches the client, the document comes back, the case is analysed again", 4)
         page.get_by_text("Your documents clarified the case.").first.wait_for(timeout=60000); time.sleep(1.5)
         cap("From 2 open questions to 0, and the history names the document that settled each check", 5.5)
+
+        # 8b. the agents compared
+        go("#/agents", 2.5)
+        page.get_by_text("Coordinator agent: rules vs. local models").first.scroll_into_view_if_needed(); time.sleep(1)
+        cap("The same 22 cases with the rules and with each local model: route, wrong 'no issues', order, refused calls", 6)
+        cap("Shuffling the tool list tests whether the agent decides, or just takes the first tool offered", 5)
 
         # 9. unexpected situations
         go("#/resilience", 2)

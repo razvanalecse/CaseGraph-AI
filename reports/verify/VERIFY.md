@@ -1,10 +1,10 @@
-# Verificare CaseGraph AI · 2026-10-28 17:41
+# Verificare CaseGraph AI · 2026-10-29 02:13
 
 Rezultat: **totul se reproduce**. Fără cheie API, fără rețea, fără cost. Cifrele cu agentul AI vin din răspunsurile înregistrate (`replay/`).
 
 | Zonă | Ce se măsoară | Acum | Înregistrat | | Sursa |
 |---|---|---|---|---|---|
-| Teste | teste automate trecute | 286 trecute, 0 picate | — | ✓ | `tests/` |
+| Teste | teste automate trecute | 342 trecute, 0 picate | — | ✓ | `tests/` |
 | Teste | avertismente de lint (nume nedefinite, importuri nefolosite) | 0 | 0 | ✓ | `make lint` |
 | Verificări încrucișate | acuratețea stării, held-out (șablon D, nefolosit la dezvoltare) | 99.9% | 99.9% | ✓ | `reports/bench_test.json` |
 | Verificări încrucișate | rată de alarme false, held-out (șablon D, nefolosit la dezvoltare) | 0.2% | 0.2% | ✓ | `reports/bench_test.json` |
@@ -25,7 +25,7 @@ Rezultat: **totul se reproduce**. Fără cheie API, fără rețea, fără cost. 
 | Rapoarte reale (Kleister) | agent AI + reguli, 50 rapoarte noi (270–320) | 226/249 (90.8%) | 226/249 (90.8%) | ✓ | `reports/kleister_heldout9_llm.json` |
 | Rapoarte reale (Kleister) | doar reguli, aceleași 50 rapoarte | 203/249 (81.5%) | 203/249 (81.5%) | ✓ | `reports/kleister_heldout9_rules.json` |
 | Agent coordonator | traseu pe dosar curat (8 pași) | clear | clear | ✓ | `tests/test_coordinator.py` |
-| Agent coordonator | traseu pe tranzacții lipsă (9 pași) | request_evidence | request_evidence | ✓ | `tests/test_coordinator.py` |
+| Agent coordonator | traseu pe tranzacții lipsă (10 pași) | request_evidence | request_evidence | ✓ | `tests/test_coordinator.py` |
 | Agent coordonator | traseu pe adeverință falsificată (7 pași) | human_review | human_review | ✓ | `tests/test_coordinator.py` |
 | Agent coordonator | traseu pe titular și codebitor (9 pași) | clear | clear | ✓ | `tests/test_coordinator.py` |
 | Agent coordonator | traseu pe refinanțarea a trei credite (10 pași) | request_evidence | request_evidence | ✓ | `tests/test_coordinator.py` |
@@ -37,13 +37,13 @@ Rezultat: **totul se reproduce**. Fără cheie API, fără rețea, fără cost. 
 
 | Pas | Comandă | Timp |
 |---|---|---|
-| tests | `pytest -q` | 60.0 s |
+| tests | `pytest -q` | 77.4 s |
 | lint (pyflakes) | `python -m pyflakes src tests scripts` | 0.4 s |
-| findings held-out (șablon D, nefolosit la dezvoltare) | `python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json` | 9.8 s |
+| findings held-out (șablon D, nefolosit la dezvoltare) | `python -m casegraph.bench.findings data/heldout/test --out reports/verify/findings_test.json` | 9.9 s |
 | findings validare | `python -m casegraph.bench.findings data/synthetic/val --out reports/verify/findings_val.json` | 4.9 s |
 | extraction held-out | `python -m casegraph.bench.extraction data/heldout/test --out reports/verify/extraction_test.json` | 1.0 s |
-| forensics | `python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real` | 6.1 s |
-| Kleister agent AI + reguli, 50 rapoarte noi (270–320) | `python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json` | 14.1 s |
-| Kleister doar reguli, aceleași 50 rapoarte | `python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json` | 13.0 s |
+| forensics | `python -m casegraph.bench.forensics --out reports/verify/forensics.json --kleister 0 --no-heldout-real` | 5.6 s |
+| Kleister agent AI + reguli, 50 rapoarte noi (270–320) | `python -m casegraph.bench.kleister score --start 270 --n 50 --llm replay --vision auto --out reports/verify/k_kleister_heldout9_llm.json` | 13.8 s |
+| Kleister doar reguli, aceleași 50 rapoarte | `python -m casegraph.bench.kleister score --start 270 --n 50 --out reports/verify/k_kleister_heldout9_rules.json` | 12.7 s |
 | coordinator, șase dosare | `python -c <script>` | 12.5 s |
-| coordonator cu Claude, din înregistrări | `python scripts/record_coordinator_ai.py --mode replay` | 20.8 s |
+| coordonator cu Claude, din înregistrări | `python scripts/record_coordinator_ai.py --mode replay` | 20.2 s |
