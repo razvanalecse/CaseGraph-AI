@@ -24,9 +24,10 @@ docker compose up --build
 make demo
 ```
 
+Both run without any AI by default (like a bank with the paid AI switched off), so every step is instant.
 Then open **http://localhost:8000**. On the first start the app analyses the 100 demo cases by itself (about
 15 seconds), so the dashboard, the work queue and the case network are full. If port 8000 is taken:
-`CASEGRAPH_PORT=8080 docker compose up --build`.
+`CASEGRAPH_PORT=8080 docker compose up --build` or `CASEGRAPH_PORT=8080 make demo`.
 
 | Sign in as | Password | What you see |
 |---|---|---|

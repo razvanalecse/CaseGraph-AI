@@ -38,12 +38,17 @@ bench-real:      ## benchmark on annotated real cases (data/real), no LLM
 	$(PY) -m casegraph.bench.findings data/real --out reports/bench_real.json
 	$(PY) -m casegraph.bench.extraction data/real
 
+PYTHON ?= $(shell command -v python3.12 || command -v python3.11 || command -v python3.13 || command -v python3)
+
 setup:           ## first time on a new machine: Python environment and frontend packages (Python 3.11+, Node 20+)
-	test -x $(PY) || python3 -m venv .venv
+	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else "CaseGraph needs Python 3.11 or newer (found " + sys.version.split()[0] + "): install it from python.org, or use Docker: docker compose up --build")'
+	@PATH=$(NODE_PATH_BIN):$$PATH node -e 'process.exit(+process.versions.node.split(".")[0] >= 20 ? 0 : 1)' 2>/dev/null || { echo "CaseGraph needs Node.js 20 or newer for the UI: install it from nodejs.org, or use Docker: docker compose up --build"; exit 1; }
+	test -x $(PY) || $(PYTHON) -m venv .venv
 	$(PY) -m pip install -q -e ".[dev]"
 	cd frontend && PATH=$(NODE_PATH_BIN):$$PATH npm ci --silent
 
-demo: setup app  ## everything for the jury demo in one command: install, build the UI, serve on http://localhost:8000
+demo: setup ui   ## everything for the jury demo in one command: install, build the UI, serve on http://localhost:8000
+	CASEGRAPH_LLM_MODE=$${CASEGRAPH_LLM_MODE:-off} .venv/bin/uvicorn casegraph.api:app --port $${CASEGRAPH_PORT:-8000}
 
 ui:              ## build the React frontend
 	cd frontend && PATH=$(NODE_PATH_BIN):$$PATH npm run build
