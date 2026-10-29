@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "finish",
+    "input": {
+     "reason": "Deoarece toate documentele obligatorii sunt prezentate, autenticitatea a fost confirmată, verificările încrucișate nu au descoperit inconcordanțe, angajatorul și solicitantul nu au sancțiuni UE și evaluarea gradului de îndatorare a fost finalizată, procesul poate fi încheiat și traseul pentru analist poate fi propus."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

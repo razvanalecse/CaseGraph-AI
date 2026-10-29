@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "investigate_income",
+    "input": {
+     "reason": "Există o discrepanță între venitul brut și net în fereastra de plată, deci trebuie să investigăm veniturile suplimentare și să verificăm explicațiile clientului."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

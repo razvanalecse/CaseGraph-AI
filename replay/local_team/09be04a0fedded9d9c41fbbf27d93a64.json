@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_21_0",
+    "name": "request_documents",
+    "input": {
+     "reason": "Există o discrepanță între venitul brut și net în fereastra de plată, deci trebuie să cerem documente suplimentare pentru a rezolva această discrepanță."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

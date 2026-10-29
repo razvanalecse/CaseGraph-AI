@@ -1,0 +1,13 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "fields": [
+   {
+    "key": "employment_end",
+    "value": "03/07/2022",
+    "line": 10
+   }
+  ]
+ }
+}

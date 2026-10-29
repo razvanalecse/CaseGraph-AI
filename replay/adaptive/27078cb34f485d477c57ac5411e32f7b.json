@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "investigate_income",
+    "input": {
+     "reason": "Există o contrazicere între salariul declarat și salariul net din fluturaș, necesitând investigație pentru a determina venitul efectiv al cliențului."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

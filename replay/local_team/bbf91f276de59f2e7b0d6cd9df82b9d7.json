@@ -1,0 +1,16 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "objections": [
+   {
+    "check": "period_mismatch",
+    "evidence_ids": [
+     "05_bank_statement:tx011",
+     "05_bank_statement:tx015"
+    ],
+    "message": "The explanation states that two payments from the employer sum up to the net salary, but the transactions in the bank statement (tx011 and tx015) are from different periods (August 26 and September 9, respectively). This contradicts the explanation that these payments are for the same month (August 2026) as the payslip."
+   }
+  ]
+ }
+}

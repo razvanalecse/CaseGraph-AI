@@ -1,0 +1,68 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "fields": [
+   {
+    "key": "employer_name",
+    "value": "CARPATICA CONSTRUCT SRL",
+    "line": 2
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "tax_exempt",
+    "value": "false",
+    "line": 0
+   },
+   {
+    "key": "bonus",
+    "value": "",
+    "line": 0
+   }
+  ]
+ }
+}

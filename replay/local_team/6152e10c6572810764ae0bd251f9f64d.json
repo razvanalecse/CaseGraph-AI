@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "check_requirements",
+    "input": {
+     "reason": "Avem informații despre venitul și salariul, dar trebuie să verificăm dacă toate documentele necesare pentru a solicita acest credit sunt prezentă sau pot fi dovedite."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Avem informații despre angajator și solicitant, deci trebuie să verificăm dacă există sancțiuni pentru acești doi părți."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

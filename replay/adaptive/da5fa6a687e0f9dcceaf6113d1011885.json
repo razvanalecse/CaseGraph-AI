@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_3_0",
+    "name": "check_authenticity",
+    "input": {
+     "reason": "Avem documente nepăstrate care ar putea conține semne de editare sau alte probleme de autenticitate, așa că este important să le verificăm."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

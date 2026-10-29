@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_27_0",
+    "name": "finish",
+    "input": {
+     "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, iar ANAF și lista de sancțiuni UE sunt indisponibile. S-au cerut documentele lipsă și s-au verificat documentele existente. S-a evaluat capacitatea de plătire a cliențului. Traseul pentru analist este calculat din dovezi."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

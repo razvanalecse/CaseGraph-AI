@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "check_employer",
+    "input": {
+     "reason": "Angajatorul nu a fost încă verificat în ANAF, deoarece informația CUI este prezentă și ar trebui verificată pentru a confirma că angajatorul este activ și că vechimea de muncă este corectă."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

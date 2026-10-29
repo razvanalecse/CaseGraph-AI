@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "request_documents",
+    "input": {
+     "reason": "Avem documente autenticate, verificate că nu există sancțiuni UE și documentele necesare sunt complete, dar lipsesc documentele lipsite, adică fluturașul de salariu."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

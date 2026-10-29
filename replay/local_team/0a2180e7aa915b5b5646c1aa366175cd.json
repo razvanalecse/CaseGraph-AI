@@ -1,0 +1,21 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "text",
+    "text": "Given that no documents are missing, we can move forward with screening the client and employer for sanctions.\n\nLet's run the `screen_sanctions` function to check the client and employer for any sanctions.\n\n"
+   },
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Este important să verificăm dacă clientul și angajatorul au fost implicati în sancțiuni UE pentru a ne asigura că nu există contraindicații la concedierea creditului."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

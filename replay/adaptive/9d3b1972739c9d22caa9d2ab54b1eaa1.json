@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Deoarece angajatorul nu poate fi verificat în ANAF, este necesar să verificăm dacă solicitantul și angajatorul sunt în lista consolidată de sancțiuni a UE pentru a ne asigura că nu au un antecedent negativ."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "text",
+    "text": "Given that the `check_employer` tool cannot run due to the absence of the employer's CUI, we should proceed with screening the client and employer for sanctions. This is a critical step to ensure there are no issues that could affect the loan application.\n\nLet's run the `screen_sanctions` tool next.\n\n"
+   },
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Verificăm solicitantul și angajatorul în lista consolidată de sancțiuni a UE pentru a ne asigura că nu sunt implicati în activități ilegale sau sancționate."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

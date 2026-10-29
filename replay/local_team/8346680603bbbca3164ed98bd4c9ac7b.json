@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_21_0",
+    "name": "finish",
+    "input": {
+     "reason": "Toate verificările obligatorii au fost efectuate și nu există documente suplimentare necesare. Este timpul să încheiem analiza și să propunem traseul pentru analist."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

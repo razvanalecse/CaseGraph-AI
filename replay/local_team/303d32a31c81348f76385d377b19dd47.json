@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "assess_affordability",
+    "input": {
+     "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, iar ANAF și lista de sancțiuni UE sunt indisponibile, deci este necesar să evaluăm capacitatea de plătire a cliențului pentru a determina dacă poate finanța îndatorarea."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

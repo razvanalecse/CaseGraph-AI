@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Avem documente citite care trebuie verificate pentru a ne asigura că solicitantul și angajatorul nu sunt implicati în sancțiuni UE care ar putea afecta procesul de evaluare a îndatorării."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

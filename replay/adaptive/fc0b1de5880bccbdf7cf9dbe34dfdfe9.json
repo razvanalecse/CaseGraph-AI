@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "check_employer",
+    "input": {
+     "reason": "Avem deja verificat că CUI-ul angajatorului este prezent, dar trebuie să verificăm dacă acesta este activ în registru ANAF."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "request_documents",
+    "input": {
+     "reason": "Există documente lipsite care sunt necesare pentru a evalua corect procesul de îndatorare și a asigura că toate documentele obligatorii sunt prezentă."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "assess_affordability",
+    "input": {
+     "reason": "Avem documente autentice și verificări între documente, deci trebuie să evaluăm venitul eligibil și rată maximă pentru a determina dacă solicitantul poate îndeplini obligațiile creditare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

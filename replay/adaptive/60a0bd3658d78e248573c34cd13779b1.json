@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_1_0",
+    "name": "read_documents",
+    "input": {
+     "reason": "Deoarece nu există documente citite până acum, acest lucru ne permite să clasificăm și să extragem informații din documentele necesare, precum id_record, employment_contract, salary_certificate, payslip și bank_statement."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

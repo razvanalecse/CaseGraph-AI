@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "check_employer",
+    "input": {
+     "reason": "Avem deja verificat autenticitatea și trebuie să verificăm dacă angajatorul este înregistrat corect în ANAF pentru a ne asigura că nu există probleme legale sau de vechime."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

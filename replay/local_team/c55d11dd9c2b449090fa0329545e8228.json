@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_5_0",
+    "name": "check_authenticity",
+    "input": {
+     "reason": "Există câteva valori care au fost completate doar de către AI, iar documentele necesare nu au fost încă verificate pentru autenticitate."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

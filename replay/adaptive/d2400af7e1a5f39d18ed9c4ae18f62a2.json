@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_3_0",
+    "name": "check_authenticity",
+    "input": {
+     "reason": "Avem documente nepăstrate care ar putea fi relevante pentru procesul de evaluare a îndatorării și a documentelor necesare, dar trebuie să verificăm autenticitatea acestora pentru a ne asigura că sunt legale și nerezolvate."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

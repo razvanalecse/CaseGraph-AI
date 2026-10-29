@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_23_0",
+    "name": "request_documents",
+    "input": {
+     "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, iar ANAF și lista de sancțiuni UE sunt indisponibile, deci este necesar să cerem documentele lipsă pentru a completa procesul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

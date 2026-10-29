@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "check_requirements",
+    "input": {
+     "reason": "Avem documente care ar putea fi relevante pentru a determina dacă solicitantul are toate documentele necesare pentru a fi în stare de a primi un credit."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "review_explanations_ai",
+    "input": {
+     "reason": "Există o verificare care necesită explicații, deoarece informațiile pot fi suplimentare pentru continuarea procesului."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "fields": [
+   {
+    "key": "employer_name",
+    "value": "NOVA AGRO SERV SRL",
+    "line": 4
+   },
+   {
+    "key": "employer_cui",
+    "value": "350045005",
+    "line": 5
+   },
+   {
+    "key": "employer_name",
+    "value": "Aleea Rozelor nr. 55, Timișoara",
+    "line": 6
+   },
+   {
+    "key": "employment_start",
+    "value": "2021-06-16",
+    "line": 11
+   },
+   {
+    "key": "employment_start",
+    "value": "2021-06-16",
+    "line": 11
+   },
+   {
+    "key": "employment_start",
+    "value": "2021-05-27",
+    "line": 10
+   },
+   {
+    "key": "employment_start",
+    "value": "2021-05-27",
+    "line": 10
+   },
+   {
+    "key": "employment_start",
+    "value": "Inginer software",
+    "line": 13
+   },
+   {
+    "key": "employment_start",
+    "value": "15.030,00",
+    "line": 15
+   }
+  ]
+ }
+}

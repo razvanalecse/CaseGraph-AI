@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_3_0",
+    "name": "read_with_ai",
+    "input": {
+     "reason": "Parserul nu a citit trei valori din documente, astfel că trebuie verificat cu AI dacă aceste valori sunt corecte."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

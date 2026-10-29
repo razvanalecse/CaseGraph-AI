@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "cross_check",
+    "input": {
+     "reason": "Avem documente citite și autentice, deci trebuie să le verificăm între ele pentru a identifica orice discrepanțe sau incoerente."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

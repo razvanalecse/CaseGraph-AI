@@ -1,0 +1,13 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "fields": [
+   {
+    "key": "person_name_form",
+    "value": "Ana Stoica",
+    "line": 5
+   }
+  ]
+ }
+}

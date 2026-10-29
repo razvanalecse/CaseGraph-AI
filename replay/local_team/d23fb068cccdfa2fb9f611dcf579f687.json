@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "check_authenticity",
+    "input": {
+     "reason": "Există câmpuri care nu au fost citite corect de parser și ar putea fi editate, deci este necesar să verificăm autenticitatea acestor documente."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "summary_ro": "Niciuna dintre intrările de la angajator nu corespunde salariului net din fereastra de plată. Este posibil ca salariul să fie plătit după sfârșitul extrasului. Vă rugăm să transmiteți extrasul de cont complet pentru perioada 2026-08-15 - 2026-10-10.",
+  "summary_en": "None of the employer payments match the net salary shown in the pay window. It is possible that the salary was paid after the end of the leave period. Please provide the complete bank statement for the period 2026-08-15 to 2026-10-10."
+ }
+}

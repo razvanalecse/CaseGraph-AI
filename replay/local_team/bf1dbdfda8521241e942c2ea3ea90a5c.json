@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_3_0",
+    "name": "read_with_ai",
+    "input": {
+     "reason": "Avem documente cu câmpuri necitite de parser, deci trebuie să verificăm acestea cu ajutorul AI pentru a ne asigura că conținutul este corect."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "assess_affordability",
+    "input": {
+     "reason": "Avem documente care ar putea fi relevante pentru a evalua venitul eligibil și rată maximă, așa că este important să le verificăm pentru a determina dacă solicitantul are capacitatea de îndatorare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

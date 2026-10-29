@@ -1,0 +1,31 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_1_0",
+    "name": "read_documents",
+    "input": {
+     "date": "2026-10-27",
+     "missing_documents": [
+      "id_record",
+      "employment_contract",
+      "salary_certificate",
+      "payslip",
+      "bank_statement"
+     ],
+     "authenticity_checked": false,
+     "affordability_checked": false,
+     "loan_documents_present": false,
+     "property_documents_present": false,
+     "case_id": "s13-00-m",
+     "employer_cui_checked": false,
+     "sanctions_screened": false
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

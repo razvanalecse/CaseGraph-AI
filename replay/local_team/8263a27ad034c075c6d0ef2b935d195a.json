@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_21_0",
+    "name": "check_requirements",
+    "input": {
+     "reason": "Avem documente citite, autenticități verificate, verificarea încrucișată și evaluarea capacitații de plătire, dar trebuie să verificăm dacă toate documentele necesare sunt prezentă și dacă sunt corect atribuite pătrocniții."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

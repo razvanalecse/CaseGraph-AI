@@ -1,0 +1,8 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "summary_ro": "Nicio încasare unică de la angajator nu egalează netul în fereastra de plată.",
+  "summary_en": "No single payment from the employer matches the net amount in the pay period window."
+ }
+}

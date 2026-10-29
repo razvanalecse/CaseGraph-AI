@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Avem informații despre solicitant și angajator, dar trebuie să verificăm dacă există sancțiuni UE asociate acestora pentru a ne asigura că nu sunt implicați în activități ilegale sau neregulate."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

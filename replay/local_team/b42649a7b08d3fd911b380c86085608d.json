@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "assess_affordability",
+    "input": {
+     "reason": "Este necesară verificarea solidarității financiare a solicitantului pentru a confirma că are capacitatea de a rambursa creditul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

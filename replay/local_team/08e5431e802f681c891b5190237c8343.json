@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_5_0",
+    "name": "check_authenticity",
+    "input": {
+     "reason": "Avem documente care au câmpuri necitite de parser și unele au valori suplimentare de la AI, deci este important să verificăm autenticitatea acestora pentru a ne asigura că nu sunt editate sau falsificate."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

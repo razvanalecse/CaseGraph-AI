@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Avem documente care ar putea conține informații despre solicitant sau angajator care ar putea fi relevante pentru decizia noastră, așa că este important să le verificăm în lista de sancțiuni UE."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

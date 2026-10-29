@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "write_summary_ai",
+    "input": {
+     "reason": "Toate documentele necesare sunt verificate și verificate, afordabilitatea este confirmată și nu există documente suplimentare necesare. Este timpul să scriem un resumă al cazului."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

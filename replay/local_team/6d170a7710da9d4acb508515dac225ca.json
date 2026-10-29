@@ -1,0 +1,8 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "summary_ro": "Analiza documentelor nu a identificat nicio anomalie. Operaționarul poate continua cu procesarea documentelor fără modificări.",
+  "summary_en": "No anomalies were identified in the document analysis. The operator can continue processing the documents without any changes."
+ }
+}

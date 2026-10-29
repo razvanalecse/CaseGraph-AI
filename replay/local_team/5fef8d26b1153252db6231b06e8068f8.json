@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "check_employer",
+    "input": {
+     "reason": "Avem un CUI al angajatorului, deci trebuie să verificăm dacă angajatorul este înregistrat corect în ANAF și dacă există sancțiuni pentru acesta sau pentru solicitant."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

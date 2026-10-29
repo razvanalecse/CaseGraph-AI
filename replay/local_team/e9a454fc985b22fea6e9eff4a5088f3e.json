@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, iar ANAF este indisponibilă, deci este necesar să verificăm dacă cliențul sau angajatorul se află în lista consolidată de sancțiuni a UE."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_1_0",
+    "name": "read_documents",
+    "input": {
+     "reason": "Trebuie verificat documentele pentru a confirma identitatea cliențului și a verifica documentele necesare, deoarece documentele necesare nu au fost încă citite."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

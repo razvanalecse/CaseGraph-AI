@@ -1,0 +1,13 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "fields": [
+   {
+    "key": "bonus",
+    "value": "0.00",
+    "line": 7
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Avem documente autenticate și trebuie să verificăm dacă clientul sau angajatorul au fost implicat în sancțiuni UE pentru a ne asigura că nu există contraindicații legale."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

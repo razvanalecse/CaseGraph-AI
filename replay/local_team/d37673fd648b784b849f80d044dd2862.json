@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "write_summary_ai",
+    "input": {
+     "reason": "Avem toate informațiile necesare pentru a compune un rezumat al cazului, inclusiv informații despre autenticitatea documentelor, verificările încrucișate, venitul și documentele necesare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

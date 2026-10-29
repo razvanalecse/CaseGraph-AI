@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "check_employer",
+    "input": {
+     "reason": "Avem informații despre angajatorul, dar trebuie să verificăm dacă acesta este înregistrat corect în ANAF și dacă nu are istoric de sancții."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

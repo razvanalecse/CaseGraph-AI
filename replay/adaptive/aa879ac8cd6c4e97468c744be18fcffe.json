@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_1_0",
+    "name": "read_documents",
+    "input": {
+     "reason": "Trebuie să verificăm dacă există documente lipsite sau documente nepăstrate care ar putea fi relevante pentru procesul de evaluare a îndatorării și a documentelor necesare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

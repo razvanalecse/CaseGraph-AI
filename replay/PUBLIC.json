@@ -826,5 +826,13 @@
   "checked": "synthetic cases only; the conversations carry the case state summary and the tools' observations.",
   "folder": "replay/agent_eval/",
   "files": 1064
+ },
+ "local_experiments": {
+  "what": "Free local model (Ollama, qwen2.5:7b) answers from two experiments on synthetic cases only: the local coordinator with its AI assistants (scripts/eval_local_team.py -> reports/local_team_eval.json) and the adaptive scenarios (scripts/eval_adaptive_scenarios.py -> reports/adaptive_scenarios.json). No personal ID numbers, no uploaded documents.",
+  "dirs": [
+   "replay/local_team",
+   "replay/adaptive"
+  ],
+  "files": 127
  }
 }

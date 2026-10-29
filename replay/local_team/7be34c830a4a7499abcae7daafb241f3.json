@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_5_0",
+    "name": "check_authenticity",
+    "input": {
+     "reason": "Avem documente care pot fi suprapuse sau editate, așa că trebuie să verificăm autenticitatea lor pentru a ne asigura că nu sunt modificate sau falsificate."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

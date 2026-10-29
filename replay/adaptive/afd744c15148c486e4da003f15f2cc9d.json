@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "check_employer",
+    "input": {
+     "reason": "Avem documente care pot oferi informații despre angajatorul cliențului, deci este important să verificăm acesta în ANAF pentru a verifica dacă este activ și dacă nu are sancțiuni."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

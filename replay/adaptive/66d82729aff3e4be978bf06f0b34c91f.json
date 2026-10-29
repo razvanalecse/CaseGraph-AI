@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "check_requirements",
+    "input": {
+     "reason": "Avem documente autenticate și verificate că nu există sancțiuni UE, dar trebuie să verificăm dacă documentele necesare pentru procesul de îndatorare sunt completate."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

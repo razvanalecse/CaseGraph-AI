@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "check_requirements",
+    "input": {
+     "reason": "Deoarece evaluarea gradului de îndatorare a fost finalizată și documentele citite sunt autenticate, este necesar să verificăm dacă toate documentele necesare sunt prezentate pentru a continua procesul de evaluare a cererii de credit."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

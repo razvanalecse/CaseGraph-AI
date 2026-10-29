@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Avem informații despre angajator, deci este important să verificăm dacă cliențul și angajatorul sunt în lista consolidată de sancțiuni a UE pentru a elimina orice risc."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

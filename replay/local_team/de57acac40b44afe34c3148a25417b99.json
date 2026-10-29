@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "attribute_payers_ai",
+    "input": {
+     "reason": "Există o discrepanță între venitul brut și net în fereastra de plată, deci trebuie să atribuim veniturile angajatorului și să verificăm dacă există alte sursă de venit."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "attribute_payers_ai",
+    "input": {
+     "reason": "Există o discrepanță între veniturile nete și încasările de la angajator, necesitând atribuirea corectă a pătrocniților pentru a determina dacă există o explicație valabilă pentru această discrepanță."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

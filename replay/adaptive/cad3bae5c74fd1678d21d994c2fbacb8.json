@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "assess_affordability",
+    "input": {
+     "reason": "Deoarece documentele sunt autenticate, verificările încrucișate nu au descoperit inconcordanțe și angajatorul și solicitantul nu au sancțiuni UE, este necesar să evaluăm gradul de îndatorare pentru a determina dacă venitul este suficient pentru a răspunde la cerințele de îndatorare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

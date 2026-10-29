@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "check_requirements",
+    "input": {
+     "reason": "Avem documente lipsite care sunt necesare pentru a evalua corect procesul de îndatorare și a asigura că toate documentele obligatorii sunt prezentă. Este necesar să verificăm dacă documentele lipsite sunt incluse în cererile către client."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_5_0",
+    "name": "check_authenticity",
+    "input": {
+     "reason": "Parserul și AI-ul au identificat câteva valori care pot fi suprapuse sau editate, astfel că este necesară verificarea autenticității documentelor."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}
