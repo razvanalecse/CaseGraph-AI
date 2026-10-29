@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "finish",
+    "input": {
+     "reason": "Toate documentele sunt complete, autentice, verificările încrucișate sunt consistente și s-au efectuat toate verificările necesare; analiza poate fi încheiată și dosarul poate fi trimis pentru aprobare.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_complete",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

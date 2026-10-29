@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_23_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Există discrepanțe în venitul clientului și verificarea ANAF este indisponibilă; trebuie să solicit documente suplimentare pentru a clarifica situația."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

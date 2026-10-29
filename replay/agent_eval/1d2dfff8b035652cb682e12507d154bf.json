@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "check_employer",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "CUI-ul angajatorului este prezent, dar există o verificare deschisă; este important să verificăm dacă angajatorul este înregistrat la ANAF și dacă are vreo problemă."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

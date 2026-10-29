@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "check_requirements",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present",
+      "loan_documents_present"
+     ],
+     "reason": "Documentele au fost citite, autenticitatea a fost verificată și verificările încrucișate sunt consistente; acum trebuie să verificăm dacă toate documentele necesare sunt prezentate."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

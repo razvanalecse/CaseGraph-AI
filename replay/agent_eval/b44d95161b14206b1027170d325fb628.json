@@ -1,0 +1,26 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "assess_affordability",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "property_documents_present",
+      "requests_drafted"
+     ],
+     "reason": "Documentele au fost citite, autenticitatea a fost verificată, verificările încrucișate sunt consistente, iar documentele imobilului sunt prezentate; acum trebuie să evaluăm gradul de îndatorare și venitul eligibil pentru a determina rata maximă conform limitelor BNR."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

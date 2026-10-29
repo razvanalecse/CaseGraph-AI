@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_21_0",
+    "name": "write_summary_ai",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_missing",
+      "requests_drafted"
+     ],
+     "reason": "Documentele au fost citite și autenticitatea a fost verificată; există verificări încrucișate deschise și un document obligatoriu lipsă; este necesar să se creeze un rezumat cu AI pentru a finaliza procesul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

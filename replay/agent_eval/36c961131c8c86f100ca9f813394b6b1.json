@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_23_0",
+    "name": "write_summary_ai",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate documentele obligatorii sunt prezentе, autenticitatea a fost verificată, și s-a solicitat un document suplimentar; acum trebuie să scriem un rezumat cu AI pentru a finaliza procesul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

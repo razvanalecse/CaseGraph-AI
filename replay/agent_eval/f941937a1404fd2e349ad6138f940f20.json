@@ -1,0 +1,22 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_5_0",
+    "name": "cross_check",
+    "input": {
+     "facts": [
+      "documents_read",
+      "a_document_looks_edited",
+      "employer_cui_present"
+     ],
+     "reason": "Există documente care pare editate; trebuie rulată verificările încrucișate pentru a verifica consistența între documentele citite."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

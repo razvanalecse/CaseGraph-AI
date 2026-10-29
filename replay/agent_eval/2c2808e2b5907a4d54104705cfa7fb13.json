@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Identitatea angajatorului este incompatibilă între documente. Numele și CUI-ul angajatorului se încadrează în mai multe surse, dar nu sunt identice. [employment_contract.employer_name], [employment_contract.employer_cui], [salary_certificate.employer_name], [salary_certificate.employer_cui], [payslip.employer_name], [payslip.employer_cui]. Nu există o explicație pentru discrepanță. Este necesară verificarea surselor și escaladarea către un analist.",
+  "summary_en": "The employer's identity is inconsistent across documents. The employer's name and CUI appear in multiple sources but are not identical. [employment_contract.employer_name], [employment_contract.employer_cui], [salary_certificate.employer_name], [salary_certificate.employer_cui], [payslip.employer_name], [payslip.employer_cui]. No explanation for the discrepancy is provided. Source verification is required and the case should be escalated to an analyst."
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Există o neconcordanță între data angajării din contractul de muncă și cea din adeverința de salariu. Datele nu se potrivesc, iar discrepanța nu a fost explicată. Este necesară verificarea surselor și escaladarea către un analist pentru o analiză detaliată [employment_contract.employment_start][salary_certificate.employment_start].",
+  "summary_en": "There is a discrepancy between the employment start date in the employment contract and the one in the salary certificate. The dates do not match, and the discrepancy has not been explained. It is necessary to verify the sources and escalate to an analyst for a detailed review [employment_contract.employment_start][salary_certificate.employment_start]."
+ }
+}

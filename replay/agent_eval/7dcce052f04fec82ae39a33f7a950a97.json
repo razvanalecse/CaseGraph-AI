@@ -1,0 +1,18 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_1_0",
+    "name": "read_documents",
+    "input": {
+     "reason": "Documentele nu au fost citite; trebuie verificată autenticitatea și completitudinea documentelor.",
+     "facts": []
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

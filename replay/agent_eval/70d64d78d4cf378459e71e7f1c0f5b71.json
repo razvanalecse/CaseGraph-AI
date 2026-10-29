@@ -1,0 +1,25 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "check_property",
+    "input": {
+     "reason": "Documentele imobiliare au fost citite; acum verific coerența dintre documentele imobiliare.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "property_documents_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

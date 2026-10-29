@@ -1,0 +1,26 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_23_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "loan_documents_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate verificările obligatorii au fost completate, dar nu s-au găsit informații relevante pentru a susține cererea. Dosarul trebuie să fie trimis înapoi pentru a solicita dovezi suplimentare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

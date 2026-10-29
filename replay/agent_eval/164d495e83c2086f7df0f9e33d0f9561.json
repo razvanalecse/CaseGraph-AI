@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Salariul declarat diferă de netul de pe fluturaș cu 2667.00 [salary_certificate.declared_income, payslip.net, addendum.new_gross, addendum.effective_from]. Un act adițional mărește salariul din 2026-09; noul net este 12910.00. Adeverința și fluturașul se referă la luni diferite [salary_certificate.reference_month, payslip.pay_month]. Este necesar să se transmită fluturașul de salariu pentru luna 2026-09.",
+  "summary_en": "The declared salary differs from the net on the payslip by 2667.00 [salary_certificate.declared_income, payslip.net, addendum.new_gross, addendum.effective_from]. An additional document increases the salary from 2026-09; the new net is 12910.00. The certificate and payslip refer to different months [salary_certificate.reference_month, payslip.pay_month]. A payslip for the month of 2026-09 is needed."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "investigate_income",
+    "input": {
+     "reason": "Există o problemă nerezolvată din verificările încrucișate; trebuie să investighez veniturile pentru a clarifica discrepanța.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

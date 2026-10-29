@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Nu există o încasare unică de la angajator care să corespundă netului din fereastra de plată. Salariul a fost plătit cu întârziere, pe data de 2026-09-17 [payslip.net].",
+  "summary_en": "No single employer payment matches the net amount in the payment window. The salary was paid late, on 2026-09-17 [payslip.net]."
+ }
+}

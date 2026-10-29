@@ -1,0 +1,23 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "check_employer",
+    "input": {
+     "reason": "Există o deschisă verificare coerență între adeverința de venit și fluturașul de salariu, care se referă la luni diferite. Trebuie verificată coerența angajatorului cu CUI-ul prezent.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

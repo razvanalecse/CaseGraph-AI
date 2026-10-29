@@ -1,0 +1,23 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "investigate_income",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Există o verificare deschisă care sugerează o discrepanță între venitul net și incasările. Trebuie investigat venitul pentru a determina dacă există conflicturi sau erori."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

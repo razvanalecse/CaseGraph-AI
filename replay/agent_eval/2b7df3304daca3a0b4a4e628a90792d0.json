@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_23_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate documentele obligatorii sunt prezentate și complete, dar există discrepanțe legate de conversia salariului în lei din cauza utilizării unor cursuri valutare nedocumentate. O cerere a fost deja pregătită pentru client, iar un rezumat a fost generat pentru analist."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

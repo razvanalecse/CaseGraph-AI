@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "required_documents_missing"
+     ],
+     "reason": "Sunt lipsă două documente obligatorii; trebuie să solicit clientului să le completeze."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

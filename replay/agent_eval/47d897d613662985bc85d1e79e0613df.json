@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Documente oferite de client conțin informații contradictorii privind numele și CNP-ul persoanei. [employment_contract], [salary_certificate], [payslip] și [id_record] indică nume și CNP diferite. Nu există o explicație clară pentru această discrepanță. Este necesară verificarea surselor documentelor și escaladarea către un analist pentru o analiză detaliată.",
+  "summary_en": "Documents provided by the client contain contradictory information regarding the person's name and CNP. [employment_contract], [salary_certificate], [payslip], and [id_record] indicate different names and CNP numbers. There is no clear explanation for this discrepancy. It is necessary to verify the sources of the documents and escalate to an analyst for a detailed review."
+ }
+}

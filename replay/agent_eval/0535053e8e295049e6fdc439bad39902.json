@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "assess_affordability",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "property_documents_present"
+     ],
+     "reason": "Documentele au fost citite și autenticitatea a fost verificată; este necesar să evaluăm gradul de îndatorare și venitul eligibil pentru a determina dacă clientul poate suporta împrumutul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

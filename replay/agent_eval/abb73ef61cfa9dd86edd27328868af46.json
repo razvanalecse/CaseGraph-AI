@@ -1,0 +1,12 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "attributions": [
+   {
+    "tx_id": "05_bank_statement:tx014",
+    "reason": "The transaction description contains 'PLATA SAL AUG', which indicates a salary payment, and the payer name 'T.S. SRL' is a plausible abbreviation of 'TEHNOPLUS SISTEME SRL'."
+   }
+  ]
+ }
+}

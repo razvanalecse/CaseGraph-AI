@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "check_employer",
+    "input": {
+     "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă angajatorul este înregistrat la ANAF.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Angajatorul a fost identificat; acum verific dacă există sancțiuni împotriva acestuia în lista consolidată de sancțiuni a UE.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present",
+      "property_documents_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

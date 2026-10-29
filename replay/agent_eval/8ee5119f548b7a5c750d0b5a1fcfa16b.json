@@ -1,0 +1,21 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_3_0",
+    "name": "read_with_ai",
+    "input": {
+     "reason": "Există 3 documente cu câmpuri necitite de parser; trebuie să folosesc AI pentru a le citi.",
+     "facts": [
+      "documents_read",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

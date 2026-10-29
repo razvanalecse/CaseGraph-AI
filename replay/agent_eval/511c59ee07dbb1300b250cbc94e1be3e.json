@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Verificările sunt încheiate și documentele obligatorii sunt completate; nu mai sunt necesare alte cereri de documente pentru acest caz."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

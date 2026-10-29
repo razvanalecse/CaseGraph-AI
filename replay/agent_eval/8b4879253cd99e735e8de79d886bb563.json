@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "review_explanations_ai",
+    "input": {
+     "reason": "Există o explicație de la AI pentru o verificare; trebuie să o revizuim pentru a asigura corectitudinea.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

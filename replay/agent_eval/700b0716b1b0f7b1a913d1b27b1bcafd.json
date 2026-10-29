@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Actul de identitate al clientului a expirat, conform datelor din fișa de identitate [id_record.id_valid_until]. Această discrepanță nu poate fi explicată automat și necesită verificarea sursei informației, urmată de escaladare către un analist pentru o decizie ulterioară.",
+  "summary_en": "The client's identity document has expired, according to the data in the identity record [id_record.id_valid_until]. This discrepancy cannot be automatically explained and requires verification of the data source, followed by escalation to an analyst for further decision-making."
+ }
+}

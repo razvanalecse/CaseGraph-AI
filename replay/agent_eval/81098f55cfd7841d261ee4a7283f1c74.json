@@ -1,0 +1,23 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "check_requirements",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele au fost citite, autenticate, verificate între ele și analizate pentru capacitatea de îndatorare; acum verific dacă toate documentele necesare sunt prezentă."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "required_documents_missing"
+     ],
+     "reason": "Sunt lipsă două documente obligatorii pentru refinanțare: contractul de credit și adresa de refinanțare; solicit acum clientului să le completeze pentru a continua procesul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

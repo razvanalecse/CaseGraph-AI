@@ -1,0 +1,23 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "screen_sanctions",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Angajatorul este înregistrat la ANAF; trebuie verificată situația sa pentru sancțiuni pentru a asigura că nu are istoric penal sau alt tip de sancțiuni care să implice risipire."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

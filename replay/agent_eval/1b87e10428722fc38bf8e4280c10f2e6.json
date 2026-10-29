@@ -1,0 +1,23 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "screen_sanctions",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Angajatorul nu a putut fi verificat în ANAF; trebuie să se verifice dacă solicitantul și angajatorul sunt în lista consolidată de sancțiuni a UE."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

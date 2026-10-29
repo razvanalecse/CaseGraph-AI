@@ -1,0 +1,16 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "objections": [
+   {
+    "check": "period_mismatch",
+    "evidence_ids": [
+     "04_payslip:pay_month",
+     "05_bank_statement:tx014"
+    ],
+    "message": "The payslip (04_payslip:pay_month) indicates a payment for August 2026, but the bank transaction (05_bank_statement:tx014) is dated September 9, 2026, and describes 'PLATA SAL AUG' (August salary). This discrepancy in timing may suggest a misattribution or a delayed payment, which could affect the interpretation of the net salary being credited."
+   }
+  ]
+ }
+}

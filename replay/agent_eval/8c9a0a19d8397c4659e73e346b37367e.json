@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Nu s-au găsit discrepanțe sau informații neclare în datele oferite. Toate informațiile sunt în conformitate cu regulile interne și nu există nevoi de decizii umane. Nu există niciun risc identificat în acest caz.",
+  "summary_en": "No discrepancies or unclear information were found in the provided data. All information complies with internal rules, and there is no need for human decisions. No risk was identified in this case."
+ }
+}

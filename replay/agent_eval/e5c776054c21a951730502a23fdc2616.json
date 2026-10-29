@@ -1,0 +1,7 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "fields": []
+ }
+}

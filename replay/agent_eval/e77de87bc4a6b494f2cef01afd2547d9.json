@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_23_0",
+    "name": "write_summary_ai",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele obligatorii sunt complete, autenticitatea a fost verificată, verificările încrucișate au fost rulate, dar există încă o problemă nerezolvată; trebuie să scriem un rezumat pentru a finaliza procesul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

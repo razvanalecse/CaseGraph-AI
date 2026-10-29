@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Documentele obligatorii sunt complete și autenticitatea a fost confirmată; următorul pas este să verificăm dacă solicitantul sau angajatorul figurează în lista de sancțiuni a UE.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_complete",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

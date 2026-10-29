@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "investigate_income",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Au fost identificate discrepanțe în verificările încrucișate legate de venituri; este necesar să investigăm veniturile pentru a rezolva conflictele și a determina dacă există explicații plauzibile."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

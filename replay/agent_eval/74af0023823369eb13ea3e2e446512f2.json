@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "check_requirements",
+    "input": {
+     "reason": "Documentele au fost citite, verificările încrucișate sunt consistente, iar CUI-ul angajatorului este prezent; este important să verificăm dacă toate documentele necesare sunt prezent și complete pentru a continua procesul de analiză.",
+     "facts": [
+      "documents_read",
+      "a_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

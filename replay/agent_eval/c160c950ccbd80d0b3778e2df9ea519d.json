@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "attribute_payers_ai",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Există discrepanțe în verificările încrucișate legate de venituri; trebuie să identificăm plătitorii nerecunoscuți pentru a clarifica discrepanțele."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

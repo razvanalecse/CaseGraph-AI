@@ -1,0 +1,22 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_3_0",
+    "name": "check_authenticity",
+    "input": {
+     "facts": [
+      "documents_read",
+      "employer_cui_present",
+      "loan_documents_present"
+     ],
+     "reason": "Documentele au fost citite și CUI-ul angajatorului este prezent; verific acum autenticitatea pentru a mă asigura că nu există semne de editare sau instrucțiuni către AI."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

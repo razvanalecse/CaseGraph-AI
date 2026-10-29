@@ -1,0 +1,26 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "finish",
+    "input": {
+     "reason": "Documentele au fost citite, autenticitatea a fost verificată, verificările încrucișate sunt consistente, au fost solicitate documente lipsă, și angajatorul are CUI-ul prezent. Totuși, verificarea ANAF nu a fost finalizată, iar documentele de proprietate nu sunt prezentate. Analiza poate fi încheiată și dosarul poate fi trimis pentru reluare.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "loan_documents_present",
+      "requests_drafted"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

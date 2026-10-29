@@ -1,0 +1,13 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "fields": [
+   {
+    "key": "employment_end",
+    "value": "absent",
+    "line": 12
+   }
+  ]
+ }
+}

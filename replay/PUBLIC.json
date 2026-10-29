@@ -820,5 +820,11 @@
    "ee6a0ca72b8f8ba87d466efe877db434.json",
    "f934cd6f15b5563c6c96f5073793cc93.json"
   ]
+ },
+ "agent_eval": {
+  "what": "The coordinator agent on local open models through Ollama (qwen2.5:7b, qwen3:14b, qwen3:32b; qwen3:14b with shuffled tools and with the AI assistants), 22 synthetic cases, 29.10.2026. Replayed by scripts/eval_agents.py.",
+  "checked": "synthetic cases only; the conversations carry the case state summary and the tools' observations.",
+  "folder": "replay/agent_eval/",
+  "files": 1064
  }
 }

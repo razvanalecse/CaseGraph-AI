@@ -1,0 +1,22 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "assess_affordability",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "required_documents_complete"
+     ],
+     "reason": "Documentele au fost citite, nu se observă editare și documentele obligatorii sunt complete; acum trebuie să evaluăm gradul de îndatorare și venitul eligibil."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

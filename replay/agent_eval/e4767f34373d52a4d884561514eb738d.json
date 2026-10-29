@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present",
+      "requests_drafted"
+     ],
+     "reason": "Documentele obligatorii sunt complete, au fost verificate autenticitatea și sunt disponibile cereri către client; analiza poate fi încheiată și dosarul poate fi trimis pentru analiză suplimentară."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

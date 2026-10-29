@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "a_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele obligatorii sunt complete, dar două dintre ele par editate; analiza trebuie să continue cu operatorul de back-office."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

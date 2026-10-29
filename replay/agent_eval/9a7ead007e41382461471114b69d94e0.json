@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele obligatorii sunt complete, însă există discrepanțe în verificările încrucișate; este necesar să solicit documente suplimentare pentru a clarifica discrepanțele și a continua procesul de analiză."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_1_0",
+    "name": "read_documents",
+    "input": {
+     "facts": [],
+     "reason": "Încep prin citirea documentelor pentru a verifica conținutul și a identifica tipurile lipsă."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

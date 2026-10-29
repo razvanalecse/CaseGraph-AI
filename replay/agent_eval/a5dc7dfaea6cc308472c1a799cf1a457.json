@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Au fost identificate discrepanțe legate de conversia salariului în lei, din cauza utilizării unor cursuri valutare nedocumentate. Sunt necesare dovezi privind cursul de schimb folosit pentru conversia salariului. [salary_certificate.declared_income], [payslip.net].",
+  "summary_en": "Discrepancies were identified regarding the conversion of the salary into RON due to the use of undocumented exchange rates. Evidence of the exchange rate used for the salary conversion is required. [salary_certificate.declared_income], [payslip.net]."
+ }
+}

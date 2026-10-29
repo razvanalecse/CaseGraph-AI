@@ -1,0 +1,21 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "screen_sanctions",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited"
+     ],
+     "reason": "Documentele au fost citite și nu se observă editare; este necesar să verificăm dacă solicitantul și angajatorul se află în lista de sancțiuni a UE."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

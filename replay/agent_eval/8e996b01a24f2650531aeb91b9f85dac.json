@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_missing",
+      "employer_cui_present"
+     ],
+     "reason": "Există o cerință obligatorie deschisă legată de actul de identitate valabil și documentele nu au semne de editare; următorul pas este să solicităm documentele lipsă pentru a continua procesul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "required_documents_missing"
+     ],
+     "reason": "Sunt lipsă 3 documente obligatorii pentru dosar; trimit cererea către client pentru a le completa."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present",
+      "requests_drafted"
+     ],
+     "reason": "Documentele au fost citite, nu se pare că au fost modificate, există verificări încrucișate deschise, documentele obligatorii sunt complete, CUI-ul angajatorului este prezent și s-a pregătit o cerere către client; analiza poate fi încheiată și dosarul poate fi trimis pentru analiză suplimentară."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

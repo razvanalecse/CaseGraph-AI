@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "request_documents",
+    "input": {
+     "reason": "Titularul dosarului, Munteanu Diana, are o cerință obligatorie deschisă: Act de identitate valabil. Este necesară solicitarea acestui document pentru a continua procesul.",
+     "facts": [
+      "required_documents_missing"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

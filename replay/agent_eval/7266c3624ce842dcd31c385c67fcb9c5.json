@@ -1,0 +1,23 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "assess_affordability",
+    "input": {
+     "reason": "Documentele au fost citite și autenticate, există o contrazicere în verificările interne, angajatorul a fost identificat și nu apar în lista de sancțiuni UE; trebuie evaluată capacitatea de îndatorare.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

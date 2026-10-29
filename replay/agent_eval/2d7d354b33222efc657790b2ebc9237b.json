@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "assess_affordability",
+    "input": {
+     "reason": "Documentele sunt citite, nu au semne de editare, verificările încrucișate au fost efectuate, documentele obligatorii sunt complete și CUI-ul angajatorului este prezent; următorul pas este să evaluăm gradul de îndatorare și să calculăm venitul eligibil pentru a determina rata maximă de credit.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

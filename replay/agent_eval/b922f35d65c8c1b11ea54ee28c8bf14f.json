@@ -1,0 +1,18 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "objections": [
+   {
+    "check": "period_mismatch",
+    "evidence_ids": [
+     "03_salary_certificate:reference_month",
+     "04_payslip:pay_month",
+     "05_bank_statement:tx004",
+     "05_bank_statement:tx009"
+    ],
+    "message": "The salary certificate refers to August 2026, and the payslip also refers to August 2026. However, the bank statement shows two salary payments: one for July 2026 (tx004) and one for August 2026 (tx009). This suggests that the payslip and salary certificate may be referring to different months than the one for which the salary was actually paid, which could affect the net income calculation."
+   }
+  ]
+ }
+}

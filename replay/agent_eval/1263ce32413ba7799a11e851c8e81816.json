@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_3_0",
+    "name": "check_authenticity",
+    "input": {
+     "facts": [
+      "documents_read"
+     ],
+     "reason": "Documentele au fost citite; verific acum autenticitatea pentru a identifica orice semn de editare sau manipulare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

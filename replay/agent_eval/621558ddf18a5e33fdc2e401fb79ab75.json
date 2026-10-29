@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Operatorul de back-office al băncii trebuie să solicite mai multe dovezi pentru a verifica conformitatea salariului cu extrasul de cont. Nu există dovezi suficiente pentru a confirma că o încasare unică de la angajator corespunde netului din fereastra de plată [payslip.net]. De asemenea, soldurile nu se reconciliază, iar diferența este de 3529.89 [bank_statement.opening_balance, bank_statement.closing_balance]. Sunt deschise întrebări legate de lipsa unor pagini sau tranzacții din extras, precum și de o tranzacție care nu a fost citită corect din PDF. Operatorul trebuie să verifice valorile direct în documentul sursă și să solicite extrasul de cont complet pentru perioada 2026-08-15 - 2026-10-10.",
+  "summary_en": "The bank back-office operator needs to request more evidence to verify the salary's alignment with the bank statement. There is insufficient evidence to confirm that a single employer payment matches the net amount in the payment window [payslip.net]. Additionally, the balances do not reconcile, with a difference of 3529.89 [bank_statement.opening_balance, bank_statement.closing_balance]. Open questions include missing pages or transactions in the statement, as well as a transaction that was not correctly read from the PDF. The operator must verify the values directly in the source document and request the complete bank statement for the period 2026-08-15 - 2026-10-10."
+ }
+}

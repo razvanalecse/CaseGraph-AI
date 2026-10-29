@@ -1,0 +1,23 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "assess_affordability",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Angajatorul a fost identificat și documentele au fost autenticate; acum se poate evalua capacitatea de îndatorare a cliențului pentru a determina dacă poate răspunde la plata îndatorării."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

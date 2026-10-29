@@ -1,0 +1,24 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Toate documentele obligatorii sunt complete, dar lipsesc documente legate de credit. Sunt necesare documente suplimentare pentru a finaliza procesul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

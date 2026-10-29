@@ -1,0 +1,22 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_3_0",
+    "name": "check_authenticity",
+    "input": {
+     "reason": "Documentele au fost citite; trebuie verificată autenticitatea lor, în special pentru contractul de credit și fluturașul de salariu care arată editări.",
+     "facts": [
+      "documents_read",
+      "employer_cui_present",
+      "loan_documents_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

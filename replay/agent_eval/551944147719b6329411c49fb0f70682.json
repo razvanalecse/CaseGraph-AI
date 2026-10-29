@@ -1,0 +1,26 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_21_0",
+    "name": "write_summary_ai",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "property_documents_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate verificările inițiale au fost completate, iar documentele lipsă au fost solicitate; acum trebuie să pregătim un rezumat pentru a putea continua procesul de aprobare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

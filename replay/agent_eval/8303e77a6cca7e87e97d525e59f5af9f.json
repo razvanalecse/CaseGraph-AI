@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_25_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate pașii obligatorii au fost finalizați: documentele au fost citite, autenticitatea a fost verificată, cerințele sunt îndeplinite, cererile au fost formulate, iar rezumatul a fost generat. Analistul poate continua cu următoarea etapă."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

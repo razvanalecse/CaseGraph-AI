@@ -1,0 +1,22 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "cross_checks_consistent",
+      "required_documents_complete"
+     ],
+     "reason": "Documentele sunt complete, autenticitatea a fost verificată și verificările încrucișate sunt consistente; totuși, există 2 câmpuri necitite de parser, deci trebuie să solicit documente suplimentare pentru a completa informațiile lipsă."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

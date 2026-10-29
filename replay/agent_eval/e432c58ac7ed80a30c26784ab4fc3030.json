@@ -1,0 +1,21 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_3_0",
+    "name": "check_authenticity",
+    "input": {
+     "facts": [
+      "documents_read",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele au fost citite; verific acum autenticitatea, inclusiv pentru contractul de muncă și extrasele de cont."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "loan_documents_present"
+     ],
+     "reason": "Sunt necesare două documente lipsă: contractul de credit sau adresa de refinanțare și soldul la zi al creditului refinanțat; trebuie să le cer clientului."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

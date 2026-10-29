@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Salariul declarat diferă de netul de pe fluturaș cu -3194.00. Fluturașul include o primă de 5460.00; fără ea netul ar fi 12390.00. Nu există suficiente dovezi pentru a confirma discrepanța. [salary_certificate.declared_income], [payslip.net], [payslip.bonus], [payslip.gross].",
+  "summary_en": "The declared salary differs from the net on the payslip by -3194.00. The payslip includes a bonus of 5460.00; without it, the net would be 12390.00. There is insufficient evidence to confirm the discrepancy. [salary_certificate.declared_income], [payslip.net], [payslip.bonus], [payslip.gross]."
+ }
+}

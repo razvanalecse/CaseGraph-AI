@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Verificările au fost efectuate, dar există 2 constatări deschise legate de monede și curs valutar; solicit documente suplimentare pentru a clarifica aceste aspecte."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

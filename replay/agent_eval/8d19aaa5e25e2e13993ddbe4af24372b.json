@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "required_documents_missing"
+     ],
+     "reason": "Există o cerință obligatorie deschisă: Act de identitate valabil; trebuie să solicit documente suplimentare pentru a completa dosarul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

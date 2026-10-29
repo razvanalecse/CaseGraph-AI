@@ -1,0 +1,17 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "objections": [
+   {
+    "check": "period_mismatch",
+    "evidence_ids": [
+     "04_payslip:pay_month",
+     "03_salary_certificate:reference_month",
+     "06_addendum:effective_from"
+    ],
+    "message": "The payslip (04_payslip:pay_month) corresponds to 2026-08, while the salary certificate (03_salary_certificate:reference_month) and the addendum (06_addendum:effective_from) refer to 2026-09. This creates a discrepancy in the period covered by the documents, which may affect the validity of the explanation."
+   }
+  ]
+ }
+}

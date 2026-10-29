@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "assess_affordability",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele sunt complete, autenticitatea a fost confirmată și nu există sancțiuni; următorul pas este să evaluăm gradul de îndatorare și venitul eligibil pentru a determina dacă solicitantul îndeplinește condițiile de eligibilitate."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_missing",
+      "employer_cui_present",
+      "requests_drafted"
+     ],
+     "reason": "S-au efectuat toate verificările obligatorii, au fost identificate discrepanțe și s-au emis cereri către client pentru documente lipsă; analiza poate fi încheiată și dosarul poate fi trimis analistului."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

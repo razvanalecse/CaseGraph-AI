@@ -1,0 +1,25 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "check_loans",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "loan_documents_present"
+     ],
+     "reason": "Documentele de credit sunt prezente, dar lipsesc documente esențiale; trebuie să verificăm dacă există oportunități de refinanțare și dacă datele sunt corespunzătoare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

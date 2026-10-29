@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "finish",
+    "input": {
+     "reason": "Toate pașii obligatorii au fost finalizați, iar cererile către client au fost pregătite. Dosarul poate fi trimis pentru analiză suplimentară.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_missing",
+      "employer_cui_present",
+      "requests_drafted"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

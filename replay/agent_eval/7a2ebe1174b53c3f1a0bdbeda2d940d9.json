@@ -1,0 +1,21 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Documentele au fost citite și verificările încrucișate sunt consistente; acum trebuie să verificăm dacă solicitantul și angajatorul sunt în lista de sancțiuni a UE.",
+     "facts": [
+      "documents_read",
+      "cross_checks_consistent"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

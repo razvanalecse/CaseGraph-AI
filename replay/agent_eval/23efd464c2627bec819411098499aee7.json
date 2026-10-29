@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Toate documentele obligatorii sunt completate, autenticitatea a fost verificată, dar există o incompatibilitate între data angajării din contract și din adeverința de venit. Este necesară escaladarea către un analist pentru o analiză detaliată."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

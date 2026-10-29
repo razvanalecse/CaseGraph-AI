@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "write_summary_ai",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_missing",
+      "employer_cui_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate documentele au fost citite și autenticitatea a fost verificată, dar există o cerință obligatorie deschisă și o verificare încrucișată cu o problemă deschisă; este momentul să solicit un rezumat cu AI."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

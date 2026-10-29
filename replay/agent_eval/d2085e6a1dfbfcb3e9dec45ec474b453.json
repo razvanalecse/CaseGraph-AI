@@ -1,0 +1,23 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "check_requirements",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele au fost citite, autenticate și evaluarea de îndatorare a fost făcută; acum se poate verifica dacă toate documentele necesare sunt prezentă."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

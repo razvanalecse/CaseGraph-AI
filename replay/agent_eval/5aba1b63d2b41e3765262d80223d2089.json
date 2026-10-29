@@ -1,0 +1,18 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "screen_sanctions",
+    "input": {
+     "facts": [],
+     "reason": "Este necesar să verificăm dacă solicitantul și angajatorul se află în lista de sancțiuni a UE."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

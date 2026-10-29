@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "screen_sanctions",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Verific sancțiunile pentru solicitant și angajator, deoarece CUI-ul angajatorului este prezent și lipsa unei dovezi în verificarea venitului ridică întrebări."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

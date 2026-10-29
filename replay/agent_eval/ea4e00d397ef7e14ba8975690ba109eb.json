@@ -1,0 +1,13 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "fields": [
+   {
+    "key": "principal",
+    "value": "31240.55",
+    "line": 8
+   }
+  ]
+ }
+}

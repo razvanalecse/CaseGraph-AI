@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_23_0",
+    "name": "finish",
+    "input": {
+     "reason": "Documentele au fost citite și autenticitatea a fost verificată; există verificări încrucișate deschise și un document obligatoriu lipsă; este necesar să se finalizeze analiza și să se propună traseul pentru analist.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_missing",
+      "requests_drafted"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

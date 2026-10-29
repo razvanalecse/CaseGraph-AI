@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "review_explanations_ai",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele au fost citite, autenticitatea a fost verificată, verificările încrucișate sunt consistente și CUI-ul angajatorului este prezent; acum trebuie să revizuim explicațiile AI pentru a asigura acuratețea datelor."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

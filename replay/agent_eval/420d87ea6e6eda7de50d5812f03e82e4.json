@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "screen_sanctions",
+    "input": {
+     "reason": "Documentele au fost citite, nu se pare că ar fi editate, verificările încrucișate sunt consistente, iar CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă solicitantul și angajatorul se află în lista de sancțiuni a UE.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

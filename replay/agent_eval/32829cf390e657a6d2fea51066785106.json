@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Toate verificările obligatorii sunt încheiate și documentele sunt conforme; propun traseul pentru analist."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

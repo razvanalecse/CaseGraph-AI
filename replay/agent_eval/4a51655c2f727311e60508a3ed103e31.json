@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "assess_affordability",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele sunt complete și autentice, iar verificările obligatorii sunt în curs; calculez capacitatea de îndatorare pentru a determina rata maximă eligibilă."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

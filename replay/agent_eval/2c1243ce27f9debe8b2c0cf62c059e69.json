@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele obligatorii sunt complete, au fost citite, nu au semne de editare, există o verificare deschisă și CUI-ul angajatorului este prezent; următorul pas este să pregătim cererile către client pentru orice documente lipsă sau care nu pot fi dovedite."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

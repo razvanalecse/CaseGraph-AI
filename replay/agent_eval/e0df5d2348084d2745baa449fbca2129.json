@@ -1,0 +1,26 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_21_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "property_documents_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate verificările obligatorii au fost completate, iar documentele sunt pregătite pentru analist. Dosarul poate fi trimis pentru analiză suplimentară."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

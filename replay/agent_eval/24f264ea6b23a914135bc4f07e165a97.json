@@ -1,0 +1,16 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "objections": [
+   {
+    "check": "period_mismatch",
+    "evidence_ids": [
+     "04_payslip:pay_month",
+     "05_bank_statement:tx011"
+    ],
+    "message": "The payslip (04_payslip:pay_month) indicates the salary was for August 2026, but the bank statement (05_bank_statement:tx011) shows the payment was made on 2026-09-17, which is in September 2026. This creates a mismatch between the pay period and the actual payment date."
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "assess_affordability",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present",
+      "property_documents_present"
+     ],
+     "reason": "Angajatorul și documentele imobiliare au fost verificate; acum verificabilitatea financiară a cliențului."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

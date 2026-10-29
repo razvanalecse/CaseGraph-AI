@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Nu s-au găsit informații relevante pentru a susține cererea. Operatorul trebuie să solicite dovezi suplimentare conform instrucțiunilor [request_evidence].",
+  "summary_en": "No relevant information was found to support the request. The operator must request additional evidence as instructed [request_evidence]."
+ }
+}

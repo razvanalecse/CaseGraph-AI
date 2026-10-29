@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_missing",
+      "employer_cui_present"
+     ],
+     "reason": "Există o discrepanță în verificările încrucișate și un document obligatoriu lipsește; solicit acum documentele necesare pentru a completa dosarul."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

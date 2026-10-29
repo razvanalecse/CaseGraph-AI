@@ -1,0 +1,23 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_7_0",
+    "name": "check_employer",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present"
+     ],
+     "reason": "Angajatorul a fost identificat; trebuie verificată informația din ANAF pentru a confirma starea sa și vechimea."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

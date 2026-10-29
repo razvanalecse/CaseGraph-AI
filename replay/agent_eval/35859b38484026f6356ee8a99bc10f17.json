@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Nu există o încasare unică de la angajator care să corespundă netului din fereastra de plată. S-a identificat o tranzație cu descrierea 'PLATA SAL AUG' și numele emitentului 'T.S. SRL', care poate fi o abreviere a 'TEHNOPLUS SISTEME SRL'. În prezent, nu există dovezi suficiente pentru a confirma corespondența dintre salariu și netul din fereastra de plată. Este posibil ca salariul să fie plătit după sfârșitul extrasului. Se solicită extrasul de cont complet pentru perioada 2026-08-15 - 2026-10-10.",
+  "summary_en": "There is no single deposit from the employer that matches the net amount in the payment window. A transaction with the description 'PLATA SAL AUG' and the payer name 'T.S. SRL' (possibly an abbreviation of 'TEHNOPLUS SISTEME SRL') has been identified. Currently, there is insufficient evidence to confirm that the salary matches the net amount in the payment window. It is possible that the salary was paid after the end of the bank statement. A complete bank statement for the period 2026-08-15 to 2026-10-10 is requested."
+ }
+}

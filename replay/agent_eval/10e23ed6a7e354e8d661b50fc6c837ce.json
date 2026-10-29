@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "property_documents_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate verificările obligatorii sunt completate, dar există 3 documente lipsă; închei analiza și propun traseul pentru analist."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:32b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "check_requirements",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Toate documentele sunt citite și autentice, dar există o discrepanță între identitatea angajatorului; verific dacă toate documentele necesare sunt prezentate conform cerințelor."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

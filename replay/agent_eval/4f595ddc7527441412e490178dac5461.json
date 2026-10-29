@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_9_0",
+    "name": "screen_sanctions",
+    "input": {
+     "facts": [
+      "employer_cui_present"
+     ],
+     "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă solicitantul sau angajatorul se află în lista de sancțiuni a UE."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "objections": [
+   {
+    "check": "unsupported_leap",
+    "evidence_ids": [
+     "05_bank_statement:tx003",
+     "05_bank_statement:tx010"
+    ],
+    "message": "The explanation claims that two payments from the employer sum up to the net amount of 12361.00 RON. However, the evidence shows that the employer made two payments: 7732.00 RON (tx003) and 7078.00 RON (tx010), which together total 14810.00 RON, not 12361.00 RON."
+   }
+  ]
+ }
+}

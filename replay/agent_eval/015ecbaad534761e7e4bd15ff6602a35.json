@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "finish",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate documentele obligatorii sunt completate, autenticitatea a fost verificată, s-au efectuat verificări încrucișate, s-au analizat sancțiunile și s-a evaluat capacitatea de rambursare. Există o singură problemă deschisă, iar un document suplimentar a fost solicitat clientului. Analiza poate fi încheiată și dosarul poate fi trimis pentru analiză suplimentară."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

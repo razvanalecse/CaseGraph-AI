@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_23_0",
+    "name": "write_summary_ai",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present",
+      "requests_drafted"
+     ],
+     "reason": "Toate documentele au fost citite, autenticitatea a fost verificată, cerințele sunt îndeplinite, iar cererile au fost formulate; acum este momentul potrivit pentru a genera un rezumat cu AI."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -96,6 +96,10 @@ Fiecare apel de unealtă are două argumente: motivul, pentru analist, și `fact
 **1d. Agenții sunt determiniști?**
 Nu toți, și nu pretindem asta. Cele 8 unelte cu reguli sunt cod determinist. Cei 5 agenți AI nu sunt: două rulări live pot alege pași diferiți. Reproductibilitatea vine din înregistrare (orice rulare se reia exact din `replay/`) și din faptul că traseul final îl calculează codul. Pagina *AI agents* separă clar cele două grupuri.
 
+**1e. Agentul decide singur, sau ia prima unealtă din listă? Cât de bun e un model gratuit?**
+Decide singur. Pe 22 de dosare, cu modele open-source rulate gratuit pe laptop: Qwen 7B, 14B și 32B ajung la traseul corect pe toate 22, fără niciun dosar declarat greșit „fără probleme”, și citează 614–668 de fapte verificate de cod, niciunul fals. Niciunul nu urmează exact ordinea regulilor. Când îi dăm uneltele în ordine amestecată, traseul rămâne corect pe toate 22. Echipa completă, cu toți asistenții AI pe același model local de 14B, e mai prudentă: pe 3 dosare cu o explicație legitimă, criticul local a cerut documente în plus; nicio problemă ratată. Costul e zero, timpul e 22–150 de secunde pe dosar, după model.
+*Dovadă:* `reports/agent_eval.json`, `scripts/eval_agents.py` (se reface din `replay/agent_eval/` fără modele), panoul *AI agents*.
+
 **2. Poate AI-ul să ia decizia de credit?**
 Nu. Traseul final e calculat de cod din constatări și semnale. Agentul poate cere doar unelte din catalog; una cerută înainte să fie posibilă se întoarce la el ca eroare, iar `finish` așteaptă verificările obligatorii. Dacă agentul vorbește în motivul lui despre aprobare, auditorul îl marchează. Fără răspuns de la AI, regulile termină rularea.
 *Dovadă:* `test_llm_policy_falls_back_to_rules_and_routing_is_unchanged`, `test_llm_policy_can_only_choose_allowed_tools`.

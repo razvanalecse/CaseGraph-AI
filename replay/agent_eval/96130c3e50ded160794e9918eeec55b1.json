@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "request_documents",
+    "input": {
+     "reason": "Documentele obligatorii sunt complete, dar există o verificare deschisă; este necesar să se solicite documente suplimentare pentru a clarifica discrepanța dintre venitul net și încasările unice de la angajator.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_complete",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

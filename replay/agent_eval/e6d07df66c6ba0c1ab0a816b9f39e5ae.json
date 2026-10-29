@@ -1,0 +1,21 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "check_requirements",
+    "input": {
+     "reason": "Documentele au fost citite și verificările încrucișate sunt consistente; trebuie să verificăm dacă toate documentele necesare sunt prezentate.",
+     "facts": [
+      "documents_read",
+      "cross_checks_consistent"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

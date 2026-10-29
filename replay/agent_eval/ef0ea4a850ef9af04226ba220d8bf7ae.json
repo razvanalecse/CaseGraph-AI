@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "screen_sanctions",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Este important să verificăm dacă solicitantul sau angajatorul figurează în lista de sancțiuni a UE, pentru a asigura conformitatea cu reglementările."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

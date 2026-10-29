@@ -1,0 +1,24 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "required_documents_missing",
+      "employer_cui_present"
+     ],
+     "reason": "Există o cerință deschisă referitoare la actul de identitate valabil; trebuie cerut documentul lipsit."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

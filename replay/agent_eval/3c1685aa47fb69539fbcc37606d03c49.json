@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "check_property",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_missing",
+      "employer_cui_present",
+      "property_documents_present"
+     ],
+     "reason": "Documentele imobilitului au fost verificate; acum trebuie să analizăm detalii precum numărul cadastral, adresa, proprietarul și sarcinile pentru a asigura conformitatea."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Nu există o încasare unică de la angajator care să corespundă netului din fereastra de plată. Două încasări de la angajator însumează netul de 12361.00. Este necesar să se transmită extrasul de cont complet pentru perioada 2026-08-15 - 2026-10-10. [payslip.net], [bank_statement.tx.2026-08-24.5283.00], [bank_statement.tx.2026-09-09.7078.00].",
+  "summary_en": "No single employer payment matches the net amount in the payment window. Two employer payments total the net amount of 12361.00. A complete bank statement for the period 2026-08-15 - 2026-10-10 is required. [payslip.net], [bank_statement.tx.2026-08-24.5283.00], [bank_statement.tx.2026-09-09.7078.00]."
+ }
+}

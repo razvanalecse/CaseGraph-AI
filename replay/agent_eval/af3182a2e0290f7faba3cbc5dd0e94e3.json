@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_13_0",
+    "name": "check_requirements",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_have_open_findings",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele au fost citite, nu au semne de editare, iar CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă toate documentele necesare sunt prezentate și dacă lipsesc anumite tipuri de documente."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

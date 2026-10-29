@@ -1,0 +1,13 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "fields": [
+   {
+    "key": "person_name_form",
+    "value": "Simona Marinescu",
+    "line": 5
+   }
+  ]
+ }
+}

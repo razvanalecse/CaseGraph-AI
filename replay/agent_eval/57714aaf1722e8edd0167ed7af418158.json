@@ -1,0 +1,24 @@
+{
+ "model": "qwen2.5:7b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_15_0",
+    "name": "finish",
+    "input": {
+     "reason": "Toate documentele obligatorii au fost citite, autenticate și verificate; niciun document este lipsit și niciun găsire de încredere nu a fost identificat. Este posibil să se continue procesul de aprobare a creditului.",
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "required_documents_complete",
+      "employer_cui_present"
+     ]
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

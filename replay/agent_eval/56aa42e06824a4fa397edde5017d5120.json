@@ -1,0 +1,22 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_5_0",
+    "name": "cross_check",
+    "input": {
+     "facts": [
+      "documents_read",
+      "a_document_looks_edited",
+      "employer_cui_present"
+     ],
+     "reason": "Documentele au fost citite, dar două dintre ele par editate, iar CUI-ul angajatorului este prezent; este important să efectuăm verificări încrucișate pentru a asigura consistența și corectitudinea datelor din documente."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_17_0",
+    "name": "assess_affordability",
+    "input": {
+     "facts": [
+      "documents_read"
+     ],
+     "reason": "Documentele au fost citite; trebuie să evaluăm gradul de îndatorare și venitul eligibil pentru a determina dacă clientul îndeplinește condițiile de creditare."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

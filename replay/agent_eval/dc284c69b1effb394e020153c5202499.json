@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_19_0",
+    "name": "request_documents",
+    "input": {
+     "facts": [
+      "cross_checks_have_open_findings"
+     ],
+     "reason": "Există 2 verificări încrucișate deschise (R05 și R12) care necesită clarificări suplimentare; trebuie să solicit documente suplimentare pentru a rezolva aceste discrepanțe."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

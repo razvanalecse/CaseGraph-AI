@@ -1,0 +1,24 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "local_11_0",
+    "name": "screen_sanctions",
+    "input": {
+     "facts": [
+      "documents_read",
+      "no_document_looks_edited",
+      "cross_checks_consistent",
+      "employer_cui_present",
+      "property_documents_present"
+     ],
+     "reason": "Documentele au fost citite și autenticitatea a fost verificată; verificarea sancțiunilor este necesară pentru a asigura conformitatea cu reglementările europene."
+    }
+   }
+  ],
+  "stop_reason": "tool_use"
+ }
+}

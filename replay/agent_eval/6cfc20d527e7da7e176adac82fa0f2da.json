@@ -1,0 +1,8 @@
+{
+ "model": "qwen3:14b",
+ "local": true,
+ "output": {
+  "summary_ro": "Nu există o încasare unică de la angajator care să corespundă netului din fereastra de plată. [payslip.net] Este posibil ca salariul să fie plătit după sfârșitul extrasului. Se solicită extrasul de cont complet pentru perioada 2026-08-15 - 2026-10-10.",
+  "summary_en": "No single employer payment matches the net amount in the payment window. [payslip.net] The salary may have been paid after the end of the extract. A complete bank statement for the period 2026-08-15 - 2026-10-10 is requested."
+ }
+}
