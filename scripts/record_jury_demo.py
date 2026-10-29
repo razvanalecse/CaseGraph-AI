@@ -10,6 +10,7 @@ the run is made once before recording, so the recorded answers replay instantly 
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import shutil
 import subprocess
@@ -38,6 +39,18 @@ CAPTION_JS = """t => {
   }
   d.style.opacity = t ? '1' : '0'; d.textContent = t;
 }"""
+# the start page of each role, for the opening montage
+ROLES = [("client", "#/"), ("operator", "#/"), ("supervizor", "#/queue"), ("admin", "#/settings")]
+SHOT_JS = """src => {
+  let d = document.getElementById('__shot');
+  if (!d) {
+    d = document.createElement('img'); d.id = '__shot';
+    Object.assign(d.style, {position: 'fixed', inset: '0', width: '100%', height: '100%', objectFit: 'cover', zIndex: 99998,
+      background: '#0b1020'});
+    document.body.appendChild(d);
+  }
+  d.style.display = src ? 'block' : 'none'; if (src) d.src = src;
+}"""
 
 
 def main() -> None:
@@ -61,6 +74,17 @@ def main() -> None:
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
+        # one screenshot per role, shown in the first seconds of the video: each role's own start page
+        roles = {}
+        for user, hash_ in ROLES:
+            shot_ctx = browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=1.5)
+            shot = shot_ctx.new_page()
+            shot.goto(base + "/"); time.sleep(1.2)
+            shot.fill("input >> nth=0", user); shot.fill("input[type=password]", PASSWORD)
+            shot.click("button[type=submit]"); time.sleep(2)
+            shot.evaluate(f"location.hash = '{hash_}'"); time.sleep(3)
+            roles[user] = "data:image/png;base64," + base64.b64encode(shot.screenshot()).decode()
+            shot_ctx.close()
         ctx = browser.new_context(viewport={"width": W, "height": H}, record_video_dir=str(OUT / "raw"),
                                   record_video_size={"width": W, "height": H}, device_scale_factor=1)
         page = ctx.new_page()
@@ -79,6 +103,9 @@ def main() -> None:
         def show(text: str, wait: float = 0.8):
             page.get_by_text(text, exact=True).first.scroll_into_view_if_needed(); time.sleep(wait)
 
+        def role(user: str, text: str):             # a role's screenshot over the page, with its caption
+            page.evaluate(SHOT_JS, roles[user]); cap(text, 1.9)
+
         def click(name: str, wait: float = 1.0):
             page.get_by_role("button", name=name).first.click(); time.sleep(wait)
 
@@ -86,9 +113,13 @@ def main() -> None:
         page.goto(f"{base}/#/pitch?slide=1"); page.reload(); time.sleep(1.2)
         start = time.monotonic() - t0          # the video starts on the title slide, not on the sign-in
         cap("CaseGraph AI: an agent for the repetitive work in a loan file, with the evidence for every number", 4)
-        page.keyboard.press("ArrowRight"); time.sleep(0.5)
-        cap("The four directions of the challenge, and where each one lives in the app", 4.5)
-        page.keyboard.press("Escape"); time.sleep(0.6)
+
+        # 1b. one app, a page for every role (all four shown before second 12)
+        role("client", "Client · tracks the case")
+        role("operator", "Operator · works the cases")
+        role("supervizor", "Supervisor · runs the queue")
+        role("admin", "Admin · rules, budget, access")
+        page.evaluate(SHOT_JS, ""); page.keyboard.press("Escape"); time.sleep(0.4)
 
         # 2. dashboard
         go("#/", 1.6)
@@ -113,7 +144,7 @@ def main() -> None:
         click("Rules · instant", 0.3)
         click("Start investigation", 0.3)
         page.locator(".arena-bg").first.scroll_into_view_if_needed(); time.sleep(0.3)
-        cap("Step by step: each agent takes the case in turn, and the 15 checks tick on the side as they close", 10)
+        cap("Step by step: each agent takes the case in turn, and the 15 checks tick on the side as they close", 7)
 
         # 4. forensics
         go("#/case/f01-00-m/forensics", 2)
