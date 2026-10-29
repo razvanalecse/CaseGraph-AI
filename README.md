@@ -28,9 +28,12 @@ every response is cached under `replay/`, so repeating a run costs nothing.
 
 ## What's in the app
 
-- **Dashboard**: portfolio KPIs, routing donut, confirmed explanations, most requested evidence, 14-check heat map, work queue.
-- **Agent Arena** (`#/case/<id>/arena`, add `?autoplay` for presentation mode): the eight agents as a live game board,
-  driven by the real server-sent event stream of the investigation; mission panel tracks the 14 checks.
+- **Dashboard**: portfolio KPIs, routing donut, confirmed explanations, most requested evidence, 15-check heat map, work queue.
+- **Agent Arena** (`#/case/<id>/arena`, add `?autoplay` for presentation mode): the agents as a live board, driven by
+  the real server-sent event stream. With the coordinator (local model or Claude) a coordinator node hands each tool
+  to the agent doing the work; with the rules the eight agents run in sequence. The mission panel ticks the 15 checks.
+- **Phones**: every page works at phone width. The workspace menu becomes a drawer, wide tables scroll inside
+  themselves and grids stack; the client portal has its own phone layout.
 - **Case workspace**: findings with tested explanations and critic objections, financial analysis charts
   (salary reconciliation, balance timeline, weekly flows), documents with provenance boxes, evidence graph,
   what-if lab, ground-truth annotation.

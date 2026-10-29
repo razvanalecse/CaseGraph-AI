@@ -23,6 +23,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "demo"
 W, H = 1440, 900
+MAX_SECONDS = 180                     # the jury's limit for the video
 PASSWORD = "demo"                     # local demo accounts (README); never a real credential
 
 CAPTION_JS = """t => {
@@ -68,8 +69,8 @@ def main() -> None:
         page.fill("input >> nth=0", "operator"); page.fill("input[type=password]", PASSWORD)
         page.click("button[type=submit]"); time.sleep(2)
 
-        def cap(text: str, secs: float):
-            page.evaluate(CAPTION_JS, text); time.sleep(secs)
+        def cap(text: str, secs: float):            # long enough to read: about 17 characters a second
+            page.evaluate(CAPTION_JS, text); time.sleep(max(secs, len(text) / 17))
 
         def go(hash_: str, wait: float = 1.8):
             page.evaluate(CAPTION_JS, "")
@@ -81,99 +82,84 @@ def main() -> None:
         def click(name: str, wait: float = 1.0):
             page.get_by_role("button", name=name).first.click(); time.sleep(wait)
 
-        # 1. the challenge
+        # 1. the challenge (the jury's limit is 3 minutes: every scene is kept short, see MAX_SECONDS)
         page.goto(f"{base}/#/pitch?slide=1"); page.reload(); time.sleep(1.2)
         start = time.monotonic() - t0          # the video starts on the title slide, not on the sign-in
-        time.sleep(1.3)
-        cap("CaseGraph AI: an agent for the repetitive work in a loan file, with the evidence for every number", 5)
-        page.keyboard.press("ArrowRight"); time.sleep(0.6)
-        cap("The four directions of the challenge, and where each one lives in the app", 6)
-        page.keyboard.press("Escape"); time.sleep(1)
+        cap("CaseGraph AI: an agent for the repetitive work in a loan file, with the evidence for every number", 4)
+        page.keyboard.press("ArrowRight"); time.sleep(0.5)
+        cap("The four directions of the challenge, and where each one lives in the app", 4.5)
+        page.keyboard.press("Escape"); time.sleep(0.6)
 
         # 2. dashboard
-        go("#/", 2)
-        cap("Every case arrives with a proposed route and the reason for it. The analyst decides.", 4.5)
+        go("#/", 1.6)
+        cap("Every case arrives with a proposed route and the reason for it. The analyst decides.", 3.5)
 
-        # 3. the coordinator agent on an edited document, on a free local model
-        go("#/case/f01-00-m/coordinator", 2.5)
-        cap("The coordinator is a tool-use agent: one conversation per case, it reads each tool's result, then picks the next", 4.5)
-        click("Free local model (Ollama)", 0.6)
-        cap("Here on a free open model running on this laptop (Qwen3 14B): no document leaves the machine", 3.5)
+        # 3. the coordinator agent on an edited document, on a free local model, then the recorded Claude run
+        go("#/case/f01-00-m/coordinator", 2)
+        click("Free local model (Ollama)", 0.4)
+        cap("A tool-use agent on a free model on this laptop: it reads each tool's result, then picks the next", 4)
         click("Run coordinator", 0.5)
-        page.get_by_role("button", name="Run again").first.wait_for(timeout=300000); time.sleep(1)
-        page.mouse.wheel(0, 500); time.sleep(0.6)
-        cap("It checks authenticity before using any number, finds the edited document and sends the case to a human", 6)
-        cap("Every step names the facts it rests on; code checks each fact before the tool runs", 5)
-        page.mouse.wheel(0, -500); time.sleep(0.4)
-        click("Recorded run with Claude", 1.2)
-        page.mouse.wheel(0, 450); time.sleep(0.6)
-        cap("The same agent with Claude, recorded: 46 of 46 steps chosen by Claude, 77 facts checked, none false, $0.53 for five cases", 6.5)
+        page.get_by_role("button", name="Run again").first.wait_for(timeout=300000); time.sleep(0.8)
+        page.mouse.wheel(0, 500); time.sleep(0.5)
+        cap("It finds the edited document and sends the case to a human; each step names facts that code checks first", 5)
+        page.mouse.wheel(0, -500); time.sleep(0.3)
+        click("Recorded run with Claude", 1)
+        page.mouse.wheel(0, 450); time.sleep(0.5)
+        cap("With Claude: 46 of 46 steps chosen by the agent, 77 facts checked, none false, $0.53 for five cases", 5)
         page.mouse.wheel(0, -450)
 
         # 3b. the agents at work: the work moves from agent to agent, the checklist ticks on the side
-        go("#/case/f01-00-m/arena", 2.5)
-        click("Rules · instant", 0.4)
-        click("Start investigation", 0.5)
-        page.locator(".arena-bg").first.scroll_into_view_if_needed(); time.sleep(0.5)
-        cap("Step by step: each agent takes the case in turn, and the 15 checks tick on the side as they close", 9)
-        cap("This case stops at the evidence: a document looks edited", 4)
+        go("#/case/f01-00-m/arena", 2)
+        click("Rules · instant", 0.3)
+        click("Start investigation", 0.3)
+        page.locator(".arena-bg").first.scroll_into_view_if_needed(); time.sleep(0.3)
+        cap("Step by step: each agent takes the case in turn, and the 15 checks tick on the side as they close", 10)
 
-        # 4. forensics and the evidence dossier
-        go("#/case/f01-00-m/forensics", 2.5)
-        page.mouse.wheel(0, 330); time.sleep(0.6)
-        cap("Under a white box the file still holds 9,126.00; the screen shows 11,407.50", 5.5)
-        cap("The Evidence dossier button exports a PDF where every figure links to the crop of the original page", 5)
+        # 4. forensics
+        go("#/case/f01-00-m/forensics", 2)
+        page.mouse.wheel(0, 330); time.sleep(0.4)
+        cap("Under a white box the file still holds 9,126.00; the screen shows 11,407.50", 4.5)
 
-        # 5. refinancing: a different route
-        go("#/case/r01-00-m/coordinator", 2)
-        click("Rules (no AI)", 0.4)
-        click("Run coordinator", 0.5)
-        page.get_by_role("button", name="Run again").first.wait_for(timeout=60000); time.sleep(0.8)
-        page.mouse.wheel(0, 350); time.sleep(0.6)
-        cap("Another case, another route: it checks the loans to refinance and skips the property tools", 5)
-        go("#/case/r01-00-m/checklist", 2.5)
-        show("Loans to refinance")
-        cap("Three loans, each field with its source: one balance is 59 days old, one loan has two different IBANs", 6.5)
-        show("Consolidated client request")
-        cap("One request to the client, loan by loan, without internal codes", 4.5)
+        # 5. refinancing
+        go("#/case/r01-00-m/checklist", 2)
+        show("Loans to refinance", 0.5)
+        cap("Refinancing: three loans, each field with its source; one balance is 59 days old, one loan has two IBANs", 5.5)
+        show("Consolidated client request", 0.5)
+        cap("One request to the client, loan by loan, without internal codes", 3.5)
 
-        # 6. mortgage: the property documents
-        go("#/case/p01-00-m/checklist", 2.5)
-        show("Property")
-        cap("A mortgage: the cadastral number differs between the pre-sale contract and the land register; the certificate names another address", 7)
+        # 6. mortgage
+        go("#/case/p01-00-m/checklist", 2)
+        show("Property", 0.5)
+        cap("A mortgage: the cadastral number differs between the documents; the certificate names another address", 5)
 
         # 7. co-borrower
-        go("#/case/c01-00-m/checklist", 2.5)
-        show("Document ownership")
-        cap("Applicant and co-borrower, attributed by personal ID number; only the co-borrower is asked for documents", 6)
+        go("#/case/c01-00-m/checklist", 2)
+        show("Document ownership", 0.5)
+        cap("Applicant and co-borrower, told apart by personal ID number; only the co-borrower is asked for documents", 4.5)
 
         # 8. the client portal round trip
-        go("#/live/s03-01-t", 2.5)
-        cap("Analyst and client on one screen", 3)
-        click("Start guided demo", 0.5)
-        cap("The request reaches the client, the document comes back, the case is analysed again", 4)
-        page.get_by_text("Your documents clarified the case.").first.wait_for(timeout=60000); time.sleep(1.5)
-        cap("From 2 open questions to 0, and the history names the document that settled each check", 5.5)
+        go("#/live/s03-01-t", 2)
+        click("Start guided demo", 0.3)
+        cap("Analyst and client side by side: the request reaches the client, the document comes back, the case is re-run", 4)
+        page.get_by_text("Your documents clarified the case.").first.wait_for(timeout=60000); time.sleep(1)
+        cap("From 2 open questions to 0, and the history names the document that settled each check", 4.5)
 
         # 8b. the agents compared
-        go("#/agents", 2.5)
-        page.get_by_text("Coordinator agent: rules vs. local models").first.scroll_into_view_if_needed(); time.sleep(1)
-        cap("The same 22 cases with the rules and with each local model: route, wrong 'no issues', order, refused calls", 6)
-        cap("Shuffling the tool list tests whether the agent decides, or just takes the first tool offered", 5)
+        go("#/agents", 2)
+        page.get_by_text("Coordinator agent: rules vs. local models").first.scroll_into_view_if_needed(); time.sleep(0.6)
+        cap("22 cases, rules vs. each local model: same routes, no wrong 'no issues', and shuffled tools still work", 5.5)
 
         # 9. unexpected situations
-        go("#/resilience", 2)
-        click("Run all", 0.5)
-        cap("Damaged file, registry down, AI down, hidden instructions, edited document, original data: run live", 4)
-        page.get_by_text("6 of 6 pass").first.wait_for(timeout=90000); time.sleep(1.5)
-        cap("6 of 6 pass. And every number today is reproduced by make verify, without an API key.", 5.5)
+        go("#/resilience", 1.6)
+        click("Run all", 0.3)
+        cap("Damaged file, registry down, AI down, hidden instructions, edited document, original data: run live", 3.5)
+        page.get_by_text("6 of 6 pass").first.wait_for(timeout=90000); time.sleep(1)
+        cap("6 of 6 pass, and every number is reproduced by make verify, even on a clean checkout, without an API key", 4)
 
         # 10. close
-        page.goto(f"{base}/#/pitch?slide=10"); page.reload(); time.sleep(2.5)
-        cap("$0.029 per case with the AI, nothing without it; three steps to adopt", 5)
-        page.keyboard.press("ArrowRight"); time.sleep(0.6)
-        cap("Reproducible, and honest about its limits", 4)
-        cap("", 0.8)
+        page.goto(f"{base}/#/pitch?slide=10"); page.reload(); time.sleep(1.8)
+        cap("$0.029 per case with the AI, nothing without it; three steps to adopt", 4.5)
+        cap("", 0.5)
 
         video = page.video.path()
         ctx.close()
@@ -185,6 +171,12 @@ def main() -> None:
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", str(webm), "-c:v", "libx264",
                     "-pix_fmt", "yuv420p", "-crf", "21", "-preset", "medium", "-movflags", "+faststart", str(mp4)], check=True)
     webm.unlink()
+    probe = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-i", str(mp4)], capture_output=True, text=True).stderr
+    hh, mm, ss = probe.split("Duration: ")[1].split(",")[0].split(":")
+    seconds = int(hh) * 3600 + int(mm) * 60 + float(ss)
+    print(f"duration {seconds:.1f} s")
+    if seconds > MAX_SECONDS:
+        raise SystemExit(f"the video is {seconds:.0f} s, over the jury's limit of {MAX_SECONDS} s: shorten the scenes")
     shutil.rmtree(OUT / "raw", ignore_errors=True)
     print(mp4)
 
