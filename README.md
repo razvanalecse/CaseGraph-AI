@@ -7,7 +7,44 @@ rejects or scores fraud.
 See [JURY.md](JURY.md) for the 5-minute demo and likely questions, [ARCHITECTURE.md](ARCHITECTURE.md) for the
 design, [DOMAIN.md](DOMAIN.md) for the rules, their legal sources and the recognised exceptions, and run `make verify` to re-run every reported number (no API key needed).
 
-## Setup
+## Run the demo on your laptop
+
+No API key, no account and no internet are needed: every demo case is synthetic and fictitious, and the AI runs
+shown in the demo are replayed from recorded answers.
+
+**Option A, Docker (any OS: Windows, macOS, Linux).** Install [Docker Desktop](https://www.docker.com/products/docker-desktop/), then in this folder:
+
+```bash
+docker compose up --build
+```
+
+**Option B, without Docker (macOS or Linux, Python 3.11+ and Node 20+):**
+
+```bash
+make demo
+```
+
+Then open **http://localhost:8000**. On the first start the app analyses the 100 demo cases by itself (about
+15 seconds), so the dashboard, the work queue and the case network are full. If port 8000 is taken:
+`CASEGRAPH_PORT=8080 docker compose up --build`.
+
+| Sign in as | Password | What you see |
+|---|---|---|
+| `client` | `demo` | the client portal: what is still needed, uploads, the case timeline, the assistant |
+| `operator` | `demo` | the analyst: dashboard, cases, agents, evidence, Live Room, Arena |
+| `supervizor` | `demo` | + the team's work queue, audit trail, monitoring, AI Act readiness |
+| `admin` | `demo` | + rules, SLAs, the AI budget, users, API keys, webhooks; **Reset demo** |
+
+A 5-minute walk-through is in [JURY.md](JURY.md): start with case `f01-00-m` (an edited document), then the
+**Step-by-step analysis** tab (the agents at work), the **Live Room** (`#/live/s03-01-t`, analyst and client side by
+side) and **Unexpected situations** (**Run all**). The 3-minute video is in [`video/`](video/), the slides in
+[`pitch/`](pitch/).
+
+The free local AI (optional) needs [Ollama](https://ollama.com) and a model download of about 5–9 GB:
+`docker compose --profile local-ai up --build`. Without it, the agents run on the rules and the Claude run is shown
+as recorded.
+
+## Setup (development)
 
 ```bash
 python3.12 -m venv .venv

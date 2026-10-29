@@ -3,6 +3,7 @@ import os
 # API tests exercise the endpoints directly; authentication has its own tests.
 os.environ.setdefault("CASEGRAPH_AUTH", "0")
 os.environ.setdefault("CASEGRAPH_LEARNING", "0")   # learned reading rules stay out of unrelated tests
+os.environ.setdefault("CASEGRAPH_DEMO_FIRST_RUN", "0")   # tests start from an empty database, not the prepared demo
 
 
 import pytest

@@ -101,6 +101,11 @@ def _startup():
             workflow.link_client(DEMO_CLIENT_CASE, "client", "system")
         except (ValueError, KeyError):
             pass
+    if os.environ.get("CASEGRAPH_DEMO_USERS", "1") == "1" and os.environ.get("CASEGRAPH_DEMO_FIRST_RUN", "1") == "1":
+        from casegraph import demo
+        if demo.needs_first_run():                      # fresh install: prepare the demo once, in the background
+            import threading
+            threading.Thread(target=demo.reset, name="demo-first-run", daemon=True).start()
 
 
 def _on_save(case_id, run_id, result_json, routing, previous):

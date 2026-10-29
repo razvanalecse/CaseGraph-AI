@@ -35,35 +35,64 @@ def _drop_pile_cases(con) -> int:
     return len(ids)
 
 
-def _prepare_scenario() -> list[str]:
-    """The scenario cases get a fresh analysis, and their checklist profiles and confirmations are cleared,
-    so the checklist tab is there and starts from what the documents show."""
+def _analyse(cid: str) -> bool:
+    """A fresh analysis of one demo case with the rules (no AI), as the investigate button would run it."""
     import time
     from datetime import date
     from pathlib import Path
-    from casegraph import forensics, requirements
+    from casegraph import forensics
     from casegraph.pipeline import Options, run_case
+    try:
+        c = store.get_case(cid)
+    except KeyError:
+        return False                                   # dataset not generated on this machine
+    t0 = time.perf_counter()
+    res = run_case(cid, Path(c["docs_dir"]), date.fromisoformat(c["case_date"]), Options(system="B3"))
+    forensics.apply_to_result(res, Path(c["docs_dir"]))
+    store.save_result(cid, "B3", res.model_dump_json(), res.routing, (time.perf_counter() - t0) * 1000)
+    return True
+
+
+def _prepare_scenario() -> list[str]:
+    """The scenario cases get a fresh analysis, and their checklist profiles and confirmations are cleared,
+    so the checklist tab is there and starts from what the documents show."""
+    from casegraph import requirements
     requirements.init()
     done = []
     for cid in SCENARIO:
-        try:
-            c = store.get_case(cid)
-        except KeyError:
-            continue                                   # dataset not generated on this machine
         with store.connect() as con:
             con.execute("DELETE FROM case_profile WHERE case_id=?", (cid,))
             con.execute("DELETE FROM requirement_confirmations WHERE case_id=?", (cid,))
-        t0 = time.perf_counter()
-        res = run_case(cid, Path(c["docs_dir"]), date.fromisoformat(c["case_date"]), Options(system="B3"))
-        forensics.apply_to_result(res, Path(c["docs_dir"]))
-        store.save_result(cid, "B3", res.model_dump_json(), res.routing, (time.perf_counter() - t0) * 1000)
-        done.append(cid)
+        if _analyse(cid):
+            done.append(cid)
     return done
+
+
+def prepare_portfolio() -> int:
+    """Every synthetic case never analysed gets its first analysis, so a fresh install opens on a full portfolio
+    (dashboard, queue, network) instead of an empty one. Uploaded and real cases are left alone."""
+    with store.connect() as con:
+        ids = [r["case_id"] for r in con.execute(
+            "SELECT case_id FROM cases WHERE source='synthetic' AND case_id NOT IN (SELECT DISTINCT case_id FROM results)")]
+    done = 0
+    for cid in ids:
+        try:
+            done += _analyse(cid)
+        except Exception:                               # one unreadable demo case must not stop the others
+            pass
+    return done
+
+
+def needs_first_run() -> bool:
+    with store.connect() as con:
+        return con.execute("SELECT COUNT(*) FROM results").fetchone()[0] == 0
 
 
 def reset() -> dict:
     security.init()
     workflow.init()
+    portfolio = prepare_portfolio()                     # first, so every analysed case is queued and gets a due date below
+    security.backfill_queue()
     now = datetime.now()
     with store.connect() as con:
         pile = _drop_pile_cases(con)
@@ -88,7 +117,7 @@ def reset() -> dict:
         workflow.link_client(CLIENT_CASE, "client", "system")
     prepared = _prepare_scenario()
     security.audit("system", "demo_reset", None, {"cases": len(rows), "overdue": overdue, "assigned": assigned, "pile_removed": pile,
-                                                  "scenario": prepared})
+                                                  "scenario": prepared, "portfolio_analysed": portfolio})
     return {"cases": len(rows), "overdue": overdue, "assigned": assigned, "client_case": CLIENT_CASE, "pile_removed": pile,
-            "scenario": prepared}
+            "scenario": prepared, "portfolio_analysed": portfolio}
 

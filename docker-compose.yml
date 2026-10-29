@@ -9,7 +9,7 @@
 services:
   casegraph:
     build: .
-    ports: ["8000:8000"]
+    ports: ["${CASEGRAPH_PORT:-8000}:8000"]   # another port: CASEGRAPH_PORT=8080 docker compose up
     env_file:
       - path: .env
         required: false

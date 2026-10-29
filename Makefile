@@ -1,7 +1,7 @@
 PY=.venv/bin/python
 NODE_PATH_BIN=$(HOME)/.local/node/bin
 
-.PHONY: data kleister external test lint bench app dev ui verify verify-full
+.PHONY: data kleister external test lint bench app dev ui verify verify-full setup demo
 
 data:            ## generate and validate the synthetic dataset
 	$(PY) -m casegen.build --out data && $(PY) -m casegen.validate data
@@ -37,6 +37,13 @@ bench:           ## all benchmarks without LLM (free)
 bench-real:      ## benchmark on annotated real cases (data/real), no LLM
 	$(PY) -m casegraph.bench.findings data/real --out reports/bench_real.json
 	$(PY) -m casegraph.bench.extraction data/real
+
+setup:           ## first time on a new machine: Python environment and frontend packages (Python 3.11+, Node 20+)
+	test -x $(PY) || python3 -m venv .venv
+	$(PY) -m pip install -q -e ".[dev]"
+	cd frontend && PATH=$(NODE_PATH_BIN):$$PATH npm ci --silent
+
+demo: setup app  ## everything for the jury demo in one command: install, build the UI, serve on http://localhost:8000
 
 ui:              ## build the React frontend
 	cd frontend && PATH=$(NODE_PATH_BIN):$$PATH npm run build

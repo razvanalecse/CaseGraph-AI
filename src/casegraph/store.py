@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 import uuid
 from contextlib import contextmanager
 from datetime import date, datetime
@@ -38,6 +39,7 @@ CREATE TABLE IF NOT EXISTS reviews (
 
 BUSY_MS = 15000                      # how long a writer waits for another writer before giving up
 _READY: set[str] = set()             # database files whose schema is in place
+_SCHEMA_LOCK = threading.Lock()      # switching to WAL needs the file alone: one thread prepares a new database
 
 
 @contextmanager
@@ -55,9 +57,12 @@ def connect(path: Path | None = None):
         con.execute(f"PRAGMA busy_timeout = {BUSY_MS}")
         key = str(Path(path).resolve())
         if key not in _READY:
-            con.execute("PRAGMA journal_mode = WAL")       # stored in the file: once is enough
-            con.executescript(SCHEMA)
-            _READY.add(key)
+            with _SCHEMA_LOCK:
+                if key not in _READY:
+                    con.execute("PRAGMA journal_mode = WAL")       # stored in the file: once is enough
+                    con.executescript(SCHEMA)
+                    con.commit()
+                    _READY.add(key)
         yield con
         con.commit()
     except BaseException:
