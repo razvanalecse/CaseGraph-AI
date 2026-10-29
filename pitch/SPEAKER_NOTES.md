@@ -2,7 +2,7 @@
 
 ## 1. CaseGraph AI
 
-Bună ziua, suntem CaseGraph AI. Am construit o echipă de agenți AI care verifică un dosar de credit în câteva secunde. Agenții citesc documentele clientului, aplică regulile băncii, explică fiecare diferență și îi cer clientului doar ce lipsește cu adevărat. Principiul nostru are trei părți: AI-ul propune, codul verifică, iar analistul decide. Toate datele din demo sunt sintetice.
+Bună ziua, suntem echipa Profit of the Prompt, iar proiectul nostru se numește CaseGraph AI. Am construit o echipă de agenți AI care verifică un dosar de credit în câteva secunde. Agenții citesc documentele clientului, aplică regulile băncii, explică fiecare diferență și îi cer clientului doar ce lipsește cu adevărat. Principiul nostru are trei părți: AI-ul propune, codul verifică, iar analistul decide. Toate datele din demo sunt sintetice.
 
 ## 2. Analysts spend their day copying and comparing documents
 

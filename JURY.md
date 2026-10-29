@@ -12,7 +12,7 @@ Comanda rulează din nou testele și benchmark-urile gratuite, compară fiecare 
 
 ## Cum răspunde la provocare
 
-Provocarea VibeHack (Raiffeisen Bank, *AI for Operational Efficiency*): un agent AI care preia munca bancară repetitivă cu documente, date și reguli predefinite, demonstrat ca un proces care primește o intrare, aplică regulile relevante și produce un rezultat sau semnalează o excepție, pe date sintetice.
+Echipa Profit of the Prompt, la Next AI Summit. Provocarea (Raiffeisen Bank, *AI for Operational Efficiency*): un agent AI care preia munca bancară repetitivă cu documente, date și reguli predefinite, demonstrat ca un proces care primește o intrare, aplică regulile relevante și produce un rezultat sau semnalează o excepție, pe date sintetice.
 
 | Direcția cerută | Unde se vede (interfața e în engleză) |
 |---|---|

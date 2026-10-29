@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Bot, CheckCircle2, ClipboardList, EyeOff, FileSe
 import { api } from '../api'
 import { PIPELINE as AGENTS } from '../agents'
 
-// The jury presentation (VibeHack, Raiffeisen Bank: AI for Operational Efficiency). Every number is read live from
+// The jury presentation (team Profit of the Prompt, Next AI Summit; Raiffeisen Bank: AI for Operational Efficiency). Every number is read live from
 // the app's reports, so the slides cannot drift from what `make verify` reproduces.
 const pct = (v?: number | null, d = 1) => v == null ? '–' : `${(v * 100).toFixed(d)}%`
 const CLAUDE_CASES = ['f01-00-m', 'r01-00-m', 'p01-00-m', 's08-00-m', 'c01-00-m']
@@ -39,7 +39,7 @@ export default function Pitch({ onExit, onDemo }: { onExit: () => void; onDemo: 
   const slides: { title: string; body: ReactNode }[] = [
     { title: '', body: (
       <div className="flex h-full flex-col justify-center">
-        <div className="text-sm font-semibold uppercase tracking-[.3em] text-brand-400">CaseGraph AI · AI for Operational Efficiency</div>
+        <div className="text-sm font-semibold uppercase tracking-[.3em] text-brand-400">Profit of the Prompt · Next AI Summit · AI for Operational Efficiency</div>
         <h1 className="mt-4 max-w-5xl text-6xl font-bold leading-[1.05] tracking-tight text-white">An agent that does the repetitive work in a loan file, and shows its evidence.</h1>
         <p className="mt-6 max-w-3xl text-xl text-slate-400">It takes the client's documents, applies the bank's rules, and returns an outcome or flags the exception. The AI proposes, the code verifies, the analyst decides.</p>
         <div className="mt-12 grid max-w-5xl grid-cols-3 gap-6">
