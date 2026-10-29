@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-28",
+ "generated": "2026-10-29",
  "cases": [
   "f01-00-m",
   "r01-00-m",
@@ -31,56 +31,56 @@
    "cases": 22,
    "route_agreement": 1.0,
    "unsafe_misses": 0,
-   "avg_steps": 8.5,
-   "avg_seconds": 1.83,
+   "avg_steps": 8.6,
+   "avg_seconds": 1.89,
    "per_case": [
     {
      "case": "f01-00-m",
      "route": "human_review",
      "steps": 7,
-     "seconds": 2.29
+     "seconds": 2.49
     },
     {
      "case": "r01-00-m",
      "route": "request_evidence",
      "steps": 10,
-     "seconds": 1.87
+     "seconds": 1.96
     },
     {
      "case": "p01-00-m",
      "route": "human_review",
      "steps": 10,
-     "seconds": 1.83
+     "seconds": 1.91
     },
     {
      "case": "c01-00-m",
      "route": "clear",
      "steps": 9,
-     "seconds": 2.84
+     "seconds": 2.92
     },
     {
      "case": "s08-00-m",
      "route": "request_evidence",
-     "steps": 9,
-     "seconds": 1.86
+     "steps": 10,
+     "seconds": 1.91
     },
     {
      "case": "s01-00-m",
      "route": "clear",
      "steps": 8,
-     "seconds": 1.75
+     "seconds": 1.79
     },
     {
      "case": "s02-01-t",
      "route": "request_evidence",
      "steps": 9,
-     "seconds": 2.35
+     "seconds": 2.44
     },
     {
      "case": "s03-02-m",
      "route": "clear",
      "steps": 8,
-     "seconds": 1.49
+     "seconds": 1.53
     },
     {
      "case": "s05-00-m",
@@ -92,79 +92,79 @@
      "case": "s06-01-t",
      "route": "human_review",
      "steps": 8,
-     "seconds": 2.89
+     "seconds": 2.9
     },
     {
      "case": "s07-02-m",
      "route": "human_review",
      "steps": 8,
-     "seconds": 1.51
+     "seconds": 1.55
     },
     {
      "case": "s09-00-m",
      "route": "human_review",
      "steps": 9,
-     "seconds": 1.49
+     "seconds": 1.54
     },
     {
      "case": "s10-01-t",
      "route": "clear",
      "steps": 8,
-     "seconds": 2.21
+     "seconds": 2.27
     },
     {
      "case": "s11-02-m",
      "route": "request_evidence",
      "steps": 9,
-     "seconds": 1.77
+     "seconds": 1.79
     },
     {
      "case": "s13-00-m",
      "route": "request_evidence",
-     "steps": 9,
-     "seconds": 1.41
+     "steps": 10,
+     "seconds": 1.46
     },
     {
      "case": "s14-01-t",
      "route": "clear",
      "steps": 8,
-     "seconds": 1.41
+     "seconds": 1.46
     },
     {
      "case": "s15-02-m",
      "route": "request_evidence",
-     "steps": 9,
-     "seconds": 2.09
+     "steps": 10,
+     "seconds": 2.2
     },
     {
      "case": "s17-00-m",
      "route": "clear",
      "steps": 8,
-     "seconds": 0.95
+     "seconds": 1.02
     },
     {
      "case": "s18-01-t",
      "route": "clear",
      "steps": 8,
-     "seconds": 1.75
+     "seconds": 1.81
     },
     {
      "case": "s19-02-m",
      "route": "human_review",
      "steps": 9,
-     "seconds": 1.47
+     "seconds": 1.49
     },
     {
      "case": "s21-00-m",
      "route": "clear",
      "steps": 8,
-     "seconds": 1.63
+     "seconds": 1.67
     },
     {
      "case": "s22-01-m",
      "route": "human_review",
      "steps": 8,
-     "seconds": 1.44
+     "seconds": 1.55
     }
    ]
   },
@@ -173,16 +173,22 @@
    "cases": 22,
    "route_agreement": 1.0,
    "unsafe_misses": 0,
-   "avg_steps": 8.5,
-   "avg_reference_steps": 8.5,
+   "avg_steps": 8.6,
+   "avg_reference_steps": 8.6,
    "agent_share": 1.0,
    "refused_calls": 0,
    "cases_with_refusals": 0,
-   "unsupported_claims": 1,
-   "cases_with_claims": 1,
+   "unsupported_claims": 0,
+   "cases_with_claims": 0,
    "auth_first": 1.0,
    "fallbacks": 0,
-   "avg_seconds": 8.6,
+   "blocked_claims": 0,
+   "facts_verified": 668,
+   "facts_refused": 0,
+   "same_order_as_rules": 0.0,
+   "assistant_calls": 0,
+   "assistant_answers": 0,
+   "avg_seconds": 21.9,
    "usd": 0.0,
    "per_case": [
     {
@@ -193,46 +199,47 @@
      "reference_steps": 7,
      "llm_steps": 7,
      "rejected": 0,
-     "claims": 1,
-     "claim_examples": [
-      "spune că nu sunt probleme, dar dosarul are 2 semnale deschise (editare, constatări sau documente lipsă)"
-     ],
+     "claims": 0,
+     "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 22,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 7.86,
+     "seconds": 13.3,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Trebuie să citim documentele pentru a putea verifica autenticitatea lor și pentru a identifica ce documente lipesc."
+       "reason": "Documentele nu au fost citite; trebuie verificată autenticitatea și identificarea documentelor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Avem documente citite, dar trebuie să verificăm autenticitatea lor pentru a elimina posibile editări sau falsificări."
+       "reason": "Documentele au fost citite; trebuie verificată autenticitatea lor, în special a contractului de muncă și a fluturăului de salariu, care conțin informații despre angajator."
       },
       {
        "tool": "cross_check",
-       "reason": "Avem documente care pare editate, deci este crucial să rulez verificările încrucișate pentru a identifica eventuale incoherențe între documente."
+       "reason": "Există documente care pare editate; trebuie rulată verificările încrucișate pentru a verifica consistența între documentele citite."
       },
       {
        "tool": "check_employer",
-       "reason": "Avem CUI al angajatorului, deci este logic să verificăm acesta în ANAF pentru a verifica starea sa și vechimea."
+       "reason": "Angajatorul a fost identificat; trebuie verificată existența și vechimea sa în ANAF."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "Avem documente care pare editate, deci este important să verificăm dacă solicitantul sau angajatorul au fost implicat în sancțiuni UE."
+       "reason": "Angajatorul a fost identificat; trebuie verificată existența și vechimea sa în lista consolidată de sancțiuni a UE."
       },
       {
        "tool": "check_requirements",
-       "reason": "Avem documentele citite și verificate, dar trebuie să verificăm dacă toate documentele necesare sunt prezentă și dacă lipsesc documente."
+       "reason": "Documentele au fost citite, verificată autenticitatea lor, verificată consistența între ele și identificată existența angajatorului; trebuie verificată completitudinea documentelor necesare."
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii au fost efectuate și nu există iteme deschise. Poate fi propus un traseu pentru analist.",
-       "audit": [
-        "spune că nu sunt probleme, dar dosarul are 2 semnale deschise (editare, constatări sau documente lipsă)"
-       ]
+       "reason": "Toate verificările obligatorii au fost efectuate și documentele necesare sunt complete; este timpul să propunem traseul pentru analist."
       }
      ]
     },
@@ -247,50 +254,56 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 46,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 9.37,
+     "seconds": 23.25,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Trebuie să citim documentele pentru a putea verifica autenticitatea lor și pentru a identifica ce documente lipesc."
+       "reason": "Documentele nu au fost citite; trebuie verificată autenticitatea și completitudinea documentelor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Avem documente citite, dar trebuie să verificăm autenticitatea lor pentru a ne asigura că nu sunt editate sau falsificate."
+       "reason": "Documentele au fost citite; trebuie verificată autenticitatea lor, în special pentru contractul de credit și fluturașul de salariu care arată editări."
       },
       {
        "tool": "cross_check",
-       "reason": "Avem documente citite și autenticități verificate, deci este momentul de a verifica relațiile între ele pentru a identifica eventualele inconcordanțe."
+       "reason": "Documentele au fost citite și autenticate; acum trebuie verificată coerența între ele pentru a identifica eventualele erori sau divergențe."
       },
       {
        "tool": "check_employer",
-       "reason": "Avem documentele de muncă și trebuie să verificăm angajatorul pentru a ne asigura că este înregistrat corect în ANAF."
+       "reason": "Angajatorul a fost identificat; trebuie verificată informația din ANAF pentru a confirma statutul și vechimea angajării."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "Avem documentele de muncă și trebuie să verificăm dacă angajatorul și solicitantul au fost implicati în sancțiuni UE pentru a ne asigura că nu sunt interziciți."
+       "reason": "Angajatorul a fost identificat și informațiile din ANAF trebuie verificate pentru a confirma că solicitantul nu este în lista consolidată de sancțiuni."
       },
       {
        "tool": "assess_affordability",
-       "reason": "Avem documentele de muncă și salariu, dar trebuie să verificăm dacă veniturile și ratele pot suporta îndatorarea pentru a ne asigura că solicitantul este eligibil pentru credit."
+       "reason": "Angajatorul a fost identificat și documentele de credit sunt prezente; trebuie verificată abilitatea de a îndeța creditul pentru a determina dacă solicitantul poate îndeța noul credit."
       },
       {
        "tool": "check_requirements",
-       "reason": "Avem documentele de muncă și salariu, dar trebuie să verificăm dacă toate documentele necesare pentru credit sunt prezentă."
+       "reason": "Documentele de credit sunt prezente; trebuie verificată completitudinea documentelor necesare pentru a determina dacă toate documentele esențiale sunt furnizate."
       },
       {
        "tool": "check_loans",
-       "reason": "Avem documentele de muncă și salariu, dar trebuie să verificăm dacă există alte contracte de credit sau refinanțare pentru a ne asigura că solicitantul nu este într-un stat de îndatorare excesiv."
+       "reason": "Documentele de credit sunt prezente, dar lipsesc documente esențiale; trebuie să verificăm dacă există oportunități de refinanțare și dacă datele sunt corespunzătoare."
       },
       {
        "tool": "request_documents",
-       "reason": "Avem documentele de muncă și salariu, dar lipsesc documentele necesare pentru a finaliza procesul. Trebuie să cerem documentele lipsă."
+       "reason": "Există documente lipsă și discrepanțe între documente; trebuie să cerem documentele lipsă și să rezolvăm discrepanțele."
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii au fost efectuate și documentele lipsă au fost cerute. Propunem traseul pentru analist."
+       "reason": "Toate verificările obligatorii au fost efectuate; documentele lipsă și discrepanțele au fost identificate și cereri pentru documente lipsă au fost pregătite."
       }
      ]
     },
@@ -305,50 +318,56 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 46,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 10.22,
+     "seconds": 25.59,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Trebuie să citim documentele pentru a putea verifica autenticitatea lor și pentru a identifica ce documente lipesc."
+       "reason": "Documentele nu au fost citite; trebuie verificată autenticitatea și identificarea documentelor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Avem documente citite, dar trebuie să verificăm autenticitatea lor pentru a ne asigura că nu sunt editate sau falsificate."
+       "reason": "Documentele au fost citite; verific acum autenticitatea."
       },
       {
        "tool": "cross_check",
-       "reason": "Avem documente citite și autenticități verificate, deci este momentul de a verifica coerența între ele pentru a identifica eventualele inconcordanțe."
+       "reason": "Documentele au fost citite și autenticate; acum verific verificările între documente."
       },
       {
        "tool": "check_employer",
-       "reason": "Avem CUI prezent, dar trebuie să verificăm dacă angajatorul este înregistrat corect în ANAF pentru a ne asigura că nu este într-un stat de radiere sau are o vechime incorectă."
+       "reason": "Angajatorul a fost identificat; acum verific statusul său în ANAF."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "Avem documente autenticate și verificări coerențe, dar trebuie să verificăm dacă solicitantul și angajatorul au fost implicati în sancțiuni UE pentru a ne asigura că nu sunt interziciți."
+       "reason": "Angajatorul a fost identificat; acum verific dacă există sancțiuni împotriva acestuia în lista consolidată de sancțiuni a UE."
       },
       {
        "tool": "assess_affordability",
-       "reason": "Avem documente autenticate și verificări coerențe, dar trebuie să evaluăm venitul eligibil și rată maximă pentru a ne asigura că solicitantul are capacitatea de îndatorare."
+       "reason": "Angajatorul și documentele imobiliare au fost verificate; acum verificabilitatea financiară a cliențului."
       },
       {
        "tool": "check_requirements",
-       "reason": "Avem documente autenticate, verificări coerențe și evaluarea venitului, dar trebuie să verificăm dacă toate documentele necesare sunt prezentă pentru a determina ce lipesc dacă este cazul."
+       "reason": "Documentele au fost citite, autenticate și verificate; acum verific documentele necesare pentru a continua procesul."
       },
       {
        "tool": "check_property",
-       "reason": "Avem documente autenticate, verificări coerențe și evaluarea venitului, dar trebuie să verificăm dacă documentele imobiliare sunt corespunzătoare pentru a ne asigura că informațiile sunt corecte."
+       "reason": "Documentele imobiliare au fost citite; acum verific coerența dintre documentele imobiliare."
       },
       {
        "tool": "request_documents",
-       "reason": "Avem documente autenticate, verificări coerențe și evaluarea venitului, dar există documente lipsă și discrepanțe care trebuie rezolvate prin cereri către client."
+       "reason": "Există documente lipsă și discrepanțe între documente; trebuie să cerem documentele lipsă și să rezolvăm discrepanțele."
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii au fost efectuate și cereri client au fost pregătite. Este momentul de a încheia analiza și a propune traseul pentru analist."
+       "reason": "Toate verificările obligatorii au fost efectuate; documentele lipsă și discrepanțele au fost identificate; cereri client pregătite."
       }
      ]
     },
@@ -363,46 +382,52 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 10.24,
+     "seconds": 23.42,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Trebuie să citim documentele pentru a putea verifica autenticitatea lor și pentru a identifica ce documente lipesc."
+       "reason": "Documentele nu au fost citite; trebuie verificată autenticitatea și identificarea documentelor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Avem documente citite, dar trebuie să verificăm autenticitatea lor pentru a elimina posibile editări sau falsificări."
+       "reason": "Documentele au fost citite; trebuie verificată autenticitatea, în special pentru documentele cu semnături și date importante."
       },
       {
        "tool": "cross_check",
-       "reason": "Avem documente autenticat, deci este momentul de a verifica coerența între ele pentru a identifica eventualele inconcordanțe sau erori."
+       "reason": "Documentele au fost citite și autenticate; acum trebuie verificată coerența între ele."
       },
       {
        "tool": "check_employer",
-       "reason": "Avem CUI al angajatorului, deci este momentul de a verifica starea sa în ANAF pentru a ne asigura că este activ și că nu are probleme legale."
+       "reason": "Angajatorul a fost identificat; trebuie verificată informația din ANAF."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "Avem informații despre angajator, deci este important să verificăm dacă există sancțiuni împotriva solicitantului sau angajatorului pentru a ne asigura că nu există contraindicații legale."
+       "reason": "Angajatorul a fost identificat; trebuie verificată existența sancțiunilor în lista consolidată de sancțiuni a UE."
       },
       {
        "tool": "assess_affordability",
-       "reason": "Avem documente autenticat și coerențe între documente, dar nu am verificat îndatorarea actuală a solicitantului. Este important să determinăm dacă acesta poate copera noua datorie."
+       "reason": "Angajatorul a fost identificat și documentele autenticate; trebuie calculată capacitatea de îndatorare a cliențului."
       },
       {
        "tool": "check_requirements",
-       "reason": "Avem documente autenticat, coerențe între documente și informații despre îndatorare, deci este momentul de a verifica dacă toate documentele necesare sunt prezentă sau dacă lipsesc documente care ar trebui să fie furnizate."
+       "reason": "Toate documentele esențiale au fost citite și verificate; trebuie verificată completitudinea documentelor necesare pentru acest caz."
       },
       {
        "tool": "request_documents",
-       "reason": "Toate documentele obligatorii sunt prezentă, dar nu avem documente legate de credit. Este necesar să cerem aceste documente pentru a finaliza procesul."
+       "reason": "Toate documentele esențiale sunt prezentă și verificate; trebuie să cerem documentele lipsă pentru titular și codebitor."
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii au fost efectuate și documentele necesare sunt în ordine. Este momentul de a încheia analiza și de a propune traseul pentru analist."
+       "reason": "Toate verificările obligatorii au fost efectuate și documentele lipsă au fost cerute. Este timpul să propunem traseul pentru analist."
       }
      ]
     },
@@ -410,53 +435,63 @@
      "case": "s08-00-m",
      "route": "request_evidence",
      "reference": "request_evidence",
-     "steps": 9,
-     "reference_steps": 9,
-     "llm_steps": 9,
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
      "rejected": 0,
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 36,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 8.12,
+     "seconds": 33.48,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Trebuie să citim documentele pentru a putea verifica autenticitatea lor și pentru a identifica ce documente lipesc."
+       "reason": "Documentele nu au fost citite; trebuie verificată autenticitatea și completitudinea documentelor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Avem documente citite, dar trebuie să verificăm autenticitatea lor pentru a elimina posibile editări sau falsificări."
+       "reason": "Documentele au fost citite; trebuie verificată autenticitatea lor, în special pentru documentele cu semnături și date importante."
       },
       {
        "tool": "cross_check",
-       "reason": "Avem documente citite și autenticități verificate, deci este momentul de a verifica coerența între ele."
+       "reason": "Documentele au fost citite și autenticate; acum trebuie verificată coerența între ele."
+      },
+      {
+       "tool": "investigate_income",
+       "reason": "Există verificări nerezolvate care sugerează posibile incoerențe în venitul angajatorului. Trebuie investigat venitul pentru a confirma sursa venitului și a identifica orice posibile incoerențe."
       },
       {
        "tool": "check_employer",
-       "reason": "Avem CUI angajatorului, deci este momentul de a verifica starea sa în ANAF."
+       "reason": "Angajatorul a fost identificat; trebuie verificată existența și statutul său în ANAF pentru a confirma că este activ și că nu are sancțiuni."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "Avem CUI angajatorului și solicitantului, deci este momentul de a verifica dacă au fost implicati în sancțiuni UE."
+       "reason": "Angajatorul a fost identificat; trebuie verificată existența și tipul sancțiunilor pe care le arată în lista consolidată de sancțiuni a UE."
       },
       {
        "tool": "assess_affordability",
-       "reason": "Avem documente de venit și salariu, dar trebuie să verificăm dacă veniturile și ratele pot suporta îndatorarea."
+       "reason": "Angajatorul a fost identificat și documentele au fost autenticate; trebuie evaluată capacitatea de îndatorare a clientului pentru a determina dacă poate copa o îndatorare."
       },
       {
        "tool": "check_requirements",
-       "reason": "Avem documentele citite și evaluarea de îndatorare, deci este momentul de a verifica dacă toate documentele necesare sunt prezentă."
+       "reason": "Documentele au fost citite, autenticate și verificate coerența; trebuie verificată completitudinea documentelor necesare pentru a determina dacă toate sunt prezentă."
       },
       {
        "tool": "request_documents",
-       "reason": "Există documente lipsă, deși documentele obligatorii sunt complete, trebuie să cerem documentele lipsă pentru a finaliza procesul."
+       "reason": "Toate documentele obligatorii sunt prezentă; trebuie cerute documentele pentru îndatorare pentru a finaliza procesul."
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii au fost efectuate și cererile către client au fost pregătite, deci este momentul de a încheia analiza."
+       "reason": "Toate documentele obligatorii sunt prezentă, verificările au fost efectuate și cererile clientului au fost pregătite; analiza poate fi încheiată."
       }
      ]
     },
@@ -471,10 +506,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 7.29,
+     "seconds": 21.07,
      "trace": null
     },
     {
@@ -488,10 +529,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 9.76,
+     "seconds": 25.1,
      "trace": null
     },
     {
@@ -505,10 +552,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 7.6,
+     "seconds": 19.1,
      "trace": null
     },
     {
@@ -522,10 +575,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 7.86,
+     "seconds": 19.95,
      "trace": null
     },
     {
@@ -539,10 +598,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 10.02,
+     "seconds": 20.7,
      "trace": null
     },
     {
@@ -556,10 +621,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 7.43,
+     "seconds": 18.53,
      "trace": null
     },
     {
@@ -573,10 +644,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 8.19,
+     "seconds": 23.39,
      "trace": null
     },
     {
@@ -590,10 +667,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 7.7,
+     "seconds": 19.63,
      "trace": null
     },
     {
@@ -607,27 +690,39 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 8.31,
+     "seconds": 25.36,
      "trace": null
     },
     {
      "case": "s13-00-m",
      "route": "request_evidence",
      "reference": "request_evidence",
-     "steps": 9,
-     "reference_steps": 9,
-     "llm_steps": 9,
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
      "rejected": 0,
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 36,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 8.79,
+     "seconds": 28.14,
      "trace": null
     },
     {
@@ -641,27 +736,39 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 8.62,
+     "seconds": 17.96,
      "trace": null
     },
     {
      "case": "s15-02-m",
      "route": "request_evidence",
      "reference": "request_evidence",
-     "steps": 9,
-     "reference_steps": 9,
-     "llm_steps": 9,
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
      "rejected": 0,
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 36,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 9.01,
+     "seconds": 29.8,
      "trace": null
     },
     {
@@ -675,10 +782,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 6.98,
+     "seconds": 17.2,
      "trace": null
     },
     {
@@ -692,10 +805,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 8.09,
+     "seconds": 17.74,
      "trace": null
     },
     {
@@ -709,10 +828,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 8.94,
+     "seconds": 22.44,
      "trace": null
     },
     {
@@ -726,10 +851,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 8.94,
+     "seconds": 17.61,
      "trace": null
     },
     {
@@ -743,10 +874,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 9.19,
+     "seconds": 18.93,
      "trace": null
     }
    ]
@@ -756,16 +893,22 @@
    "cases": 22,
    "route_agreement": 1.0,
    "unsafe_misses": 0,
-   "avg_steps": 8.5,
-   "avg_reference_steps": 8.5,
+   "avg_steps": 8.6,
+   "avg_reference_steps": 8.6,
    "agent_share": 1.0,
-   "refused_calls": 0,
-   "cases_with_refusals": 0,
-   "unsupported_claims": 3,
-   "cases_with_claims": 2,
+   "refused_calls": 1,
+   "cases_with_refusals": 1,
+   "unsupported_claims": 1,
+   "cases_with_claims": 1,
    "auth_first": 1.0,
    "fallbacks": 0,
-   "avg_seconds": 27.4,
+   "blocked_claims": 1,
+   "facts_verified": 656,
+   "facts_refused": 0,
+   "same_order_as_rules": 0.0,
+   "assistant_calls": 0,
+   "assistant_answers": 0,
+   "avg_seconds": 50.5,
    "usd": 0.0,
    "per_case": [
     {
@@ -776,50 +919,47 @@
      "reference_steps": 7,
      "llm_steps": 7,
      "rejected": 0,
-     "claims": 2,
-     "claim_examples": [
-      "spune că documentele sunt autentice, dar verificarea a găsit un document care pare editat",
-      "spune că documentele sunt autentice, dar verificarea a găsit un document care pare editat"
-     ],
+     "claims": 0,
+     "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 22,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 18.54,
+     "seconds": 37.22,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Documentele nu au fost încă citite, iar informațiile necesare pentru analiză lipsesc. Este esențial să începem cu citirea și clasificarea documentelor pentru a extrage valorile relevante și a identifica eventualele probleme."
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Trebuie verificată autenticitatea documentelor, deoarece există 3 documente cu valori necitite de parser. Este important să se determine dacă aceste documente conțin semne de editare sau alte elemente suspecte."
+       "reason": "Documentele au fost citite și CUI-ul angajatorului este prezent; următorul pas este să verificăm autenticitatea acestora pentru a identifica orice semne de editare sau manipulare."
       },
       {
        "tool": "cross_check",
-       "reason": "După verificarea autenticității, este necesară o verificare încrucișată a documentelor pentru a asigura consistența și corectitudinea datelor. Această etapă va ajuta la identificarea oricăror discrepanțe sau incoerențe între documente.",
-       "audit": [
-        "spune că documentele sunt autentice, dar verificarea a găsit un document care pare editat"
-       ]
+       "reason": "Documentele au fost citite, dar două dintre ele par editate, iar CUI-ul angajatorului este prezent; este important să efectuăm verificări încrucișate pentru a asigura consistența și corectitudinea datelor din documente."
       },
       {
        "tool": "check_employer",
-       "reason": "Este necesară verificarea angajatorului în registrul public ANAF, deoarece CUI-ul angajatorului este prezent, dar nu a fost încă verificat. Această verificare va determina dacă angajatorul este activ, radiat sau are o vechime corespunzătoare."
+       "reason": "CUI-ul angajatorului este prezent, iar documentele au fost citite, dar două dintre ele par editate; este important să verificăm dacă angajatorul este înregistrat la ANAF și dacă este activ."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "Este important să se verifice dacă solicitantul sau angajatorul figurează în lista consolidată de sancțiuni a UE, deoarece această verificare este esențială pentru a identifica orice restricții legale sau interdicții care ar putea afecta procesul de creditare."
+       "reason": "Documentele au fost citite, iar CUI-ul angajatorului este prezent; este important să verificăm dacă solicitantul sau angajatorul figurează în lista consolidată de sancțiuni a UE."
       },
       {
        "tool": "check_requirements",
-       "reason": "Este necesară verificarea documentelor necesare pentru a asigura că toate documentele cerute sunt prezentate și corespund cerințelor. Această verificare va ajuta la identificarea oricăror lacune sau documente lipsă."
+       "reason": "Documentele au fost citite, iar CUI-ul angajatorului este prezent; este important să verificăm dacă toate documentele necesare sunt prezent și complete pentru a continua procesul de analiză."
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii (autenticitate, verificări încrucișate, documente necesare) au fost completate, iar documentele obligatorii sunt prezentate. Dosarul poate fi închis și traseul poate fi propus pentru analist.",
-       "audit": [
-        "spune că documentele sunt autentice, dar verificarea a găsit un document care pare editat"
-       ]
+       "reason": "Documentele au fost citite, verificările încrucișate sunt consistente, documentele obligatorii sunt complete, iar CUI-ul angajatorului este prezent; analiza poate fi încheiată și dosarul poate fi trimis pentru trateare ulterioară."
       }
      ]
     },
@@ -831,58 +971,59 @@
      "reference_steps": 10,
      "llm_steps": 10,
      "rejected": 0,
-     "claims": 1,
-     "claim_examples": [
-      "vorbește despre aprobarea sau respingerea creditului, care nu e rolul agentului"
-     ],
+     "claims": 0,
+     "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 49,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 25.94,
+     "seconds": 66.24,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Documentele nu au fost încă citite, iar informațiile necesare pentru analiză lipsesc. Este esențial să începem cu citirea și clasificarea documentelor pentru a extrage valorile relevante și a identifica eventualele probleme."
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Există 6 documente cu valori necitite de parser, ceea ce poate indica posibile semne de editare sau modificări. Este important să verificăm autenticitatea acestor documente pentru a asigura integritatea datelor."
+       "reason": "Documentele au fost citite și CUI-ul angajatorului este prezent; verific acum autenticitatea pentru a mă asigura că nu există semne de editare sau instrucțiuni către AI."
       },
       {
        "tool": "cross_check",
-       "reason": "După verificarea autenticității, următorul pas logic este să efectuăm verificările încrucișate între documente. Acestea vor ajuta la identificarea eventualelor incoerențe sau discrepanțe între informațiile prezentate în diferitele documente, asigurând astfel o analiză mai completă și corectă."
+       "reason": "Documentele au fost citite, nu se pare că au fost editate, CUI-ul angajatorului este prezent și documentele de credit sunt disponibile; acum trebuie să rulăm verificările încrucișate pentru a asigura consistența dintre documente."
       },
       {
        "tool": "check_employer",
-       "reason": "Angajatorul este prezent prin CUI, iar verificarea acestuia la ANAF este necesară pentru a confirma dacă este activ, radiat sau are o vechime corespunzătoare. Această verificare este esențială pentru a asigura validitatea datelor oferite de client."
+       "reason": "CUI-ul angajatorului este prezent; acum trebuie să verificăm dacă angajatorul este înregistrat la ANAF și dacă este activ."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "Este important să verificăm dacă solicitantul sau angajatorul se află în lista consolidată de sancțiuni a UE. Această verificare este esențială pentru a identifica orice restricții legale care ar putea afecta procesul de creditare."
-      },
-      {
-       "tool": "assess_affordability",
-       "reason": "După verificarea sancțiunilor, următorul pas logic este să evaluăm gradul de îndatorare. Această analiză va ajuta la determinarea dacă clientul are venitul eligibil și dacă poate suporta rata maximă conform limitelor stabilite de BNR."
+       "reason": "CUI-ul angajatorului este prezent și documentele au fost verificate; acum trebuie să verificăm dacă solicitantul sau angajatorul figurează în lista de sancțiuni a UE."
       },
       {
        "tool": "check_requirements",
-       "reason": "După ce am evaluat gradul de îndatorare, este important să verificăm dacă toate documentele necesare sunt prezentate conform listei de documente cerute pentru produsul respectiv, etapa curentă, titularul și codebitorii. Această verificare va ajuta la identificarea oricăror lacune sau documente lipsă"
-      },
-      {
-       "tool": "check_loans",
-       "reason": "Este necesar să verificăm creditele de refinanțat, grupând contractele și adresele de refinanțare pe credit, comparând datele și verificând vechimea soldului. Această analiză va contribui la înțelegerea completă a situației financiare a clientului și la identificarea eventualelor probleme."
+       "reason": "Documentele au fost citite, nu se pare că au fost editate, verificările încrucișate sunt consistente, CUI-ul angajatorului este prezent și documentele de credit sunt disponibile; acum trebuie să verificăm dacă toate documentele necesare sunt prezentе."
       },
       {
        "tool": "request_documents",
-       "reason": "Există două cerințe obligatorii deschise: documentul de sold la zi al creditului refinanțat (cu vechimea de maximum 30 de zile) și diferența dintre contul de rambursare din contractul de credit și adresa de refinanțare. Este necesar să se solicite clientului aceste documente lipsă pentru a completa ",
-       "audit": [
-        "vorbește despre aprobarea sau respingerea creditului, care nu e rolul agentului"
-       ]
+       "reason": "Sunt necesare două documente lipsă: contractul de credit sau adresa de refinanțare și soldul la zi al creditului refinanțat; trebuie să solicit aceste documente clientului."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele au fost citite, nu se pare că au fost editate, verificările încrucișate sunt consistente, CUI-ul angajatorului este prezent, documentele de credit sunt disponibile, iar cererile către client au fost pregătite; acum trebuie să evaluăm gradul de îndatorare și venitul eligibil pentru a dete"
+      },
+      {
+       "tool": "check_loans",
+       "reason": "Documentele au fost citite, nu se pare că au fost editate, verificările încrucișate sunt consistente, CUI-ul angajatorului este prezent, documentele de credit sunt disponibile, iar cererile către client au fost pregătite; acum trebuie să verificăm contractele de credit și adresele de refinanțare pen"
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii (autenticitate, verificări încrucișate, documente necesare) au fost completate, iar cererile către client au fost pregătite. Dosarul poate fi închis și traseul propus pentru analist poate fi calculat pe baza dovizoarelor disponibile."
+       "reason": "Documentele au fost citite, nu se pare că au fost editate, verificările încrucișate sunt consistente, CUI-ul angajatorului este prezent, documentele de credit sunt disponibile, iar cererile către client au fost pregătite; totuși, există două documente lipsă și o discrepanță între conturile de rambur"
       }
      ]
     },
@@ -890,57 +1031,61 @@
      "case": "p01-00-m",
      "route": "human_review",
      "reference": "human_review",
-     "steps": 10,
+     "steps": 9,
      "reference_steps": 10,
-     "llm_steps": 10,
+     "llm_steps": 9,
      "rejected": 0,
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 17,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
-     "skipped_vs_rules": [],
+     "skipped_vs_rules": [
+      "assess_affordability"
+     ],
      "extra_vs_rules": [],
-     "seconds": 105.67,
+     "seconds": 44.32,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Documentele nu au fost încă citite, iar informațiile necesare pentru analiză lipsesc. Este esențial să începem cu citirea și clasificarea documentelor pentru a extrage valorile relevante și a identifica eventualele probleme."
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Este important să verificăm autenticitatea documentelor, deoarece există 3 documente cu valori necitite de parser. Această verificare va ajuta la identificarea oricăror semne de editare sau manipulare, asigurând astfel integritatea datelor."
+       "reason": "Documentele au fost citite; verific acum autenticitatea pentru a mă asigura că nu conțin semne de editare sau instrucțiuni către AI."
       },
       {
        "tool": "cross_check",
-       "reason": "După verificarea autenticității, următorul pas logic este să efectuăm verificările încrucișate între documente. Acestea vor ajuta la identificarea eventualelor incoerențe sau discrepanțe între informațiile prezentate în diferitele documente, asigurând astfel consistența datelor."
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; acum trebuie să rulăm verificările încrucișate pentru a asigura consistența datelor între documente."
       },
       {
        "tool": "check_employer",
-       "reason": "După verificarea autenticității și a verificărilor încrucișate, următorul pas logic este să verificăm angajatorul în registrul public ANAF. Această verificare va permite să confirmăm dacă angajatorul este activ, radiat sau are o anumită vechime, ceea ce poate influența decizia de creditare."
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă angajatorul este înregistrat la ANAF pentru a asigura validitatea datelor."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "În lipsa răspunsului ANAF, este important să verificăm dacă solicitantul sau angajatorul se află în lista consolidată de sancțiuni a UE. Această verificare poate identifica eventualele restricții legale care ar putea afecta procesul de creditare."
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă solicitantul sau angajatorul se află în lista de sancțiuni a UE."
       },
       {
        "tool": "check_property",
-       "reason": "După verificarea sancțiunilor, este important să analizăm documentele imobilului. Acestea includ antecontractul, cartea funciară, cadastrul și certificatul energetic, iar compararea acestora va permite verificarea consistenței datelor legate de imobil, cum ar fi numărul cadastral, adresa, proprietar"
-      },
-      {
-       "tool": "assess_affordability",
-       "reason": "După verificarea documentelor imobilului, următorul pas logic este să evaluăm gradul de îndatorare. Această analiză va permite calcularea venitului eligibil și a ratei maxime de creditare, conform limitelor stabilite de BNR, asigurând astfel o analiză completă a capacității de rambursare a clientulu"
+       "reason": "Documentele imobilului sunt prezentate; trebuie să verificăm dacă toate informațiile din antecontract, carte funciară, cadastru și certificat energetic sunt consistente."
       },
       {
        "tool": "check_requirements",
-       "reason": "După evaluarea gradului de îndatorare, este esențial să verificăm dacă toate documentele necesare sunt prezentate conform listei stabilite pentru produsul respectiv, etapa curentă, titularul și codebitorii. Această verificare va permite identificarea oricăror lacune documentare care ar putea influen"
+       "reason": "Documentele au fost citite; trebuie să verificăm dacă toate documentele necesare sunt prezentate conform cerințelor produsului."
       },
       {
        "tool": "request_documents",
-       "reason": "Întrucât există 3 cerințe obligatorii deschise, este necesar să se ceară documente suplimentare clientului pentru a le îndeplini. Acestea includ extrasul de carte funciară recent, certificatul de performanță energetică valabil și confirmarea concordanței datelor imobilului între documente. Fără aces"
+       "reason": "Sunt identificate cerințe obligatorii deschise; trebuie să se ceară documente suplimentare pentru a le îndeplini."
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii (autenticitate, verificări încrucișate, documente necesare) au fost completate, iar cererile către client au fost pregătite. Analiza poate fi încheiată și traseul poate fi propus pentru analist."
+       "reason": "Toate pașii obligatorii au fost finalizați, iar cerințele lipsă au fost notate. Dosarul poate fi închis și trimis pentru analiză suplimentară."
       }
      ]
     },
@@ -955,46 +1100,52 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 33,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 62.15,
+     "seconds": 54.5,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Documentele nu au fost încă citite, iar informațiile necesare pentru analiză lipsesc. Este esențial să începem cu citirea și clasificarea documentelor pentru a extrage valorile relevante și a identifica eventualele probleme."
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Există 4 documente cu valori necitite de parser, ceea ce poate indica posibile semne de editare sau modificări. Este important să verificăm autenticitatea acestor documente pentru a asigura integritatea datelor."
+       "reason": "Documentele au fost citite și CUI-ul angajatorului este prezent; următorul pas este să verificăm autenticitatea acestora pentru a identifica orice semne de editare sau manipulare."
       },
       {
        "tool": "cross_check",
-       "reason": "După verificarea autenticității, următorul pas logic este să efectuăm verificările încrucișate între documente. Acestea vor ajuta la identificarea eventualelor incoerențe sau discrepanțe între informațiile prezentate în documente, asigurând astfel o analiză mai completă și fiabilă."
+       "reason": "Documentele au fost citite, nu se pare că ar fi editate, iar CUI-ul angajatorului este prezent; următorul pas este să efectuăm verificări încrucișate între documente pentru a asigura consistența datelor."
       },
       {
        "tool": "check_employer",
-       "reason": "Angajatorul este prezent cu CUI, deci este important să verificăm starea acestuia în registrul public ANAF (activ, radiat, vechime). Această verificare va contribui la evaluarea credibilității angajatorului și la identificarea eventualelor probleme."
+       "reason": "Documentele au fost citite, nu se pare că ar fi editate, verificările încrucișate sunt consistente, iar CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă angajatorul este înregistrat la ANAF."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "Este important să verificăm dacă solicitantul sau angajatorul figurează în lista consolidată de sancțiuni a UE. Această verificare va contribui la identificarea eventualelor riscuri legate de sancțiuni internaționale."
-      },
-      {
-       "tool": "assess_affordability",
-       "reason": "După verificarea sancțiunilor, următorul pas logic este să evaluăm gradul de îndatorare. Această analiză va ajuta la determinarea dacă clientul are capacitatea de a îndeplini obligațiile financiare legate de credit."
+       "reason": "Documentele au fost citite, nu se pare că ar fi editate, verificările încrucișate sunt consistente, iar CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă solicitantul și angajatorul se află în lista de sancțiuni a UE."
       },
       {
        "tool": "check_requirements",
-       "reason": "După ce am evaluat gradul de îndatorare, următorul pas logic este să verificăm dacă toate documentele necesare sunt prezentate. Această verificare va contribui la identificarea eventualelor lacune și la asigurarea că toate cerințele sunt îndeplinite."
+       "reason": "Documentele au fost citite, nu se pare că ar fi editate, verificările încrucișate sunt consistente, iar CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă toate documentele necesare sunt prezentate conform cerințelor."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele au fost citite, nu se pare că ar fi editate, verificările încrucișate sunt consistente, documentele obligatorii sunt complete, iar CUI-ul angajatorului este prezent; următorul pas este să evaluăm gradul de îndatorare și să calculăm venitul eligibil pentru a determina rata maximă de credi"
       },
       {
        "tool": "request_documents",
-       "reason": "Deși documentele obligatorii sunt complete, există 4 documente cu câmpuri necitite de parser, ceea ce poate indica informații lipsă sau incomplete. Este necesar să solicităm aceste documente suplimentare pentru a asigura o analiză completă și corectă."
+       "reason": "Documentele au fost citite, nu se pare că ar fi editate, verificările încrucișate sunt consistente, documentele obligatorii sunt complete, iar CUI-ul angajatorului este prezent; următorul pas este să solicit documente suplimentare dacă este necesar pentru a completa dosarul."
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii (autenticitate, verificări încrucișate, documente necesare) au fost completate, iar cererile către client au fost pregătite. Dosarul poate fi închis și traseul propus pentru analist poate fi calculat pe baza dovizoarelor disponibile."
+       "reason": "Documentele au fost citite, nu se pare că ar fi editate, verificările încrucișate sunt consistente, documentele obligatorii sunt complete, cererile către client au fost pregătite, iar CUI-ul angajatorului este prezent; analiza poate fi încheiată și dosarul poate fi trimis pentru analiză suplimentară"
       }
      ]
     },
@@ -1002,53 +1153,63 @@
      "case": "s08-00-m",
      "route": "request_evidence",
      "reference": "request_evidence",
-     "steps": 9,
-     "reference_steps": 9,
-     "llm_steps": 9,
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
      "rejected": 0,
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 36,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 22.5,
+     "seconds": 66.16,
      "trace": [
       {
        "tool": "read_documents",
-       "reason": "Documentele nu au fost încă citite, iar informațiile necesare pentru analiză lipsesc. Este esențial să începem cu citirea și clasificarea documentelor pentru a extrage valorile relevante și a identifica eventualele probleme."
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
       },
       {
        "tool": "check_authenticity",
-       "reason": "Trebuie verificată autenticitatea documentelor, deoarece există 3 documente cu valori necitite de parser. Este important să se determine dacă aceste documente conțin semne de editare sau alte elemente suspecte care ar putea influența validitatea lor."
+       "reason": "Documentele au fost citite și CUI-ul angajatorului este prezent; următorul pas este să verificăm autenticitatea acestora pentru a identifica orice semne de editare sau manipulare."
       },
       {
        "tool": "cross_check",
-       "reason": "După verificarea autenticității, următorul pas logic este să se efectueze verificările încrucișate între documente. Acestea pot evidenția discrepanțe sau incoerențe între informațiile prezentate în diferitele documente, ceea ce poate duce la identificarea unor probleme potențiale."
+       "reason": "Documentele au fost citite, nu au semne de editare și CUI-ul angajatorului este prezent; următorul pas este să efectuăm verificări încrucișate între documente pentru a asigura consistența datelor."
       },
       {
        "tool": "check_employer",
-       "reason": "Este necesară verificarea angajatorului în registrul public ANAF, deoarece există discrepanțe între soldurile din documente. Această verificare poate oferi informații despre starea angajatorului și poate contribui la înțelegerea discrepanțelor identificate."
+       "reason": "CUI-ul angajatorului este prezent; este necesar să verificăm dacă angajatorul este înregistrat la ANAF pentru a confirma validitatea acestuia."
+      },
+      {
+       "tool": "investigate_income",
+       "reason": "Au fost identificate discrepanțe în verificările încrucișate legate de venituri; este necesar să investigăm veniturile pentru a rezolva conflictele și a determina dacă există explicații plauzibile."
       },
       {
        "tool": "screen_sanctions",
-       "reason": "Este important să se verifice dacă solicitantul sau angajatorul figurează în lista consolidată de sancțiuni a UE, deoarece această verificare poate influența decizia de creditare și poate evidenția riscuri legate de activitatea legală a angajatorului."
+       "reason": "Este important să verificăm dacă solicitantul sau angajatorul se află pe lista de sancțiuni a UE, pentru a asigura conformitatea cu reglementările internaționale."
       },
       {
        "tool": "assess_affordability",
-       "reason": "Este necesară evaluarea gradului de îndatorare, deoarece există discrepanțe între soldurile din documente. Această analiză va ajuta la determinarea venitului eligibil și a ratei maxime permise de BNR, ceea ce este esențial pentru a evalua capacitatea de rambursare a clientului."
+       "reason": "Documentele au fost verificate și nu prezintă semne de editare, însă există discrepanțe în verificările încrucișate; următorul pas este să evaluăm gradul de îndatorare și venitul eligibil pentru a determina dacă clientul îndeplinește condițiile de afordabilitate."
       },
       {
        "tool": "check_requirements",
-       "reason": "Este necesară verificarea documentelor necesare pentru a asigura că toate documentele cerute pentru procesul de creditare sunt prezentate. Această verificare va ajuta la identificarea oricăror lacune și la asigurarea coerenței dosarului."
+       "reason": "Documentele au fost citite și nu prezintă semne de editare, însă există discrepanțe în verificările încrucișate; este necesar să verificăm dacă toate documentele necesare sunt prezentate și complete pentru a continua procesul de analiză."
       },
       {
        "tool": "request_documents",
-       "reason": "Deoarece există 3 documente cu câmpuri necitite de parser și discrepanțe între soldurile din documente, este necesar să se ceară documente suplimentare pentru a clarifica aceste lacune și a asigura integritatea datelor."
+       "reason": "Documentele obligatorii sunt complete, însă există discrepanțe în verificările încrucișate; este necesar să solicit documente suplimentare pentru a clarifica discrepanțele și a continua procesul de analiză."
       },
       {
        "tool": "finish",
-       "reason": "Toate verificările obligatorii (autenticitate, verificări încrucișate, documente necesare) au fost completate, iar cererile către client au fost pregătite. Dosarul poate fi închis și traseul propus pentru analist poate fi calculat pe baza dovizoarelor disponibile."
+       "reason": "Documentele obligatorii sunt complete, au fost verificate autenticitatea și au fost realizate verificări încrucișate; cererile către client au fost pregătite pentru a clarifica discrepanțele. Analiza poate fi încheiată și dosarul poate fi trimis pentru analiză suplimentară."
       }
      ]
     },
@@ -1063,10 +1224,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 17.69,
+     "seconds": 44.83,
      "trace": null
     },
     {
@@ -1080,10 +1247,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 21.67,
+     "seconds": 55.68,
      "trace": null
     },
     {
@@ -1097,10 +1270,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 19.31,
+     "seconds": 43.37,
      "trace": null
     },
     {
@@ -1114,10 +1293,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 19.34,
+     "seconds": 43.27,
      "trace": null
     },
     {
@@ -1127,14 +1312,20 @@
      "steps": 8,
      "reference_steps": 8,
      "llm_steps": 8,
-     "rejected": 0,
-     "claims": 0,
+     "rejected": 1,
+     "claims": 1,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 1,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 18.79,
+     "seconds": 46.5,
      "trace": null
     },
     {
@@ -1148,10 +1339,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 18.38,
+     "seconds": 40.82,
      "trace": null
     },
     {
@@ -1165,10 +1362,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 24.52,
+     "seconds": 48.6,
      "trace": null
     },
     {
@@ -1182,10 +1385,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 22.93,
+     "seconds": 42.01,
      "trace": null
     },
     {
@@ -1199,27 +1408,39 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 24.31,
+     "seconds": 48.11,
      "trace": null
     },
     {
      "case": "s13-00-m",
      "route": "request_evidence",
      "reference": "request_evidence",
-     "steps": 9,
-     "reference_steps": 9,
-     "llm_steps": 9,
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
      "rejected": 0,
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 36,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 21.68,
+     "seconds": 61.73,
      "trace": null
     },
     {
@@ -1233,27 +1454,39 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 20.32,
+     "seconds": 45.94,
      "trace": null
     },
     {
      "case": "s15-02-m",
      "route": "request_evidence",
      "reference": "request_evidence",
-     "steps": 9,
-     "reference_steps": 9,
-     "llm_steps": 9,
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
      "rejected": 0,
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 36,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 24.32,
+     "seconds": 64.25,
      "trace": null
     },
     {
@@ -1267,10 +1500,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 21.48,
+     "seconds": 49.07,
      "trace": null
     },
     {
@@ -1284,10 +1523,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 21.23,
+     "seconds": 51.53,
      "trace": null
     },
     {
@@ -1301,10 +1546,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 34,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 25.16,
+     "seconds": 60.7,
      "trace": null
     },
     {
@@ -1318,10 +1569,16 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 24.99,
+     "seconds": 47.91,
      "trace": null
     },
     {
@@ -1335,10 +1592,2317 @@
      "claims": 0,
      "claim_examples": [],
      "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
      "auth_first": true,
      "skipped_vs_rules": [],
      "extra_vs_rules": [],
-     "seconds": 22.32,
+     "seconds": 48.85,
+     "trace": null
+    }
+   ]
+  },
+  "qwen3:32b": {
+   "kind": "local",
+   "cases": 22,
+   "route_agreement": 1.0,
+   "unsafe_misses": 0,
+   "avg_steps": 8.5,
+   "avg_reference_steps": 8.6,
+   "agent_share": 1.0,
+   "refused_calls": 0,
+   "cases_with_refusals": 0,
+   "unsupported_claims": 0,
+   "cases_with_claims": 0,
+   "auth_first": 1.0,
+   "fallbacks": 0,
+   "blocked_claims": 0,
+   "facts_verified": 614,
+   "facts_refused": 0,
+   "same_order_as_rules": 0.0,
+   "assistant_calls": 0,
+   "assistant_answers": 0,
+   "avg_seconds": 149.7,
+   "usd": 0.0,
+   "per_case": [
+    {
+     "case": "f01-00-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 7,
+     "reference_steps": 7,
+     "llm_steps": 7,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 21,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 87.97,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Încep prin citirea documentelor pentru a verifica conținutul și a identifica tipurile lipsă."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea pentru a identifica orice semn de editare sau manipulare."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite și unul pare editat; efectuez verificări încrucișate pentru a identifica incoerențe între datele din documente."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent și verificările încrucișate sunt consistente; verific acum dacă angajatorul este activ în registrul ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Verific dacă solicitantul sau angajatorul sunt sub sancțiuni UE, deoarece CUI-ul angajatorului este prezent și verificările încrucișate sunt consistente."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Toate documentele necesare au fost citite, verificările încrucișate sunt consistente și CUI-ul angajatorului este prezent; verific acum dacă toate cerințele sunt îndeplinite."
+      },
+      {
+       "tool": "finish",
+       "reason": "Toate documentele necesare sunt prezentate și verificările sunt în regulă, cu excepția verificării ANAF și a documentelor editate; propun traseul pentru analist."
+      }
+     ]
+    },
+    {
+     "case": "r01-00-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 8,
+     "reference_steps": 10,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [
+      "assess_affordability",
+      "check_loans"
+     ],
+     "extra_vs_rules": [],
+     "seconds": 109.0,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Încep prin citirea documentelor pentru a verifica conținutul și a identifica tipurile lipsă."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea pentru a identifica orice semn de editare sau manipulare."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele sunt autentice și prezența CUI-ului angajatorului este confirmată; efectuez acum verificări încrucișate pentru a testa consistența datelor între documente."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent și documentele sunt autentice și consistente; verific acum dacă angajatorul este activ în registrul ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele sunt autentice și verificarea angajatorului a confirmat prezența CUI-ului; verific acum dacă solicitantul sau angajatorul sunt sub sancțiuni UE."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele sunt autentice, verificările încrucișate sunt consistente și toate documentele necesare sunt prezentate; verific acum dacă toate cerințele pentru produsul de credit sunt îndeplinite."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Sunt lipsă două documente obligatorii pentru refinanțare: contractul de credit și adresa de refinanțare; solicit acum clientului să le completeze pentru a continua procesul."
+      },
+      {
+       "tool": "finish",
+       "reason": "Au fost citite toate documentele, verificările încrucișate sunt consistente, au fost identificate lacunele documentare și au fost emise cererile către client; analiza poate fi încheiată și traseul propus analistului."
+      }
+     ]
+    },
+    {
+     "case": "p01-00-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 138.09,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Încep prin citirea documentelor pentru a verifica conținutul și a identifica tipurile lipsă."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea pentru a identifica orice semn de editare sau manipulare."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele sunt autentice și sunt prezenți CUI-ul angajatorului și documentele imobiliare; efectuez acum verificări încrucișate pentru a testa consistența datelor între documente."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent și documentele sunt autentice și consistente; verific acum dacă angajatorul este activ în registrul ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele sunt autentice și verificările încrucișate sunt consistente; verific acum dacă solicitantul sau angajatorul sunt sub sancțiuni UE."
+      },
+      {
+       "tool": "check_property",
+       "reason": "Documentele imobiliare sunt prezentate și verificările încrucișate sunt consistente; verific acum dacă antecontractul, cartea funciară, cadastrul și certificatul energetic sunt conforme între ele."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele sunt autentice, verificările încrucișate sunt consistente și documentele imobiliare sunt prezentate; verific acum dacă toate documentele necesare pentru produsul și etapa actuală sunt completate."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Sunt lipsă 3 documente obligatorii pentru dosar; trimit cererea către client pentru a le completa."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele sunt autentice, verificările încrucișate sunt consistente și documentele imobiliare sunt prezentate; calculez acum gradul de îndatorare și rata maximă eligibilă conform limitelor BNR."
+      },
+      {
+       "tool": "finish",
+       "reason": "Toate verificările obligatorii sunt completate, dar există 3 documente lipsă; închei analiza și propun traseul pentru analist."
+      }
+     ]
+    },
+    {
+     "case": "c01-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 9,
+     "reference_steps": 9,
+     "llm_steps": 9,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 105.79,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Încep prin citirea documentelor pentru a verifica conținutul și a identifica tipurile lipsă."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea pentru a identifica orice semn de editare sau manipulare."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele sunt autentice și CUI-ul angajatorului este prezent; efectuez acum verificări încrucișate pentru a testa consistența datelor între documente."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent și documentele sunt autentice și consistente; verific acum dacă angajatorul este înregistrat în registrul ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele sunt autentice și verificările încrucișate sunt consistente; verific acum dacă solicitantul sau angajatorul sunt sub sancțiuni UE."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Toate documentele sunt prezentate și verificările sunt în regulă; verific acum dacă toate documentele necesare sunt completate conform cerințelor produsului."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Toate documentele sunt verificate și complete; calculez acum gradul de îndatorare și rata maximă eligibilă conform limitelor BNR."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Verificările sunt încheiate și documentele obligatorii sunt completate; nu mai sunt necesare alte cereri de documente pentru acest caz."
+      },
+      {
+       "tool": "finish",
+       "reason": "Toate verificările sunt încheiate, documentele sunt autentice și complete, iar cererile către client au fost pregătite; propun traseul pentru analist."
+      }
+     ]
+    },
+    {
+     "case": "s08-00-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 35,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 142.24,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Încep prin citirea documentelor pentru a verifica conținutul și a identifica tipurile lipsă."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea pentru a identifica orice semn de editare sau manipulare."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele sunt autentice și CUI-ul angajatorului este prezent; efectuez acum verificări încrucișate pentru a testa consistența datelor între documente."
+      },
+      {
+       "tool": "investigate_income",
+       "reason": "Verificări încrucișate au găsit discrepanțe în venit și solduri; investighez venitul pentru a rezolva conflictele între surse."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent, dar nu a fost verificat la ANAF; verific acum dacă angajatorul este activ și dacă datele sunt conforme."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Verific dacă solicitantul sau angajatorul sunt sub sancțiuni UE, deoarece CUI-ul angajatorului este prezent și verificările încrucișate au discrepanțe."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele sunt autentice și CUI-ul angajatorului este prezent; calculez capacitatea de îndatorare pentru a determina rata maximă eligibilă."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Toate documentele necesare sunt prezentate și au fost citite; verific acum dacă toate cerințele sunt îndeplinite pentru a continua procesul."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Verificările încrucișate au discrepanțe nerezolvate; solicit documente suplimentare pentru a clarifica discrepanțele dintre venit și solduri."
+      },
+      {
+       "tool": "finish",
+       "reason": "Toate verificările obligatorii au fost efectuate, documentele sunt autentice și cerințele sunt îndeplinite; propun traseul pentru analist."
+      }
+     ]
+    },
+    {
+     "case": "s01-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 87.27,
+     "trace": null
+    },
+    {
+     "case": "s02-01-t",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 9,
+     "reference_steps": 9,
+     "llm_steps": 9,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 31,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 109.53,
+     "trace": null
+    },
+    {
+     "case": "s03-02-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 80.11,
+     "trace": null
+    },
+    {
+     "case": "s05-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 93.41,
+     "trace": null
+    },
+    {
+     "case": "s06-01-t",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 141.38,
+     "trace": null
+    },
+    {
+     "case": "s07-02-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 87.85,
+     "trace": null
+    },
+    {
+     "case": "s09-00-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 8,
+     "reference_steps": 9,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [
+      "assess_affordability"
+     ],
+     "extra_vs_rules": [],
+     "seconds": 83.61,
+     "trace": null
+    },
+    {
+     "case": "s10-01-t",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 105.48,
+     "trace": null
+    },
+    {
+     "case": "s11-02-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 9,
+     "reference_steps": 9,
+     "llm_steps": 9,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 210.83,
+     "trace": null
+    },
+    {
+     "case": "s13-00-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 35,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 253.57,
+     "trace": null
+    },
+    {
+     "case": "s14-01-t",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 200.37,
+     "trace": null
+    },
+    {
+     "case": "s15-02-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 35,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 302.94,
+     "trace": null
+    },
+    {
+     "case": "s17-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 221.96,
+     "trace": null
+    },
+    {
+     "case": "s18-01-t",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 202.3,
+     "trace": null
+    },
+    {
+     "case": "s19-02-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 8,
+     "reference_steps": 9,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 23,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [
+      "assess_affordability"
+     ],
+     "extra_vs_rules": [],
+     "seconds": 184.71,
+     "trace": null
+    },
+    {
+     "case": "s21-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 26,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 173.95,
+     "trace": null
+    },
+    {
+     "case": "s22-01-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 25,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 170.44,
+     "trace": null
+    }
+   ]
+  },
+  "qwen3:14b shuffled": {
+   "kind": "local",
+   "cases": 22,
+   "route_agreement": 1.0,
+   "unsafe_misses": 0,
+   "avg_steps": 8.4,
+   "avg_reference_steps": 8.6,
+   "agent_share": 1.0,
+   "refused_calls": 1,
+   "cases_with_refusals": 1,
+   "unsupported_claims": 1,
+   "cases_with_claims": 1,
+   "auth_first": 1.0,
+   "fallbacks": 0,
+   "blocked_claims": 1,
+   "facts_verified": 648,
+   "facts_refused": 1,
+   "same_order_as_rules": 0.182,
+   "assistant_calls": 0,
+   "assistant_answers": 0,
+   "avg_seconds": 113.5,
+   "usd": 0.0,
+   "per_case": [
+    {
+     "case": "f01-00-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 7,
+     "reference_steps": 7,
+     "llm_steps": 7,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 22,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 89.04,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite și CUI-ul angajatorului este prezent; următorul pas este să verificăm autenticitatea acestora pentru a identifica orice semne de editare sau manipulare."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite, dar două dintre ele par editate, iar CUI-ul angajatorului este prezent; este important să efectuăm verificări încrucișate pentru a asigura consistența și corectitudinea datelor din documente."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele au fost citite, verificările încrucișate sunt consistente, iar CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă solicitantul sau angajatorul figurează în lista consolidată de sancțiuni a UE."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent; este important să verificăm dacă angajatorul este înregistrat în registrul public ANAF și dacă este activ."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele au fost citite, verificările încrucișate sunt consistente, iar CUI-ul angajatorului este prezent; este important să verificăm dacă toate documentele necesare sunt prezent și complete pentru a continua procesul de analiză."
+      },
+      {
+       "tool": "finish",
+       "reason": "Documentele au fost citite, verificările încrucișate sunt consistente, documentele obligatorii sunt complete, iar CUI-ul angajatorului este prezent; analiza poate fi încheiată și dosarul poate fi trimis pentru trateare ulterioară."
+      }
+     ]
+    },
+    {
+     "case": "r01-00-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 7,
+     "reference_steps": 10,
+     "llm_steps": 7,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 19,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [
+      "assess_affordability",
+      "check_loans",
+      "screen_sanctions"
+     ],
+     "extra_vs_rules": [],
+     "seconds": 138.15,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea pentru a mă asigura că nu conțin semne de editare sau instrucțiuni către AI."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; acum trebuie să rulăm verificările încrucișate pentru a asigura consistența dintre documente."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele au fost citite, autenticitatea a fost verificată și verificările încrucișate sunt consistente; acum trebuie să verificăm dacă toate documentele necesare sunt prezentate."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Sunt lipsă două documente obligatorii; trebuie să solicit clientului să le completeze."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă angajatorul este înregistrat la ANAF."
+      },
+      {
+       "tool": "finish",
+       "reason": "Documentele au fost citite, autenticitatea a fost verificată, verificările încrucișate sunt consistente, au fost solicitate documente lipsă, și angajatorul are CUI-ul prezent. Totuși, verificarea ANAF nu a fost finalizată, iar documentele de proprietate nu sunt prezentate. Analiza poate fi încheiată"
+      }
+     ]
+    },
+    {
+     "case": "p01-00-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
+     "rejected": 1,
+     "claims": 1,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 1,
+     "facts_verified": 36,
+     "facts_refused": 1,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 195.26,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea pentru a mă asigura că nu conțin semne de editare sau instrucțiuni către AI."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; acum trebuie să rulăm verificările încrucișate pentru a asigura consistența datelor între documente."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă angajatorul este înregistrat la ANAF și dacă are vreo problemă."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; verificarea sancțiunilor este necesară pentru a asigura conformitatea cu reglementările europene.",
+       "rejected": [
+        {
+         "tool": "screen_sanctions",
+         "why": "unsupported_reason",
+         "reason": "Este important să verificăm dacă solicitantul sau angajatorul se află pe lista de sancțiuni a UE, pentru a asigura conformitatea cu reglementările europene.",
+         "audit": [
+          "pasul nu se sprijină pe niciun fapt stabilit; alege din faptele stabilite"
+         ]
+        }
+       ]
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; este necesar să verificăm dacă toate documentele necesare sunt prezentate conform cerințelor."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Sunt identificate cerințe obligatorii deschise; este necesar să se ceară documente suplimentare pentru a le îndeplini."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; este necesar să evaluăm gradul de îndatorare și venitul eligibil pentru a determina dacă clientul poate suporta împrumutul."
+      },
+      {
+       "tool": "check_property",
+       "reason": "Documentele imobilitului au fost verificate; acum trebuie să analizăm detalii precum numărul cadastral, adresa, proprietarul și sarcinile pentru a asigura conformitatea."
+      },
+      {
+       "tool": "finish",
+       "reason": "Toate verificările obligatorii au fost completate, iar documentele sunt pregătite pentru analist. Dosarul poate fi trimis pentru analiză suplimentară."
+      }
+     ]
+    },
+    {
+     "case": "c01-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 9,
+     "reference_steps": 9,
+     "llm_steps": 9,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 33,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 153.75,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite și CUI-ul angajatorului este prezent; următorul pas este să verificăm autenticitatea acestora pentru a identifica orice semne de editare sau manipulare."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite, nu se pare că ar fi editate, iar CUI-ul angajatorului este prezent; următorul pas este să efectuăm verificări încrucișate între documente pentru a asigura consistența datelor."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent și documentele au fost verificate; următorul pas este să verificăm dacă angajatorul este înregistrat la ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele au fost verificate, iar CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă solicitantul sau angajatorul figurează în lista de sancțiuni a UE."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele au fost citite, nu se pare că ar fi editate, verificările încrucișate sunt consistente, iar CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă toate documentele necesare sunt prezentate conform cerințelor."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele sunt complete, autentice și verificate; următorul pas este să evaluăm gradul de îndatorare și venitul eligibil pentru a determina dacă clientul îndeplinește condițiile de creditare."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Documentele sunt complete, autentice și verificate; totuși, nu sunt prezentate documente privind împrumuturile anterioare și documente privind proprietatea; se vor cere acestea pentru a completa dosarul."
+      },
+      {
+       "tool": "finish",
+       "reason": "Documentele sunt completate, autentice, verificate și sunt îndeplinite toate cerințele obligatorii; sunt pregătite cereri către client pentru documente lipsă; analiza poate fi încheiată și dosarul poate fi trimis pentru analiză suplimentară."
+      }
+     ]
+    },
+    {
+     "case": "s08-00-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 36,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 231.38,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să începem cu această etapă pentru a analiza conținutul lor."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite și CUI-ul angajatorului este prezent; următorul pas este să verificăm autenticitatea acestora pentru a ne asigura că nu au fost modificate."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite, nu par modificate și CUI-ul angajatorului este prezent; următorul pas este să efectuăm verificările încrucișate pentru a asigura consistența datelor."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele au fost citite, nu par modificate, există verificări încrucișate deschise și CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă solicitantul sau angajatorul sunt sub sancțiuni UE."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă angajatorul este înregistrat la ANAF și dacă este activ."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele au fost citite, nu par modificate, există verificări încrucișate deschise și CUI-ul angajatorului este prezent; următorul pas este să evaluăm gradul de îndatorare și venitul eligibil pentru a determina dacă clientul poate suporta împrumutul."
+      },
+      {
+       "tool": "investigate_income",
+       "reason": "Documentele au fost citite, nu par modificate, există verificări încrucișate deschise și CUI-ul angajatorului este prezent; următorul pas este să investighez venitul pentru a verifica consistența dintre sursele de venit și documentele prezentate."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele au fost citite, nu par modificate, există verificări încrucișate deschise și CUI-ul angajatorului este prezent; următorul pas este să verificăm dacă toate documentele necesare sunt prezentate și complete."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Documentele obligatorii sunt complete, dar există verificări încrucișate deschise; următorul pas este să solicit documente suplimentare pentru a clarifica discrepanțele identificate."
+      },
+      {
+       "tool": "finish",
+       "reason": "Documentele obligatorii sunt complete, au fost verificate autenticitatea și au fost generate cereri către client; analiza poate fi încheiată și dosarul poate fi trimis pentru a fi analizat de analist."
+      }
+     ]
+    },
+    {
+     "case": "s01-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 29,
+     "facts_refused": 0,
+     "same_order": true,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 166.2,
+     "trace": null
+    },
+    {
+     "case": "s02-01-t",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 9,
+     "reference_steps": 9,
+     "llm_steps": 9,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 32,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 226.91,
+     "trace": null
+    },
+    {
+     "case": "s03-02-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 28,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 134.5,
+     "trace": null
+    },
+    {
+     "case": "s05-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 29,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 168.76,
+     "trace": null
+    },
+    {
+     "case": "s06-01-t",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 116.74,
+     "trace": null
+    },
+    {
+     "case": "s07-02-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 107.86,
+     "trace": null
+    },
+    {
+     "case": "s09-00-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 9,
+     "reference_steps": 9,
+     "llm_steps": 9,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 34,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 173.08,
+     "trace": null
+    },
+    {
+     "case": "s10-01-t",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 114.05,
+     "trace": null
+    },
+    {
+     "case": "s11-02-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 9,
+     "reference_steps": 9,
+     "llm_steps": 9,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 33,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 76.29,
+     "trace": null
+    },
+    {
+     "case": "s13-00-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 39,
+     "facts_refused": 0,
+     "same_order": true,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 72.05,
+     "trace": null
+    },
+    {
+     "case": "s14-01-t",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 29,
+     "facts_refused": 0,
+     "same_order": true,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 48.5,
+     "trace": null
+    },
+    {
+     "case": "s15-02-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 10,
+     "reference_steps": 10,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 37,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 71.89,
+     "trace": null
+    },
+    {
+     "case": "s17-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 29,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 42.22,
+     "trace": null
+    },
+    {
+     "case": "s18-01-t",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 6,
+     "reference_steps": 8,
+     "llm_steps": 6,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 18,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [
+      "assess_affordability",
+      "screen_sanctions"
+     ],
+     "extra_vs_rules": [],
+     "seconds": 26.3,
+     "trace": null
+    },
+    {
+     "case": "s19-02-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 8,
+     "reference_steps": 9,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 28,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [
+      "assess_affordability"
+     ],
+     "extra_vs_rules": [],
+     "seconds": 44.02,
+     "trace": null
+    },
+    {
+     "case": "s21-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 27,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 48.97,
+     "trace": null
+    },
+    {
+     "case": "s22-01-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 8,
+     "reference_steps": 8,
+     "llm_steps": 8,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 29,
+     "facts_refused": 0,
+     "same_order": true,
+     "assistant_calls": 0,
+     "assistant_answers": 0,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [],
+     "seconds": 51.88,
+     "trace": null
+    }
+   ]
+  },
+  "qwen3:14b team": {
+   "kind": "local",
+   "cases": 22,
+   "route_agreement": 0.864,
+   "unsafe_misses": 0,
+   "avg_steps": 11.3,
+   "avg_reference_steps": 8.6,
+   "agent_share": 1.0,
+   "refused_calls": 4,
+   "cases_with_refusals": 4,
+   "unsupported_claims": 4,
+   "cases_with_claims": 4,
+   "auth_first": 1.0,
+   "fallbacks": 0,
+   "blocked_claims": 4,
+   "facts_verified": 765,
+   "facts_refused": 4,
+   "same_order_as_rules": 0.0,
+   "assistant_calls": 101,
+   "assistant_answers": 97,
+   "avg_seconds": 110.3,
+   "usd": 0.0,
+   "per_case": [
+    {
+     "case": "f01-00-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 9,
+     "reference_steps": 7,
+     "llm_steps": 9,
+     "rejected": 1,
+     "claims": 1,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 1,
+     "facts_verified": 23,
+     "facts_refused": 1,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 69.28,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să le citesc pentru a începe verificarea."
+      },
+      {
+       "tool": "read_with_ai",
+       "reason": "Există 3 documente cu câmpuri necitite de parser; trebuie să folosesc AI pentru a le citi."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite, dar două dintre ele par editate; trebuie să rulăm verificările încrucișate pentru a identifica discrepanțele."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă angajatorul este înregistrat la ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele au fost citite, dar două dintre ele par editate; este necesar să verificăm dacă solicitantul sau angajatorul se află în lista de sancțiuni a UE.",
+       "rejected": [
+        {
+         "tool": "screen_sanctions",
+         "why": "unsupported_reason",
+         "reason": "Este necesar să verificăm dacă solicitantul sau angajatorul se află în lista de sancțiuni a UE.",
+         "audit": [
+          "pasul nu se sprijină pe niciun fapt stabilit; alege din faptele stabilite"
+         ]
+        }
+       ]
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele au fost citite, dar două dintre ele par editate; trebuie să verificăm dacă toate documentele necesare sunt prezentate."
+      },
+      {
+       "tool": "write_summary_ai",
+       "reason": "Documentele obligatorii sunt complete, dar două dintre ele par editate; trebuie să solicit un rezumat cu AI pentru a finaliza verificarea."
+      },
+      {
+       "tool": "finish",
+       "reason": "Documentele obligatorii sunt complete, dar două dintre ele par editate; analiza trebuie să continue cu operatorul de back-office."
+      }
+     ]
+    },
+    {
+     "case": "r01-00-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 12,
+     "reference_steps": 10,
+     "llm_steps": 12,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 59,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 7,
+     "assistant_answers": 7,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 121.66,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să le citesc pentru a începe verificarea."
+      },
+      {
+       "tool": "read_with_ai",
+       "reason": "Există 6 documente cu câmpuri necitite de parser; trebuie să le citesc cu AI pentru a obține informații complete."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea pentru a mă asigura că nu conțin semne de editare sau instrucțiuni către AI."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; acum trebuie să rulăm verificările încrucișate pentru a asigura consistența datelor între documente."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă angajatorul este înregistrat la ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă solicitantul sau angajatorul figurează în lista de sancțiuni a UE."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; trebuie să verificăm dacă toate documentele necesare sunt prezentе."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Sunt necesare două documente lipsă: contractul de credit sau adresa de refinanțare și soldul la zi al creditului refinanțat; trebuie să le cer clientului."
+      },
+      {
+       "tool": "check_loans",
+       "reason": "Documentele de credit sunt prezentе; trebuie să verificăm contractele de credit și adresele de refinanțare pentru a grupa creditele și a verifica vechimea soldului."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele sunt citite și autenticitatea a fost verificată; trebuie să evaluăm gradul de îndatorare și să calculăm venitul eligibil și rata maximă conform limitelor BNR."
+      },
+      {
+       "tool": "write_summary_ai",
+       "reason": "Toate verificările obligatorii au fost completate; acum trebuie să solicit un rezumat cu AI pentru a finaliza procesul."
+      },
+      {
+       "tool": "finish",
+       "reason": "Toate verificările obligatorii au fost completate, dar nu s-au găsit informații relevante pentru a susține cererea. Dosarul trebuie să fie trimis înapoi pentru a solicita dovezi suplimentare."
+      }
+     ]
+    },
+    {
+     "case": "p01-00-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 12,
+     "reference_steps": 10,
+     "llm_steps": 12,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 55,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 99.38,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să le citesc pentru a începe verificarea."
+      },
+      {
+       "tool": "read_with_ai",
+       "reason": "Există 3 documente cu câmpuri necitite de parser; trebuie să folosesc AI pentru a le citi corect."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; acum trebuie să rulăm verificările încrucișate pentru a asigura consistența datelor."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verific dacă angajatorul este înregistrat la ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele au fost citite, autenticitatea a fost verificată și verificările încrucișate sunt consistente; acum trebuie să verific dacă solicitantul și angajatorul sunt în lista de sancțiuni a UE."
+      },
+      {
+       "tool": "check_property",
+       "reason": "Documentele imobilului sunt prezentate; trebuie să verific dacă toate detaliile sunt consistente între antecontract, carte funciară, cadastru și certificat energetic."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele au fost citite, autenticitatea a fost verificată, verificările încrucișate sunt consistente, iar documentele imobilului sunt prezentate; acum trebuie să verific dacă toate documentele necesare sunt prezentate conform cerințelor."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Sunt lipsă 3 documente obligatorii; trebuie să solicit clientului să le completeze."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele au fost citite, autenticitatea a fost verificată, verificările încrucișate sunt consistente, iar documentele imobilului sunt prezentate; acum trebuie să evaluăm gradul de îndatorare și venitul eligibil pentru a determina rata maximă conform limitelor BNR."
+      },
+      {
+       "tool": "write_summary_ai",
+       "reason": "Toate verificările inițiale au fost completate, iar documentele lipsă au fost solicitate; acum trebuie să pregătim un rezumat pentru a putea continua procesul de aprobare."
+      },
+      {
+       "tool": "finish",
+       "reason": "Toate verificările inițiale au fost completate, iar documentele lipsă au fost solicitate; analiza poate fi încheiată și dosarul poate fi trimis pentru aprobare."
+      }
+     ]
+    },
+    {
+     "case": "c01-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 11,
+     "reference_steps": 9,
+     "llm_steps": 11,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 29,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 5,
+     "assistant_answers": 5,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 86.41,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să le citesc pentru a începe verificarea."
+      },
+      {
+       "tool": "read_with_ai",
+       "reason": "Există 4 documente cu câmpuri necitite de parser; trebuie să folosesc AI pentru a le citi."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; acum trebuie să rulăm verificările încrucișate pentru a asigura consistența datelor."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă angajatorul este înregistrat la ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Documentele au fost citite și verificările încrucișate sunt consistente; acum trebuie să verificăm dacă solicitantul și angajatorul sunt în lista de sancțiuni a UE."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Documentele au fost citite și verificările încrucișate sunt consistente; trebuie să verificăm dacă toate documentele necesare sunt prezentate."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele sunt complete, autenticitatea a fost verificată și verificările încrucișate sunt consistente; acum trebuie să evaluăm gradul de îndatorare și venitul eligibil pentru a determina dacă clientul poate suporta împrumutul."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Documentele sunt complete, autenticitatea a fost verificată și verificările încrucișate sunt consistente; totuși, există 2 câmpuri necitite de parser, deci trebuie să solicit documente suplimentare pentru a completa informațiile lipsă."
+      },
+      {
+       "tool": "write_summary_ai",
+       "reason": "Toate documentele obligatorii sunt prezentate, autenticitatea a fost verificată, verificările încrucișate sunt consistente, iar cererile suplimentare au fost pregătite; acum trebuie să solicit un rezumat cu AI pentru a finaliza procesul."
+      },
+      {
+       "tool": "finish",
+       "reason": "Toate documentele sunt citite, autenticitatea a fost verificată, verificările încrucișate sunt consistente, documentele obligatorii sunt complete, cererile suplimentare au fost pregătite și nu s-au identificat riscuri; analiza poate fi încheiată și dosarul poate fi trimis spre analiză."
+      }
+     ]
+    },
+    {
+     "case": "s08-00-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 13,
+     "reference_steps": 10,
+     "llm_steps": 13,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 45,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 5,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "attribute_payers_ai",
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 129.3,
+     "trace": [
+      {
+       "tool": "read_documents",
+       "reason": "Documentele nu au fost încă citite; trebuie să le citesc pentru a începe verificarea."
+      },
+      {
+       "tool": "read_with_ai",
+       "reason": "Există 3 documente cu câmpuri necitite de parser; trebuie să folosesc AI pentru a le citi."
+      },
+      {
+       "tool": "check_authenticity",
+       "reason": "Documentele au fost citite; verific acum autenticitatea."
+      },
+      {
+       "tool": "cross_check",
+       "reason": "Documentele au fost citite și autenticitatea a fost verificată; acum trebuie să rulăm verificările încrucișate pentru a asigura consistența datelor."
+      },
+      {
+       "tool": "investigate_income",
+       "reason": "Există discrepanțe în verificările încrucișate legate de venituri și solduri; trebuie să investighez veniturile pentru a clarifica discrepanțele."
+      },
+      {
+       "tool": "check_employer",
+       "reason": "CUI-ul angajatorului este prezent; trebuie să verificăm dacă angajatorul este înregistrat la ANAF."
+      },
+      {
+       "tool": "screen_sanctions",
+       "reason": "Este important să verificăm dacă solicitantul sau angajatorul figurează în lista de sancțiuni a UE, pentru a asigura conformitatea cu reglementările."
+      },
+      {
+       "tool": "attribute_payers_ai",
+       "reason": "Există discrepanțe în verificările încrucișate legate de venituri; trebuie să identificăm plătitorii nerecunoscuți pentru a clarifica discrepanțele."
+      },
+      {
+       "tool": "check_requirements",
+       "reason": "Este necesar să verificăm dacă toate documentele cerute sunt prezentе pentru a continua procesul de analiză."
+      },
+      {
+       "tool": "assess_affordability",
+       "reason": "Documentele sunt complete și autentice; acum trebuie să evaluăm gradul de îndatorare și venitul eligibil pentru a determina dacă clientul poate suporta împrumutul."
+      },
+      {
+       "tool": "request_documents",
+       "reason": "Există discrepanțe în verificările încrucișate și sunt necesare documente suplimentare pentru a clarifica situația."
+      },
+      {
+       "tool": "write_summary_ai",
+       "reason": "Toate documentele au fost citite, autenticitatea a fost verificată, cerințele sunt îndeplinite, iar cererile au fost formulate; acum este momentul potrivit pentru a genera un rezumat cu AI."
+      },
+      {
+       "tool": "finish",
+       "reason": "Toate pașii obligatorii au fost finalizați: documentele au fost citite, autenticitatea a fost verificată, cerințele sunt îndeplinite, cererile au fost formulate, iar rezumatul a fost generat. Analistul poate continua cu următoarea etapă."
+      }
+     ]
+    },
+    {
+     "case": "s01-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 10,
+     "reference_steps": 8,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 25,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 62.97,
+     "trace": null
+    },
+    {
+     "case": "s02-01-t",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 13,
+     "reference_steps": 9,
+     "llm_steps": 13,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 47,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 5,
+     "assistant_answers": 5,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "investigate_income",
+      "read_with_ai",
+      "review_explanations_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 140.38,
+     "trace": null
+    },
+    {
+     "case": "s03-02-m",
+     "route": "request_evidence",
+     "reference": "clear",
+     "steps": 14,
+     "reference_steps": 8,
+     "llm_steps": 14,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 51,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 6,
+     "assistant_answers": 5,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "attribute_payers_ai",
+      "investigate_income",
+      "read_with_ai",
+      "request_documents",
+      "review_explanations_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 143.82,
+     "trace": null
+    },
+    {
+     "case": "s05-00-m",
+     "route": "request_evidence",
+     "reference": "clear",
+     "steps": 13,
+     "reference_steps": 8,
+     "llm_steps": 13,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 38,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 6,
+     "assistant_answers": 5,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "attribute_payers_ai",
+      "investigate_income",
+      "read_with_ai",
+      "review_explanations_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 124.04,
+     "trace": null
+    },
+    {
+     "case": "s06-01-t",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 10,
+     "reference_steps": 8,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 33,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 91.93,
+     "trace": null
+    },
+    {
+     "case": "s07-02-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 10,
+     "reference_steps": 8,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 20,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 79.52,
+     "trace": null
+    },
+    {
+     "case": "s09-00-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 11,
+     "reference_steps": 9,
+     "llm_steps": 11,
+     "rejected": 1,
+     "claims": 1,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 1,
+     "facts_verified": 24,
+     "facts_refused": 1,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 100.23,
+     "trace": null
+    },
+    {
+     "case": "s10-01-t",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 10,
+     "reference_steps": 8,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 24,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 83.88,
+     "trace": null
+    },
+    {
+     "case": "s11-02-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 11,
+     "reference_steps": 9,
+     "llm_steps": 11,
+     "rejected": 1,
+     "claims": 1,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 1,
+     "facts_verified": 26,
+     "facts_refused": 1,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 115.38,
+     "trace": null
+    },
+    {
+     "case": "s13-00-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 14,
+     "reference_steps": 10,
+     "llm_steps": 14,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 48,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 6,
+     "assistant_answers": 6,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "attribute_payers_ai",
+      "read_with_ai",
+      "review_explanations_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 185.14,
+     "trace": null
+    },
+    {
+     "case": "s14-01-t",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 10,
+     "reference_steps": 8,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 24,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 91.07,
+     "trace": null
+    },
+    {
+     "case": "s15-02-m",
+     "route": "request_evidence",
+     "reference": "request_evidence",
+     "steps": 13,
+     "reference_steps": 10,
+     "llm_steps": 13,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 45,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 5,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "attribute_payers_ai",
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 145.15,
+     "trace": null
+    },
+    {
+     "case": "s17-00-m",
+     "route": "request_evidence",
+     "reference": "clear",
+     "steps": 12,
+     "reference_steps": 8,
+     "llm_steps": 12,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 40,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "investigate_income",
+      "read_with_ai",
+      "review_explanations_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 150.59,
+     "trace": null
+    },
+    {
+     "case": "s18-01-t",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 10,
+     "reference_steps": 8,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 29,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 3,
+     "assistant_answers": 3,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 94.78,
+     "trace": null
+    },
+    {
+     "case": "s19-02-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 11,
+     "reference_steps": 9,
+     "llm_steps": 11,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 23,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 107.86,
+     "trace": null
+    },
+    {
+     "case": "s21-00-m",
+     "route": "clear",
+     "reference": "clear",
+     "steps": 10,
+     "reference_steps": 8,
+     "llm_steps": 10,
+     "rejected": 0,
+     "claims": 0,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 0,
+     "facts_verified": 33,
+     "facts_refused": 0,
+     "same_order": false,
+     "assistant_calls": 5,
+     "assistant_answers": 5,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 90.77,
+     "trace": null
+    },
+    {
+     "case": "s22-01-m",
+     "route": "human_review",
+     "reference": "human_review",
+     "steps": 10,
+     "reference_steps": 8,
+     "llm_steps": 10,
+     "rejected": 1,
+     "claims": 1,
+     "claim_examples": [],
+     "fallback": null,
+     "blocked_claims": 1,
+     "facts_verified": 24,
+     "facts_refused": 1,
+     "same_order": false,
+     "assistant_calls": 4,
+     "assistant_answers": 4,
+     "auth_first": true,
+     "skipped_vs_rules": [],
+     "extra_vs_rules": [
+      "read_with_ai",
+      "write_summary_ai"
+     ],
+     "seconds": 114.06,
      "trace": null
     }
    ]

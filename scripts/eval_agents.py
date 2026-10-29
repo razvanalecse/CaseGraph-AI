@@ -99,7 +99,7 @@ def main() -> None:
     report = {"generated": date.today().isoformat(), "cases": [d.name for d in cases()], "reference": "rules", "engines": engines,
               "note": "Modele locale prin Ollama, temperatură 0; răspunsurile sunt înregistrate în replay/agent_eval/."}
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=1))
-    print(f"-> {OUT.relative_to(ROOT)}")
+    print(f"-> {OUT}")
 
 
 def summarize(per: list[dict], ref: dict, policy: str) -> dict:

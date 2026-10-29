@@ -137,7 +137,9 @@ def answer(case_id: str, username: str, name: str, text: str) -> dict:
     actions: list[dict] = []
 
     asked_doc = next((d for d, ws in DOC_WORDS.items() if any(w in q for w in ws)), None)
-    if re.search(r"analist|om\b|persoan|operator|sun|telefon|contact|vorbesc|ajutor uman", q):
+    is_format = re.search(r"format|pdf|poza|fotograf|scan|marime|dimensiune|jpg|png|word", q)
+    if not is_format and re.search(r"analist|\bom\b|persoan|operator|suna(ti)?[- ]?ma|ma suna|telefonati|numar(ul)? de telefon|"
+                                   r"contact|vorbesc|ajutor uman", q):
         workflow.notify_staff(case_id, "client_contact", f"Clientul dosarului {case_id} cere să fie contactat: „{text.strip()[:140]}”")
         security.audit(username, "client_contact_request", case_id, {})
         reply = ("Am transmis cererea ta unui analist. Te contactează în cel mai scurt timp, de obicei în aceeași zi lucrătoare. "
@@ -166,14 +168,20 @@ def answer(case_id: str, username: str, name: str, text: str) -> dict:
             reply += f"\nDocumentele tale au clarificat deja {view['progress']['open_before'] - view['progress']['open_after']} întrebări."
         reply += "\n\nDecizia privind creditul o ia banca; verificarea documentelor doar o pregătește."
         actions = _upload_actions(open_reqs)
-    elif re.search(r"cat dureaza|cand|termen|cat timp|repede", q):
+    elif re.search(r"dureaza|cand|termen|cat timp|repede|atat de mult|de ce (atat|inca)|intarzi|astept", q):
+        steps = ["documente primite", "verificare automată", "clarificări", "revizuire analist"]
         reply = ("Verificarea automată a unui document durează câteva secunde după ce îl încarci. "
                  "Dacă e nevoie de un analist, de obicei primești răspuns în cel mult o zi lucrătoare. "
+                 f"Acum dosarul e la etapa {view['stage']} din 4 ({steps[view['stage'] - 1]}): {view['text']} "
                  "Primești notificare aici la fiecare pas.")
-    elif re.search(r"format|pdf|poza|fotograf|scan|marime|dimensiune|jpg|png|word", q):
+    elif is_format:
         reply = ("Acceptăm fișiere PDF de cel mult 15 MB, fără parolă, cu cel mult 30 de pagini. "
                  "Cel mai bine e PDF-ul generat direct de bancă sau de angajator. Dacă ai doar hârtia, scaneaz-o "
                  "sau fotografiaz-o clar și salveaz-o ca PDF (aplicația de scanare a telefonului face asta).")
+    elif re.search(r"\brata\b|\brate\b|lunar|cat (o sa )?platesc|dobanda|cat imi da|ce suma", q):
+        reply = ("Poți estima rata chiar pe pagina ta, în secțiunea „Calculează-ți rata”: alegi suma, perioada și dobânda "
+                 "și vezi rata lunară și totalul de plată. Calculul e orientativ, cu dobândă fixă și fără comisioane; "
+                 "oferta exactă o primești de la bancă după verificarea dosarului.")
     elif re.search(r"sigur|siguranta|confidential|date personale|gdpr|cine vede|protej", q):
         reply = ("Documentele tale sunt văzute doar de analiștii băncii care lucrează la dosarul tău. "
                  "Fiecare acces e înregistrat într-un jurnal de audit. Poți cere oricând ștergerea datelor, conform GDPR.")

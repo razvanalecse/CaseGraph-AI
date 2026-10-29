@@ -35,3 +35,21 @@ def test_direct_messages(tmp_path, monkeypatch):
     assert workflow.notifications("cli")["unread"] == 1
     t = ca.thread("s03-01-t")
     assert [m["role"] for m in t] == ["client_direct", "operator"] and t[1]["author"] == "Ion Op"
+
+
+def test_assistant_understands_everyday_questions(tmp_path, monkeypatch):
+    """A photo question is about the format (not a request to be called), a "why so long" gets the time and the
+    current stage, and a question about the instalment points to the calculator on the page."""
+    monkeypatch.setattr(store, "DB_PATH", tmp_path / "c.db")
+    store.register_dataset()
+    security.create_user("cli", "parola1", "client", "Ana Pop")
+    security.create_user("op", "parola1", "operator", "Op")
+    workflow.link_client("s03-01-t", "cli", "op")
+    photo = ca.answer("s03-01-t", "cli", "Ana Pop", "pot trimite poza cu telefonul?")
+    assert "PDF" in photo["text"] and workflow.notifications("op")["unread"] == 0      # no analyst was paged
+    slow = ca.answer("s03-01-t", "cli", "Ana Pop", "de ce dureaza atat?")
+    assert "zi lucrătoare" in slow["text"] and "etapa" in slow["text"]
+    rate = ca.answer("s03-01-t", "cli", "Ana Pop", "ce rata o sa am?")
+    assert "Calculează-ți rata" in rate["text"] and "orientativ" in rate["text"]
+    call = ca.answer("s03-01-t", "cli", "Ana Pop", "sunati-ma va rog")
+    assert "analist" in call["text"] and workflow.notifications("op")["unread"] >= 1
