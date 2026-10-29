@@ -1,7 +1,7 @@
 """Record the backup video of the 5-minute jury scenario (JURY.md), in English, with on-screen captions.
 
     PYTHONPATH=src .venv/bin/python scripts/record_jury_demo.py [--base http://127.0.0.1:8001]
-Output: demo/casegraph_jury_demo.mp4
+Output: demo/casegraph_jury_demo.mp4, exactly 3:00
 
 Run it against a server on a copy of the database: the demo reset and the Live Room change demo data. Only
 fictitious demo cases are shown; the paid AI is not called. The coordinator scene uses the free local model (Ollama):
@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "demo"
 W, H = 1440, 900
-MAX_SECONDS = 180                     # the jury's limit for the video
+SECONDS = 180                         # the jury's limit: the video is exactly 3:00, the closing slide held to fill it
 PASSWORD = "demo"                     # local demo accounts (README); never a real credential
 
 CAPTION_JS = """t => {
@@ -82,7 +82,7 @@ def main() -> None:
         def click(name: str, wait: float = 1.0):
             page.get_by_role("button", name=name).first.click(); time.sleep(wait)
 
-        # 1. the challenge (the jury's limit is 3 minutes: every scene is kept short, see MAX_SECONDS)
+        # 1. the challenge (the jury's limit is 3 minutes: every scene is kept short, see SECONDS)
         page.goto(f"{base}/#/pitch?slide=1"); page.reload(); time.sleep(1.2)
         start = time.monotonic() - t0          # the video starts on the title slide, not on the sign-in
         cap("CaseGraph AI: an agent for the repetitive work in a loan file, with the evidence for every number", 4)
@@ -149,12 +149,24 @@ def main() -> None:
         page.get_by_text("Coordinator agent: rules vs. local models").first.scroll_into_view_if_needed(); time.sleep(0.6)
         cap("22 cases, rules vs. each local model: same routes, no wrong 'no issues', and shuffled tools still work", 5.5)
 
+        # 8c. the time saved, side by side and per task
+        go("#/race", 2)
+        cap("Manual vs. agents on the same case: the agents do the copying and the checks, the analyst keeps the judgment", 5)
+        go("#/efficiency", 2)
+        cap("Which repetitive tasks the agents take over; the AI cost is measured, the minutes per task are editable assumptions", 5)
+
         # 9. unexpected situations
         go("#/resilience", 1.6)
         click("Run all", 0.3)
         cap("Damaged file, registry down, AI down, hidden instructions, edited document, original data: run live", 3.5)
         page.get_by_text("6 of 6 pass").first.wait_for(timeout=90000); time.sleep(1)
         cap("6 of 6 pass, and every number is reproduced by make verify, even on a clean checkout, without an API key", 4)
+
+        # 9b. governance and adoption
+        go("#/compliance", 2)
+        cap("An AI Act readiness pack built from the live system; the analyst decides every case (GDPR art. 22)", 4.5)
+        go("#/adoption", 2)
+        cap("Adoption in three steps: on-premise with Docker, connect by API and webhooks, then a shadow pilot", 4.5)
 
         # 10. close
         page.goto(f"{base}/#/pitch?slide=10"); page.reload(); time.sleep(1.8)
@@ -168,15 +180,23 @@ def main() -> None:
     webm = OUT / "casegraph_jury_demo.webm"
     shutil.move(video, webm)
     mp4 = OUT / "casegraph_jury_demo.mp4"
-    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", str(webm), "-c:v", "libx264",
-                    "-pix_fmt", "yuv420p", "-crf", "21", "-preset", "medium", "-movflags", "+faststart", str(mp4)], check=True)
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+
+    def encode(src: Path, dst: Path, before: list[str], after: list[str]) -> float:
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", *before, "-i", str(src), *after, "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                        "-r", "25", "-crf", "21", "-preset", "medium", "-movflags", "+faststart", str(dst)], check=True)
+        hh, mm, ss = subprocess.run([ffmpeg, "-i", str(dst)], capture_output=True, text=True).stderr.split("Duration: ")[1].split(",")[0].split(":")
+        return int(hh) * 3600 + int(mm) * 60 + float(ss)
+
+    cut = OUT / "raw" / "cut.mp4"
+    seconds = encode(webm, cut, ["-ss", f"{start:.2f}"], [])
+    print(f"recorded {seconds:.1f} s")
+    if seconds > SECONDS:
+        raise SystemExit(f"the recording is {seconds:.0f} s, over the jury's limit of {SECONDS} s: shorten the scenes")
+    # the closing slide is held until exactly 3:00
+    seconds = encode(cut, mp4, [], ["-vf", f"tpad=stop_mode=clone:stop_duration={SECONDS - seconds + 1:.2f}", "-t", str(SECONDS)])
     webm.unlink()
-    probe = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-i", str(mp4)], capture_output=True, text=True).stderr
-    hh, mm, ss = probe.split("Duration: ")[1].split(",")[0].split(":")
-    seconds = int(hh) * 3600 + int(mm) * 60 + float(ss)
-    print(f"duration {seconds:.1f} s")
-    if seconds > MAX_SECONDS:
-        raise SystemExit(f"the video is {seconds:.0f} s, over the jury's limit of {MAX_SECONDS} s: shorten the scenes")
+    print(f"duration {seconds:.2f} s")
     shutil.rmtree(OUT / "raw", ignore_errors=True)
     print(mp4)
 
