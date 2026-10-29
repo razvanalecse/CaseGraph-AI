@@ -1,4 +1,4 @@
-"""B1: a single LLM call per case with all document text and the 14 checks in
+"""B1: a single LLM call per case with all document text and all the cross-document checks in
 plain language, same output schema. It isolates execution (LLM arithmetic and
 judgement) from the CaseGraph pipeline."""
 from __future__ import annotations

@@ -874,7 +874,7 @@ def save_truth(case_id: str, req: TruthRequest):
     _case(case_id)
     from casegraph.models import RULE_IDS
     if sorted(f["rule_id"] for f in req.findings) != RULE_IDS:
-        raise HTTPException(400, "annotate all 14 checks")
+        raise HTTPException(400, f"annotate all {len(RULE_IDS)} checks")
     out = store.save_truth(case_id, req.claims, req.findings, req.transactions, req.annotator)
     return {"saved_to": str(out.relative_to(ROOT)) if out.is_relative_to(ROOT) else str(out)}
 
