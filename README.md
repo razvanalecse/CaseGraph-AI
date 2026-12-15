@@ -15,6 +15,33 @@ We worked on it together, but the code was committed from a single laptop, so th
 commit history shows one author. The project was developed with AI assistance
 (Claude), which is why many commits carry a `Co-Authored-By: Claude` line.
 
+### Mario Culica's part: the case flow
+
+I worked on the end-to-end flow of a case through the app, from intake to the analyst's decision:
+
+1. **Intake**: documents uploaded by the operator, sent by the client from the portal, or received
+   by email and filed to the right case by CNP, IBAN or case number; batch upload of many cases.
+2. **Sorting**: document type (ID, salary certificate, payslip, bank statement, contract) and owner
+   (applicant or co-borrower, by CNP).
+3. **Reading**: every value extracted with its page and position, OCR for scans, CNP, IBAN and CUI
+   checked with their control digits.
+4. **Protection**: personal data anonymised before any AI call; PDF forensics for edited files.
+5. **Requirements**: the document checklist set by product, stage and the people in the case.
+6. **Agent checks**: coordinator, 15 cross-document rules, investigator, critic; bank statement,
+   debt-to-income against the BNR limits, EU sanctions and the employer at ANAF; code verifies
+   every AI claim.
+7. **Route**: *No open issues*, *Request documents* or *Human review*, always with the evidence.
+8. **Work queue**: team queue with deadlines (24 h human review, 72 h waiting for documents),
+   manual or automatic assignment.
+9. **Analyst decision**: each finding in one sentence with its source in the original document.
+   The app never approves or rejects a loan.
+10. **Client loop**: one plain-language request in the portal; the case is re-analysed automatically
+    when the document arrives and goes back to the analyst.
+
+Plus the role views (client, operator, supervisor, admin) and the background jobs: email filing,
+re-checks of old cases, a daily report, cross-portfolio checks (shared accounts or payslips) and
+the audit log.
+
 ## Run the demo on your laptop
 
 No API key, no account and no internet are needed: every demo case is synthetic and fictitious, and the AI runs
