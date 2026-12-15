@@ -7,6 +7,14 @@ rejects or scores fraud.
 See [JURY.md](JURY.md) for the 5-minute demo and likely questions, [ARCHITECTURE.md](ARCHITECTURE.md) for the
 design, [DOMAIN.md](DOMAIN.md) for the rules, their legal sources and the recognised exceptions, and run `make verify` to re-run every reported number (no API key needed).
 
+## Team
+
+Built by team **Profit of the Prompt** (3 people) at the Next AI Summit hackathon,
+including [@razvanalecse](https://github.com/razvanalecse) and [@Mario-Culica](https://github.com/Mario-Culica).
+We worked on it together, but the code was committed from a single laptop, so the
+commit history shows one author. The project was developed with AI assistance
+(Claude), which is why many commits carry a `Co-Authored-By: Claude` line.
+
 ## Run the demo on your laptop
 
 No API key, no account and no internet are needed: every demo case is synthetic and fictitious, and the AI runs
